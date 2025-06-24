@@ -1,0 +1,65 @@
+#logo{
+    width: 25%;
+    height: 10vh;
+    background-repeat: no-repeat;
+    background-size: contain;
+    position: relative;
+}
+
+.welcome {
+    font-size: xx-large;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.description {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 30px;
+}
+
+.google-icon {
+    height: 20px;
+}
+
+.help-text {
+    font-size: 14px;
+}
+
+.contact-admin {
+    color: red;
+    text-decoration: none;
+}
+
+.note {
+    font-size: 12px;
+    color: #888;
+    margin-top: 30px;
+    border-top: 1px solid #ddd;
+    padding-top: 20px;
+    width: 100%;
+    padding-left: 25%;
+}
+
+.login-button{
+    border: solid 1px #716c6c;
+    width: 50%;
+    display: flex;
+    gap: 2%;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    padding: 2%;
+    box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.1);
+}
+
+#helpContainer{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 50%;
+    height: 20vh;
+    left: 1%;
+}

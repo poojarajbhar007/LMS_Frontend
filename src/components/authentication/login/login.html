@@ -1,0 +1,24 @@
+<div id="LoginDiv">
+    <div id="LoginContainer">
+        <div id="logo" [ngStyle]="{ 'background-image': 'url(' + companyBanner + ')' }">
+        </div>
+        <div class="welcome">Welcome to Leave Manager</div>
+        <div class="description">Apply for and approve leaves securely with Acelucid’s official HR portal</div>
+        <div class="login-button" (onclick)="login()">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg" alt="Google" class="google-icon" />
+            <div>Log in with Google</div>
+        </div>
+        <div id="helpContainer">
+            <div class="help-text">Having trouble signing in? <a href="#" class="contact-admin">Contact your admin</a></div>
+            <div class="note">For Acelucid Technologies employees and admin only</div>
+        </div>
+    </div>
+    <div id="LoginPosterContainer" [ngStyle]="{ 'background-image': 'url(' + loginBanner + ')' }">
+        <div class="fade-out"></div>
+        <div class="quote">
+      <div class="quote-text">“Don’t aim for success if you want it; just do what you love and believe in, and it will come naturally.”</div>
+      <div class="quote-author">— David Frost</div>
+    </div>
+
+    </div>
+</div>
