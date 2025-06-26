@@ -1,0 +1,13 @@
+#logo{
+    width: 45%;
+    height: 10vh;
+    background-repeat: no-repeat;
+    background-size: contain;
+    position: relative;
+}
+
+#LoginContainer{
+    padding: 0px 10%;
+    align-items: self-start !important;
+    gap: 3%;
+}

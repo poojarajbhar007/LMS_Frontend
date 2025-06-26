@@ -5,7 +5,7 @@ import { RoleLanding } from '../components/role-landing/role-landing';
 export const routes: Routes = [
   {path:'login', component: Login},  
   {path:'welcome', component: RoleLanding}, 
-  {path:'', redirectTo:'/login', pathMatch:'full'},
+  {path:'', redirectTo:'/welcome', pathMatch:'full'},
   {path:'Error',component: Error},
   {path:'**', component: Error}
 ];

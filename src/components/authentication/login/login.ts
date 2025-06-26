@@ -5,7 +5,6 @@ import { Authentication } from '../../../shared/services/authentication/authenti
 import { loginResponse } from '../../../shared/models/responseModels/loginResponse';
 import { FetchResource } from '../../../shared/services/generic/fetch-resource';
 import {ToastrService} from 'ngx-toastr';
-import { LoggedInUser } from '../../../shared/models/LoggedInUser';
 import { Router } from '@angular/router';
 
 @Component({
@@ -19,7 +18,7 @@ import { Router } from '@angular/router';
 export class Login implements OnInit {
   loginBanner :string = '';
   companyBanner :string ='';
-  isRegistered = signal(false);
+  isRegistered = signal(true);
   constructor(private authentication: Authentication,
     public fetchResource: FetchResource,
     private toastr: ToastrService,
