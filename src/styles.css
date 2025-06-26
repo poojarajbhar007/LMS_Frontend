@@ -1,6 +1,9 @@
+@import "tailwindcss";
+@import '../node_modules/ngx-toastr/toastr.css';
+
 
 *{
     margin: 0px;
     overflow: hidden;
-    font-family: sans-serif;
+    font-family: "Outfit", sans-serif;
 }

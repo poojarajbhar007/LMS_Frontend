@@ -1,17 +1,31 @@
 <div id="LoginDiv">
     <div id="LoginContainer">
-        <div id="logo" [ngStyle]="{ 'background-image': 'url(' + companyBanner + ')' }">
-        </div>
-        <div class="welcome">Welcome to Leave Manager</div>
-        <div class="description">Apply for and approve leaves securely with Acelucid’s official HR portal</div>
-        <div class="login-button" (onclick)="login()">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg" alt="Google" class="google-icon" />
-            <div>Log in with Google</div>
-        </div>
-        <div id="helpContainer">
-            <div class="help-text">Having trouble signing in? <a href="#" class="contact-admin">Contact your admin</a></div>
-            <div class="note">For Acelucid Technologies employees and admin only</div>
-        </div>
+        @if (isRegistered()) {
+            <div id="logo" [ngStyle]="{ 'background-image': 'url(' + companyBanner + ')' }">
+            </div>
+            <div class="welcome">Welcome to Leave Manager</div>
+            <div class="description">Apply for and approve leaves securely with Acelucid’s official HR portal</div>
+            <div class="login-button">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg" alt="Google" class="google-icon" />
+                <button (click)="login()">Log in with Google</button>
+            </div>
+            <div id="helpContainer">
+                <div class="help-text">Having trouble signing in? <a href="#" class="contact-admin">Contact your admin</a></div>
+                <div class="note"><p>For Acelucid Technologies employees and admin only</p></div>
+            </div>
+        }
+        @else{
+            <div id="AccessDeniedBlock">
+                <i class="fa-solid fa-circle-exclamation fa-3x" style="color: #ff2424;position: relative;"></i>
+                <h2 class="text-xl font-bold text-gray-900 mb-2">Access Denied</h2>
+                <p class="text-gray-600 text-sm w-4/5" style="text-align: center;">
+                    You are not currently registered in the Leave Management System. Please contact your administrator to request access.
+                </p>
+                <div class="login-button bg-[#ff2424] text-white">
+                    <button (click)="backToLogin()">Back to Login</button>
+                </div>
+            </div>
+        }
     </div>
     <div id="LoginPosterContainer" [ngStyle]="{ 'background-image': 'url(' + loginBanner + ')' }">
         <div class="fade-out"></div>

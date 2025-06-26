@@ -6,6 +6,8 @@ import { ToastrService } from 'ngx-toastr';
 import { LoggedInUser } from '../../models/LoggedInUser';
 import { LOGIN_URL } from '../../constants/urls';
 import { apiResponseHandler } from '../../pipes/operators/api-response.operator';
+import { loginResponse } from '../../models/responseModels/loginResponse';
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -18,11 +20,10 @@ export class Authentication {
     private tostr : ToastrService
   ) { }
 
-  login() : void{
-    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+  login() : Observable<loginResponse>{
     const url = LOGIN_URL;
-    this.http.get<any>(url).pipe(
-    apiResponseHandler()
+    return this.http.get<loginResponse>(url).pipe(
+    apiResponseHandler<loginResponse>()
     );
   }
 

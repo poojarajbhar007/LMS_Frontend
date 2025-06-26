@@ -1,20 +1,29 @@
-import { Component, OnInit } from '@angular/core';
-import "tailwindcss";
+import { Component, OnInit, signal } from '@angular/core';
 import {LOGIN_BANNER,COMPANY_BANNER} from '../../../shared/constants/imagePath';
 import { CommonModule } from '@angular/common';
+import { Authentication } from '../../../shared/services/authentication/authentication';
+import { loginResponse } from '../../../shared/models/responseModels/loginResponse';
+import { FetchResource } from '../../../shared/services/generic/fetch-resource';
+import {ToastrService} from 'ngx-toastr';
+import { LoggedInUser } from '../../../shared/models/LoggedInUser';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login',
   imports: [CommonModule],
   templateUrl: './login.html',
   styleUrls: ['./login.css','../../../assets/css/auth-pages.css'],
+  standalone: true
 })
 
 export class Login implements OnInit {
   loginBanner :string = '';
   companyBanner :string ='';
-  
-  constructor() {
+  isRegistered = signal(false);
+  constructor(private authentication: Authentication,
+    public fetchResource: FetchResource,
+    private toastr: ToastrService,
+    private router: Router) {
   }
  
   ngOnInit(): void {
@@ -22,7 +31,29 @@ export class Login implements OnInit {
     this.companyBanner = COMPANY_BANNER;
   }
 
-  login () :void {
-    console.log("Login button clicked");
+  async login(): Promise<void> {
+    const result = await this.fetchResource.fetch<loginResponse>(
+      this.authentication.login()
+    );
+    if (result) {
+      this.toastr.success('Login successful', 'Success');
+      this.router.navigate(['/welcome']);
+    } 
+    else {
+      const error = this.fetchResource.error();
+      if (typeof error === 'object' && error !== null) {
+        const { message, status } = error;
+        if(status == 403)
+          this.isRegistered.set(false);
+        else
+          this.toastr.error(message || 'Login failed', 'Error');
+      } else {
+        this.toastr.error(error || 'Login failed', 'Error');
+      }
+    }
+  }
+
+  backToLogin() :void {
+    this.isRegistered.set(true);
   }
 }

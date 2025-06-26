@@ -11,7 +11,7 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
   const router = inject(Router);
 
   return next(req).pipe(catchError(err => {
-      if([400,401,403].includes(err.status)){
+      if([400,401].includes(err.status)){
         toastr.error(err.error.errorMessage,"Error");
         authService.logout();
       }
