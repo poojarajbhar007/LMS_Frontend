@@ -52,6 +52,10 @@ export class Login implements OnInit {
     }
   }
 
+  redirectToSupport() : void {
+    this.router.navigate(['/support']);
+  }
+  
   backToLogin() :void {
     this.isRegistered.set(true);
   }
