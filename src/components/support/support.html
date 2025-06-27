@@ -17,7 +17,7 @@
                     class="placeholder-[var(--FOOTER_PARA_TEXT_COLOR)] w-full px-4 py-2 rounded-lg border border-[var(--BORDER_TOP_COLOR)] focus:ring-2 focus:ring-[var(--THEME_COLOR_RED)]"
                     />
                     <div [hidden]="name.valid || name.untouched" >
-                        <h5 class="text-[var(--THEME_COLOR_RED)] text-sm" >
+                        <h5 class="text-[var(--ERROR_TEXT_COLOR)] text-sm" >
                             Valid name is required
                         </h5>
                     </div>
@@ -31,7 +31,7 @@
                     class="placeholder-[var(--FOOTER_PARA_TEXT_COLOR)] w-full px-4 py-2 rounded-lg border border-[var(--BORDER_TOP_COLOR)] focus:ring-2 focus:ring-[var(--THEME_COLOR_RED)]"
                     />
                     <div [hidden]="email.valid || email.untouched" >
-                        <h5 class="text-[var(--THEME_COLOR_RED)] text-sm" >
+                        <h5 class="text-[var(--ERROR_TEXT_COLOR)] text-sm" >
                             Valid email is required
                         </h5>
                     </div>
@@ -45,7 +45,7 @@
                         class="placeholder-[var(--FOOTER_PARA_TEXT_COLOR)] w-full px-4 py-2 rounded-lg border border-[var(--BORDER_TOP_COLOR)] focus:ring-2 focus:ring-[var(--THEME_COLOR_RED)] resize-none"
                         ></textarea>
                     <div [hidden]="description.valid || description.untouched" >
-                        <h5 class="text-[var(--THEME_COLOR_RED)] text-sm" >
+                        <h5 class="text-[var(--ERROR_TEXT_COLOR)] text-sm" >
                             Description is required
                         </h5>
                     </div>

@@ -3,6 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import {LOGIN_BANNER} from '../../shared/constants/imagePath';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { customEmailValidator } from '../../shared/helper/validators/customEmailValidator';
 
 @Component({
   selector: 'app-support',
@@ -29,7 +30,8 @@ export class Support implements OnInit {
 
   email = new FormControl('',[
     Validators.required,
-    Validators.email
+    Validators.email,
+    customEmailValidator
   ]);
 
   description = new FormControl('',[
