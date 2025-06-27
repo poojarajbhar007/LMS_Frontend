@@ -7,7 +7,7 @@ export const routes: Routes = [
   {path:'login', component: Login},  
   {path:'welcome', component: RoleLanding}, 
   {path: 'support',component: Support},
-  {path:'', redirectTo:'/support', pathMatch:'full'},
+  {path:'', redirectTo:'/login', pathMatch:'full'},
   {path:'Error',component: Error},
   {path:'**', component: Error}
 ];

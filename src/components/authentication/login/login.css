@@ -14,7 +14,7 @@
 
 .description {
     font-size: 14px;
-    color: #555;
+    color: var(--PARA_TEXT_COLOR);
     margin-bottom: 30px;
 }
 
@@ -27,22 +27,22 @@
 }
 
 .contact-admin {
-    color: red;
+    color: var(--THEME_COLOR_RED);
     text-decoration: none;
 }
 
 .note {
     font-size: 12px;
-    color: #888;
+    color: var(--FOOTER_PARA_TEXT_COLOR);
     margin-top: 30px;
-    border-top: 1px solid #ddd;
+    border-top: 1px solid var(--BORDER_TOP_COLOR);
     padding-top: 20px;
     width: 100%;
     text-align: center;
 }
 
 .login-button{
-    border: solid 1px #716c6c;
+    border: solid 1px var(--BORDER-COLOR);
     width: 50%;
     display: flex;
     gap: 2%;
@@ -50,7 +50,7 @@
     align-items: center;
     border-radius: 10px;
     padding: 2%;
-    box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.1);
+    box-shadow: 0px 5px 10px var(--BOX_SHADOW_COLOR);
     cursor: pointer;
 }
 
@@ -68,7 +68,7 @@
     margin: 0px 20%;
     height: 45vh;
     border-radius: 10px;
-    box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.4);
+    box-shadow: 0px 5px 10px var(--BOX_SHADOW_COLOR);
     display: flex;
     flex-direction: column;
     align-items: center;

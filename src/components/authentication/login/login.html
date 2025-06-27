@@ -10,18 +10,18 @@
                 <button (click)="login()">Log in with Google</button>
             </div>
             <div id="helpContainer">
-                <div class="help-text">Having trouble signing in? <a href="#" class="contact-admin" (click)="redirectToSupport()">Contact your admin</a></div>
+                <div class="help-text">Having trouble signing in? <span class="contact-admin cursor-pointer" (click)="redirectToSupport()">Contact your admin</span></div>
                 <div class="note"><p>For Acelucid Technologies employees and admin only</p></div>
             </div>
         }
         @else{
             <div id="AccessDeniedBlock">
-                <i class="fa-solid fa-circle-exclamation fa-3x" style="color: #ff2424;position: relative;"></i>
-                <h2 class="text-xl font-bold text-gray-900 mb-2">Access Denied</h2>
-                <p class="text-gray-600 text-sm w-4/5" style="text-align: center;">
+                <i class="fa-solid fa-circle-exclamation fa-3x" style="color: var(--THEME_COLOR_RED);position: relative;"></i>
+                <h2 class="text-xl font-bold text-[var(--TEXT_COLOR_BLACK)] mb-2">Access Denied</h2>
+                <p class="text-[var(--TEXT_COLOR_GRAY)] text-sm w-4/5" style="text-align: center;">
                     You are not currently registered in the Leave Management System. Please contact your administrator to request access.
                 </p>
-                <div class="login-button bg-[#ff2424] text-white">
+                <div class="login-button bg-[var(--ACTION_BUTTON_BACKGROUND_COLOR)] text-[var(--ACTION_BUTTON_TEXT_COLOR)]">
                     <button (click)="backToLogin()">Back to Login</button>
                 </div>
             </div>

@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import {LOGIN_BANNER} from '../../shared/constants/imagePath';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-support',
@@ -16,6 +17,9 @@ export class Support implements OnInit {
 
   ngOnInit(): void {
     this.loginBanner = LOGIN_BANNER;
+  }
+
+  constructor(private router: Router) {
   }
 
   name = new FormControl('',[
@@ -45,6 +49,9 @@ export class Support implements OnInit {
     else{
         console.log("form is not valid");
     }
+  }
+  redirectToLogin() : void {
+    this.router.navigate(['/login']);
   }
 
 }
