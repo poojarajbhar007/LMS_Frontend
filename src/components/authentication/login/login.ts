@@ -6,6 +6,8 @@ import { loginResponse } from '../../../shared/models/responseModels/loginRespon
 import { FetchResource } from '../../../shared/services/generic/fetch-resource';
 import {ToastrService} from 'ngx-toastr';
 import { Router } from '@angular/router';
+import { CookieService } from 'ngx-cookie-service'; 
+import { LOGIN_URL } from '../../../shared/constants/urls';
 
 @Component({
   selector: 'app-login',
@@ -22,7 +24,8 @@ export class Login implements OnInit {
   constructor(private authentication: Authentication,
     public fetchResource: FetchResource,
     private toastr: ToastrService,
-    private router: Router) {
+    private router: Router,
+    private cookieService: CookieService) {
   }
  
   ngOnInit(): void {
@@ -30,26 +33,8 @@ export class Login implements OnInit {
     this.companyBanner = COMPANY_BANNER;
   }
 
-  async login(): Promise<void> {
-    const result = await this.fetchResource.fetch<loginResponse>(
-      this.authentication.login()
-    );
-    if (result) {
-      this.toastr.success('Login successful', 'Success');
-      this.router.navigate(['/welcome']);
-    } 
-    else {
-      const error = this.fetchResource.error();
-      if (typeof error === 'object' && error !== null) {
-        const { message, status } = error;
-        if(status == 403)
-          this.isRegistered.set(false);
-        else
-          this.toastr.error(message || 'Login failed', 'Error');
-      } else {
-        this.toastr.error(error || 'Login failed', 'Error');
-      }
-    }
+  login(): void {
+    window.location.href = LOGIN_URL;
   }
 
   redirectToSupport() : void {

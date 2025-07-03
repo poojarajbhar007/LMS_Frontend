@@ -21,6 +21,11 @@
                 "input": "src/assets",
                 "output": "assets"
                 
+              },
+              {
+                "glob": ".htaccess",
+                "input": "src",
+                "output": "/"
               }
             ],
             "styles": [
@@ -60,7 +65,8 @@
               "buildTarget": "AL-LMS-Frontend:build:production"
             },
             "development": {
-              "buildTarget": "AL-LMS-Frontend:build:development"
+              "buildTarget": "AL-LMS-Frontend:build:development",
+              "proxyConfig": "proxy.conf.json"
             }
           },
           "defaultConfiguration": "development"
@@ -85,5 +91,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "50044cfc-382b-41cf-aa56-6c4d50ab1ba7"
   }
 }

@@ -1,6 +1,16 @@
 import { Component, OnInit } from '@angular/core';
 import {LOGIN_BANNER,COMPANY_BANNER} from '../../shared/constants/imagePath';
-import { CommonModule } from '@angular/common';
+import { CommonModule,Location  } from '@angular/common';
+import { Role } from '../../shared/constants/role';
+import { RoleService } from '../../shared/services/core-services/role';
+import { FetchResource } from '../../shared/services/generic/fetch-resource';
+import { ToastrService } from 'ngx-toastr';
+import { ActivatedRoute, Router } from '@angular/router';
+import { CookieService } from 'ngx-cookie-service';
+import { roleRequest } from '../../shared/models/requestModels/roleRequest';
+import { roleSelectionResponse } from '../../shared/models/responseModels/roleSelectionResponse';
+import { LoggedInUser } from '../../shared/models/LoggedInUser';
+import { Authentication } from '../../shared/services/authentication/authentication';
 
 @Component({
   selector: 'app-role-landing',
@@ -12,9 +22,69 @@ import { CommonModule } from '@angular/common';
 export class RoleLanding implements OnInit {
   loginBanner :string = '';
   companyBanner :string ='';
+  Role = Role;
 
-  ngOnInit(): void {
+  constructor(
+    private location: Location,
+    private route: ActivatedRoute,
+    private authentication: Authentication,
+    private roleService: RoleService,
+    private fetchResource: FetchResource,
+    private toastr: ToastrService,
+    private router: Router,
+    private cookieService: CookieService
+  ) { }
+
+  async ngOnInit(): Promise<void> {
     this.loginBanner = LOGIN_BANNER;
     this.companyBanner = COMPANY_BANNER;
+    const token = this.route.snapshot.queryParamMap.get('session_token');
+    if (!token) {
+      this.toastr.error('Session token not found');
+      return Promise.reject('Session token not found');
+    }
+
+    this.cookieService.set('session_token', token, { expires: 1 });
+    this.location.replaceState(this.router.url.split('?')[0]); 
+    this.toastr.success('Select role to continue', 'Success');
+
+    return Promise.resolve();
+  }
+
+  async selectRole(role: Role): Promise<void> {
+    const session_token = this.cookieService.get('session_token');
+    const request: roleRequest = {
+      session_token: session_token,
+      role: role
+    };
+    
+    try {
+      const result = await this.fetchResource.fetch<roleSelectionResponse>(
+        this.roleService.selectRole(request)
+      );
+      if (result !== null && result !== undefined) {
+        const loggedInUser: LoggedInUser = {
+          userId: result.user.employee_id,
+          name: result.user.name,
+          emailId: result.user.email,
+          token: result.token,
+          isLoggedIn: true,
+          role: result.user.roles[0].name
+        };
+        this.cookieService.set('loggedInUser', JSON.stringify(loggedInUser)); 
+        this.toastr.success('Welcome ' + loggedInUser.name, 'Success');
+        this.router.navigate(['/dashboard']);
+      } else {
+        const error = this.fetchResource.error();
+        if (error && typeof error === 'object' && error.message) {
+          this.toastr.error(error.message, 'Error');
+        } else {
+          this.toastr.error('Role selection failed', 'Error');
+        }
+      }
+    } catch (error) {
+      this.toastr.error('Role selection failed', 'Error');
+    }
   }
 }
+

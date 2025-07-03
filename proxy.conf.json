@@ -1,0 +1,8 @@
+{
+  "/api/*": {
+    "target": "https://lms.acelucid.com",
+    "secure": true,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  }
+} 

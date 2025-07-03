@@ -1,4 +1,4 @@
-import { Injectable, signal, effect, Inject, Injector, runInInjectionContext, computed } from '@angular/core';
+import { Injectable, signal,  computed } from '@angular/core';
 import { firstValueFrom, Observable } from 'rxjs';
 import { apiResponseHandler } from '../../pipes/operators/api-response.operator';
 
@@ -8,7 +8,6 @@ export class FetchResource {
   private _error = signal<{ message: string; status: number | null } | null>(null);
   private _loading = signal<boolean>(false);
 
-  // Public readonly signals for template or component use
   readonly data = computed(() => this._data());
   readonly error = computed(() => this._error());
   readonly loading = computed(() => this._loading());
@@ -21,6 +20,7 @@ export class FetchResource {
       const result = await firstValueFrom(
         observable$.pipe(apiResponseHandler<T>())
       );
+      console.log('Fetch result:', result);
       this._data.set(result);
       return result;
     } catch (err: any) {

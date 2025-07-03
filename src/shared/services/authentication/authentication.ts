@@ -20,13 +20,6 @@ export class Authentication {
     private tostr : ToastrService
   ) { }
 
-  login() : Observable<loginResponse>{
-    const url = LOGIN_URL;
-    return this.http.get<loginResponse>(url).pipe(
-    apiResponseHandler<loginResponse>()
-    );
-  }
-
   setLoggedInUser(loggedInUser: LoggedInUser): boolean{
       try {
         this.cookieService.set('loggedInUser', JSON.stringify(loggedInUser));
@@ -36,7 +29,7 @@ export class Authentication {
         return false;
       }
   }
-
+  
   isUserLoggedIn(): boolean{
     try {
       const user = this.cookieService.get('loggedInUser');
@@ -81,6 +74,18 @@ export class Authentication {
       return LoggedInUser.token;
     } catch (error) {
       console.error('Error while getting token:', error);
+      return '';
+    }
+  }
+
+  getLoggedInUserName(): string {
+    try {
+      const user = this.cookieService.get('loggedInUser');
+      if (!user) return '';
+      const LoggedInUser = JSON.parse(user);
+      return LoggedInUser.name || '';
+    } catch (error) {
+      console.error('Error while getting name:', error);
       return '';
     }
   }

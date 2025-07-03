@@ -13,7 +13,9 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideZonelessChangeDetection(),
     provideRouter(routes),
-    provideHttpClient(withInterceptors([serviceInterceptor,errorInterceptor ])),
+    provideHttpClient(
+      withInterceptors([serviceInterceptor, errorInterceptor])
+    ),
     provideAnimationsAsync(),
     provideToastr()
   ]
