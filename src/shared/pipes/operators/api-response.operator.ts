@@ -6,19 +6,15 @@ export function apiResponseHandler<T>(): OperatorFunction<any, T> {
       map(res => {
         if (res && typeof res === 'object') {
           if (res.success === true) {
-            console.log("object "+res.response);
             return res.response as T;
           }
           if (res.success === true && res.data) {
-            console.log("object "+res.data);
             return res.data as T;
           }
           if (res.success === undefined) {
-            console.log("object "+res);
             return res as T;
           }
           if (res.status === 'success' && res.data) {
-            console.log("object "+res.data);
             return res.data as T;
           }
           if (res.success === false) {

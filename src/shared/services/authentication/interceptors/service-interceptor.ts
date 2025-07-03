@@ -4,20 +4,21 @@ import { Authentication } from '../authentication';
 
 export const serviceInterceptor: HttpInterceptorFn = (req, next) => {
   const authService = inject(Authentication);
-  const authToken = authService.getLoggedInUserToken();
 
+  const token = authService.getLoggedInUserToken();
+  
   const headers: { [key: string]: string } = {
     'Content-Type': 'application/json',
     'Accept': 'application/json'
   };
-
-  if (authToken) {
-    headers['Authorization'] = `Bearer ${authToken}`;
+  
+  if (token) {
+    headers['Authorization'] = `Bearer ${token}`;
   }
-
-  const clonedRequest = req.clone({
+  
+  const authReq = req.clone({
     setHeaders: headers
   });
-
-  return next(clonedRequest);
+  
+  return next(authReq);
 };
