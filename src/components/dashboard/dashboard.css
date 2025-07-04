@@ -24,3 +24,13 @@
   transform: translateX(4px);
 }
 
+#logo{
+    width: 70%;
+    height: 5vh;
+    background-repeat: no-repeat;
+    background-size: contain;
+    position: relative;
+}
+
+
+

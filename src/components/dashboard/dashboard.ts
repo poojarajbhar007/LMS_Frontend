@@ -3,11 +3,16 @@ import { CommonModule } from '@angular/common';
 import { ToastrService } from 'ngx-toastr';
 import { Router } from '@angular/router';
 import { CookieService } from 'ngx-cookie-service';
-import {COMPANY_BANNER} from '../../shared/constants/imagePath';
+import { COMPANY_BANNER } from '../../shared/constants/imagePath';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatInputModule } from '@angular/material/input';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatNativeDateModule } from '@angular/material/core';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [CommonModule],
+  imports: [CommonModule, MatDatepickerModule, MatInputModule, MatFormFieldModule, MatNativeDateModule, FormsModule],
   templateUrl: './dashboard.html',
   styleUrls: ['./dashboard.css'],
   standalone: true
@@ -15,7 +20,10 @@ import {COMPANY_BANNER} from '../../shared/constants/imagePath';
 export class Dashboard implements OnInit {
   currentUser = 'Admin';
   currentDate = new Date();
-  companyBanner :string ='';
+  companyBanner = '';
+  selectedDate = new Date();
+  minDate = new Date(2020, 0, 1);
+  maxDate = new Date(2030, 11, 31);
 
   
   keyMetrics = [
@@ -61,8 +69,8 @@ export class Dashboard implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.toastr.success('Welcome to your dashboard!', 'Success');
     this.companyBanner = COMPANY_BANNER;
+    this.toastr.success('Welcome to your dashboard!', 'Success');
   }
 
   addNewEmployee(): void {
@@ -87,5 +95,27 @@ export class Dashboard implements OnInit {
 
   viewNotifications(): void {
     this.toastr.info('Notifications clicked', 'Info');
+  }
+
+  onDateChange(selectedDate: Date | null): void {
+    if (selectedDate) {
+      this.selectedDate = selectedDate;
+      this.toastr.success(`Selected date: ${selectedDate.toDateString()}`, 'Date Selected');
+    }
+  }
+
+  setToday(): void {
+    this.selectedDate = new Date();
+    this.onDateChange(this.selectedDate);
+  }
+
+  setNextWeek(): void {
+    this.selectedDate = new Date(new Date().getTime() + 7 * 24 * 60 * 60 * 1000);
+    this.onDateChange(this.selectedDate);
+  }
+
+  setNextMonth(): void {
+    this.selectedDate = new Date(new Date().getFullYear(), new Date().getMonth() + 1, 1);
+    this.onDateChange(this.selectedDate);
   }
 }
