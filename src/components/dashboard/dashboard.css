@@ -2,12 +2,6 @@
   font-family: 'Inter', sans-serif;
 }
 
-.calendar-grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 4px;
-}
-
 .metric-card {
   transition: transform 0.2s ease-in-out;
 }

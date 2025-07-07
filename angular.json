@@ -67,8 +67,7 @@
               "buildTarget": "AL-LMS-Frontend:build:production"
             },
             "development": {
-              "buildTarget": "AL-LMS-Frontend:build:development",
-              "proxyConfig": "proxy.conf.json"
+              "buildTarget": "AL-LMS-Frontend:build:development"
             }
           },
           "defaultConfiguration": "development"

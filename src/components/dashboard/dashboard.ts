@@ -1,55 +1,23 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ToastrService } from 'ngx-toastr';
-import { Router } from '@angular/router';
+import { Router, RouterOutlet } from '@angular/router';
 import { CookieService } from 'ngx-cookie-service';
 import { COMPANY_BANNER } from '../../shared/constants/imagePath';
-import { MatDatepickerModule } from '@angular/material/datepicker';
-import { MatInputModule } from '@angular/material/input';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatNativeDateModule } from '@angular/material/core';
 import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [CommonModule, MatDatepickerModule, MatInputModule, MatFormFieldModule, MatNativeDateModule, FormsModule],
+  imports: [CommonModule, 
+    FormsModule,
+    RouterOutlet],
   templateUrl: './dashboard.html',
   styleUrls: ['./dashboard.css'],
   standalone: true
 })
 export class Dashboard implements OnInit {
   currentUser = 'Admin';
-  currentDate = new Date();
   companyBanner = '';
-  selectedDate = new Date();
-  minDate = new Date(2020, 0, 1);
-  maxDate = new Date(2030, 11, 31);
-
-  
-  keyMetrics = [
-    { icon: 'fa-users', title: 'Total Employees', value: '124', change: '+12% from last month', color: 'bg-red-50' },
-    { icon: 'fa-file-text', title: 'Leave Requests', value: '82', change: '+5% this week', color: 'bg-purple-50' },
-    { icon: 'fa-clock', title: 'Pending Approvals', value: '12', change: 'Needs attention', color: 'bg-orange-50' },
-    { icon: 'fa-check-circle', title: 'Approval Rate', value: '96%', change: 'This month', color: 'bg-pink-50' }
-  ];
-
-  recentJoiners = [
-    { name: 'Olivia Martin', email: 'xyz@email.com', date: 'Jun 10' },
-    { name: 'Olivia Martin', email: 'xyz@email.com', date: 'Jun 10' },
-    { name: 'Olivia Martin', email: 'xyz@email.com', date: 'Jun 10' },
-    { name: 'Olivia Martin', email: 'xyz@email.com', date: 'Jun 10' }
-  ];
-
-  leaveTypes = [
-    { type: 'Casual Leave', days: 12, color: 'bg-blue-500' },
-    { type: 'Sick Leave', days: 5, color: 'bg-yellow-500' },
-    { type: 'Earned Leave', days: 8, color: 'bg-green-500' }
-  ];
-
-  eventsInJune = [
-    { name: "John Doe's Birthday", date: '28 Saturday' },
-    { name: "John Doe's Birthday", date: '28 Saturday' }
-  ];
 
   menuItems = [
     { icon: 'fa-tachometer-alt', name: 'Dashboard', active: true },
@@ -64,13 +32,12 @@ export class Dashboard implements OnInit {
 
   constructor(
     private toastr: ToastrService,
-    private router: Router,
-    private cookieService: CookieService
+    public router: Router,
+    private cookieService: CookieService,
   ) { }
 
   ngOnInit(): void {
     this.companyBanner = COMPANY_BANNER;
-    this.toastr.success('Welcome to your dashboard!', 'Success');
   }
 
   addNewEmployee(): void {
@@ -80,7 +47,22 @@ export class Dashboard implements OnInit {
   selectMenuItem(item: any): void {
     this.menuItems.forEach(menuItem => menuItem.active = false);
     item.active = true;
-    this.toastr.info(`Navigated to ${item.name}`, 'Navigation');
+    
+    if(item.name === 'Dashboard') {
+      this.router.navigate(['/dashboard']);
+    } 
+    else {
+      
+      if (item.name === 'Employee Management') {
+        this.router.navigate(['/dashboard/employee']).then(success => {
+          if (success) {
+            this.toastr.success('Employee Management loaded', 'Navigation');
+          } else {
+            this.toastr.error('Failed to load Employee Management', 'Navigation Error');
+          }
+        });
+      }
+    }
   }
 
   logout(): void {
@@ -97,25 +79,8 @@ export class Dashboard implements OnInit {
     this.toastr.info('Notifications clicked', 'Info');
   }
 
-  onDateChange(selectedDate: Date | null): void {
-    if (selectedDate) {
-      this.selectedDate = selectedDate;
-      this.toastr.success(`Selected date: ${selectedDate.toDateString()}`, 'Date Selected');
-    }
-  }
-
-  setToday(): void {
-    this.selectedDate = new Date();
-    this.onDateChange(this.selectedDate);
-  }
-
-  setNextWeek(): void {
-    this.selectedDate = new Date(new Date().getTime() + 7 * 24 * 60 * 60 * 1000);
-    this.onDateChange(this.selectedDate);
-  }
-
-  setNextMonth(): void {
-    this.selectedDate = new Date(new Date().getFullYear(), new Date().getMonth() + 1, 1);
-    this.onDateChange(this.selectedDate);
+  getActiveMenuItemName(): string {
+    const activeItem = this.menuItems.find(item => item.active);
+    return activeItem ? activeItem.name : 'Dashboard';
   }
 }

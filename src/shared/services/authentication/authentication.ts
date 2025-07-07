@@ -17,7 +17,6 @@ export class Authentication {
   constructor(private http : HttpClient, 
     private cookieService: CookieService,
     private router:Router,
-    private tostr : ToastrService
   ) { }
 
   setLoggedInUser(loggedInUser: LoggedInUser): boolean{

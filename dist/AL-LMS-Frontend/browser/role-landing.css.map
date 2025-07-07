@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/components/role-landing/role-landing.css"],
+  "sourcesContent": ["#logo{\r\n    width: 45%;\r\n    height: 10vh;\r\n    background-repeat: no-repeat;\r\n    background-size: contain;\r\n    position: relative;\r\n}\r\n\r\n#LoginContainer{\r\n    padding: 0px 10%;\r\n    align-items: self-start !important;\r\n    gap: 3%;\r\n}"],
+  "mappings": ";AAAA,CAAA;AACI,SAAA;AACA,UAAA;AACA,qBAAA;AACA,mBAAA;AACA,YAAA;AACJ;AAEA,CAAA;AACI,WAAA,IAAA;AACA,eAAA;AACA,OAAA;AACJ;",
+  "names": []
+}
