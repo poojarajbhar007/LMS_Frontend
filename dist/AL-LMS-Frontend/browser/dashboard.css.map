@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "sources": ["src/components/dashboard/dashboard.css"],
-  "sourcesContent": [".dashboard-container {\r\n  font-family: 'Inter', sans-serif;\r\n}\r\n\r\n.metric-card {\r\n  transition: transform 0.2s ease-in-out;\r\n}\r\n\r\n.metric-card:hover {\r\n  transform: translateY(-2px);\r\n}\r\n\r\n.sidebar-item {\r\n  transition: all 0.2s ease-in-out;\r\n}\r\n\r\n.sidebar-item:hover {\r\n  transform: translateX(4px);\r\n}\r\n\r\n#logo{\r\n    width: 70%;\r\n    height: 5vh;\r\n    background-repeat: no-repeat;\r\n    background-size: contain;\r\n    position: relative;\r\n}\r\n\r\n\r\n\r\n"],
-  "mappings": ";AAAA,CAAA;AACE,eAAA,OAAA,EAAA;AACF;AAEA,CAAA;AACE,cAAA,UAAA,KAAA;AACF;AAEA,CAJA,WAIA;AACE,aAAA,WAAA;AACF;AAEA,CAAA;AACE,cAAA,IAAA,KAAA;AACF;AAEA,CAJA,YAIA;AACE,aAAA,WAAA;AACF;AAEA,CAAA;AACI,SAAA;AACA,UAAA;AACA,qBAAA;AACA,mBAAA;AACA,YAAA;AACJ;",
-  "names": []
-}
