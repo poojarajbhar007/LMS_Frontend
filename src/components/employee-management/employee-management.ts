@@ -16,32 +16,32 @@ import { Employee } from '../../shared/models/responseModels/Employee';
 export class EmployeeManagement implements OnInit, AfterViewInit {
   searchTerm: string = '';
   filteredEmployees: Employee[] = [];
-  employees: Employee[] = [];
+  employees?: Employee[];
 
   constructor(
     private toastr: ToastrService,
-    private fetchResource: FetchResource,
+    private fetchResource: FetchResource, 
     private employeeService: EmployeeService
   ) {}
 
   async ngOnInit(): Promise<void> {
-    await this.loadEmployees();
+    this.employees = await this.loadEmployees();
   }
 
   ngAfterViewInit() {
     setTimeout(() => {
-      this.filteredEmployees = [...this.employees];
+      this.filteredEmployees = [...(this.employees ?? [])];
     });
   }
 
-  async loadEmployees(): Promise<void> {
+  async loadEmployees(): Promise<Employee[] | undefined> {
     try {
       const result = await this.fetchResource.fetch<Employee[]>(
         this.employeeService.getAllEmployees()
       );
       if (result !== null && result !== undefined) {
         this.employees = result;
-        this.toastr.success('Employees loaded successfully', 'Success');
+        return result;
       } else {
         const error = this.fetchResource.error();
         if (error && typeof error === 'object' && error.message) {
@@ -50,10 +50,12 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
           this.toastr.error('Failed to load employees', 'Error');
         }
         this.loadSampleData();
+        return undefined;
       }
     } catch (error) {
       this.toastr.error('Failed to load employees', 'Error');
       this.loadSampleData();
+      return undefined;
     }
   }
 
@@ -63,11 +65,11 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
 
   onSearch(): void {
     if (!this.searchTerm.trim()) {
-      this.filteredEmployees = [...this.employees];
+      this.filteredEmployees = [...(this.employees ?? [])];
       return;
     }
     const searchLower = this.searchTerm.toLowerCase();
-    this.filteredEmployees = this.employees.filter(employee =>
+    this.filteredEmployees = (this.employees ?? []).filter(employee =>
       employee.name.toLowerCase().includes(searchLower) ||
       employee.email.toLowerCase().includes(searchLower) ||
       employee.employee_id.toLowerCase().includes(searchLower) ||

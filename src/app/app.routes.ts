@@ -12,7 +12,7 @@ export const routes: Routes = [
       {path:'', redirectTo:'/dashboard/home', pathMatch:'full'},
       {path:'home', loadComponent: () => import('../components/home/home').then(m => m.Home)},
       {path:'employee', loadComponent: () => import('../components/employee-management/employee-management').then(m => m.EmployeeManagement)},
-      {path:'save', loadComponent: () => import('../components/add-employee/add-employee').then(m => m.AddEmployee)}
+      {path:'save', loadComponent: () => import('../components/employee-management/add-employee/add-employee').then(m => m.AddEmployee)}
     ]
   },
   {path: 'support', component: Support},
