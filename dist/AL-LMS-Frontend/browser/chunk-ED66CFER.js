@@ -1,1 +1,0 @@
-import{Qb as a,ab as o,tb as n,ub as p}from"./chunk-REJPPQ3W.js";var d=class t{static \u0275fac=function(e){return new(e||t)};static \u0275cmp=o({type:t,selectors:[["app-add-employee"]],decls:2,vars:0,template:function(e,l){e&1&&(n(0,"p"),a(1,"add-employee works!"),p())},encapsulation:2})};export{d as AddEmployee};
