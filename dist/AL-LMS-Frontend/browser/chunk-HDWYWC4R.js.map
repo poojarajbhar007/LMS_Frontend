@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/components/employee-management/add-employee/add-employee.ts", "src/components/employee-management/add-employee/add-employee.html"],
+  "sourcesContent": ["import { Component } from '@angular/core';\r\n\r\n@Component({\r\n  selector: 'app-add-employee',\r\n  imports: [],\r\n  templateUrl: './add-employee.html',\r\n  styleUrl: './add-employee.css'\r\n})\r\nexport class AddEmployee {\r\n\r\n}\r\n", "<p>add-employee works!</p>\r\n"],
+  "mappings": ";;;;;;;;;;;AAQM,IAAO,cAAP,MAAO,aAAW;;qCAAX,cAAW;EAAA;yEAAX,cAAW,WAAA,CAAA,CAAA,kBAAA,CAAA,GAAA,OAAA,GAAA,MAAA,GAAA,UAAA,SAAA,qBAAA,IAAA,KAAA;AAAA,QAAA,KAAA,GAAA;ACRxB,MAAA,yBAAA,GAAA,GAAA;AAAG,MAAA,iBAAA,GAAA,qBAAA;AAAmB,MAAA,uBAAA;;;;;sEDQT,aAAW,CAAA;UANvB;uBACW,oBAAkB,SACnB,CAAA,GAAE,UAAA,iCAAA,CAAA;;;;6EAIA,aAAW,EAAA,WAAA,eAAA,UAAA,mEAAA,YAAA,EAAA,CAAA;AAAA,GAAA;",
+  "names": []
+}
