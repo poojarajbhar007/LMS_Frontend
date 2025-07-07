@@ -168,16 +168,12 @@ var EmployeeManagement2 = class _EmployeeManagement {
         } else {
           this.toastr.error("Failed to load employees", "Error");
         }
-        this.loadSampleData();
         return void 0;
       }
     } catch (error) {
       this.toastr.error("Failed to load employees", "Error");
-      this.loadSampleData();
       return void 0;
     }
-  }
-  loadSampleData() {
   }
   onSearch() {
     if (!this.searchTerm.trim()) {
@@ -362,4 +358,4 @@ var EmployeeManagement2 = class _EmployeeManagement {
 export {
   EmployeeManagement2 as EmployeeManagement
 };
-//# sourceMappingURL=chunk-ZXWY4S3U.js.map
+//# sourceMappingURL=chunk-T74VUFGA.js.map

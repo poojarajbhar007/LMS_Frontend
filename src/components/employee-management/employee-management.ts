@@ -49,18 +49,12 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
         } else {
           this.toastr.error('Failed to load employees', 'Error');
         }
-        this.loadSampleData();
         return undefined;
       }
     } catch (error) {
       this.toastr.error('Failed to load employees', 'Error');
-      this.loadSampleData();
       return undefined;
     }
-  }
-
-  private loadSampleData(): void {
-    
   }
 
   onSearch(): void {

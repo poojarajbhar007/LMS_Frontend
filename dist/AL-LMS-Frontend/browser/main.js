@@ -1072,7 +1072,7 @@ var routes = [
     children: [
       { path: "", redirectTo: "/dashboard/home", pathMatch: "full" },
       { path: "home", loadComponent: () => import("./chunk-O33OSRTG.js").then((m) => m.Home) },
-      { path: "employee", loadComponent: () => import("./chunk-ZXWY4S3U.js").then((m) => m.EmployeeManagement) },
+      { path: "employee", loadComponent: () => import("./chunk-T74VUFGA.js").then((m) => m.EmployeeManagement) },
       { path: "save", loadComponent: () => import("./chunk-HDWYWC4R.js").then((m) => m.AddEmployee) }
     ]
   },
