@@ -39,11 +39,7 @@ export class Dashboard implements OnInit {
   ngOnInit(): void {
     this.companyBanner = COMPANY_BANNER;
   }
-
-  addNewEmployee(): void {
-    this.toastr.info('Add New Employee feature clicked', 'Info');
-  }
-
+  
   selectMenuItem(item: any): void {
     this.menuItems.forEach(menuItem => menuItem.active = false);
     item.active = true;
