@@ -1100,13 +1100,13 @@ var routes = [
     children: [
       { path: "", redirectTo: "/dashboard/home", pathMatch: "full" },
       { path: "home", loadComponent: () => import("./chunk-DO3CWERV.js").then((m) => m.Home) },
-      { path: "employee", loadComponent: () => import("./chunk-7N4VLSGC.js").then((m) => m.EmployeeManagement) },
+      { path: "employee", loadComponent: () => import("./chunk-UEH3ZXDO.js").then((m) => m.EmployeeManagement) },
       { path: "save", loadComponent: () => import("./chunk-KNMH5SEK.js").then((m) => m.AddEmployee) },
-      { path: "profile", loadComponent: () => import("./chunk-RMLPZH2R.js").then((m) => m.Profile) }
+      { path: "profile", loadComponent: () => import("./chunk-CLQYNWRJ.js").then((m) => m.Profile) }
     ]
   },
   { path: "support", component: Support2 },
-  { path: "", redirectTo: "/login", pathMatch: "full" },
+  { path: "", redirectTo: "/dashboard", pathMatch: "full" },
   { path: "Error", component: Error },
   { path: "**", component: Error }
 ];

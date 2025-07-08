@@ -14,6 +14,9 @@
       <button class="px-4 py-2 bg-white border rounded shadow flex items-center gap-2 text-gray-700 font-semibold" (click)="onBulkUpload()">
         <i class="fas fa-upload"></i> Bulk Upload
       </button>
+      <button class="px-4 py-2 bg-white border rounded shadow flex items-center gap-2 text-gray-700 font-semibold" (click)="onBulkUpload()">
+        <i class="fas fa-upload"></i> Profile 
+      </button>
     </div>
   </div>
 
@@ -100,4 +103,5 @@
   </div>
 
   <app-add-employee *ngIf="showAddEmployeeModal" [open]="showAddEmployeeModal" (close)="closeAddEmployeeModal()"></app-add-employee>
+  <app-profile *ngIf="showProfileModal" [open]="showProfileModal" (close)="closeProfileModal()"></app-profile>
 </div>

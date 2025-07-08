@@ -7,10 +7,11 @@ import { EmployeeManagement as EmployeeService } from '../../shared/services/cor
 import { Employee } from '../../shared/models/responseModels/Employee';
 import { Router } from '@angular/router';
 import { AddEmployee } from './add-employee/add-employee';
+import { Profile } from './profile/profile';
 
 @Component({
   selector: 'app-employee-management',
-  imports: [CommonModule, FormsModule, AddEmployee],
+  imports: [CommonModule, FormsModule, AddEmployee, Profile],
   templateUrl: './employee-management.html',
   styleUrl: './employee-management.css',
   standalone: true
@@ -20,6 +21,7 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
   filteredEmployees: Employee[] = [];
   employees?: Employee[];
   showAddEmployeeModal: boolean = false;
+  showProfileModal: boolean = false;
 
   constructor(
     private toastr: ToastrService,
@@ -93,7 +95,11 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
   }
 
   onBulkUpload(): void {
-    this.toastr.info('Bulk Upload feature clicked', 'Info');
+    this.showProfileModal = true;
+  }
+
+  closeProfileModal(): void {
+    this.showProfileModal = false;
   }
 
   editEmployee(employee: Employee): void {
