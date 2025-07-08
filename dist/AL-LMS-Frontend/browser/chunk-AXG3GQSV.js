@@ -24551,6 +24551,7 @@ export {
   ɵɵtwoWayListener,
   ɵɵProvidersFeature,
   ɵɵpureFunction1,
+  ɵɵpureFunction2,
   ɵɵtemplateRefExtractor,
   ɵsetClassDebugInfo,
   Directive,
@@ -24625,4 +24626,4 @@ export {
    * found in the LICENSE file at https://angular.dev/license
    *)
 */
-//# sourceMappingURL=chunk-IMQZYDDY.js.map
+//# sourceMappingURL=chunk-AXG3GQSV.js.map

@@ -5,10 +5,12 @@ import { ToastrService } from 'ngx-toastr';
 import { FetchResource } from '../../shared/services/generic/fetch-resource';
 import { EmployeeManagement as EmployeeService } from '../../shared/services/core-services/employee-management';
 import { Employee } from '../../shared/models/responseModels/Employee';
+import { Router } from '@angular/router';
+import { AddEmployee } from './add-employee/add-employee';
 
 @Component({
   selector: 'app-employee-management',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, AddEmployee],
   templateUrl: './employee-management.html',
   styleUrl: './employee-management.css',
   standalone: true
@@ -17,11 +19,13 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
   searchTerm: string = '';
   filteredEmployees: Employee[] = [];
   employees?: Employee[];
+  showAddEmployeeModal: boolean = false;
 
   constructor(
     private toastr: ToastrService,
     private fetchResource: FetchResource, 
-    private employeeService: EmployeeService
+    private employeeService: EmployeeService,
+    private router: Router
   ) {}
 
   async ngOnInit(): Promise<void> {
@@ -77,7 +81,11 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
   }
 
   addNewEmployee(): void {
-    this.toastr.info('Add New Employee feature clicked', 'Info');
+    this.showAddEmployeeModal = true;
+  }
+
+  closeAddEmployeeModal(): void {
+    this.showAddEmployeeModal = false;
   }
 
   onEmailSettings(): void {

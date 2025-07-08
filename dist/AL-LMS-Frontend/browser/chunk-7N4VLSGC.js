@@ -2,19 +2,28 @@ import {
   FetchResource,
   GET_ALL_EMPLOYEES,
   apiResponseHandler
-} from "./chunk-AU6NXODK.js";
+} from "./chunk-QC7F7CJM.js";
 import {
-  HttpClient,
   ToastrService
-} from "./chunk-Z7P5Q23Q.js";
+} from "./chunk-UVTQLUTD.js";
 import "./chunk-NIQOFRBQ.js";
 import {
-  CommonModule,
+  AddEmployee
+} from "./chunk-JMYPQVEU.js";
+import {
+  HttpClient,
+  Router
+} from "./chunk-XUGYZCB4.js";
+import {
   DefaultValueAccessor,
   FormsModule,
   NgControlStatus,
   NgModel
-} from "./chunk-TVH4XZKS.js";
+} from "./chunk-AQFVYSGZ.js";
+import {
+  CommonModule,
+  NgIf
+} from "./chunk-SFSZ26AI.js";
 import {
   Component,
   Injectable,
@@ -34,17 +43,19 @@ import {
   ɵɵinject,
   ɵɵlistener,
   ɵɵnextContext,
+  ɵɵproperty,
   ɵɵrepeater,
   ɵɵrepeaterCreate,
   ɵɵresetView,
   ɵɵrestoreView,
+  ɵɵtemplate,
   ɵɵtext,
   ɵɵtextInterpolate,
   ɵɵtextInterpolate1,
   ɵɵtwoWayBindingSet,
   ɵɵtwoWayListener,
   ɵɵtwoWayProperty
-} from "./chunk-IMQZYDDY.js";
+} from "./chunk-AXG3GQSV.js";
 
 // src/shared/services/core-services/employee-management.ts
 var EmployeeManagement = class _EmployeeManagement {
@@ -74,41 +85,41 @@ var EmployeeManagement = class _EmployeeManagement {
 var _forTrack0 = ($index, $item) => $item.id;
 function EmployeeManagement_For_44_Conditional_9_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275element(0, "i", 32);
+    \u0275\u0275element(0, "i", 33);
   }
 }
 function EmployeeManagement_For_44_Template(rf, ctx) {
   if (rf & 1) {
     const _r1 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "tr", 25)(1, "td", 26)(2, "div", 27)(3, "div", 28)(4, "div", 29);
+    \u0275\u0275elementStart(0, "tr", 25)(1, "td", 27)(2, "div", 28)(3, "div", 29)(4, "div", 30);
     \u0275\u0275text(5);
     \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(6, "div", 30)(7, "div", 31);
+    \u0275\u0275elementStart(6, "div", 31)(7, "div", 32);
     \u0275\u0275text(8);
-    \u0275\u0275conditionalCreate(9, EmployeeManagement_For_44_Conditional_9_Template, 1, 0, "i", 32);
+    \u0275\u0275conditionalCreate(9, EmployeeManagement_For_44_Conditional_9_Template, 1, 0, "i", 33);
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(10, "div", 33);
+    \u0275\u0275elementStart(10, "div", 34);
     \u0275\u0275text(11);
     \u0275\u0275elementEnd()()()();
-    \u0275\u0275elementStart(12, "td", 34);
+    \u0275\u0275elementStart(12, "td", 35);
     \u0275\u0275text(13);
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(14, "td", 35)(15, "span");
+    \u0275\u0275elementStart(14, "td", 36)(15, "span");
     \u0275\u0275text(16);
     \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(17, "td", 36);
+    \u0275\u0275elementStart(17, "td", 37);
     \u0275\u0275text(18);
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(19, "td", 37);
+    \u0275\u0275elementStart(19, "td", 38);
     \u0275\u0275text(20);
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(21, "td", 38)(22, "button", 39);
+    \u0275\u0275elementStart(21, "td", 39)(22, "button", 40);
     \u0275\u0275listener("click", function EmployeeManagement_For_44_Template_button_click_22_listener() {
       const employee_r2 = \u0275\u0275restoreView(_r1).$implicit;
       const ctx_r2 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r2.viewEmployee(employee_r2));
     });
-    \u0275\u0275element(23, "i", 40);
+    \u0275\u0275element(23, "i", 41);
     \u0275\u0275text(24, " View ");
     \u0275\u0275elementEnd()()();
   }
@@ -135,17 +146,36 @@ function EmployeeManagement_For_44_Template(rf, ctx) {
     \u0275\u0275textInterpolate(ctx_r2.formatDate(employee_r2.joining_date));
   }
 }
+function EmployeeManagement_app_add_employee_45_Template(rf, ctx) {
+  if (rf & 1) {
+    const _r4 = \u0275\u0275getCurrentView();
+    \u0275\u0275elementStart(0, "app-add-employee", 42);
+    \u0275\u0275listener("close", function EmployeeManagement_app_add_employee_45_Template_app_add_employee_close_0_listener() {
+      \u0275\u0275restoreView(_r4);
+      const ctx_r2 = \u0275\u0275nextContext();
+      return \u0275\u0275resetView(ctx_r2.closeAddEmployeeModal());
+    });
+    \u0275\u0275elementEnd();
+  }
+  if (rf & 2) {
+    const ctx_r2 = \u0275\u0275nextContext();
+    \u0275\u0275property("open", ctx_r2.showAddEmployeeModal);
+  }
+}
 var EmployeeManagement2 = class _EmployeeManagement {
   toastr;
   fetchResource;
   employeeService;
+  router;
   searchTerm = "";
   filteredEmployees = [];
   employees;
-  constructor(toastr, fetchResource, employeeService) {
+  showAddEmployeeModal = false;
+  constructor(toastr, fetchResource, employeeService, router) {
     this.toastr = toastr;
     this.fetchResource = fetchResource;
     this.employeeService = employeeService;
+    this.router = router;
   }
   async ngOnInit() {
     this.employees = await this.loadEmployees();
@@ -188,7 +218,10 @@ var EmployeeManagement2 = class _EmployeeManagement {
     console.log("View employee:", employee);
   }
   addNewEmployee() {
-    this.toastr.info("Add New Employee feature clicked", "Info");
+    this.showAddEmployeeModal = true;
+  }
+  closeAddEmployeeModal() {
+    this.showAddEmployeeModal = false;
   }
   onEmailSettings() {
     this.toastr.info("Email Settings feature clicked", "Info");
@@ -216,9 +249,9 @@ var EmployeeManagement2 = class _EmployeeManagement {
     });
   }
   static \u0275fac = function EmployeeManagement_Factory(__ngFactoryType__) {
-    return new (__ngFactoryType__ || _EmployeeManagement)(\u0275\u0275directiveInject(ToastrService), \u0275\u0275directiveInject(FetchResource), \u0275\u0275directiveInject(EmployeeManagement));
+    return new (__ngFactoryType__ || _EmployeeManagement)(\u0275\u0275directiveInject(ToastrService), \u0275\u0275directiveInject(FetchResource), \u0275\u0275directiveInject(EmployeeManagement), \u0275\u0275directiveInject(Router));
   };
-  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _EmployeeManagement, selectors: [["app-employee-management"]], decls: 45, vars: 1, consts: [[1, "employee-management-container"], [1, "flex", "items-center", "justify-between", "mt-4", "pb-4"], [1, "text-3xl", "font-bold", 2, "color", "#FF0000"], [1, "flex", "gap-2"], [1, "px-4", "py-2", "bg-white", "border", "rounded", "shadow", "flex", "items-center", "gap-2", "text-gray-700", "font-semibold", 3, "click"], [1, "fas", "fa-upload"], [1, "px-4", "py-2", "bg-red-600", "text-white", "rounded", "shadow", "flex", "items-center", "gap-2", "font-semibold", 3, "click"], [1, "fas", "fa-plus-circle"], [1, "header-section"], [1, "title-section"], [1, "page-title"], [1, "search-filter-section"], [1, "search-box"], [1, "fas", "fa-search", "search-icon"], ["type", "text", "placeholder", "Search employees...", 1, "search-input", 3, "ngModelChange", "input", "ngModel"], [1, "filter-btn"], [1, "fas", "fa-filter"], [1, "table-container"], [1, "employee-table"], [1, "col-employee"], [1, "col-id"], [1, "col-status"], [1, "col-role"], [1, "col-date"], [1, "col-action"], [1, "employee-row"], [1, "employee-cell"], [1, "employee-info"], [1, "avatar"], [1, "avatar-placeholder"], [1, "employee-details"], [1, "employee-name"], [1, "fas", "fa-check-circle", "verified-icon"], [1, "employee-email"], [1, "id-cell"], [1, "status-cell"], [1, "role-cell"], [1, "date-cell"], [1, "action-cell"], [1, "view-btn", 3, "click"], [1, "fas", "fa-eye"]], template: function EmployeeManagement_Template(rf, ctx) {
+  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _EmployeeManagement, selectors: [["app-employee-management"]], decls: 46, vars: 2, consts: [[1, "employee-management-container"], [1, "flex", "items-center", "justify-between", "mt-4", "pb-4"], [1, "text-3xl", "font-bold", 2, "color", "#FF0000"], [1, "flex", "gap-2"], [1, "px-4", "py-2", "bg-white", "border", "rounded", "shadow", "flex", "items-center", "gap-2", "text-gray-700", "font-semibold", 3, "click"], [1, "fas", "fa-upload"], [1, "px-4", "py-2", "bg-red-600", "text-white", "rounded", "shadow", "flex", "items-center", "gap-2", "font-semibold", 3, "click"], [1, "fas", "fa-plus-circle"], [1, "header-section"], [1, "title-section"], [1, "page-title"], [1, "search-filter-section"], [1, "search-box"], [1, "fas", "fa-search", "search-icon"], ["type", "text", "placeholder", "Search employees...", 1, "search-input", 3, "ngModelChange", "input", "ngModel"], [1, "filter-btn"], [1, "fas", "fa-filter"], [1, "table-container"], [1, "employee-table"], [1, "col-employee"], [1, "col-id"], [1, "col-status"], [1, "col-role"], [1, "col-date"], [1, "col-action"], [1, "employee-row"], [3, "open", "close", 4, "ngIf"], [1, "employee-cell"], [1, "employee-info"], [1, "avatar"], [1, "avatar-placeholder"], [1, "employee-details"], [1, "employee-name"], [1, "fas", "fa-check-circle", "verified-icon"], [1, "employee-email"], [1, "id-cell"], [1, "status-cell"], [1, "role-cell"], [1, "date-cell"], [1, "action-cell"], [1, "view-btn", 3, "click"], [1, "fas", "fa-eye"], [3, "close", "open"]], template: function EmployeeManagement_Template(rf, ctx) {
     if (rf & 1) {
       \u0275\u0275elementStart(0, "div", 0)(1, "div", 1)(2, "div")(3, "h1", 2);
       \u0275\u0275text(4, "Employee Management");
@@ -282,20 +315,24 @@ var EmployeeManagement2 = class _EmployeeManagement {
       \u0275\u0275elementEnd()()();
       \u0275\u0275elementStart(42, "tbody");
       \u0275\u0275repeaterCreate(43, EmployeeManagement_For_44_Template, 25, 10, "tr", 25, _forTrack0);
-      \u0275\u0275elementEnd()()()();
+      \u0275\u0275elementEnd()()();
+      \u0275\u0275template(45, EmployeeManagement_app_add_employee_45_Template, 1, 1, "app-add-employee", 26);
+      \u0275\u0275elementEnd();
     }
     if (rf & 2) {
       \u0275\u0275advance(22);
       \u0275\u0275twoWayProperty("ngModel", ctx.searchTerm);
       \u0275\u0275advance(21);
       \u0275\u0275repeater(ctx.filteredEmployees);
+      \u0275\u0275advance(2);
+      \u0275\u0275property("ngIf", ctx.showAddEmployeeModal);
     }
-  }, dependencies: [CommonModule, FormsModule, DefaultValueAccessor, NgControlStatus, NgModel], styles: ['\n\n.employee-management-container[_ngcontent-%COMP%] {\n  padding: 40px;\n  background-color: #fafafa;\n  min-height: 100vh;\n  font-family:\n    "Inter",\n    -apple-system,\n    BlinkMacSystemFont,\n    "Segoe UI",\n    Roboto,\n    sans-serif;\n}\n.header-section[_ngcontent-%COMP%] {\n  display: flex;\n  justify-content: space-between;\n  align-items: flex-start;\n  margin-bottom: 30px;\n}\n.title-section[_ngcontent-%COMP%] {\n  flex: 1;\n}\n.page-title[_ngcontent-%COMP%] {\n  font-size: 32px;\n  font-weight: 600;\n  color: #1a1a1a;\n  margin: 0;\n  margin-bottom: 8px;\n  line-height: 1.2;\n}\n.page-description[_ngcontent-%COMP%] {\n  font-size: 16px;\n  color: #6b7280;\n  margin: 0;\n  font-weight: 400;\n}\n.search-filter-section[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n}\n.search-box[_ngcontent-%COMP%] {\n  position: relative;\n  width: 320px;\n}\n.search-input[_ngcontent-%COMP%] {\n  width: 100%;\n  padding: 12px 16px 12px 45px;\n  border: 1px solid #e5e7eb;\n  border-radius: 8px;\n  font-size: 14px;\n  background-color: white;\n  transition: border-color 0.2s ease;\n  outline: none;\n}\n.search-input[_ngcontent-%COMP%]:focus {\n  border-color: #3b82f6;\n  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);\n}\n.search-input[_ngcontent-%COMP%]::placeholder {\n  color: #9ca3af;\n}\n.search-icon[_ngcontent-%COMP%] {\n  position: absolute;\n  left: 16px;\n  top: 50%;\n  transform: translateY(-50%);\n  color: #9ca3af;\n  font-size: 14px;\n}\n.filter-btn[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 12px 20px;\n  background-color: white;\n  border: 1px solid #e5e7eb;\n  border-radius: 8px;\n  font-size: 14px;\n  color: #374151;\n  cursor: pointer;\n  transition: all 0.2s ease;\n  font-weight: 500;\n}\n.filter-btn[_ngcontent-%COMP%]:hover {\n  background-color: #f9fafb;\n  border-color: #d1d5db;\n}\n.filter-btn[_ngcontent-%COMP%]   i[_ngcontent-%COMP%] {\n  font-size: 13px;\n}\n.table-container[_ngcontent-%COMP%] {\n  background-color: white;\n  border-radius: 12px;\n  overflow: hidden;\n  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);\n}\n.employee-table[_ngcontent-%COMP%] {\n  width: 100%;\n  border-collapse: collapse;\n}\n.employee-table[_ngcontent-%COMP%]   thead[_ngcontent-%COMP%] {\n  background-color: #f9fafb;\n}\n.employee-table[_ngcontent-%COMP%]   th[_ngcontent-%COMP%] {\n  padding: 16px 24px;\n  text-align: left;\n  font-size: 12px;\n  font-weight: 600;\n  color: #6b7280;\n  text-transform: uppercase;\n  letter-spacing: 0.05em;\n  border-bottom: 1px solid #e5e7eb;\n}\n.employee-table[_ngcontent-%COMP%]   tbody[_ngcontent-%COMP%]   tr[_ngcontent-%COMP%] {\n  border-bottom: 1px solid #f3f4f6;\n  transition: background-color 0.15s ease;\n}\n.employee-table[_ngcontent-%COMP%]   tbody[_ngcontent-%COMP%]   tr[_ngcontent-%COMP%]:hover {\n  background-color: #f9fafb;\n}\n.employee-table[_ngcontent-%COMP%]   tbody[_ngcontent-%COMP%]   tr[_ngcontent-%COMP%]:last-child {\n  border-bottom: none;\n}\n.employee-table[_ngcontent-%COMP%]   td[_ngcontent-%COMP%] {\n  padding: 20px 24px;\n  vertical-align: middle;\n}\n.employee-info[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n}\n.avatar[_ngcontent-%COMP%] {\n  width: 40px;\n  height: 40px;\n  flex-shrink: 0;\n}\n.avatar-placeholder[_ngcontent-%COMP%] {\n  width: 100%;\n  height: 100%;\n  border-radius: 50%;\n  background-color: #e5e7eb;\n  border: 2px solid #f3f4f6;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  font-size: 14px;\n  font-weight: 600;\n  color: #6b7280;\n}\n.employee-details[_ngcontent-%COMP%] {\n  flex: 1;\n}\n.employee-name[_ngcontent-%COMP%] {\n  font-size: 14px;\n  font-weight: 600;\n  color: #1f2937;\n  margin-bottom: 2px;\n  display: flex;\n  align-items: center;\n  gap: 6px;\n}\n.verified-icon[_ngcontent-%COMP%] {\n  color: #f59e0b;\n  font-size: 12px;\n}\n.employee-email[_ngcontent-%COMP%] {\n  font-size: 13px;\n  color: #6b7280;\n}\n.id-cell[_ngcontent-%COMP%] {\n  font-size: 14px;\n  font-weight: 500;\n  color: #374151;\n}\n.status-cell[_ngcontent-%COMP%] {\n  font-size: 14px;\n}\n.status-badge[_ngcontent-%COMP%] {\n  display: inline-flex;\n  align-items: center;\n  padding: 4px 12px;\n  border-radius: 20px;\n  font-size: 12px;\n  font-weight: 600;\n  text-transform: capitalize;\n}\n.status-active[_ngcontent-%COMP%] {\n  background-color: #dcfce7;\n  color: #166534;\n}\n.status-deactivated[_ngcontent-%COMP%] {\n  background-color: #fef2f2;\n  color: #dc2626;\n}\n.role-cell[_ngcontent-%COMP%] {\n  font-size: 14px;\n  color: #374151;\n  font-weight: 500;\n}\n.date-cell[_ngcontent-%COMP%] {\n  font-size: 14px;\n  color: #6b7280;\n}\n.action-cell[_ngcontent-%COMP%] {\n  font-size: 14px;\n}\n.view-btn[_ngcontent-%COMP%] {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 8px 16px;\n  background-color: #ef4444;\n  color: white;\n  border: none;\n  border-radius: 6px;\n  font-size: 12px;\n  font-weight: 600;\n  cursor: pointer;\n  transition: background-color 0.2s ease;\n}\n.view-btn[_ngcontent-%COMP%]:hover {\n  background-color: #dc2626;\n}\n.view-btn[_ngcontent-%COMP%]   i[_ngcontent-%COMP%] {\n  font-size: 11px;\n}\n.col-employee[_ngcontent-%COMP%] {\n  width: 25%;\n}\n.col-id[_ngcontent-%COMP%] {\n  width: 15%;\n}\n.col-status[_ngcontent-%COMP%] {\n  width: 12%;\n}\n.col-role[_ngcontent-%COMP%] {\n  width: 18%;\n}\n.col-date[_ngcontent-%COMP%] {\n  width: 15%;\n}\n.col-action[_ngcontent-%COMP%] {\n  width: 15%;\n}\n@media (max-width: 1024px) {\n  .employee-management-container[_ngcontent-%COMP%] {\n    padding: 20px;\n  }\n  .header-section[_ngcontent-%COMP%] {\n    flex-direction: column;\n    gap: 20px;\n    align-items: stretch;\n  }\n  .search-filter-section[_ngcontent-%COMP%] {\n    justify-content: flex-end;\n  }\n  .search-box[_ngcontent-%COMP%] {\n    width: 280px;\n  }\n}\n@media (max-width: 768px) {\n  .page-title[_ngcontent-%COMP%] {\n    font-size: 24px;\n  }\n  .search-filter-section[_ngcontent-%COMP%] {\n    flex-direction: column;\n    align-items: stretch;\n    gap: 12px;\n  }\n  .search-box[_ngcontent-%COMP%] {\n    width: 100%;\n  }\n  .table-container[_ngcontent-%COMP%] {\n    overflow-x: auto;\n  }\n  .employee-table[_ngcontent-%COMP%] {\n    min-width: 700px;\n  }\n  .employee-table[_ngcontent-%COMP%]   th[_ngcontent-%COMP%], \n   .employee-table[_ngcontent-%COMP%]   td[_ngcontent-%COMP%] {\n    padding: 12px 16px;\n  }\n  .employee-info[_ngcontent-%COMP%] {\n    gap: 8px;\n  }\n  .avatar[_ngcontent-%COMP%] {\n    width: 32px;\n    height: 32px;\n  }\n}\n/*# sourceMappingURL=employee-management.css.map */'] });
+  }, dependencies: [CommonModule, NgIf, FormsModule, DefaultValueAccessor, NgControlStatus, NgModel, AddEmployee], styles: ['\n\n.employee-management-container[_ngcontent-%COMP%] {\n  padding: 40px;\n  background-color: #fafafa;\n  min-height: 100vh;\n  font-family:\n    "Inter",\n    -apple-system,\n    BlinkMacSystemFont,\n    "Segoe UI",\n    Roboto,\n    sans-serif;\n}\n.header-section[_ngcontent-%COMP%] {\n  display: flex;\n  justify-content: space-between;\n  align-items: flex-start;\n  margin-bottom: 30px;\n}\n.title-section[_ngcontent-%COMP%] {\n  flex: 1;\n}\n.page-title[_ngcontent-%COMP%] {\n  font-size: 32px;\n  font-weight: 600;\n  color: #1a1a1a;\n  margin: 0;\n  margin-bottom: 8px;\n  line-height: 1.2;\n}\n.page-description[_ngcontent-%COMP%] {\n  font-size: 16px;\n  color: #6b7280;\n  margin: 0;\n  font-weight: 400;\n}\n.search-filter-section[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n}\n.search-box[_ngcontent-%COMP%] {\n  position: relative;\n  width: 320px;\n}\n.search-input[_ngcontent-%COMP%] {\n  width: 100%;\n  padding: 12px 16px 12px 45px;\n  border: 1px solid #e5e7eb;\n  border-radius: 8px;\n  font-size: 14px;\n  background-color: white;\n  transition: border-color 0.2s ease;\n  outline: none;\n}\n.search-input[_ngcontent-%COMP%]:focus {\n  border-color: #3b82f6;\n  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);\n}\n.search-input[_ngcontent-%COMP%]::placeholder {\n  color: #9ca3af;\n}\n.search-icon[_ngcontent-%COMP%] {\n  position: absolute;\n  left: 16px;\n  top: 50%;\n  transform: translateY(-50%);\n  color: #9ca3af;\n  font-size: 14px;\n}\n.filter-btn[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 12px 20px;\n  background-color: white;\n  border: 1px solid #e5e7eb;\n  border-radius: 8px;\n  font-size: 14px;\n  color: #374151;\n  cursor: pointer;\n  transition: all 0.2s ease;\n  font-weight: 500;\n}\n.filter-btn[_ngcontent-%COMP%]:hover {\n  background-color: #f9fafb;\n  border-color: #d1d5db;\n}\n.filter-btn[_ngcontent-%COMP%]   i[_ngcontent-%COMP%] {\n  font-size: 13px;\n}\n.table-container[_ngcontent-%COMP%] {\n  background-color: white;\n  border-radius: 12px;\n  overflow: hidden;\n  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);\n}\n.employee-table[_ngcontent-%COMP%] {\n  width: 100%;\n  border-collapse: collapse;\n}\n.employee-table[_ngcontent-%COMP%]   thead[_ngcontent-%COMP%] {\n  background-color: #f9fafb;\n}\n.employee-table[_ngcontent-%COMP%]   th[_ngcontent-%COMP%] {\n  padding: 16px 24px;\n  text-align: left;\n  font-size: 12px;\n  font-weight: 600;\n  color: #6b7280;\n  text-transform: uppercase;\n  letter-spacing: 0.05em;\n  border-bottom: 1px solid #e5e7eb;\n}\n.employee-table[_ngcontent-%COMP%]   tbody[_ngcontent-%COMP%]   tr[_ngcontent-%COMP%] {\n  border-bottom: 1px solid #f3f4f6;\n  transition: background-color 0.15s ease;\n}\n.employee-table[_ngcontent-%COMP%]   tbody[_ngcontent-%COMP%]   tr[_ngcontent-%COMP%]:hover {\n  background-color: #f9fafb;\n}\n.employee-table[_ngcontent-%COMP%]   tbody[_ngcontent-%COMP%]   tr[_ngcontent-%COMP%]:last-child {\n  border-bottom: none;\n}\n.employee-table[_ngcontent-%COMP%]   td[_ngcontent-%COMP%] {\n  padding: 20px 24px;\n  vertical-align: middle;\n}\n.employee-info[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n}\n.avatar[_ngcontent-%COMP%] {\n  width: 40px;\n  height: 40px;\n  flex-shrink: 0;\n}\n.avatar-placeholder[_ngcontent-%COMP%] {\n  width: 100%;\n  height: 100%;\n  border-radius: 50%;\n  background-color: #e5e7eb;\n  border: 2px solid #f3f4f6;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  font-size: 14px;\n  font-weight: 600;\n  color: #6b7280;\n}\n.employee-details[_ngcontent-%COMP%] {\n  flex: 1;\n}\n.employee-name[_ngcontent-%COMP%] {\n  font-size: 14px;\n  font-weight: 600;\n  color: #1f2937;\n  margin-bottom: 2px;\n  display: flex;\n  align-items: center;\n  gap: 6px;\n}\n.verified-icon[_ngcontent-%COMP%] {\n  color: #f59e0b;\n  font-size: 12px;\n}\n.employee-email[_ngcontent-%COMP%] {\n  font-size: 13px;\n  color: #6b7280;\n}\n.id-cell[_ngcontent-%COMP%] {\n  font-size: 14px;\n  font-weight: 500;\n  color: #374151;\n}\n.status-cell[_ngcontent-%COMP%] {\n  font-size: 14px;\n}\n.status-badge[_ngcontent-%COMP%] {\n  display: inline-flex;\n  align-items: center;\n  padding: 4px 12px;\n  border-radius: 20px;\n  font-size: 12px;\n  font-weight: 600;\n  text-transform: capitalize;\n}\n.status-active[_ngcontent-%COMP%] {\n  background-color: #dcfce7;\n  color: #166534;\n}\n.status-deactivated[_ngcontent-%COMP%] {\n  background-color: #fef2f2;\n  color: #dc2626;\n}\n.role-cell[_ngcontent-%COMP%] {\n  font-size: 14px;\n  color: #374151;\n  font-weight: 500;\n}\n.date-cell[_ngcontent-%COMP%] {\n  font-size: 14px;\n  color: #6b7280;\n}\n.action-cell[_ngcontent-%COMP%] {\n  font-size: 14px;\n}\n.view-btn[_ngcontent-%COMP%] {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 8px 16px;\n  background-color: #ef4444;\n  color: white;\n  border: none;\n  border-radius: 6px;\n  font-size: 12px;\n  font-weight: 600;\n  cursor: pointer;\n  transition: background-color 0.2s ease;\n}\n.view-btn[_ngcontent-%COMP%]:hover {\n  background-color: #dc2626;\n}\n.view-btn[_ngcontent-%COMP%]   i[_ngcontent-%COMP%] {\n  font-size: 11px;\n}\n.col-employee[_ngcontent-%COMP%] {\n  width: 25%;\n}\n.col-id[_ngcontent-%COMP%] {\n  width: 15%;\n}\n.col-status[_ngcontent-%COMP%] {\n  width: 12%;\n}\n.col-role[_ngcontent-%COMP%] {\n  width: 18%;\n}\n.col-date[_ngcontent-%COMP%] {\n  width: 15%;\n}\n.col-action[_ngcontent-%COMP%] {\n  width: 15%;\n}\n@media (max-width: 1024px) {\n  .employee-management-container[_ngcontent-%COMP%] {\n    padding: 20px;\n  }\n  .header-section[_ngcontent-%COMP%] {\n    flex-direction: column;\n    gap: 20px;\n    align-items: stretch;\n  }\n  .search-filter-section[_ngcontent-%COMP%] {\n    justify-content: flex-end;\n  }\n  .search-box[_ngcontent-%COMP%] {\n    width: 280px;\n  }\n}\n@media (max-width: 768px) {\n  .page-title[_ngcontent-%COMP%] {\n    font-size: 24px;\n  }\n  .search-filter-section[_ngcontent-%COMP%] {\n    flex-direction: column;\n    align-items: stretch;\n    gap: 12px;\n  }\n  .search-box[_ngcontent-%COMP%] {\n    width: 100%;\n  }\n  .table-container[_ngcontent-%COMP%] {\n    overflow-x: auto;\n  }\n  .employee-table[_ngcontent-%COMP%] {\n    min-width: 700px;\n  }\n  .employee-table[_ngcontent-%COMP%]   th[_ngcontent-%COMP%], \n   .employee-table[_ngcontent-%COMP%]   td[_ngcontent-%COMP%] {\n    padding: 12px 16px;\n  }\n  .employee-info[_ngcontent-%COMP%] {\n    gap: 8px;\n  }\n  .avatar[_ngcontent-%COMP%] {\n    width: 32px;\n    height: 32px;\n  }\n}\n/*# sourceMappingURL=employee-management.css.map */'] });
 };
 (() => {
   (typeof ngDevMode === "undefined" || ngDevMode) && setClassMetadata(EmployeeManagement2, [{
     type: Component,
-    args: [{ selector: "app-employee-management", imports: [CommonModule, FormsModule], standalone: true, template: `<div class="employee-management-container">
+    args: [{ selector: "app-employee-management", imports: [CommonModule, FormsModule, AddEmployee], standalone: true, template: `<div class="employee-management-container">
 
   <div class="flex items-center justify-between mt-4 pb-4">
     <div>
@@ -395,14 +432,16 @@ var EmployeeManagement2 = class _EmployeeManagement {
       </tbody>
     </table>
   </div>
+
+  <app-add-employee *ngIf="showAddEmployeeModal" [open]="showAddEmployeeModal" (close)="closeAddEmployeeModal()"></app-add-employee>
 </div>
 `, styles: ['/* src/components/employee-management/employee-management.css */\n.employee-management-container {\n  padding: 40px;\n  background-color: #fafafa;\n  min-height: 100vh;\n  font-family:\n    "Inter",\n    -apple-system,\n    BlinkMacSystemFont,\n    "Segoe UI",\n    Roboto,\n    sans-serif;\n}\n.header-section {\n  display: flex;\n  justify-content: space-between;\n  align-items: flex-start;\n  margin-bottom: 30px;\n}\n.title-section {\n  flex: 1;\n}\n.page-title {\n  font-size: 32px;\n  font-weight: 600;\n  color: #1a1a1a;\n  margin: 0;\n  margin-bottom: 8px;\n  line-height: 1.2;\n}\n.page-description {\n  font-size: 16px;\n  color: #6b7280;\n  margin: 0;\n  font-weight: 400;\n}\n.search-filter-section {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n}\n.search-box {\n  position: relative;\n  width: 320px;\n}\n.search-input {\n  width: 100%;\n  padding: 12px 16px 12px 45px;\n  border: 1px solid #e5e7eb;\n  border-radius: 8px;\n  font-size: 14px;\n  background-color: white;\n  transition: border-color 0.2s ease;\n  outline: none;\n}\n.search-input:focus {\n  border-color: #3b82f6;\n  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);\n}\n.search-input::placeholder {\n  color: #9ca3af;\n}\n.search-icon {\n  position: absolute;\n  left: 16px;\n  top: 50%;\n  transform: translateY(-50%);\n  color: #9ca3af;\n  font-size: 14px;\n}\n.filter-btn {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 12px 20px;\n  background-color: white;\n  border: 1px solid #e5e7eb;\n  border-radius: 8px;\n  font-size: 14px;\n  color: #374151;\n  cursor: pointer;\n  transition: all 0.2s ease;\n  font-weight: 500;\n}\n.filter-btn:hover {\n  background-color: #f9fafb;\n  border-color: #d1d5db;\n}\n.filter-btn i {\n  font-size: 13px;\n}\n.table-container {\n  background-color: white;\n  border-radius: 12px;\n  overflow: hidden;\n  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);\n}\n.employee-table {\n  width: 100%;\n  border-collapse: collapse;\n}\n.employee-table thead {\n  background-color: #f9fafb;\n}\n.employee-table th {\n  padding: 16px 24px;\n  text-align: left;\n  font-size: 12px;\n  font-weight: 600;\n  color: #6b7280;\n  text-transform: uppercase;\n  letter-spacing: 0.05em;\n  border-bottom: 1px solid #e5e7eb;\n}\n.employee-table tbody tr {\n  border-bottom: 1px solid #f3f4f6;\n  transition: background-color 0.15s ease;\n}\n.employee-table tbody tr:hover {\n  background-color: #f9fafb;\n}\n.employee-table tbody tr:last-child {\n  border-bottom: none;\n}\n.employee-table td {\n  padding: 20px 24px;\n  vertical-align: middle;\n}\n.employee-info {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n}\n.avatar {\n  width: 40px;\n  height: 40px;\n  flex-shrink: 0;\n}\n.avatar-placeholder {\n  width: 100%;\n  height: 100%;\n  border-radius: 50%;\n  background-color: #e5e7eb;\n  border: 2px solid #f3f4f6;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  font-size: 14px;\n  font-weight: 600;\n  color: #6b7280;\n}\n.employee-details {\n  flex: 1;\n}\n.employee-name {\n  font-size: 14px;\n  font-weight: 600;\n  color: #1f2937;\n  margin-bottom: 2px;\n  display: flex;\n  align-items: center;\n  gap: 6px;\n}\n.verified-icon {\n  color: #f59e0b;\n  font-size: 12px;\n}\n.employee-email {\n  font-size: 13px;\n  color: #6b7280;\n}\n.id-cell {\n  font-size: 14px;\n  font-weight: 500;\n  color: #374151;\n}\n.status-cell {\n  font-size: 14px;\n}\n.status-badge {\n  display: inline-flex;\n  align-items: center;\n  padding: 4px 12px;\n  border-radius: 20px;\n  font-size: 12px;\n  font-weight: 600;\n  text-transform: capitalize;\n}\n.status-active {\n  background-color: #dcfce7;\n  color: #166534;\n}\n.status-deactivated {\n  background-color: #fef2f2;\n  color: #dc2626;\n}\n.role-cell {\n  font-size: 14px;\n  color: #374151;\n  font-weight: 500;\n}\n.date-cell {\n  font-size: 14px;\n  color: #6b7280;\n}\n.action-cell {\n  font-size: 14px;\n}\n.view-btn {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 8px 16px;\n  background-color: #ef4444;\n  color: white;\n  border: none;\n  border-radius: 6px;\n  font-size: 12px;\n  font-weight: 600;\n  cursor: pointer;\n  transition: background-color 0.2s ease;\n}\n.view-btn:hover {\n  background-color: #dc2626;\n}\n.view-btn i {\n  font-size: 11px;\n}\n.col-employee {\n  width: 25%;\n}\n.col-id {\n  width: 15%;\n}\n.col-status {\n  width: 12%;\n}\n.col-role {\n  width: 18%;\n}\n.col-date {\n  width: 15%;\n}\n.col-action {\n  width: 15%;\n}\n@media (max-width: 1024px) {\n  .employee-management-container {\n    padding: 20px;\n  }\n  .header-section {\n    flex-direction: column;\n    gap: 20px;\n    align-items: stretch;\n  }\n  .search-filter-section {\n    justify-content: flex-end;\n  }\n  .search-box {\n    width: 280px;\n  }\n}\n@media (max-width: 768px) {\n  .page-title {\n    font-size: 24px;\n  }\n  .search-filter-section {\n    flex-direction: column;\n    align-items: stretch;\n    gap: 12px;\n  }\n  .search-box {\n    width: 100%;\n  }\n  .table-container {\n    overflow-x: auto;\n  }\n  .employee-table {\n    min-width: 700px;\n  }\n  .employee-table th,\n  .employee-table td {\n    padding: 12px 16px;\n  }\n  .employee-info {\n    gap: 8px;\n  }\n  .avatar {\n    width: 32px;\n    height: 32px;\n  }\n}\n/*# sourceMappingURL=employee-management.css.map */\n'] }]
-  }], () => [{ type: ToastrService }, { type: FetchResource }, { type: EmployeeManagement }], null);
+  }], () => [{ type: ToastrService }, { type: FetchResource }, { type: EmployeeManagement }, { type: Router }], null);
 })();
 (() => {
-  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(EmployeeManagement2, { className: "EmployeeManagement", filePath: "src/components/employee-management/employee-management.ts", lineNumber: 16 });
+  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(EmployeeManagement2, { className: "EmployeeManagement", filePath: "src/components/employee-management/employee-management.ts", lineNumber: 18 });
 })();
 export {
   EmployeeManagement2 as EmployeeManagement
 };
-//# sourceMappingURL=chunk-QGSZLHVW.js.map
+//# sourceMappingURL=chunk-7N4VLSGC.js.map

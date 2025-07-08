@@ -98,4 +98,6 @@
       </tbody>
     </table>
   </div>
+
+  <app-add-employee *ngIf="showAddEmployeeModal" [open]="showAddEmployeeModal" (close)="closeAddEmployeeModal()"></app-add-employee>
 </div>

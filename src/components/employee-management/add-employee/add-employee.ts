@@ -1,6 +1,7 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-add-employee',
@@ -17,8 +18,12 @@ export class AddEmployee {
   step: number = 1;
   employeeForm: any = {};
 
+  constructor(private router: Router) {}
+
   nextStep() { if (this.step < 2) this.step++; }
   prevStep() { if (this.step > 1) this.step--; }
-  onClose() { this.close.emit(); }
+  onClose() {
+    this.close.emit();
+  }
   onSave() { this.save.emit(this.employeeForm); }
 }
