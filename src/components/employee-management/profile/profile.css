@@ -1,0 +1,151 @@
+.profile-modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.profile-modal-dialog {
+  background: #fff;
+  border-radius: 12px;
+  width: 420px;
+  max-width: 95vw;
+  max-height: 95vh;
+  overflow-y: auto;
+  box-shadow: 0 4px 32px rgba(0,0,0,0.18);
+  padding: 0 0 24px 0;
+  position: relative;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+.profile-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 24px 8px 24px;
+}
+.profile-modal-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #FF0000;
+}
+.profile-close-btn {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: #888;
+}
+.profile-modal-desc {
+  color: #888;
+  margin-bottom: 16px;
+  padding: 0 24px;
+}
+.profile-main {
+  padding: 0 24px;
+}
+.profile-user-card {
+  display: flex;
+  align-items: center;
+  background: #fafbfc;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  padding: 18px 18px 18px 18px;
+  margin-bottom: 18px;
+  gap: 18px;
+}
+.profile-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #e0e0e0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+}
+.profile-user-info {
+  flex: 1;
+}
+.profile-user-name {
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+.profile-user-email {
+  color: #888;
+  font-size: 0.95rem;
+}
+.profile-status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+.profile-status span {
+  font-size: 0.95rem;
+}
+.profile-status .active {
+  color: #008000;
+  font-weight: bold;
+}
+.profile-status .inactive {
+  color: #b40606;
+  font-weight: bold;
+}
+.profile-status-toggle input[type="checkbox"] {
+  accent-color: #FF0000;
+  width: 32px;
+  height: 18px;
+}
+.profile-section {
+  margin-bottom: 18px;
+}
+.profile-section-title {
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+.profile-job-info-box {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px;
+  background: #fff;
+  margin-bottom: 8px;
+}
+.profile-job-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  gap: 24px;
+}
+.profile-label {
+  color: #888;
+  font-size: 0.95rem;
+}
+.profile-warning-box {
+  border: 2px solid #ffd700;
+  background: #fffbe6;
+  border-radius: 8px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.profile-warning-icon {
+  color: #ffd700;
+  font-size: 1.3rem;
+  margin-right: 6px;
+}
+.profile-warning-title {
+  font-weight: bold;
+  color: #b40606;
+  margin-right: 8px;
+}
+.profile-warning-desc {
+  color: #888;
+  font-size: 0.95rem;
+}

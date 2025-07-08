@@ -2,8 +2,9 @@ import { Component, OnInit, signal } from '@angular/core';
 import {LOGIN_BANNER,COMPANY_BANNER} from '../../../shared/constants/imagePath';
 import { CommonModule } from '@angular/common';
 import { FetchResource } from '../../../shared/services/generic/fetch-resource';
-import { Router } from '@angular/router';
+import { Router,ActivatedRoute  } from '@angular/router';
 import { LOGIN_URL } from '../../../shared/constants/urls';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-login',
@@ -19,12 +20,24 @@ export class Login implements OnInit {
   isRegistered = signal(true);
   constructor(
     public fetchResource: FetchResource,
-    private router: Router) {
+    private router: Router,
+    private toastr: ToastrService,
+    private route: ActivatedRoute
+  ) {
   }
  
   ngOnInit(): void {
     this.loginBanner = LOGIN_BANNER;
     this.companyBanner = COMPANY_BANNER;
+
+    this.route.queryParams.subscribe(params => {
+    const error = params['error'];
+    const message = params['message'];
+
+    if (error && message) {
+      this.toastr.error(decodeURIComponent(message), 'Login Failed');
+    }
+  });
   }
 
   login(): void {

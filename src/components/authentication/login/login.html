@@ -5,10 +5,12 @@
             </div>
             <div class="welcome">Welcome to Leave Manager</div>
             <div class="description">Apply for and approve leaves securely with Acelucid’s official HR portal</div>
-            <div class="login-button">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg" alt="Google" class="google-icon" />
-                <button (click)="login()">Log in with Google</button>
-            </div>
+            <button (click)="login()" style="width: 45%;">
+                <div class="login-button">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg" alt="Google" class="google-icon" />
+                    Log in with Google
+                </div>
+            </button>
             <div id="helpContainer">
                 <div class="help-text">Having trouble signing in? <span class="contact-admin cursor-pointer" (click)="redirectToSupport()">Contact your admin</span></div>
                 <div class="note"><p>For Acelucid Technologies employees and admin only</p></div>

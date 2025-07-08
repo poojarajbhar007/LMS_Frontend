@@ -6,7 +6,7 @@ import {
 import {
   HttpClient,
   ToastrService
-} from "./chunk-QA4UPSCP.js";
+} from "./chunk-Z7P5Q23Q.js";
 import "./chunk-NIQOFRBQ.js";
 import {
   CommonModule,
@@ -14,7 +14,7 @@ import {
   FormsModule,
   NgControlStatus,
   NgModel
-} from "./chunk-FUGLVXWY.js";
+} from "./chunk-TVH4XZKS.js";
 import {
   Component,
   Injectable,
@@ -72,43 +72,43 @@ var EmployeeManagement = class _EmployeeManagement {
 
 // src/components/employee-management/employee-management.ts
 var _forTrack0 = ($index, $item) => $item.id;
-function EmployeeManagement_For_30_Conditional_9_Template(rf, ctx) {
+function EmployeeManagement_For_44_Conditional_9_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275element(0, "i", 25);
+    \u0275\u0275element(0, "i", 32);
   }
 }
-function EmployeeManagement_For_30_Template(rf, ctx) {
+function EmployeeManagement_For_44_Template(rf, ctx) {
   if (rf & 1) {
     const _r1 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "tr", 18)(1, "td", 19)(2, "div", 20)(3, "div", 21)(4, "div", 22);
+    \u0275\u0275elementStart(0, "tr", 25)(1, "td", 26)(2, "div", 27)(3, "div", 28)(4, "div", 29);
     \u0275\u0275text(5);
     \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(6, "div", 23)(7, "div", 24);
+    \u0275\u0275elementStart(6, "div", 30)(7, "div", 31);
     \u0275\u0275text(8);
-    \u0275\u0275conditionalCreate(9, EmployeeManagement_For_30_Conditional_9_Template, 1, 0, "i", 25);
+    \u0275\u0275conditionalCreate(9, EmployeeManagement_For_44_Conditional_9_Template, 1, 0, "i", 32);
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(10, "div", 26);
+    \u0275\u0275elementStart(10, "div", 33);
     \u0275\u0275text(11);
     \u0275\u0275elementEnd()()()();
-    \u0275\u0275elementStart(12, "td", 27);
+    \u0275\u0275elementStart(12, "td", 34);
     \u0275\u0275text(13);
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(14, "td", 28)(15, "span");
+    \u0275\u0275elementStart(14, "td", 35)(15, "span");
     \u0275\u0275text(16);
     \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(17, "td", 29);
+    \u0275\u0275elementStart(17, "td", 36);
     \u0275\u0275text(18);
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(19, "td", 30);
+    \u0275\u0275elementStart(19, "td", 37);
     \u0275\u0275text(20);
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(21, "td", 31)(22, "button", 32);
-    \u0275\u0275listener("click", function EmployeeManagement_For_30_Template_button_click_22_listener() {
+    \u0275\u0275elementStart(21, "td", 38)(22, "button", 39);
+    \u0275\u0275listener("click", function EmployeeManagement_For_44_Template_button_click_22_listener() {
       const employee_r2 = \u0275\u0275restoreView(_r1).$implicit;
       const ctx_r2 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r2.viewEmployee(employee_r2));
     });
-    \u0275\u0275element(23, "i", 33);
+    \u0275\u0275element(23, "i", 40);
     \u0275\u0275text(24, " View ");
     \u0275\u0275elementEnd()()();
   }
@@ -190,6 +190,12 @@ var EmployeeManagement2 = class _EmployeeManagement {
   addNewEmployee() {
     this.toastr.info("Add New Employee feature clicked", "Info");
   }
+  onEmailSettings() {
+    this.toastr.info("Email Settings feature clicked", "Info");
+  }
+  onBulkUpload() {
+    this.toastr.info("Bulk Upload feature clicked", "Info");
+  }
   editEmployee(employee) {
     console.log("Edit employee:", employee);
   }
@@ -212,50 +218,74 @@ var EmployeeManagement2 = class _EmployeeManagement {
   static \u0275fac = function EmployeeManagement_Factory(__ngFactoryType__) {
     return new (__ngFactoryType__ || _EmployeeManagement)(\u0275\u0275directiveInject(ToastrService), \u0275\u0275directiveInject(FetchResource), \u0275\u0275directiveInject(EmployeeManagement));
   };
-  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _EmployeeManagement, selectors: [["app-employee-management"]], decls: 31, vars: 1, consts: [[1, "employee-management-container"], [1, "header-section"], [1, "title-section"], [1, "page-title"], [1, "search-filter-section"], [1, "search-box"], [1, "fas", "fa-search", "search-icon"], ["type", "text", "placeholder", "Search employees...", 1, "search-input", 3, "ngModelChange", "input", "ngModel"], [1, "filter-btn"], [1, "fas", "fa-filter"], [1, "table-container"], [1, "employee-table"], [1, "col-employee"], [1, "col-id"], [1, "col-status"], [1, "col-role"], [1, "col-date"], [1, "col-action"], [1, "employee-row"], [1, "employee-cell"], [1, "employee-info"], [1, "avatar"], [1, "avatar-placeholder"], [1, "employee-details"], [1, "employee-name"], [1, "fas", "fa-check-circle", "verified-icon"], [1, "employee-email"], [1, "id-cell"], [1, "status-cell"], [1, "role-cell"], [1, "date-cell"], [1, "action-cell"], [1, "view-btn", 3, "click"], [1, "fas", "fa-eye"]], template: function EmployeeManagement_Template(rf, ctx) {
+  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _EmployeeManagement, selectors: [["app-employee-management"]], decls: 45, vars: 1, consts: [[1, "employee-management-container"], [1, "flex", "items-center", "justify-between", "mt-4", "pb-4"], [1, "text-3xl", "font-bold", 2, "color", "#FF0000"], [1, "flex", "gap-2"], [1, "px-4", "py-2", "bg-white", "border", "rounded", "shadow", "flex", "items-center", "gap-2", "text-gray-700", "font-semibold", 3, "click"], [1, "fas", "fa-upload"], [1, "px-4", "py-2", "bg-red-600", "text-white", "rounded", "shadow", "flex", "items-center", "gap-2", "font-semibold", 3, "click"], [1, "fas", "fa-plus-circle"], [1, "header-section"], [1, "title-section"], [1, "page-title"], [1, "search-filter-section"], [1, "search-box"], [1, "fas", "fa-search", "search-icon"], ["type", "text", "placeholder", "Search employees...", 1, "search-input", 3, "ngModelChange", "input", "ngModel"], [1, "filter-btn"], [1, "fas", "fa-filter"], [1, "table-container"], [1, "employee-table"], [1, "col-employee"], [1, "col-id"], [1, "col-status"], [1, "col-role"], [1, "col-date"], [1, "col-action"], [1, "employee-row"], [1, "employee-cell"], [1, "employee-info"], [1, "avatar"], [1, "avatar-placeholder"], [1, "employee-details"], [1, "employee-name"], [1, "fas", "fa-check-circle", "verified-icon"], [1, "employee-email"], [1, "id-cell"], [1, "status-cell"], [1, "role-cell"], [1, "date-cell"], [1, "action-cell"], [1, "view-btn", 3, "click"], [1, "fas", "fa-eye"]], template: function EmployeeManagement_Template(rf, ctx) {
     if (rf & 1) {
-      \u0275\u0275elementStart(0, "div", 0)(1, "div", 1)(2, "div", 2)(3, "h1", 3);
-      \u0275\u0275text(4, "All Employees");
+      \u0275\u0275elementStart(0, "div", 0)(1, "div", 1)(2, "div")(3, "h1", 2);
+      \u0275\u0275text(4, "Employee Management");
       \u0275\u0275elementEnd()();
-      \u0275\u0275elementStart(5, "div", 4)(6, "div", 5);
-      \u0275\u0275element(7, "i", 6);
-      \u0275\u0275elementStart(8, "input", 7);
-      \u0275\u0275twoWayListener("ngModelChange", function EmployeeManagement_Template_input_ngModelChange_8_listener($event) {
+      \u0275\u0275elementStart(5, "div", 3)(6, "button", 4);
+      \u0275\u0275listener("click", function EmployeeManagement_Template_button_click_6_listener() {
+        return ctx.onEmailSettings();
+      });
+      \u0275\u0275element(7, "i", 5);
+      \u0275\u0275text(8, " Email Settings ");
+      \u0275\u0275elementEnd();
+      \u0275\u0275elementStart(9, "button", 6);
+      \u0275\u0275listener("click", function EmployeeManagement_Template_button_click_9_listener() {
+        return ctx.addNewEmployee();
+      });
+      \u0275\u0275element(10, "i", 7);
+      \u0275\u0275text(11, " Add New Employee ");
+      \u0275\u0275elementEnd();
+      \u0275\u0275elementStart(12, "button", 4);
+      \u0275\u0275listener("click", function EmployeeManagement_Template_button_click_12_listener() {
+        return ctx.onBulkUpload();
+      });
+      \u0275\u0275element(13, "i", 5);
+      \u0275\u0275text(14, " Bulk Upload ");
+      \u0275\u0275elementEnd()()();
+      \u0275\u0275elementStart(15, "div", 8)(16, "div", 9)(17, "h1", 10);
+      \u0275\u0275text(18, "All Employees");
+      \u0275\u0275elementEnd()();
+      \u0275\u0275elementStart(19, "div", 11)(20, "div", 12);
+      \u0275\u0275element(21, "i", 13);
+      \u0275\u0275elementStart(22, "input", 14);
+      \u0275\u0275twoWayListener("ngModelChange", function EmployeeManagement_Template_input_ngModelChange_22_listener($event) {
         \u0275\u0275twoWayBindingSet(ctx.searchTerm, $event) || (ctx.searchTerm = $event);
         return $event;
       });
-      \u0275\u0275listener("input", function EmployeeManagement_Template_input_input_8_listener() {
+      \u0275\u0275listener("input", function EmployeeManagement_Template_input_input_22_listener() {
         return ctx.onSearch();
       });
       \u0275\u0275elementEnd()();
-      \u0275\u0275elementStart(9, "button", 8);
-      \u0275\u0275element(10, "i", 9);
-      \u0275\u0275text(11, " Filter ");
+      \u0275\u0275elementStart(23, "button", 15);
+      \u0275\u0275element(24, "i", 16);
+      \u0275\u0275text(25, " Filter ");
       \u0275\u0275elementEnd()()();
-      \u0275\u0275elementStart(12, "div", 10)(13, "table", 11)(14, "thead")(15, "tr")(16, "th", 12);
-      \u0275\u0275text(17, "Employee");
+      \u0275\u0275elementStart(26, "div", 17)(27, "table", 18)(28, "thead")(29, "tr")(30, "th", 19);
+      \u0275\u0275text(31, "Employee");
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(18, "th", 13);
-      \u0275\u0275text(19, "Employee ID");
+      \u0275\u0275elementStart(32, "th", 20);
+      \u0275\u0275text(33, "Employee ID");
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(20, "th", 14);
-      \u0275\u0275text(21, "Status");
+      \u0275\u0275elementStart(34, "th", 21);
+      \u0275\u0275text(35, "Status");
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(22, "th", 15);
-      \u0275\u0275text(23, "Role");
+      \u0275\u0275elementStart(36, "th", 22);
+      \u0275\u0275text(37, "Role");
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(24, "th", 16);
-      \u0275\u0275text(25, "Joining Date");
+      \u0275\u0275elementStart(38, "th", 23);
+      \u0275\u0275text(39, "Joining Date");
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(26, "th", 17);
-      \u0275\u0275text(27, "Action");
+      \u0275\u0275elementStart(40, "th", 24);
+      \u0275\u0275text(41, "Action");
       \u0275\u0275elementEnd()()();
-      \u0275\u0275elementStart(28, "tbody");
-      \u0275\u0275repeaterCreate(29, EmployeeManagement_For_30_Template, 25, 10, "tr", 18, _forTrack0);
+      \u0275\u0275elementStart(42, "tbody");
+      \u0275\u0275repeaterCreate(43, EmployeeManagement_For_44_Template, 25, 10, "tr", 25, _forTrack0);
       \u0275\u0275elementEnd()()()();
     }
     if (rf & 2) {
-      \u0275\u0275advance(8);
+      \u0275\u0275advance(22);
       \u0275\u0275twoWayProperty("ngModel", ctx.searchTerm);
       \u0275\u0275advance(21);
       \u0275\u0275repeater(ctx.filteredEmployees);
@@ -266,6 +296,23 @@ var EmployeeManagement2 = class _EmployeeManagement {
   (typeof ngDevMode === "undefined" || ngDevMode) && setClassMetadata(EmployeeManagement2, [{
     type: Component,
     args: [{ selector: "app-employee-management", imports: [CommonModule, FormsModule], standalone: true, template: `<div class="employee-management-container">
+
+  <div class="flex items-center justify-between mt-4 pb-4">
+    <div>
+      <h1 class="text-3xl font-bold" style="color: #FF0000;">Employee Management</h1>
+    </div>
+    <div class="flex gap-2">
+      <button class="px-4 py-2 bg-white border rounded shadow flex items-center gap-2 text-gray-700 font-semibold" (click)="onEmailSettings()">
+        <i class="fas fa-upload"></i> Email Settings
+      </button>
+      <button class="px-4 py-2 bg-red-600 text-white rounded shadow flex items-center gap-2 font-semibold" (click)="addNewEmployee()">
+        <i class="fas fa-plus-circle"></i> Add New Employee
+      </button>
+      <button class="px-4 py-2 bg-white border rounded shadow flex items-center gap-2 text-gray-700 font-semibold" (click)="onBulkUpload()">
+        <i class="fas fa-upload"></i> Bulk Upload
+      </button>
+    </div>
+  </div>
 
   <div class="header-section">
     <div class="title-section">
@@ -358,4 +405,4 @@ var EmployeeManagement2 = class _EmployeeManagement {
 export {
   EmployeeManagement2 as EmployeeManagement
 };
-//# sourceMappingURL=chunk-T74VUFGA.js.map
+//# sourceMappingURL=chunk-QGSZLHVW.js.map

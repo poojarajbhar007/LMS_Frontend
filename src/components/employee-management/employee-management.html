@@ -1,5 +1,22 @@
 <div class="employee-management-container">
 
+  <div class="flex items-center justify-between mt-4 pb-4">
+    <div>
+      <h1 class="text-3xl font-bold" style="color: #FF0000;">Employee Management</h1>
+    </div>
+    <div class="flex gap-2">
+      <button class="px-4 py-2 bg-white border rounded shadow flex items-center gap-2 text-gray-700 font-semibold" (click)="onEmailSettings()">
+        <i class="fas fa-upload"></i> Email Settings
+      </button>
+      <button class="px-4 py-2 bg-red-600 text-white rounded shadow flex items-center gap-2 font-semibold" (click)="addNewEmployee()">
+        <i class="fas fa-plus-circle"></i> Add New Employee
+      </button>
+      <button class="px-4 py-2 bg-white border rounded shadow flex items-center gap-2 text-gray-700 font-semibold" (click)="onBulkUpload()">
+        <i class="fas fa-upload"></i> Bulk Upload
+      </button>
+    </div>
+  </div>
+
   <div class="header-section">
     <div class="title-section">
       <h1 class="page-title">All Employees</h1>

@@ -11736,6 +11736,9 @@ export {
   ɵNgNoValidate,
   FormControlDirective,
   FormGroupDirective,
+  SelectControlValueAccessor,
+  NgSelectOption,
+  ɵNgSelectMultipleOption,
   FormsModule,
   ReactiveFormsModule
 };
@@ -11752,4 +11755,4 @@ export {
    * License: MIT
    *)
 */
-//# sourceMappingURL=chunk-FUGLVXWY.js.map
+//# sourceMappingURL=chunk-TVH4XZKS.js.map

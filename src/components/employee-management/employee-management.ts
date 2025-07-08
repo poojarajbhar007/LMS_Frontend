@@ -80,6 +80,14 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
     this.toastr.info('Add New Employee feature clicked', 'Info');
   }
 
+  onEmailSettings(): void {
+    this.toastr.info('Email Settings feature clicked', 'Info');
+  }
+
+  onBulkUpload(): void {
+    this.toastr.info('Bulk Upload feature clicked', 'Info');
+  }
+
   editEmployee(employee: Employee): void {
     console.log('Edit employee:', employee);
   }

@@ -3,15 +3,15 @@ import {
   CookieService,
   Router,
   RouterOutlet
-} from "./chunk-ZRTT556D.js";
+} from "./chunk-44QKJJ5I.js";
 import {
   ToastrService
-} from "./chunk-QA4UPSCP.js";
+} from "./chunk-Z7P5Q23Q.js";
 import "./chunk-NIQOFRBQ.js";
 import {
   CommonModule,
   FormsModule
-} from "./chunk-FUGLVXWY.js";
+} from "./chunk-TVH4XZKS.js";
 import {
   Component,
   setClassMetadata,
@@ -94,7 +94,6 @@ var Dashboard = class _Dashboard {
       if (item.name === "Employee Management") {
         this.router.navigate(["/dashboard/employee"]).then((success) => {
           if (success) {
-            this.toastr.success("Employee Management loaded", "Navigation");
           } else {
             this.toastr.error("Failed to load Employee Management", "Navigation Error");
           }
@@ -208,4 +207,4 @@ var Dashboard = class _Dashboard {
 export {
   Dashboard
 };
-//# sourceMappingURL=chunk-GSZDMVXI.js.map
+//# sourceMappingURL=chunk-PPFCCJDU.js.map
