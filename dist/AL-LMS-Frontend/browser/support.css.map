@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "sources": ["src/components/support/support.css"],
-  "sourcesContent": ["#logo{\r\n    width: 45%;\r\n    height: 10vh;\r\n    background-repeat: no-repeat;\r\n    background-size: contain;\r\n    position: relative;\r\n}\r\n\r\n#LoginContainer{\r\n    padding: 0px 10%;\r\n}\r\n\r\n.formContainer{\r\n    box-shadow: 0px 5px 10px var(--BOX_SHADOW_COLOR);\r\n}\r\n.formElement{\r\n    margin-bottom: 2%;\r\n}"],
-  "mappings": ";AAAA,CAAA;AACI,SAAA;AACA,UAAA;AACA,qBAAA;AACA,mBAAA;AACA,YAAA;AACJ;AAEA,CAAA;AACI,WAAA,IAAA;AACJ;AAEA,CAAA;AACI,cAAA,IAAA,IAAA,KAAA,IAAA;AACJ;AACA,CAAA;AACI,iBAAA;AACJ;",
-  "names": []
-}
