@@ -1104,7 +1104,7 @@ var routes = [
     ]
   },
   { path: "support", component: Support2 },
-  { path: "", redirectTo: "/dashboard", pathMatch: "full" },
+  { path: "", redirectTo: "/login", pathMatch: "full" },
   { path: "Error", component: Error },
   { path: "**", component: Error }
 ];
