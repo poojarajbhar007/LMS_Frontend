@@ -10,13 +10,17 @@
 .profile-modal-dialog {
   background: #fff;
   border-radius: 12px;
-  width: 420px;
+  width: 584px;
   max-width: 95vw;
   height: 100vh;
+  max-height: 100vh;
   overflow-y: auto;
   box-shadow: 0 4px 32px rgba(0,0,0,0.18);
   padding: 0 0 24px 0;
-  position: relative;
+  position: absolute;
+  top: 0;
+  right: 0;
+  margin: 0 8px 0 0;
   display: flex;
   flex-direction: column;
   scrollbar-width: none; /* Firefox */
@@ -121,9 +125,8 @@
 }
 .profile-job-row {
   display: flex;
-  justify-content: space-between;
   margin-bottom: 8px;
-  gap: 24px;
+  column-gap: 40%;
 }
 .profile-label {
   color: #888;
@@ -140,6 +143,7 @@
   margin-bottom: 8px;
 }
 .profile-warning-icon {
+  padding: 1%;
   color: #ffd700;
   font-size: 1.3rem;
   margin-right: 6px;
@@ -152,4 +156,175 @@
 .profile-warning-desc {
   color: #888;
   font-size: 0.95rem;
+}
+.profile-scrollable-content {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  max-height: calc(100vh - 80px);
+  scrollbar-width: none; /* Firefox */
+}
+.profile-scrollable-content::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
+.toggle-btn {
+  min-width: 70px;
+  padding: 4px 16px;
+  border-radius: 16px;
+  border: none;
+  background: #ccc;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+.toggle-btn.active {
+  background: #FF0000;
+  color: #fff;
+}
+.toggle-btn:not(.active) {
+  background: #888;
+  color: #fff;
+}
+.profile-status-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+.status-active {
+  color: #008000;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+.status-inactive {
+  color: #b40606;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+.custom-switch {
+  width: 48px;
+  height: 28px;
+  border: none;
+  border-radius: 14px;
+  background: #888;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.3s;
+  padding: 0;
+  outline: none;
+  display: flex;
+  align-items: center;
+}
+.custom-switch.active {
+  background: #008000;
+}
+.switch-knob {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 20px;
+  height: 20px;
+  background: #fff;
+  border-radius: 50%;
+  transition: left 0.3s;
+}
+.custom-switch.active .switch-knob {
+  left: 24px;
+}
+.profile-footer {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  background: #fff;
+  padding: 16px 24px;
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.04);
+  display: flex;
+  justify-content: flex-end;
+  z-index: 10;
+}
+
+.profile-content {
+  padding-bottom: 80px; /* Ensure content is not hidden behind footer */
+}
+
+.delete-confirm-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.delete-confirm-dialog {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 4px 32px rgba(0,0,0,0.18);
+  padding: 40px 32px 32px 32px;
+  min-width: 350px;
+  width: 30%;
+  text-align: center;
+  position: relative;
+}
+.delete-confirm-icon {
+  background: #ffeaea;
+  border-radius: 50%;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px auto;
+  font-size: 2rem;
+  color: #ff3333;
+}
+.delete-confirm-title {
+  font-size: 1.4rem;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+.delete-confirm-desc {
+  color: #7a7a7a;
+  font-size: 1rem;
+  margin-bottom: 24px;
+}
+.delete-confirm-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.delete-cancel-btn {
+  background: #fff;
+  color: #222;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 10px 28px;
+  font-weight: 500;
+  font-size: 1rem;
+  transition: background 0.2s, color 0.2s;
+}
+.delete-cancel-btn:hover {
+  background: #f3f4f6;
+}
+.delete-confirm-btn {
+  background: #ff3333;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 28px;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: background 0.2s;
+}
+.delete-confirm-btn:hover {
+  background: #d60000;
+}
+.delete-cancel-btn, .delete-confirm-btn {
+  min-width: 120px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }

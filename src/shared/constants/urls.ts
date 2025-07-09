@@ -10,5 +10,11 @@ export const SUPPORT_URL = API_BASE_URL + "/user-reports";
 //URL for role selection
 export const ROLE_SELECTION = API_BASE_URL + "/auth/select-role";
 
-//URL for get all employees
-export const GET_ALL_EMPLOYEES = API_BASE_URL + "/employees";
+//URL for employees
+export const EMPLOYEES_API = API_BASE_URL + "/employees";
+
+//URL for get employee by employee id
+export const GET_EMPLOYEE = API_BASE_URL + "/employees/getEmployeeByEmployeeId";
+
+//URL for financials
+export const FINANCIALS_API = API_BASE_URL + "/financials";

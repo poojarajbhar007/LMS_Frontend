@@ -18,6 +18,7 @@ import { FormsModule } from '@angular/forms';
 export class Dashboard implements OnInit {
   currentUser = 'Admin';
   companyBanner = '';
+  showProfileDropdown = false;
 
   menuItems = [
     { icon: 'fa-tachometer-alt', name: 'Dashboard', active: true },
@@ -38,9 +39,16 @@ export class Dashboard implements OnInit {
 
   ngOnInit(): void {
     this.companyBanner = COMPANY_BANNER;
+    const user = this.cookieService.get('loggedInUser');
+    if(user) {
+      this.currentUser = JSON.parse(user).name;
+    } else {
+      this.currentUser = 'Admin';
+    }
   }
   
   selectMenuItem(item: any): void {
+    
     this.menuItems.forEach(menuItem => menuItem.active = false);
     item.active = true;
     
@@ -67,7 +75,12 @@ export class Dashboard implements OnInit {
   }
 
   viewProfile(): void {
-    this.toastr.info('Profile view clicked', 'Info');
+    this.showProfileDropdown = !this.showProfileDropdown;
+  }
+
+  logoutAndCloseDropdown(): void {
+    this.showProfileDropdown = false;
+    this.logout();
   }
 
   viewNotifications(): void {
@@ -77,5 +90,14 @@ export class Dashboard implements OnInit {
   getActiveMenuItemName(): string {
     const activeItem = this.menuItems.find(item => item.active);
     return activeItem ? activeItem.name : 'Dashboard';
+  }
+
+  getInitials(name: string): string {
+    return name
+      .split(' ')
+      .map(word => word.charAt(0))
+      .join('')
+      .toUpperCase()
+      .substring(0, 2);
   }
 }

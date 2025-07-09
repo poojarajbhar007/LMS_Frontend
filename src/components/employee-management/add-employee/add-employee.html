@@ -1,7 +1,7 @@
 <div class="modal-overlay">
-  <div class="modal-dialog">
+  <div class="modal-dialog" [class.blur-loading]="loading && step < 2">
     <div class="modal-header">
-      <span class="modal-title">Add New Employee</span>
+      <span class="modal-title">{{ mode === 'edit' ? 'Edit Employee' : 'Add New Employee' }}</span>
       <button class="close-btn" (click)="onClose()">&times;</button>
     </div>
     <div class="stepper-wrapper">
@@ -19,11 +19,11 @@
       </div>
     </div>
     <div class="modal-content">
-      <form (ngSubmit)="onSave()">
+      <form [formGroup]="employeeForm" (ngSubmit)="onSave()">
         <div *ngIf="step === 1">
           <div class="profile-upload-row">
             <div class="profile-upload">
-              <div class="profile-img-placeholder pl-50 h-[20vh] relative pt-4">
+              <div class="profile-img-placeholder pl-40 h-[20vh] relative pt-4">
                 <i class="fa-solid fa-user-plus fa-3x text-[var(--THEME_COLOR_RED)] p-5 rounded-full border-2"></i>
                 <label class="profile-upload-label">
                   <input type="file" style="display:none" />
@@ -34,83 +34,71 @@
           <div class="form-row">
             <div class="form-group">
               <label>Full Name</label>
-              <input [(ngModel)]="employeeForm.name" name="name" />
+              <input formControlName="name" [placeholder]="mode === 'add' ? 'e.g. John Doe' : ''" (blur)="onNameBlur()" />
             </div>
             <div class="form-group">
               <label>Email Address</label>
-              <input [(ngModel)]="employeeForm.email" name="email" />
+              <input formControlName="email" [placeholder]="mode === 'add' ? 'e.g. john.doe@email.com' : ''" (blur)="onEmailBlur()" />
             </div>
           </div>
           <div class="form-row">
             <div class="form-group">
               <label>Department/Team</label>
-              <input [(ngModel)]="employeeForm.department" name="department" />
+              <input formControlName="department" [placeholder]="mode === 'add' ? 'e.g. Engineering' : ''" />
             </div>
             <div class="form-group">
               <label>Designation/Job Title</label>
-              <input [(ngModel)]="employeeForm.designation" name="designation" />
+              <input formControlName="designation" [placeholder]="mode === 'add' ? 'e.g. Software Engineer' : ''" />
             </div>
           </div>
           <div class="form-row">
-            <div class="form-group flex flex-col" style="margin-right: 4%; width: 44%;">
+            <div class="form-group" style="width: 46.5%;">
               <label>Date of Joining</label>
-              <input type="date" [(ngModel)]="employeeForm.joiningDate" name="joiningDate" />
+              <input type="date" formControlName="joining_date" [placeholder]="mode === 'add' ? 'YYYY-MM-DD' : ''" />
             </div>
-            <div class="form-group flex flex-col" style="width: 44%;">
+            <div class="form-group" style="width: 49%;">
               <label>Employment Type</label>
-              <select [(ngModel)]="employeeForm.employmentType" name="employmentType" style="padding: 8px 12px;
-              border: 1px solid #ddd;
-              border-radius: 4px;
-              font-size: 1rem;">
+              <select formControlName="type" [attr.placeholder]="mode === 'add' ? 'Select type' : null">
                 <option value="">Select type</option>
-                <option>Full time</option>
-                <option>Part time</option>
+                <option>Full-time</option>
+                <option>Part-time</option>
                 <option>Contract</option>
                 <option>Intern</option>
               </select>
             </div>
           </div>
           <div class="form-row">
-            <div class="form-group flex flex-col w-[44%]">
+            <div class="form-group flex flex-col "style="width: 100%;">
               <label>Assigning Manager</label>
-              <select [(ngModel)]="employeeForm.manager" name="manager" style="padding: 8px 12px;
-              border: 1px solid #ddd;
-              border-radius: 4px;
-              font-size: 1rem;">
+              <select formControlName="assigning_manager" [attr.placeholder]="mode === 'add' ? 'Select a manager' : null">
                 <option value="">Select a manager</option>
               </select>
             </div>
           </div>
-          <div class="section-label py-2"><h3 class="text-lg font-bold">Personal Information (Optional)</h3></div>
+          <div class="section-label py-2"><h3 class="text-lg">Personal Information (Optional)</h3></div>
           <div class="form-row">
             <div class="form-group w-[48%]">
               <label>Phone Number</label>
-              <input [(ngModel)]="employeeForm.phone" name="phone" />
+              <input formControlName="phone_number" [placeholder]="mode === 'add' ? 'e.g. 9876543210' : ''" (blur)="onPhoneNumberBlur()" />
             </div>
-            <div class="form-group flex flex-col w-[44%]">
+            <div class="form-group flex flex-col " style="width: 48%;">
               <label>Date of Birth</label>
-              <input type="date" [(ngModel)]="employeeForm.dob" name="dob" />
+              <input type="date" formControlName="dob" [placeholder]="mode === 'add' ? 'YYYY-MM-DD' : ''" />
             </div>
           </div>
           <div class="form-row">
-            <div class="form-group flex flex-col w-[44%]" style="margin-right: 4%;">
+            <div class="form-group flex flex-col" style="width: 48%;">
               <label>Gender</label>
-              <select [(ngModel)]="employeeForm.gender" name="gender" style="padding: 8px 12px;
-              border: 1px solid #ddd;
-              border-radius: 4px;
-              font-size: 1rem;">
+              <select formControlName="gender" [attr.placeholder]="mode === 'add' ? 'Select gender' : null">
                 <option value="">Select gender</option>
                 <option>Male</option>
                 <option>Female</option>
                 <option>Other</option>
               </select>
             </div>
-            <div class="form-group flex flex-col w-[44%]">
+            <div class="form-group flex flex-col" style="width: 48%;">
               <label>Blood Group</label>
-              <select [(ngModel)]="employeeForm.bloodGroup" name="bloodGroup" style="padding: 8px 12px;
-              border: 1px solid #ddd;
-              border-radius: 4px;
-              font-size: 1rem;">
+              <select formControlName="bloodgroup" [attr.placeholder]="mode === 'add' ? 'Select blood group' : null">
                 <option value="">Select blood group</option>
                 <option>A+</option>
                 <option>A-</option>
@@ -124,28 +112,28 @@
             </div>
           </div>
           <div class="form-row">
-            <div class="form-group flex flex-col w-[95%]">
+            <div class="form-group flex flex-col w-[100%]">
               <label>Address</label>
-              <textarea [(ngModel)]="employeeForm.address" name="address" style="padding: 8px 12px; height: 20vh;
+              <textarea formControlName="address" [placeholder]="mode === 'add' ? 'e.g. 123 Main St, City, State' : ''" style="padding: 8px 12px; height: 20vh;
               border: 1px solid #ddd;
               border-radius: 4px;
               font-size: 1rem;"></textarea>
             </div>
           </div>
           <div class="form-row">
-            <div class="form-group flex flex-col ">
+            <div class="form-group flex flex-col " style="width: 100%;">
               <label>Work Location</label>
-              <input [(ngModel)]="employeeForm.workLocation" name="workLocation" />
+              <input formControlName="work_location" [placeholder]="mode === 'add' ? 'e.g. Mumbai' : ''" />
             </div>
           </div>
         </div>
         <div *ngIf="step === 2">
-          <div class="section-label py-4"><h3 class="text-lg font-bold">Financial & Compliance Information (Optional)</h3></div>
+          <div class="section-label py-4"><h3 class="text-lg">Financial & Compliance Information (Optional)</h3></div>
           <div class="form-row">
             <div class="form-group w-full">
               <label>Aadhaar Number</label>
               <div>
-              <input [(ngModel)]="employeeForm.aadhaar" name="aadhaar" />
+                <input formControlName="aadhaar" [placeholder]="mode === 'add' ? 'e.g. 1234 5678 9012' : ''" />
               </div>
             </div>
           </div>
@@ -153,17 +141,17 @@
             <div class="form-group w-full">
               <label>PAN Number</label>
               <div>
-                <input [(ngModel)]="employeeForm.pan" name="pan" />
+                <input formControlName="pan" [placeholder]="mode === 'add' ? 'e.g. ABCDE1234F' : ''" />
               </div>
             </div>
           </div>
-          <div class="section-label py-2"><h3 class="text-lg font-bold">Bank Details</h3></div>
+          <div class="section-label py-2"><h3 class="text-lg ">Bank Details</h3></div>
           <div class="bank-details-box" style="border: 1px solid #ddd; border-radius: 6px; padding: 16px; margin-bottom: 16px;">
             <div class="form-row">
               <div class="form-group w-full">
                 <label>Account Holder Name</label>
                 <div>
-                  <input [(ngModel)]="employeeForm.accountHolder" name="accountHolder" />
+                  <input formControlName="accountHolder" [placeholder]="mode === 'add' ? 'e.g. John Doe' : ''" />
                 </div>
               </div>
             </div>
@@ -171,7 +159,7 @@
               <div class="form-group w-full">
                 <label>Bank Name</label>
                 <div>
-                  <input [(ngModel)]="employeeForm.bankName" name="bankName" />
+                  <input formControlName="bankName" [placeholder]="mode === 'add' ? 'e.g. HDFC Bank' : ''" />
                 </div>
               </div>
             </div>
@@ -179,7 +167,7 @@
               <div class="form-group w-full">
                 <label>Account Number</label>
                 <div>
-                  <input [(ngModel)]="employeeForm.accountNumber" name="accountNumber" />
+                  <input formControlName="accountNumber" [placeholder]="mode === 'add' ? 'e.g. 1234567890' : ''" />
                 </div>
               </div>
             </div>
@@ -187,17 +175,21 @@
               <div class="form-group w-full">
                 <label>IFSC Code</label>
                 <div>
-                  <input [(ngModel)]="employeeForm.ifsc" name="ifsc" />
+                  <input formControlName="ifsc" [placeholder]="mode === 'add' ? 'e.g. HDFC0001234' : ''" />
                 </div>
               </div>
             </div>
           </div>
         </div>
         <div class="modal-footer">
-          <button type="button" *ngIf="step > 1" (click)="prevStep()">Back</button>
-          <button type="button" *ngIf="step < 2" (click)="nextStep()">Next</button>
-          <button type="submit" *ngIf="step === 2">Save</button>
-          <button type="button" (click)="onClose()">Cancel</button>
+          <div class="footer-left">
+            <button type="button" *ngIf="step > 1" (click)="prevStep()" style="background-color: #f3f4f6; color: #333; padding: 8px 16px; border-radius: 6px; border: none; font-weight: 600; transition: background 0.2s; margin-right: 8px;">Back</button>
+          </div>
+          <div class="footer-right">
+            <button type="button" (click)="onClose()" style="background-color: #ef4444; color: #fff; padding: 8px 16px; border-radius: 6px; border: none; font-weight: 600; transition: background 0.2s; margin-right: 8px;" onmouseover="this.style.backgroundColor='#b91c1c'" onmouseout="this.style.backgroundColor='#ef4444'">Cancel</button>
+            <button type="submit" *ngIf="step === 2" style="background-color: #22c55e; color: #fff; padding: 8px 16px; border-radius: 6px; border: none; font-weight: 600; transition: background 0.2s;" onmouseover="this.style.backgroundColor='#16a34a'" onmouseout="this.style.backgroundColor='#22c55e'">Save</button>
+            <button type="button" *ngIf="step < 2" (click)="nextStep()" style="background-color: #22c55e; color: #fff; padding: 8px 16px; border-radius: 6px; border: none; font-weight: 600; transition: background 0.2s; margin-right: 8px;" onmouseover="this.style.backgroundColor='#16a34a'" onmouseout="this.style.backgroundColor='#22c55e'">Save & Next</button>
+          </div>
         </div>
       </form>
     </div>

@@ -1,11 +1,10 @@
-import { Component, OnInit, AfterViewInit } from '@angular/core';
+import { Component, OnInit, AfterViewInit, ViewChild, effect, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { FetchResource } from '../../shared/services/generic/fetch-resource';
 import { EmployeeManagement as EmployeeService } from '../../shared/services/core-services/employee-management';
 import { Employee } from '../../shared/models/responseModels/Employee';
-import { Router } from '@angular/router';
 import { AddEmployee } from './add-employee/add-employee';
 import { Profile } from './profile/profile';
 
@@ -18,36 +17,39 @@ import { Profile } from './profile/profile';
 })
 export class EmployeeManagement implements OnInit, AfterViewInit {
   searchTerm: string = '';
-  filteredEmployees: Employee[] = [];
-  employees?: Employee[];
+  employees = signal<Employee[]>([]);
+  filteredEmployees = signal<Employee[]>([]);
   showAddEmployeeModal: boolean = false;
   showProfileModal: boolean = false;
+  selectedEmployeeForEdit: any = null;
+  addEmployeeMode: 'add' | 'edit' = 'add';
+  @ViewChild(Profile) profileComponent?: Profile;
+  selectedEmployee = signal<Employee | null>(null);
 
   constructor(
     private toastr: ToastrService,
     private fetchResource: FetchResource, 
     private employeeService: EmployeeService,
-    private router: Router
   ) {}
 
   async ngOnInit(): Promise<void> {
-    this.employees = await this.loadEmployees();
+    await this.loadEmployees();
   }
 
   ngAfterViewInit() {
     setTimeout(() => {
-      this.filteredEmployees = [...(this.employees ?? [])];
+      this.filteredEmployees.set([...this.employees()]);
     });
   }
 
-  async loadEmployees(): Promise<Employee[] | undefined> {
+  async loadEmployees(): Promise<void> {
     try {
-      const result = await this.fetchResource.fetch<Employee[]>(
+      const result = await this.fetchResource.fetch<{ employees: Employee[] }>(
         this.employeeService.getAllEmployees()
       );
       if (result !== null && result !== undefined) {
-        this.employees = result;
-        return result;
+        this.filteredEmployees.set(result.employees);
+        return;
       } else {
         const error = this.fetchResource.error();
         if (error && typeof error === 'object' && error.message) {
@@ -55,39 +57,66 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
         } else {
           this.toastr.error('Failed to load employees', 'Error');
         }
-        return undefined;
+        return;
       }
     } catch (error) {
       this.toastr.error('Failed to load employees', 'Error');
-      return undefined;
+      return;
     }
   }
 
   onSearch(): void {
     if (!this.searchTerm.trim()) {
-      this.filteredEmployees = [...(this.employees ?? [])];
+      this.filteredEmployees.set([...this.employees()]);
       return;
     }
     const searchLower = this.searchTerm.toLowerCase();
-    this.filteredEmployees = (this.employees ?? []).filter(employee =>
-      employee.name.toLowerCase().includes(searchLower) ||
-      employee.email.toLowerCase().includes(searchLower) ||
-      employee.employee_id.toLowerCase().includes(searchLower) ||
-      employee.designation.toLowerCase().includes(searchLower)
+    this.filteredEmployees.set(
+      this.employees().filter(employee =>
+        employee.name.toLowerCase().includes(searchLower) ||
+        employee.email.toLowerCase().includes(searchLower) ||
+        employee.employee_id.toLowerCase().includes(searchLower) ||
+        employee.designation.toLowerCase().includes(searchLower)
+      )
     );
   }
 
-  viewEmployee(employee: Employee): void {
-    this.toastr.info(`Viewing details for ${employee.name}`, 'Employee Details');
-    console.log('View employee:', employee);
+  async viewEmployee(employee_id: string | number): Promise<void> {
+    this.selectedEmployee.set(null);
+    this.showProfileModal = true;
+    try {
+      const result = await this.fetchResource.fetch<any>(
+        this.employeeService.getEmployeeById(employee_id)
+      );
+      if (result && result.employee) {
+        this.selectedEmployee.set(result.employee);
+      } else {
+        this.toastr.error('Employee not found', 'Error');
+        this.showProfileModal = false;
+      }
+    } catch (error) {
+      this.toastr.error('Employee not found', 'Error');
+      this.showProfileModal = false;
+    }
+  }
+
+  openEditEmployeeFromProfile(employeeData: any): void {
+    this.closeProfileModal();
+    this.selectedEmployeeForEdit = employeeData;
+    this.addEmployeeMode = 'edit';
+    this.showAddEmployeeModal = true;
   }
 
   addNewEmployee(): void {
+    this.selectedEmployeeForEdit = null;
+    this.addEmployeeMode = 'add';
     this.showAddEmployeeModal = true;
   }
 
   closeAddEmployeeModal(): void {
     this.showAddEmployeeModal = false;
+    this.selectedEmployeeForEdit = null;
+    this.addEmployeeMode = 'add';
   }
 
   onEmailSettings(): void {

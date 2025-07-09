@@ -99,7 +99,6 @@
   font-size: 13px;
 }
 
-/* Table Container */
 .table-container {
   background-color: white;
   border-radius: 12px;
@@ -107,7 +106,6 @@
   box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
 }
 
-/* Table Styles */
 .employee-table {
   width: 100%;
   border-collapse: collapse;
@@ -146,7 +144,6 @@
   vertical-align: middle;
 }
 
-/* Employee Info Column */
 .employee-info {
   display: flex;
   align-items: center;
@@ -197,14 +194,12 @@
   color: #6b7280;
 }
 
-/* Employee ID Column */
 .id-cell {
   font-size: 14px;
   font-weight: 500;
   color: #374151;
 }
 
-/* Status Column */
 .status-cell {
   font-size: 14px;
 }
@@ -229,20 +224,17 @@
   color: #dc2626;
 }
 
-/* Role Column */
 .role-cell {
   font-size: 14px;
   color: #374151;
   font-weight: 500;
 }
 
-/* Date Column */
 .date-cell {
   font-size: 14px;
   color: #6b7280;
 }
 
-/* Action Column */
 .action-cell {
   font-size: 14px;
 }
@@ -270,7 +262,6 @@
   font-size: 11px;
 }
 
-/* Column Widths */
 .col-employee {
   width: 25%;
 }
@@ -294,8 +285,6 @@
 .col-action {
   width: 15%;
 }
-
-/* Responsive Design */
 @media (max-width: 1024px) {
   .employee-management-container {
     padding: 20px;
@@ -352,4 +341,22 @@
     width: 32px;
     height: 32px;
   }
+}
+
+.employee-table-scroll {
+  max-height: 60vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.employee-table-scroll::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
+.employee-table-scroll {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.p-4.border-2 {
+  box-shadow: 0 4px 24px rgba(0,0,0,0.10), 0 1.5px 4px rgba(0,0,0,0.08);
 }

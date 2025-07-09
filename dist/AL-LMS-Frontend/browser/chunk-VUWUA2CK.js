@@ -8,26 +8,29 @@ import {
   signal,
   throwError,
   ɵɵdefineInjectable
-} from "./chunk-AXG3GQSV.js";
+} from "./chunk-IMQZYDDY.js";
 
 // src/shared/pipes/operators/api-response.operator.ts
 function apiResponseHandler() {
   return (source$) => source$.pipe(map((res) => {
     if (res && typeof res === "object") {
-      if (res.success === true) {
+      if (res.success === true && res.data) {
+        return res.data;
+      }
+      if (res.success === true && res.response) {
         return res.response;
       }
-      if (res.success === true && res.data) {
+      if (res.status === "success" && res.data) {
         return res.data;
       }
       if (res.success === void 0) {
         return res;
       }
-      if (res.status === "success" && res.data) {
-        return res.data;
-      }
       if (res.success === false) {
         throw new Error(res.message || res.error || "API call failed");
+      }
+      if (res !== null && res !== void 0) {
+        return res;
       }
     }
     return res;
@@ -84,14 +87,18 @@ var API_BASE_URL = "https://lms.acelucid.com/api";
 var LOGIN_URL = API_BASE_URL + "/auth/redirect/google";
 var SUPPORT_URL = API_BASE_URL + "/user-reports";
 var ROLE_SELECTION = API_BASE_URL + "/auth/select-role";
-var GET_ALL_EMPLOYEES = API_BASE_URL + "/employees";
+var EMPLOYEES_API = API_BASE_URL + "/employees";
+var GET_EMPLOYEE = API_BASE_URL + "/employees/getEmployeeByEmployeeId";
+var FINANCIALS_API = API_BASE_URL + "/financials";
 
 export {
   LOGIN_URL,
   SUPPORT_URL,
   ROLE_SELECTION,
-  GET_ALL_EMPLOYEES,
+  EMPLOYEES_API,
+  GET_EMPLOYEE,
+  FINANCIALS_API,
   apiResponseHandler,
   FetchResource
 };
-//# sourceMappingURL=chunk-QC7F7CJM.js.map
+//# sourceMappingURL=chunk-VUWUA2CK.js.map

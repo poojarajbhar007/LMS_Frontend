@@ -2,47 +2,45 @@ import {
   COMPANY_BANNER,
   CookieService,
   LOGIN_BANNER
-} from "./chunk-WHO4MG6L.js";
+} from "./chunk-PCWN3WUK.js";
+import {
+  ActivatedRoute,
+  Router,
+  RouterOutlet,
+  provideRouter
+} from "./chunk-7D4FL3FW.js";
 import {
   FetchResource,
   LOGIN_URL,
   ROLE_SELECTION,
   SUPPORT_URL,
   apiResponseHandler
-} from "./chunk-QC7F7CJM.js";
+} from "./chunk-VUWUA2CK.js";
 import {
-  ToastrService,
-  provideToastr
-} from "./chunk-UVTQLUTD.js";
-import "./chunk-NIQOFRBQ.js";
-import {
-  ActivatedRoute,
   DomRendererFactory2,
   HttpClient,
-  Router,
-  RouterOutlet,
+  ToastrService,
   bootstrapApplication,
   provideHttpClient,
-  provideRouter,
+  provideToastr,
   withInterceptors
-} from "./chunk-XUGYZCB4.js";
+} from "./chunk-L4RZCYHK.js";
+import "./chunk-NIQOFRBQ.js";
 import {
+  CommonModule,
   DefaultValueAccessor,
   FormControl,
   FormControlDirective,
   FormGroup,
   FormGroupDirective,
+  Location,
   NgControlStatus,
   NgControlStatusGroup,
+  NgStyle,
   ReactiveFormsModule,
   Validators,
   ɵNgNoValidate
-} from "./chunk-AQFVYSGZ.js";
-import {
-  CommonModule,
-  Location,
-  NgStyle
-} from "./chunk-SFSZ26AI.js";
+} from "./chunk-CI7BXLH4.js";
 import {
   ANIMATION_MODULE_TYPE,
   ChangeDetectionScheduler,
@@ -83,7 +81,7 @@ import {
   ɵɵresetView,
   ɵɵrestoreView,
   ɵɵtext
-} from "./chunk-AXG3GQSV.js";
+} from "./chunk-IMQZYDDY.js";
 
 // node_modules/@angular/platform-browser/fesm2022/animations/async.mjs
 var ANIMATION_PREFIX = "@";
@@ -119,7 +117,7 @@ var AsyncAnimationRendererFactory = class _AsyncAnimationRendererFactory {
    * @internal
    */
   loadImpl() {
-    const loadFn = () => this.moduleImpl ?? import("./chunk-5SRFOME5.js").then((m) => m);
+    const loadFn = () => this.moduleImpl ?? import("./chunk-HUE4JRBR.js").then((m) => m);
     let moduleImplPromise;
     if (this.loadingSchedulerFn) {
       moduleImplPromise = this.loadingSchedulerFn(loadFn);
@@ -1096,17 +1094,17 @@ var routes = [
   { path: "choose-role", component: RoleLanding },
   {
     path: "dashboard",
-    loadComponent: () => import("./chunk-Y4DONNYI.js").then((m) => m.Dashboard),
+    loadComponent: () => import("./chunk-YH5Y7RG4.js").then((m) => m.Dashboard),
     children: [
       { path: "", redirectTo: "/dashboard/home", pathMatch: "full" },
-      { path: "home", loadComponent: () => import("./chunk-DO3CWERV.js").then((m) => m.Home) },
-      { path: "employee", loadComponent: () => import("./chunk-UEH3ZXDO.js").then((m) => m.EmployeeManagement) },
-      { path: "save", loadComponent: () => import("./chunk-KNMH5SEK.js").then((m) => m.AddEmployee) },
-      { path: "profile", loadComponent: () => import("./chunk-CLQYNWRJ.js").then((m) => m.Profile) }
+      { path: "home", loadComponent: () => import("./chunk-4E5X4LNE.js").then((m) => m.Home) },
+      { path: "employee", loadComponent: () => import("./chunk-OHNHJZZ2.js").then((m) => m.EmployeeManagement) },
+      { path: "save", loadComponent: () => import("./chunk-BJV53PV4.js").then((m) => m.AddEmployee) },
+      { path: "profile", loadComponent: () => import("./chunk-7OETCKJX.js").then((m) => m.Profile) }
     ]
   },
   { path: "support", component: Support2 },
-  { path: "", redirectTo: "/login", pathMatch: "full" },
+  { path: "", redirectTo: "/dashboard", pathMatch: "full" },
   { path: "Error", component: Error },
   { path: "**", component: Error }
 ];
