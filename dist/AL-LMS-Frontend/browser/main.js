@@ -426,7 +426,9 @@ var Login = class _Login {
       const error = params["error"];
       const message = params["message"];
       if (error && message) {
-        this.toastr.error(decodeURIComponent(message), "Login Failed");
+        this.isRegistered.set(false);
+      } else {
+        this.isRegistered.set(true);
       }
     });
   }
@@ -438,6 +440,11 @@ var Login = class _Login {
   }
   backToLogin() {
     this.isRegistered.set(true);
+    this.router.navigate([], {
+      queryParams: { error: null, message: null },
+      queryParamsHandling: "merge",
+      replaceUrl: true
+    });
   }
   static \u0275fac = function Login_Factory(__ngFactoryType__) {
     return new (__ngFactoryType__ || _Login)(\u0275\u0275directiveInject(FetchResource), \u0275\u0275directiveInject(Router), \u0275\u0275directiveInject(ToastrService), \u0275\u0275directiveInject(ActivatedRoute));
@@ -520,109 +527,6 @@ var Role;
   Role2["Employee"] = "employee";
 })(Role || (Role = {}));
 
-// src/shared/services/authentication/authentication.ts
-var Authentication = class _Authentication {
-  http;
-  cookieService;
-  router;
-  constructor(http, cookieService, router) {
-    this.http = http;
-    this.cookieService = cookieService;
-    this.router = router;
-  }
-  setLoggedInUser(loggedInUser) {
-    try {
-      this.cookieService.set("loggedInUser", JSON.stringify(loggedInUser));
-      return true;
-    } catch (error) {
-      console.error("Failed to set logged in user detail:", error);
-      return false;
-    }
-  }
-  isUserLoggedIn() {
-    try {
-      const user = this.cookieService.get("loggedInUser");
-      if (!user)
-        return false;
-      const LoggedInUser = JSON.parse(user);
-      return LoggedInUser.isLoggedIn;
-    } catch (error) {
-      console.error("Error while checking login status:", error);
-      return false;
-    }
-  }
-  getLoggedInUserEmail() {
-    try {
-      const user = this.cookieService.get("loggedInUser");
-      if (!user)
-        return "";
-      const LoggedInUser = JSON.parse(user);
-      return LoggedInUser.emailId;
-    } catch (error) {
-      console.error("Error while getting email:", error);
-      return "";
-    }
-  }
-  getLoggedInUserRole() {
-    try {
-      const user = this.cookieService.get("loggedInUser");
-      if (!user)
-        return "";
-      const LoggedInUser = JSON.parse(user);
-      return LoggedInUser.role;
-    } catch (error) {
-      console.error("Error while getting email:", error);
-      return "";
-    }
-  }
-  getLoggedInUserToken() {
-    try {
-      const user = this.cookieService.get("loggedInUser");
-      if (!user)
-        return "";
-      const LoggedInUser = JSON.parse(user);
-      return LoggedInUser.token;
-    } catch (error) {
-      console.error("Error while getting token:", error);
-      return "";
-    }
-  }
-  getLoggedInUserName() {
-    try {
-      const user = this.cookieService.get("loggedInUser");
-      if (!user)
-        return "";
-      const LoggedInUser = JSON.parse(user);
-      return LoggedInUser.name || "";
-    } catch (error) {
-      console.error("Error while getting name:", error);
-      return "";
-    }
-  }
-  removeToken() {
-    this.cookieService.delete("loggedInUser");
-  }
-  logout() {
-    this.removeToken();
-    this.router.navigateByUrl("/");
-  }
-  navigateToErrorPage() {
-    this.router.navigateByUrl("/Error");
-  }
-  static \u0275fac = function Authentication_Factory(__ngFactoryType__) {
-    return new (__ngFactoryType__ || _Authentication)(\u0275\u0275inject(HttpClient), \u0275\u0275inject(CookieService), \u0275\u0275inject(Router));
-  };
-  static \u0275prov = /* @__PURE__ */ \u0275\u0275defineInjectable({ token: _Authentication, factory: _Authentication.\u0275fac, providedIn: "root" });
-};
-(() => {
-  (typeof ngDevMode === "undefined" || ngDevMode) && setClassMetadata(Authentication, [{
-    type: Injectable,
-    args: [{
-      providedIn: "root"
-    }]
-  }], () => [{ type: HttpClient }, { type: CookieService }, { type: Router }], null);
-})();
-
 // src/shared/services/core-services/role.ts
 var RoleService = class _RoleService {
   http;
@@ -652,7 +556,6 @@ var _c02 = (a0) => ({ "background-image": a0 });
 var RoleLanding = class _RoleLanding {
   location;
   route;
-  authentication;
   roleService;
   fetchResource;
   toastr;
@@ -661,10 +564,9 @@ var RoleLanding = class _RoleLanding {
   loginBanner = "";
   companyBanner = "";
   Role = Role;
-  constructor(location, route, authentication, roleService, fetchResource, toastr, router, cookieService) {
+  constructor(location, route, roleService, fetchResource, toastr, router, cookieService) {
     this.location = location;
     this.route = route;
-    this.authentication = authentication;
     this.roleService = roleService;
     this.fetchResource = fetchResource;
     this.toastr = toastr;
@@ -728,9 +630,9 @@ var RoleLanding = class _RoleLanding {
     }
   }
   static \u0275fac = function RoleLanding_Factory(__ngFactoryType__) {
-    return new (__ngFactoryType__ || _RoleLanding)(\u0275\u0275directiveInject(Location), \u0275\u0275directiveInject(ActivatedRoute), \u0275\u0275directiveInject(Authentication), \u0275\u0275directiveInject(RoleService), \u0275\u0275directiveInject(FetchResource), \u0275\u0275directiveInject(ToastrService), \u0275\u0275directiveInject(Router), \u0275\u0275directiveInject(CookieService));
+    return new (__ngFactoryType__ || _RoleLanding)(\u0275\u0275directiveInject(Location), \u0275\u0275directiveInject(ActivatedRoute), \u0275\u0275directiveInject(RoleService), \u0275\u0275directiveInject(FetchResource), \u0275\u0275directiveInject(ToastrService), \u0275\u0275directiveInject(Router), \u0275\u0275directiveInject(CookieService));
   };
-  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _RoleLanding, selectors: [["app-role-landing"]], decls: 35, vars: 6, consts: [["id", "LoginDiv"], ["id", "LoginContainer"], ["id", "logo", 3, "ngStyle"], [1, "text-2xl", "font-semibold", "text-gray-900"], [1, "text-gray-500"], [3, "click"], [1, "group", "bg-[var(--NEUTRAL_BUTTON_BACKGROUND_COLOR)]", "text-[var(--NEUTRAL_BUTTON_TEXT_COLOR)]", "border", "rounded-xl", "p-4", "flex", "items-center", "gap-2", "shadow", "cursor-pointer", "hover:bg-[var(--ACTION_BUTTON_HOVER_COLOR)]", "transition"], [1, "bg-[var(--USER_ICON_BACKGROUND_COLOR)]", "bg-opacity-20", "rounded-xl", "p-2", "w-[25%]", "group-hover:bg-[var(--ADMIN_ICON_BACKGROUND_COLOR)]"], [1, "fa-solid", "fa-shield", "fa-3x", "text-[var(--USER_ICON_COLOR)]", "group-hover:text-[var(--THEME_COLOR_RED)]"], [1, "text-left"], [1, "font-bold", "text-lg", "group-hover:text-white"], [1, "text-sm", "group-hover:text-white"], [1, "group", "border", "rounded-xl", "p-4", "flex", "items-center", "gap-2", "text-left", "cursor-pointer", "hover:bg-[var(--ACTION_BUTTON_HOVER_COLOR)]", "transition"], [1, "fa-solid", "fa-user", "fa-3x", "text-[var(--USER_ICON_COLOR)]", "group-hover:text-[var(--THEME_COLOR_RED)]", 2, "padding-left", "13%"], [1, "font-bold", "text-lg", "text-[var(--NEUTRAL_BUTTON_TEXT_COLOR)]"], [1, "text-sm"], [1, "w-full", "text-xs", "text-[var(--FOOTER_PARA_TEXT_COLOR)]", "pt-4", "text-center"], ["id", "LoginPosterContainer", 3, "ngStyle"], [1, "fade-out"], [1, "quote"], [1, "quote-text"], [1, "quote-author"]], template: function RoleLanding_Template(rf, ctx) {
+  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _RoleLanding, selectors: [["app-role-landing"]], decls: 35, vars: 6, consts: [["id", "LoginDiv"], ["id", "LoginContainer"], ["id", "logo", 3, "ngStyle"], [1, "text-2xl", "font-semibold", "text-gray-900"], [1, "text-gray-500"], [3, "click"], [1, "group", "bg-[var(--NEUTRAL_BUTTON_BACKGROUND_COLOR)]", "text-[var(--NEUTRAL_BUTTON_TEXT_COLOR)]", "border", "rounded-xl", "p-4", "flex", "items-center", "gap-2", "shadow", "cursor-pointer", "hover:bg-[var(--ACTION_BUTTON_HOVER_COLOR)]", "transition"], [1, "bg-[var(--USER_ICON_BACKGROUND_COLOR)]", "bg-opacity-20", "rounded-xl", "p-2", "w-[25%]", "group-hover:bg-[var(--ADMIN_ICON_BACKGROUND_COLOR)]"], [1, "fa-solid", "fa-shield", "fa-3x", "text-[var(--USER_ICON_COLOR)]", "group-hover:text-[var(--THEME_COLOR_RED)]"], [1, "text-left"], [1, "font-bold", "text-lg", "group-hover:text-white"], [1, "text-sm", "group-hover:text-white"], [1, "group", "border", "rounded-xl", "p-4", "flex", "items-center", "gap-2", "text-left", "cursor-pointer", "hover:bg-[var(--ACTION_BUTTON_HOVER_COLOR)]", "transition"], [1, "fa-solid", "fa-user", "fa-3x", "text-[var(--USER_ICON_COLOR)]", "group-hover:text-[var(--THEME_COLOR_RED)]", 2, "padding-left", "13%"], [1, "w-full", "text-xs", "text-[var(--FOOTER_PARA_TEXT_COLOR)]", "pt-4", "text-center"], ["id", "LoginPosterContainer", 3, "ngStyle"], [1, "fade-out"], [1, "quote"], [1, "quote-text"], [1, "quote-author"]], template: function RoleLanding_Template(rf, ctx) {
     if (rf & 1) {
       \u0275\u0275elementStart(0, "div", 0)(1, "div", 1);
       \u0275\u0275element(2, "div", 2);
@@ -760,21 +662,21 @@ var RoleLanding = class _RoleLanding {
       \u0275\u0275elementStart(18, "div", 12)(19, "div", 7);
       \u0275\u0275element(20, "i", 13);
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(21, "div")(22, "h2", 14);
+      \u0275\u0275elementStart(21, "div")(22, "h2", 10);
       \u0275\u0275text(23, "Employee");
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(24, "p", 15);
+      \u0275\u0275elementStart(24, "p", 11);
       \u0275\u0275text(25, "Submit leave requests, check approval status, and view your leave balance and history.");
       \u0275\u0275elementEnd()()()();
-      \u0275\u0275elementStart(26, "p", 16);
+      \u0275\u0275elementStart(26, "p", 14);
       \u0275\u0275text(27, "For Acelucid Technologies employees and admin only");
       \u0275\u0275elementEnd()();
-      \u0275\u0275elementStart(28, "div", 17);
-      \u0275\u0275element(29, "div", 18);
-      \u0275\u0275elementStart(30, "div", 19)(31, "div", 20);
+      \u0275\u0275elementStart(28, "div", 15);
+      \u0275\u0275element(29, "div", 16);
+      \u0275\u0275elementStart(30, "div", 17)(31, "div", 18);
       \u0275\u0275text(32, "\u201CDon\u2019t aim for success if you want it; just do what you love and believe in, and it will come naturally.\u201D");
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(33, "div", 21);
+      \u0275\u0275elementStart(33, "div", 19);
       \u0275\u0275text(34, "\u2014 David Frost");
       \u0275\u0275elementEnd()()()();
     }
@@ -814,8 +716,8 @@ var RoleLanding = class _RoleLanding {
                     <i class="fa-solid fa-user fa-3x text-[var(--USER_ICON_COLOR)] group-hover:text-[var(--THEME_COLOR_RED)]"style="padding-left: 13%;"></i>\r
                 </div>\r
                 <div>\r
-                    <h2 class="font-bold text-lg text-[var(--NEUTRAL_BUTTON_TEXT_COLOR)]">Employee</h2>\r
-                    <p class="text-sm">Submit leave requests, check approval status, and view your leave balance and history.</p>\r
+                    <h2 class="font-bold text-lg group-hover:text-white">Employee</h2>\r
+                    <p class="text-sm group-hover:text-white">Submit leave requests, check approval status, and view your leave balance and history.</p>\r
                 </div>\r
             </div>\r
         </button>\r
@@ -830,7 +732,7 @@ var RoleLanding = class _RoleLanding {
 \r
     </div>\r
 </div>`, styles: ["/* src/components/role-landing/role-landing.css */\n#logo {\n  width: 45%;\n  height: 10vh;\n  background-repeat: no-repeat;\n  background-size: contain;\n  position: relative;\n}\n#LoginContainer {\n  padding: 0px 10%;\n  align-items: self-start !important;\n  gap: 3%;\n}\n/*# sourceMappingURL=role-landing.css.map */\n", "/* src/assets/css/auth-pages.css */\n#LoginDiv {\n  height: 100vh;\n}\n#LoginContainer {\n  display: flex;\n  position: relative;\n  align-items: center;\n  justify-content: center;\n  width: 50%;\n  height: 100%;\n  flex-direction: column;\n}\n#LoginPosterContainer {\n  position: fixed;\n  top: 0;\n  width: 50%;\n  height: 95vh;\n  display: flex;\n  background-repeat: no-repeat;\n  background-size: cover;\n  float: inline-end;\n  border-radius: 3%;\n  left: 48%;\n  margin: 1%;\n  padding: 0px 5%;\n}\n.fade-out {\n  position: absolute;\n  bottom: 0;\n  left: 0;\n  width: 100%;\n  height: 30%;\n  background:\n    linear-gradient(\n      to bottom,\n      rgba(255, 255, 255, 0) 0%,\n      rgba(255, 255, 255, 1) 100%);\n  pointer-events: none;\n}\n.quote {\n  position: relative;\n  width: 100%;\n  top: 85%;\n  left: 5%;\n}\n.quote-text {\n  width: 80%;\n  font-size: large;\n  color: #333;\n  margin-bottom: 10px;\n}\n.quote-author {\n  font-weight: 600;\n  color: #090350;\n}\n/*# sourceMappingURL=auth-pages.css.map */\n"] }]
-  }], () => [{ type: Location }, { type: ActivatedRoute }, { type: Authentication }, { type: RoleService }, { type: FetchResource }, { type: ToastrService }, { type: Router }, { type: CookieService }], null);
+  }], () => [{ type: Location }, { type: ActivatedRoute }, { type: RoleService }, { type: FetchResource }, { type: ToastrService }, { type: Router }, { type: CookieService }], null);
 })();
 (() => {
   (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(RoleLanding, { className: "RoleLanding", filePath: "src/components/role-landing/role-landing.ts", lineNumber: 22 });
@@ -1109,6 +1011,109 @@ var routes = [
   { path: "**", component: Error }
 ];
 
+// src/shared/services/authentication/authentication.ts
+var Authentication = class _Authentication {
+  http;
+  cookieService;
+  router;
+  constructor(http, cookieService, router) {
+    this.http = http;
+    this.cookieService = cookieService;
+    this.router = router;
+  }
+  setLoggedInUser(loggedInUser) {
+    try {
+      this.cookieService.set("loggedInUser", JSON.stringify(loggedInUser));
+      return true;
+    } catch (error) {
+      console.error("Failed to set logged in user detail:", error);
+      return false;
+    }
+  }
+  isUserLoggedIn() {
+    try {
+      const user = this.cookieService.get("loggedInUser");
+      if (!user)
+        return false;
+      const LoggedInUser = JSON.parse(user);
+      return LoggedInUser.isLoggedIn;
+    } catch (error) {
+      console.error("Error while checking login status:", error);
+      return false;
+    }
+  }
+  getLoggedInUserEmail() {
+    try {
+      const user = this.cookieService.get("loggedInUser");
+      if (!user)
+        return "";
+      const LoggedInUser = JSON.parse(user);
+      return LoggedInUser.emailId;
+    } catch (error) {
+      console.error("Error while getting email:", error);
+      return "";
+    }
+  }
+  getLoggedInUserRole() {
+    try {
+      const user = this.cookieService.get("loggedInUser");
+      if (!user)
+        return "";
+      const LoggedInUser = JSON.parse(user);
+      return LoggedInUser.role;
+    } catch (error) {
+      console.error("Error while getting email:", error);
+      return "";
+    }
+  }
+  getLoggedInUserToken() {
+    try {
+      const user = this.cookieService.get("loggedInUser");
+      if (!user)
+        return "";
+      const LoggedInUser = JSON.parse(user);
+      return LoggedInUser.token;
+    } catch (error) {
+      console.error("Error while getting token:", error);
+      return "";
+    }
+  }
+  getLoggedInUserName() {
+    try {
+      const user = this.cookieService.get("loggedInUser");
+      if (!user)
+        return "";
+      const LoggedInUser = JSON.parse(user);
+      return LoggedInUser.name || "";
+    } catch (error) {
+      console.error("Error while getting name:", error);
+      return "";
+    }
+  }
+  removeToken() {
+    this.cookieService.delete("loggedInUser");
+  }
+  logout() {
+    this.removeToken();
+    this.router.navigateByUrl("/");
+  }
+  navigateToErrorPage() {
+    this.router.navigateByUrl("/Error");
+  }
+  static \u0275fac = function Authentication_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _Authentication)(\u0275\u0275inject(HttpClient), \u0275\u0275inject(CookieService), \u0275\u0275inject(Router));
+  };
+  static \u0275prov = /* @__PURE__ */ \u0275\u0275defineInjectable({ token: _Authentication, factory: _Authentication.\u0275fac, providedIn: "root" });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && setClassMetadata(Authentication, [{
+    type: Injectable,
+    args: [{
+      providedIn: "root"
+    }]
+  }], () => [{ type: HttpClient }, { type: CookieService }, { type: Router }], null);
+})();
+
 // src/shared/services/authentication/interceptors/service-interceptor.ts
 var serviceInterceptor = (req, next) => {
   const authService = inject(Authentication);
@@ -1127,9 +1132,12 @@ var errorInterceptor = (req, next) => {
   const toastr = inject(ToastrService);
   const router = inject(Router);
   return next(req).pipe(catchError((err) => {
+    const isLoginRequest = req.url.includes("/auth/redirect/google");
     if ([400, 401].includes(err.status)) {
-      toastr.error(err.error.errorMessage, "Error");
-      authService.logout();
+      if (!isLoginRequest) {
+        toastr.error(err.error.errorMessage, "Error");
+        authService.logout();
+      }
     } else if ([500, 501, 503].includes(err.status)) {
       router.navigateByUrl("Error");
     }

@@ -27,7 +27,6 @@ export class RoleLanding implements OnInit {
   constructor(
     private location: Location,
     private route: ActivatedRoute,
-    private authentication: Authentication,
     private roleService: RoleService,
     private fetchResource: FetchResource,
     private toastr: ToastrService,

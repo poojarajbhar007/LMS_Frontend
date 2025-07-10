@@ -31,13 +31,15 @@ export class Login implements OnInit {
     this.companyBanner = COMPANY_BANNER;
 
     this.route.queryParams.subscribe(params => {
-    const error = params['error'];
-    const message = params['message'];
+      const error = params['error'];
+      const message = params['message'];
 
-    if (error && message) {
-      this.toastr.error(decodeURIComponent(message), 'Login Failed');
-    }
-  });
+      if (error && message) {
+        this.isRegistered.set(false);
+      } else {
+        this.isRegistered.set(true);
+      }
+    });
   }
 
   login(): void {
@@ -50,5 +52,11 @@ export class Login implements OnInit {
   
   backToLogin() :void {
     this.isRegistered.set(true);
+    // Remove error and message query params from the URL
+    this.router.navigate([], {
+      queryParams: { error: null, message: null },
+      queryParamsHandling: 'merge',
+      replaceUrl: true
+    });
   }
 }
