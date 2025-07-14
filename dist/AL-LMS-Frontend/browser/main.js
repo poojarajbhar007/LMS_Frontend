@@ -15,7 +15,7 @@ import {
   ROLE_SELECTION,
   SUPPORT_URL,
   apiResponseHandler
-} from "./chunk-SCH3GUDU.js";
+} from "./chunk-YX7OV2AF.js";
 import {
   DomRendererFactory2,
   HttpClient,
@@ -1000,9 +1000,9 @@ var routes = [
     children: [
       { path: "", redirectTo: "/dashboard/home", pathMatch: "full" },
       { path: "home", loadComponent: () => import("./chunk-4E5X4LNE.js").then((m) => m.Home) },
-      { path: "employee", loadComponent: () => import("./chunk-7MUTAL3M.js").then((m) => m.EmployeeManagement) },
-      { path: "save", loadComponent: () => import("./chunk-35K4QKO4.js").then((m) => m.AddEmployee) },
-      { path: "profile", loadComponent: () => import("./chunk-VPSVKKKQ.js").then((m) => m.Profile) }
+      { path: "employee", loadComponent: () => import("./chunk-D3IA5NWK.js").then((m) => m.EmployeeManagement) },
+      { path: "save", loadComponent: () => import("./chunk-BFMVBW4Q.js").then((m) => m.AddEmployee) },
+      { path: "profile", loadComponent: () => import("./chunk-IMHUONV7.js").then((m) => m.Profile) }
     ]
   },
   { path: "support", component: Support2 },

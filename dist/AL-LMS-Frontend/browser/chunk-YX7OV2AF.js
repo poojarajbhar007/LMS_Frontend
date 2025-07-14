@@ -83,14 +83,13 @@ var FetchResource = class _FetchResource {
 })();
 
 // src/shared/constants/urls.ts
-var LOCAL_BACKEND_URL = "http://localhost:8000/api";
 var API_BASE_URL = "https://lms.acelucid.com/api";
 var LOGIN_URL = API_BASE_URL + "/auth/redirect/google";
 var SUPPORT_URL = API_BASE_URL + "/user-reports";
 var ROLE_SELECTION = API_BASE_URL + "/auth/select-role";
-var EMPLOYEES_API = LOCAL_BACKEND_URL + "/employees";
-var GET_EMPLOYEE = LOCAL_BACKEND_URL + "/employees/getEmployeeByEmployeeId";
-var FINANCIALS_API = LOCAL_BACKEND_URL + "/financials";
+var EMPLOYEES_API = API_BASE_URL + "/employees";
+var GET_EMPLOYEE = API_BASE_URL + "/employees/getEmployeeByEmployeeId";
+var FINANCIALS_API = API_BASE_URL + "/financials";
 
 export {
   LOGIN_URL,
@@ -102,4 +101,4 @@ export {
   apiResponseHandler,
   FetchResource
 };
-//# sourceMappingURL=chunk-SCH3GUDU.js.map
+//# sourceMappingURL=chunk-YX7OV2AF.js.map
