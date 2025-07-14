@@ -15,7 +15,7 @@ import {
   ROLE_SELECTION,
   SUPPORT_URL,
   apiResponseHandler
-} from "./chunk-VUWUA2CK.js";
+} from "./chunk-SCH3GUDU.js";
 import {
   DomRendererFactory2,
   HttpClient,
@@ -996,17 +996,17 @@ var routes = [
   { path: "choose-role", component: RoleLanding },
   {
     path: "dashboard",
-    loadComponent: () => import("./chunk-YH5Y7RG4.js").then((m) => m.Dashboard),
+    loadComponent: () => import("./chunk-32RNAUJF.js").then((m) => m.Dashboard),
     children: [
       { path: "", redirectTo: "/dashboard/home", pathMatch: "full" },
       { path: "home", loadComponent: () => import("./chunk-4E5X4LNE.js").then((m) => m.Home) },
-      { path: "employee", loadComponent: () => import("./chunk-OHNHJZZ2.js").then((m) => m.EmployeeManagement) },
-      { path: "save", loadComponent: () => import("./chunk-BJV53PV4.js").then((m) => m.AddEmployee) },
-      { path: "profile", loadComponent: () => import("./chunk-7OETCKJX.js").then((m) => m.Profile) }
+      { path: "employee", loadComponent: () => import("./chunk-7MUTAL3M.js").then((m) => m.EmployeeManagement) },
+      { path: "save", loadComponent: () => import("./chunk-35K4QKO4.js").then((m) => m.AddEmployee) },
+      { path: "profile", loadComponent: () => import("./chunk-VPSVKKKQ.js").then((m) => m.Profile) }
     ]
   },
   { path: "support", component: Support2 },
-  { path: "", redirectTo: "/login", pathMatch: "full" },
+  { path: "", redirectTo: "/dashboard/employee", pathMatch: "full" },
   { path: "Error", component: Error },
   { path: "**", component: Error }
 ];

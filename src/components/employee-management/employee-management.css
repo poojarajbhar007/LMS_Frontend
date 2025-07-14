@@ -11,7 +11,7 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: 30px;
+  margin-bottom: 0.5%;
 }
 
 .title-section {
@@ -52,7 +52,7 @@
   border: 1px solid #e5e7eb;
   border-radius: 8px;
   font-size: 14px;
-  background-color: white;
+  background-color: #F5F5F5;
   transition: border-color 0.2s ease;
   outline: none;
 }
@@ -80,7 +80,7 @@
   align-items: center;
   gap: 8px;
   padding: 12px 20px;
-  background-color: white;
+  background-color: #F5F5F5;
   border: 1px solid #e5e7eb;
   border-radius: 8px;
   font-size: 14px;
@@ -101,33 +101,35 @@
 
 .table-container {
   background-color: white;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  position: relative;
+  left: -2%;
 }
 
 .employee-table {
-  width: 100%;
+  width: 110%;
+  table-layout: fixed;
   border-collapse: collapse;
 }
 
 .employee-table thead {
-  background-color: #f9fafb;
+  background-color: #fff;
 }
 
 .employee-table th {
   padding: 16px 24px;
   text-align: left;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
   color: #6b7280;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  border-bottom: 1px solid #e5e7eb;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #fff;
 }
 
 .employee-table tbody tr {
-  border-bottom: 1px solid #f3f4f6;
   transition: background-color 0.15s ease;
 }
 
@@ -142,6 +144,7 @@
 .employee-table td {
   padding: 20px 24px;
   vertical-align: middle;
+  font-weight: 500;
 }
 
 .employee-info {
@@ -215,24 +218,19 @@
 }
 
 .status-active {
-  background-color: #dcfce7;
-  color: #166534;
+  background-color: #008000;
+  color: white;
 }
 
 .status-deactivated {
-  background-color: #fef2f2;
-  color: #dc2626;
+  background-color: #FF0000;
+  color: white;
 }
 
 .role-cell {
   font-size: 14px;
   color: #374151;
   font-weight: 500;
-}
-
-.date-cell {
-  font-size: 14px;
-  color: #6b7280;
 }
 
 .action-cell {
@@ -243,7 +241,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 16px;
+  padding: 6%;
   background-color: #ef4444;
   color: white;
   border: none;
@@ -263,27 +261,30 @@
 }
 
 .col-employee {
-  width: 25%;
+  width: 40%;
 }
 
 .col-id {
-  width: 15%;
+  width: 14%;
 }
 
 .col-status {
-  width: 12%;
+  width: 14%;
 }
 
 .col-role {
-  width: 18%;
+  width: 14%;
 }
 
 .col-date {
-  width: 15%;
+  width: 14%;
 }
 
 .col-action {
-  width: 15%;
+  width: 14%;
+}
+.col-employee, .col-id, .col-status, .col-role, .col-date, .col-action {
+  width: 16.66%;
 }
 @media (max-width: 1024px) {
   .employee-management-container {
@@ -344,9 +345,15 @@
 }
 
 .employee-table-scroll {
-  max-height: 60vh;
+  max-height: 48vh;
   overflow-y: auto;
-  overflow-x: hidden;
+  width: 100%;
+}
+
+.employee-table thead {
+  position: relative;
+  top: 0;
+  background: #fff;
 }
 .employee-table-scroll::-webkit-scrollbar {
   width: 0px;
@@ -358,5 +365,5 @@
 }
 
 .p-4.border-2 {
-  box-shadow: 0 4px 24px rgba(0,0,0,0.10), 0 1.5px 4px rgba(0,0,0,0.08);
+  border: 1px solid #c3bebe;
 }

@@ -11,7 +11,7 @@
         <div (click)="selectMenuItem(item)"
              [class]="item.active ? 'bg-[var(--ACTION_BUTTON_BACKGROUND_COLOR)]  text-[var(--ACTION_BUTTON_TEXT_COLOR)]' : 'text-[var(--TEXT_COLOR_GRAY)] hover:bg-[var(--HOVER_COLOR)]'"
              class="flex items-center px-6 py-3 cursor-pointer transition-colors gap-1">
-          <i [class]="'fas ' + item.icon + ' mr-3'" class="p-1"></i>
+          <i [class]="'fa ' + item.icon + ' mr-3'" class="p-1"></i>
           <span class="font-medium">{{ item.name }}</span>
         </div>
       }

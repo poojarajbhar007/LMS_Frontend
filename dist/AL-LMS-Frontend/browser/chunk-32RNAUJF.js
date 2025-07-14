@@ -61,7 +61,7 @@ function Dashboard_For_7_Template(rf, ctx) {
     const item_r2 = ctx.$implicit;
     \u0275\u0275classMap(item_r2.active ? "bg-[var(--ACTION_BUTTON_BACKGROUND_COLOR)]  text-[var(--ACTION_BUTTON_TEXT_COLOR)]" : "text-[var(--TEXT_COLOR_GRAY)] hover:bg-[var(--HOVER_COLOR)]");
     \u0275\u0275advance();
-    \u0275\u0275classMap("fas " + item_r2.icon + " mr-3");
+    \u0275\u0275classMap("fa " + item_r2.icon + " mr-3");
     \u0275\u0275advance(2);
     \u0275\u0275textInterpolate(item_r2.name);
   }
@@ -87,11 +87,11 @@ var Dashboard = class _Dashboard {
   companyBanner = "";
   showProfileDropdown = false;
   menuItems = [
-    { icon: "fa-tachometer-alt", name: "Dashboard", active: true },
-    { icon: "fa-users", name: "Employee Management", active: false },
-    { icon: "fa-user-shield", name: "Admin Management", active: false },
-    { icon: "fa-calendar-check", name: "Leave Management", active: false },
-    { icon: "fa-calendar", name: "Holiday Management", active: false },
+    { icon: "fa-th-large", name: "Dashboard", active: true },
+    { icon: "fa-user-group", name: "Employee Management", active: false },
+    { icon: "fa-user-gear", name: "Admin Management", active: false },
+    { icon: "fa-clipboard-check", name: "Leave Management", active: false },
+    { icon: "fa-calendar-days", name: "Holiday Management", active: false },
     { icon: "fa-chart-bar", name: "Reports & Analytics", active: false },
     { icon: "fa-bell", name: "Notifications", active: false },
     { icon: "fa-cog", name: "Settings", active: false }
@@ -213,7 +213,7 @@ var Dashboard = class _Dashboard {
         <div (click)="selectMenuItem(item)"
              [class]="item.active ? 'bg-[var(--ACTION_BUTTON_BACKGROUND_COLOR)]  text-[var(--ACTION_BUTTON_TEXT_COLOR)]' : 'text-[var(--TEXT_COLOR_GRAY)] hover:bg-[var(--HOVER_COLOR)]'"
              class="flex items-center px-6 py-3 cursor-pointer transition-colors gap-1">
-          <i [class]="'fas ' + item.icon + ' mr-3'" class="p-1"></i>
+          <i [class]="'fa ' + item.icon + ' mr-3'" class="p-1"></i>
           <span class="font-medium">{{ item.name }}</span>
         </div>
       }
@@ -250,4 +250,4 @@ var Dashboard = class _Dashboard {
 export {
   Dashboard
 };
-//# sourceMappingURL=chunk-YH5Y7RG4.js.map
+//# sourceMappingURL=chunk-32RNAUJF.js.map

@@ -8,37 +8,34 @@
   justify-content: flex-end;
 }
 .profile-modal-dialog {
-  background: #fff;
-  border-radius: 12px;
-  width: 584px;
-  max-width: 95vw;
+  background: var(--THEME_COLOR_WHITE);
+  width: 40%;
   height: 100vh;
-  max-height: 100vh;
   overflow-y: auto;
-  box-shadow: 0 4px 32px rgba(0,0,0,0.18);
-  padding: 0 0 24px 0;
   position: absolute;
   top: 0;
   right: 0;
-  margin: 0 8px 0 0;
   display: flex;
   flex-direction: column;
-  scrollbar-width: none; /* Firefox */
+  padding-left: 1%;
+  padding-right: 1%;
 }
 .profile-modal-dialog::-webkit-scrollbar {
-  width: 0px;
   background: transparent;
 }
 .profile-modal-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  padding: 24px 24px 8px 24px;
+  align-items: baseline;
+  padding-top: 5%;
+  padding-left: 4%;
+  padding-right: 4%;
 }
+
 .profile-modal-title {
-  font-size: 1.5rem;
-  font-weight: bold;
-  color: #FF0000;
+  font-size: 3.4vh;
+  font-weight: 500;
+  color:var(--THEME_COLOR_RED);
 }
 .profile-close-btn {
   background: none;
@@ -48,9 +45,11 @@
   color: #888;
 }
 .profile-modal-desc {
-  color: #888;
-  margin-bottom: 16px;
-  padding: 0 24px;
+  font-size:2.2vh;
+  font-weight: 400;
+  color: var(--TEXT_COLOR_GRAY);
+  margin-bottom: 5%;
+  padding: 0 4%;
 }
 .profile-main {
   padding: 0 24px;
@@ -58,7 +57,6 @@
 .profile-user-card {
   display: flex;
   align-items: center;
-  background: #fafbfc;
   border-radius: 12px;
   border: 1px solid #e5e7eb;
   padding: 18px 18px 18px 18px;
@@ -129,8 +127,9 @@
   column-gap: 40%;
 }
 .profile-label {
-  color: #888;
-  font-size: 0.95rem;
+  color: var(--TEXT_COLOR_GRAY);
+  font-weight: 400;
+  font-size:2.2vh;
 }
 .profile-warning-box {
   border: 2px solid #ffd700;
