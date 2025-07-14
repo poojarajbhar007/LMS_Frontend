@@ -1063,9 +1063,6 @@ html {
   .border-\[\#CDCDCD\] {
     border-color: #CDCDCD;
   }
-  .border-\[\#c2b6b6\] {
-    border-color: #c2b6b6;
-  }
   .border-\[var\(--BACKGROUND_COLOR\)\] {
     border-color: var(--BACKGROUND_COLOR);
   }

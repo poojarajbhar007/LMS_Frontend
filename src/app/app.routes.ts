@@ -17,7 +17,7 @@ export const routes: Routes = [
     ]
   },
   {path: 'support', component: Support},
-  {path:'', redirectTo:'/dashboard/employee', pathMatch:'full'},
+  {path:'', redirectTo:'/login', pathMatch:'full'},
   {path:'Error',component: Error},
   {path:'**', component: Error}
 ];
