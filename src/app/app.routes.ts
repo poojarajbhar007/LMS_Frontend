@@ -16,6 +16,12 @@ export const routes: Routes = [
       {path: 'profile', loadComponent: () => import('../components/employee-management/profile/profile').then(m => m.Profile)},
     ]
   },
+   {path:'employee-dashboard', loadComponent: () => import('../employee-module/employee-dashboard/employee-dashboard').then(m => m.EmployeeDashboard),
+    children:[
+      {path:'', redirectTo:'/employee-dashboard/home', pathMatch:'full'},
+      {path:'home', loadComponent: () => import('../employee-module/employee-home/employee-home').then(m => m.EmployeeHome)},
+    ]
+  },
   {path: 'support', component: Support},
   {path:'', redirectTo:'/login', pathMatch:'full'},
   {path:'Error',component: Error},

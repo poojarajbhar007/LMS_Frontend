@@ -1,0 +1,82 @@
+<mat-sidenav-container class="sidenav-container">
+  <mat-sidenav [mode]="'side'" [opened]="true" class="sidenav" [class.collapsed]="collapsed">
+    <!-- Logo & Toggle Button -->
+    <div class="logo d-flex align-items-center justify-content-between p-3 ">
+      <!-- <img src="/assets/Acelucid-Logo.svg" [style.width.px]="collapsed ? 40 : 80" /> -->
+
+      <img [src]="collapsed ? '/assets/Al.icon.svg' : '/assets/Acelucid-Logo.svg'"
+        [style.width.px]="collapsed ? 20 : 100" alt="Logo" />
+      <button mat-icon-button (click)="toggleSidebar()" class="ms-auto">
+        <mat-icon>{{ collapsed ? 'chevron_right' : 'chevron_left' }}</mat-icon>
+      </button>
+    </div>
+
+
+    <!-- Navigation Links -->
+    <div class="nav p-2">
+      <a class="nav-link d-flex align-items-center" routerLink="/employee-dashboard/home" routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }">
+        <i class="bi bi-grid-fill me-2"></i>
+        <span *ngIf="!collapsed">Dashboard</span>
+      </a>
+
+      <!-- Leave Menu (Dropdown Toggle) -->
+      <div class="nav-link d-flex justify-content-between align-items-center" (click)="toggleLeaveDropdown()"
+        style="cursor: pointer;">
+        <div class="d-flex align-items-center">
+          <i class="bi bi-calendar2-week me-2"></i>
+          <span *ngIf="!collapsed">Leave</span>
+        </div>
+        <i class="bi" [ngClass]="leaveExpanded ? 'bi-chevron-up' : 'bi-chevron-down'" *ngIf="!collapsed"></i>
+      </div>
+
+      <!-- Dropdown Items -->
+      <div *ngIf="leaveExpanded" class="ms-4 mt-1" [ngClass]="{ 'd-none': collapsed }">
+        <a routerLink="/leave/apply" routerLinkActive="active" class="nav-link small">Apply Leave</a>
+        <a routerLink="/leave/history" routerLinkActive="active" class="nav-link small">Leave History</a>
+      </div>
+
+
+      <a class="nav-link d-flex align-items-center" routerLink="/documents">
+
+        <i class="bi bi-file-earmark-text me-2"></i>
+
+        <span *ngIf="!collapsed">Document Centre</span>
+      </a>
+      <a class="nav-link d-flex align-items-center" routerLink="/people">
+        <i class="bi bi-people me-2"></i>
+        <span *ngIf="!collapsed">People</span>
+      </a>
+      <a class="nav-link d-flex align-items-center" routerLink="/holidays">
+        <i class="bi bi-calendar me-2"></i>
+        <span *ngIf="!collapsed">Holiday Calendar</span>
+      </a>
+      <a class="nav-link d-flex align-items-center" routerLink="/notifications">
+        <i class="bi bi-bell me-2"></i>
+        <span *ngIf="!collapsed">Notifications</span>
+      </a>
+      <a class="nav-link d-flex align-items-center" routerLink="/settings">
+        <i class="bi bi-gear me-2"></i>
+        <span *ngIf="!collapsed">Settings</span>
+      </a>
+    </div>
+  </mat-sidenav>
+
+  <mat-sidenav-content [ngStyle]="{ 'margin-left': collapsed ? '60px' : '180px' }">
+    <mat-toolbar color="primary" class="fixed-toolbar d-flex justify-content-between">
+      <span></span>
+      <div class="d-flex align-items-center">
+        <i class="bi bi-bell me-2"></i>
+        <div
+          class="user-circle bg-secondary text-white rounded-circle d-flex justify-content-center align-items-center">
+          {{ getInitials(currentUser) }}
+        </div>
+      </div>
+    </mat-toolbar>
+
+
+    <div class="py-4 px-3 container-view">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>
