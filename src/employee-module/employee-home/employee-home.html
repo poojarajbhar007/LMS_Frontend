@@ -1,0 +1,25 @@
+<div class="container-fluid px-4 pb-5 ">
+  <!-- <h4 class="fw-bold r-color">Welcome back, Tejaswini</h4>
+  <p class="text-muted small">Small progress each day adds up to big results</p> -->
+
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <div>
+      <h4 class="fw-bold r-color mb-1">Welcome back, {{currentUser}}</h4>
+      <p class="text-muted small mb-0">Small progress each day adds up to big results</p>
+    </div>
+    <button class="btn btn-danger d-flex align-items-center">
+      <i class="bi bi-plus-circle me-2"></i> Apply for Leave
+    </button>
+  </div>
+
+
+<app-leave-summary></app-leave-summary>
+  <div class="row mt-3">
+    <div class="col-md-7">
+        <app-team-leave></app-team-leave>
+    </div>
+    <div class="col-md-5">
+        <app-upcomig-holidays></app-upcomig-holidays>
+    </div>
+  </div>
+</div>
