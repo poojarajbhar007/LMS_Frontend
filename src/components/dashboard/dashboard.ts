@@ -21,14 +21,14 @@ export class Dashboard implements OnInit {
   showProfileDropdown = false;
   
   menuItems = [
-    { icon: 'fa-th-large', name: 'Dashboard', active: true },
-    { icon: 'fa-user-group', name: 'Employee Management', active: false },
-    { icon: 'fa-user-gear', name: 'Admin Management', active: false },
-    { icon: 'fa-clipboard-check', name: 'Leave Management', active: false },
-    { icon: 'fa-calendar-days', name: 'Holiday Management', active: false },
-    { icon: 'fa-chart-bar', name: 'Reports & Analytics', active: false },
-    { icon: 'fa-bell', name: 'Notifications', active: false },
-    { icon: 'fa-cog', name: 'Settings', active: false }
+    { icon: 'Dashboard', name: 'Dashboard', active: true },
+    { icon: 'Employee', name: 'Employee Management', active: false },
+    { icon: 'Admin', name: 'Admin Management', active: false },
+    { icon: 'Leave', name: 'Leave Management', active: false },
+    { icon: 'Calender', name: 'Holiday Management', active: false },
+    { icon: 'Report', name: 'Reports & Analytics', active: false },
+    { icon: 'Notification', name: 'Notifications', active: false },
+    { icon: 'Settings', name: 'Settings', active: false }
   ];
 
   constructor(

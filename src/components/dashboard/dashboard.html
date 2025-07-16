@@ -9,10 +9,22 @@
     <nav class="mt-6">
       @for (item of menuItems; track item.name) {
         <div (click)="selectMenuItem(item)"
-             [class]="item.active ? 'bg-[var(--ACTION_BUTTON_BACKGROUND_COLOR)]  text-[var(--ACTION_BUTTON_TEXT_COLOR)]' : 'text-[var(--TEXT_COLOR_GRAY)] hover:bg-[var(--HOVER_COLOR)]'"
-             class="flex items-center px-6 py-3 cursor-pointer transition-colors gap-1">
-          <i [class]="'fa ' + item.icon + ' mr-3'" class="p-1"></i>
-          <span class="font-medium">{{ item.name }}</span>
+          class="relative flex items-center px-6 py-3 cursor-pointer transition-colors gap-1"
+          [ngClass]="{
+            'bg-[#ffe6e6] text-[var(--THEME_COLOR_RED)]': item.active,
+            'text-[var(--TEXT_COLOR_GRAY)] hover:bg-[var(--HOVER_COLOR)]': !item.active
+          }">
+
+          <div *ngIf="item.active"
+          class="absolute left-0 top-0 h-full w-1 bg-[var(--THEME_COLOR_RED)] rounded-r-3xl"></div>
+
+            <img 
+              [src]="'assets/images/adminDashboardIcons/' + item.icon + (item.active ? 'Active' : '') + '.svg'"
+              [alt]="item.name"
+              class="menu-icon mr-3 p-1"
+              style="width: 24px; height: 24px;" />
+
+            <span class="font-medium">{{ item.name }}</span>
         </div>
       }
     </nav>
@@ -21,11 +33,11 @@
   <div class="flex-1 flex flex-col">
     <header class="bg-white shadow-sm border-b border-gray-200 px-6 py-4">
       <div class="flex justify-end">
-        <div class="flex items-center space-x-4">
+        <div class="flex items-center space-x-4 pr-4">
           <button (click)="viewNotifications()" class="text-gray-400 hover:text-gray-600">
-            <i class="fas fa-bell pr-2 fa-2x"></i>
+            <img src="assets/images/topBarNotification.svg" alt="Notifications" class="pr-2" />
           </button>
-          <button (click)="viewProfile()" class="w-8 h-8 bg-gray-300 rounded-full hover:bg-gray-400 transition-colors relative" style="margin-top: -10%;">
+          <button (click)="viewProfile()" class="w-8 h-8 bg-gray-300 rounded-full hover:bg-gray-400 transition-colors relative" style="background: transparent">
             <div class="avatar-placeholder">
               {{ getInitials(currentUser) }}
             </div>

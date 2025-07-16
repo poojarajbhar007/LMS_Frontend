@@ -1,21 +1,35 @@
 import {
-  COMPANY_BANNER,
-  CookieService,
-  LOGIN_BANNER
-} from "./chunk-PCWN3WUK.js";
-import {
-  ActivatedRoute,
-  Router,
-  RouterOutlet,
-  provideRouter
-} from "./chunk-7D4FL3FW.js";
-import {
   FetchResource,
   LOGIN_URL,
   ROLE_SELECTION,
   SUPPORT_URL,
   apiResponseHandler
-} from "./chunk-YX7OV2AF.js";
+} from "./chunk-5PCAZVLB.js";
+import {
+  DefaultValueAccessor,
+  FormControl,
+  FormControlDirective,
+  FormGroup,
+  FormGroupDirective,
+  NgControlStatus,
+  NgControlStatusGroup,
+  ReactiveFormsModule,
+  Validators,
+  ɵNgNoValidate
+} from "./chunk-G2WBTRTS.js";
+import {
+  COMPANY_BANNER,
+  LOGIN_BANNER
+} from "./chunk-INDIXEVP.js";
+import {
+  CookieService
+} from "./chunk-K6QY5S3D.js";
+import {
+  ActivatedRoute,
+  Router,
+  RouterOutlet,
+  provideRouter
+} from "./chunk-KULC5E4C.js";
 import {
   DomRendererFactory2,
   HttpClient,
@@ -24,23 +38,13 @@ import {
   provideHttpClient,
   provideToastr,
   withInterceptors
-} from "./chunk-L4RZCYHK.js";
+} from "./chunk-6W7XB6RC.js";
 import "./chunk-NIQOFRBQ.js";
 import {
   CommonModule,
-  DefaultValueAccessor,
-  FormControl,
-  FormControlDirective,
-  FormGroup,
-  FormGroupDirective,
   Location,
-  NgControlStatus,
-  NgControlStatusGroup,
-  NgStyle,
-  ReactiveFormsModule,
-  Validators,
-  ɵNgNoValidate
-} from "./chunk-CI7BXLH4.js";
+  NgStyle
+} from "./chunk-SLMQWO3C.js";
 import {
   ANIMATION_MODULE_TYPE,
   ChangeDetectionScheduler,
@@ -81,7 +85,7 @@ import {
   ɵɵresetView,
   ɵɵrestoreView,
   ɵɵtext
-} from "./chunk-IMQZYDDY.js";
+} from "./chunk-KVOD6I4T.js";
 
 // node_modules/@angular/platform-browser/fesm2022/animations/async.mjs
 var ANIMATION_PREFIX = "@";
@@ -117,7 +121,7 @@ var AsyncAnimationRendererFactory = class _AsyncAnimationRendererFactory {
    * @internal
    */
   loadImpl() {
-    const loadFn = () => this.moduleImpl ?? import("./chunk-HUE4JRBR.js").then((m) => m);
+    const loadFn = () => this.moduleImpl ?? import("./chunk-FHIJ7VWH.js").then((m) => m);
     let moduleImplPromise;
     if (this.loadingSchedulerFn) {
       moduleImplPromise = this.loadingSchedulerFn(loadFn);
@@ -1001,13 +1005,21 @@ var routes = [
   { path: "choose-role", component: RoleLanding },
   {
     path: "dashboard",
-    loadComponent: () => import("./chunk-32RNAUJF.js").then((m) => m.Dashboard),
+    loadComponent: () => import("./chunk-JDQJW6IN.js").then((m) => m.Dashboard),
     children: [
       { path: "", redirectTo: "/dashboard/home", pathMatch: "full" },
-      { path: "home", loadComponent: () => import("./chunk-SM63QMEC.js").then((m) => m.Home) },
-      { path: "employee", loadComponent: () => import("./chunk-67CX5SBB.js").then((m) => m.EmployeeManagement) },
-      { path: "save", loadComponent: () => import("./chunk-XY4AZKPW.js").then((m) => m.AddEmployee) },
-      { path: "profile", loadComponent: () => import("./chunk-ZHNGWP5K.js").then((m) => m.Profile) }
+      { path: "home", loadComponent: () => import("./chunk-LPISMKXX.js").then((m) => m.Home) },
+      { path: "employee", loadComponent: () => import("./chunk-PWAZE6LJ.js").then((m) => m.EmployeeManagement) },
+      { path: "save", loadComponent: () => import("./chunk-GLNCEBJH.js").then((m) => m.AddEmployee) },
+      { path: "profile", loadComponent: () => import("./chunk-RABGMFEJ.js").then((m) => m.Profile) }
+    ]
+  },
+  {
+    path: "employee-dashboard",
+    loadComponent: () => import("./chunk-QRNMULNN.js").then((m) => m.EmployeeDashboard),
+    children: [
+      { path: "", redirectTo: "/employee-dashboard/home", pathMatch: "full" },
+      { path: "home", loadComponent: () => import("./chunk-RG2Z2UGA.js").then((m) => m.EmployeeHome) }
     ]
   },
   { path: "support", component: Support2 },

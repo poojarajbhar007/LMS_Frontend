@@ -19,7 +19,77 @@ import { MatInputModule } from '@angular/material/input';
   styleUrl: './home.css'
 })
 export class Home {
+  // Calendar state
+  currentMonth = new Date().getMonth();
+  currentYear = new Date().getFullYear();
   selectedDate = new Date();
+  daysInMonth: Array<{date: Date, isCurrentMonth: boolean}> = [];
+
+  monthNames = [
+    'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December'
+  ];
+  yearRange = Array.from({length: 31}, (_, i) => 2000 + i);
+
+  ngOnInit() {
+    this.generateCalendar();
+  }
+
+  generateCalendar() {
+    this.daysInMonth = [];
+  
+    const firstDayOfMonth = new Date(this.currentYear, this.currentMonth, 1);
+    const lastDayOfMonth = new Date(this.currentYear, this.currentMonth + 1, 0);
+    const firstDayOfWeek = firstDayOfMonth.getDay(); // 0 = Sunday, 6 = Saturday
+  
+    // Previous month's trailing days
+    for (let i = firstDayOfWeek - 1; i >= 0; i--) {
+      const prevDate = new Date(this.currentYear, this.currentMonth, -i);
+      this.daysInMonth.push({ date: prevDate, isCurrentMonth: false });
+    }
+  
+    // Current month's days
+    for (let i = 1; i <= lastDayOfMonth.getDate(); i++) {
+      this.daysInMonth.push({ date: new Date(this.currentYear, this.currentMonth, i), isCurrentMonth: true });
+    }
+  
+    // Fill next month's leading days
+    const totalCells = Math.ceil(this.daysInMonth.length / 7) * 7;
+    const nextMonthStart = new Date(this.currentYear, this.currentMonth + 1, 1); // ⬅️ This is key
+    for (let i = 0; this.daysInMonth.length < totalCells; i++) {
+      const nextDate = new Date(this.currentYear, this.currentMonth + 1, i + 1); // ⬅️ Not currentMonth
+      this.daysInMonth.push({ date: nextDate, isCurrentMonth: false });
+    }
+  }
+  
+  
+
+  goToPrevMonth() {
+    if (this.currentMonth === 0) {
+      this.currentMonth = 11;
+      this.currentYear--;
+    } else {
+      this.currentMonth--;
+    }
+    this.generateCalendar();
+  }
+
+  goToNextMonth() {
+    if (this.currentMonth === 11) {
+      this.currentMonth = 0;
+      this.currentYear++;
+    } else {
+      this.currentMonth++;
+    }
+    this.generateCalendar();
+  }
+
+  selectDate(day: {date: Date, isCurrentMonth: boolean}) {
+    if (day.isCurrentMonth) {
+      this.selectedDate = day.date;
+    }
+  }
+
   minDate = new Date(2020, 0, 1);
   maxDate = new Date(2030, 11, 31);
   currentDate = new Date();
