@@ -616,7 +616,12 @@ var RoleLanding = class _RoleLanding {
         };
         this.cookieService.set("loggedInUser", JSON.stringify(loggedInUser));
         this.toastr.success("Welcome " + loggedInUser.name, "Success");
-        this.router.navigate(["/dashboard"]);
+        if (role == Role.Admin) {
+          this.router.navigate(["/dashboard"]);
+        }
+        if (role == Role.Employee) {
+          this.router.navigate(["/employee-dashboard"]);
+        }
       } else {
         const error = this.fetchResource.error();
         if (error && typeof error === "object" && error.message) {
@@ -999,10 +1004,10 @@ var routes = [
     loadComponent: () => import("./chunk-32RNAUJF.js").then((m) => m.Dashboard),
     children: [
       { path: "", redirectTo: "/dashboard/home", pathMatch: "full" },
-      { path: "home", loadComponent: () => import("./chunk-4E5X4LNE.js").then((m) => m.Home) },
-      { path: "employee", loadComponent: () => import("./chunk-ZTSDAYWL.js").then((m) => m.EmployeeManagement) },
-      { path: "save", loadComponent: () => import("./chunk-BFMVBW4Q.js").then((m) => m.AddEmployee) },
-      { path: "profile", loadComponent: () => import("./chunk-IMHUONV7.js").then((m) => m.Profile) }
+      { path: "home", loadComponent: () => import("./chunk-SM63QMEC.js").then((m) => m.Home) },
+      { path: "employee", loadComponent: () => import("./chunk-67CX5SBB.js").then((m) => m.EmployeeManagement) },
+      { path: "save", loadComponent: () => import("./chunk-XY4AZKPW.js").then((m) => m.AddEmployee) },
+      { path: "profile", loadComponent: () => import("./chunk-ZHNGWP5K.js").then((m) => m.Profile) }
     ]
   },
   { path: "support", component: Support2 },

@@ -929,9 +929,6 @@ html {
   .w-\[25\%\] {
     width: 25%;
   }
-  .w-\[48\%\] {
-    width: 48%;
-  }
   .w-\[50\%\] {
     width: 50%;
   }
@@ -1219,9 +1216,6 @@ html {
   .pb-8 {
     padding-bottom: calc(var(--spacing) * 8);
   }
-  .pl-40 {
-    padding-left: calc(var(--spacing) * 40);
-  }
   .text-center {
     text-align: center;
   }
@@ -1270,6 +1264,9 @@ html {
   .font-semibold {
     --tw-font-weight: var(--font-weight-semibold);
     font-weight: var(--font-weight-semibold);
+  }
+  .text-\[\#6F6C8F\] {
+    color: #6F6C8F;
   }
   .text-\[\#6b7280\] {
     color: #6b7280;

@@ -2,6 +2,18 @@ import {
   Router
 } from "./chunk-7D4FL3FW.js";
 import {
+  MatDatepicker,
+  MatDatepickerInput,
+  MatDatepickerModule,
+  MatDatepickerToggle,
+  MatFormField,
+  MatFormFieldModule,
+  MatInput,
+  MatInputModule,
+  MatNativeDateModule,
+  MatSuffix
+} from "./chunk-7AZ2PFV7.js";
+import {
   EmployeeManagement
 } from "./chunk-R5Y2VLXF.js";
 import {
@@ -16,6 +28,7 @@ import {
   FormBuilder,
   FormControlName,
   FormGroupDirective,
+  NgClass,
   NgControlStatus,
   NgControlStatusGroup,
   NgIf,
@@ -48,6 +61,8 @@ import {
   ɵɵlistener,
   ɵɵnextContext,
   ɵɵproperty,
+  ɵɵpureFunction1,
+  ɵɵreference,
   ɵɵresetView,
   ɵɵrestoreView,
   ɵɵtemplate,
@@ -56,148 +71,157 @@ import {
 } from "./chunk-IMQZYDDY.js";
 
 // src/components/employee-management/add-employee/add-employee.ts
-function AddEmployee_div_23_Template(rf, ctx) {
+var _c0 = (a0) => ({ "placeholder": a0 });
+function AddEmployee_div_25_Template(rf, ctx) {
   if (rf & 1) {
     const _r1 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "div")(1, "div", 22)(2, "div", 23)(3, "div", 24);
-    \u0275\u0275element(4, "i", 25);
-    \u0275\u0275elementStart(5, "label", 26);
-    \u0275\u0275element(6, "input", 27);
+    \u0275\u0275elementStart(0, "div")(1, "div", 25)(2, "div", 26)(3, "div", 27);
+    \u0275\u0275element(4, "img", 28);
+    \u0275\u0275elementStart(5, "label", 29);
+    \u0275\u0275element(6, "input", 30);
     \u0275\u0275elementEnd()()()();
-    \u0275\u0275elementStart(7, "div", 28)(8, "div", 29)(9, "label");
+    \u0275\u0275elementStart(7, "div", 31)(8, "div", 32)(9, "label", 33);
     \u0275\u0275text(10, "Full Name");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(11, "input", 30);
-    \u0275\u0275listener("blur", function AddEmployee_div_23_Template_input_blur_11_listener() {
+    \u0275\u0275elementStart(11, "input", 34);
+    \u0275\u0275listener("blur", function AddEmployee_div_25_Template_input_blur_11_listener() {
       \u0275\u0275restoreView(_r1);
       const ctx_r1 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r1.onNameBlur());
     });
     \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(12, "div", 29)(13, "label");
+    \u0275\u0275elementStart(12, "div", 32)(13, "label");
     \u0275\u0275text(14, "Email Address");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(15, "input", 31);
-    \u0275\u0275listener("blur", function AddEmployee_div_23_Template_input_blur_15_listener() {
+    \u0275\u0275elementStart(15, "input", 35);
+    \u0275\u0275listener("blur", function AddEmployee_div_25_Template_input_blur_15_listener() {
       \u0275\u0275restoreView(_r1);
       const ctx_r1 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r1.onEmailBlur());
     });
     \u0275\u0275elementEnd()()();
-    \u0275\u0275elementStart(16, "div", 28)(17, "div", 29)(18, "label");
+    \u0275\u0275elementStart(16, "div", 31)(17, "div", 32)(18, "label");
     \u0275\u0275text(19, "Department/Team");
     \u0275\u0275elementEnd();
-    \u0275\u0275element(20, "input", 32);
+    \u0275\u0275element(20, "input", 36);
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(21, "div", 29)(22, "label");
+    \u0275\u0275elementStart(21, "div", 32)(22, "label");
     \u0275\u0275text(23, "Designation/Job Title");
     \u0275\u0275elementEnd();
-    \u0275\u0275element(24, "input", 33);
+    \u0275\u0275element(24, "input", 37);
     \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(25, "div", 28)(26, "div", 34)(27, "label");
+    \u0275\u0275elementStart(25, "div", 31)(26, "div", 38)(27, "label");
     \u0275\u0275text(28, "Date of Joining");
     \u0275\u0275elementEnd();
-    \u0275\u0275element(29, "input", 35);
+    \u0275\u0275elementStart(29, "mat-form-field", 39);
+    \u0275\u0275element(30, "input", 40)(31, "mat-datepicker-toggle", 41)(32, "mat-datepicker", null, 0);
+    \u0275\u0275elementEnd()();
+    \u0275\u0275elementStart(34, "div", 42)(35, "label");
+    \u0275\u0275text(36, "Employment Type");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(30, "div", 36)(31, "label");
-    \u0275\u0275text(32, "Employment Type");
-    \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(33, "select", 37)(34, "option", 38);
-    \u0275\u0275text(35, "Select type");
-    \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(36, "option");
-    \u0275\u0275text(37, "Full-time");
-    \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(38, "option");
-    \u0275\u0275text(39, "Part-time");
+    \u0275\u0275elementStart(37, "select", 43)(38, "option", 44);
+    \u0275\u0275text(39, "Select type");
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(40, "option");
-    \u0275\u0275text(41, "Contract");
+    \u0275\u0275text(41, "Full-time");
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(42, "option");
-    \u0275\u0275text(43, "Intern");
-    \u0275\u0275elementEnd()()()();
-    \u0275\u0275elementStart(44, "div", 28)(45, "div", 39)(46, "label");
-    \u0275\u0275text(47, "Assigning Manager");
+    \u0275\u0275text(43, "Part-time");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(48, "select", 40)(49, "option", 38);
-    \u0275\u0275text(50, "Select a manager");
+    \u0275\u0275elementStart(44, "option");
+    \u0275\u0275text(45, "Contract");
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(46, "option");
+    \u0275\u0275text(47, "Intern");
     \u0275\u0275elementEnd()()()();
-    \u0275\u0275elementStart(51, "div", 41)(52, "h3", 42);
-    \u0275\u0275text(53, "Personal Information (Optional)");
+    \u0275\u0275elementStart(48, "div", 31)(49, "div", 45)(50, "label");
+    \u0275\u0275text(51, "Assigning Manager");
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(52, "select", 46)(53, "option", 44);
+    \u0275\u0275text(54, "Select a manager");
+    \u0275\u0275elementEnd()()()();
+    \u0275\u0275elementStart(55, "div", 47)(56, "h3", 48);
+    \u0275\u0275text(57, "Personal Information (Optional)");
     \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(54, "div", 28)(55, "div", 43)(56, "label");
-    \u0275\u0275text(57, "Phone Number");
+    \u0275\u0275elementStart(58, "div", 49)(59, "div", 50)(60, "label");
+    \u0275\u0275text(61, "Phone Number");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(58, "input", 44);
-    \u0275\u0275listener("blur", function AddEmployee_div_23_Template_input_blur_58_listener() {
+    \u0275\u0275elementStart(62, "input", 51);
+    \u0275\u0275listener("blur", function AddEmployee_div_25_Template_input_blur_62_listener() {
       \u0275\u0275restoreView(_r1);
       const ctx_r1 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r1.onPhoneNumberBlur());
     });
     \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(59, "div", 45)(60, "label");
-    \u0275\u0275text(61, "Date of Birth");
+    \u0275\u0275elementStart(63, "div", 52)(64, "label");
+    \u0275\u0275text(65, "Date of Birth");
     \u0275\u0275elementEnd();
-    \u0275\u0275element(62, "input", 46);
-    \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(63, "div", 28)(64, "div", 45)(65, "label");
-    \u0275\u0275text(66, "Gender");
-    \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(67, "select", 47)(68, "option", 38);
-    \u0275\u0275text(69, "Select gender");
-    \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(70, "option");
-    \u0275\u0275text(71, "Male");
-    \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(72, "option");
-    \u0275\u0275text(73, "Female");
-    \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(74, "option");
-    \u0275\u0275text(75, "Other");
+    \u0275\u0275elementStart(66, "mat-form-field", 39);
+    \u0275\u0275element(67, "input", 53)(68, "mat-datepicker-toggle", 41)(69, "mat-datepicker", null, 1);
     \u0275\u0275elementEnd()()();
-    \u0275\u0275elementStart(76, "div", 45)(77, "label");
-    \u0275\u0275text(78, "Blood Group");
+    \u0275\u0275elementStart(71, "div", 31)(72, "div", 42)(73, "label");
+    \u0275\u0275text(74, "Gender");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(79, "select", 48)(80, "option", 38);
-    \u0275\u0275text(81, "Select blood group");
+    \u0275\u0275elementStart(75, "select", 54)(76, "option", 44);
+    \u0275\u0275text(77, "Select gender");
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(78, "option");
+    \u0275\u0275text(79, "Male");
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(80, "option");
+    \u0275\u0275text(81, "Female");
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(82, "option");
-    \u0275\u0275text(83, "A+");
+    \u0275\u0275text(83, "Other");
+    \u0275\u0275elementEnd()()();
+    \u0275\u0275elementStart(84, "div", 42)(85, "label");
+    \u0275\u0275text(86, "Blood Group");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(84, "option");
-    \u0275\u0275text(85, "A-");
-    \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(86, "option");
-    \u0275\u0275text(87, "B+");
-    \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(88, "option");
-    \u0275\u0275text(89, "B-");
+    \u0275\u0275elementStart(87, "select", 55)(88, "option", 44);
+    \u0275\u0275text(89, "Select blood group");
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(90, "option");
-    \u0275\u0275text(91, "AB+");
+    \u0275\u0275text(91, "A+");
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(92, "option");
-    \u0275\u0275text(93, "AB-");
+    \u0275\u0275text(93, "A-");
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(94, "option");
-    \u0275\u0275text(95, "O+");
+    \u0275\u0275text(95, "B+");
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(96, "option");
-    \u0275\u0275text(97, "O-");
+    \u0275\u0275text(97, "B-");
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(98, "option");
+    \u0275\u0275text(99, "AB+");
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(100, "option");
+    \u0275\u0275text(101, "AB-");
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(102, "option");
+    \u0275\u0275text(103, "O+");
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(104, "option");
+    \u0275\u0275text(105, "O-");
     \u0275\u0275elementEnd()()()();
-    \u0275\u0275elementStart(98, "div", 28)(99, "div", 49)(100, "label");
-    \u0275\u0275text(101, "Address");
+    \u0275\u0275elementStart(106, "div", 31)(107, "div", 56)(108, "label");
+    \u0275\u0275text(109, "Address");
     \u0275\u0275elementEnd();
-    \u0275\u0275element(102, "textarea", 50);
+    \u0275\u0275element(110, "textarea", 57);
     \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(103, "div", 28)(104, "div", 39)(105, "label");
-    \u0275\u0275text(106, "Work Location");
+    \u0275\u0275elementStart(111, "div", 31)(112, "div", 58)(113, "label");
+    \u0275\u0275text(114, "Work Location");
     \u0275\u0275elementEnd();
-    \u0275\u0275element(107, "input", 51);
+    \u0275\u0275element(115, "input", 59);
     \u0275\u0275elementEnd()()();
   }
   if (rf & 2) {
+    let tmp_9_0;
+    let tmp_11_0;
+    let tmp_16_0;
+    let tmp_18_0;
+    const picker1_r3 = \u0275\u0275reference(33);
+    const picker2_r4 = \u0275\u0275reference(70);
     const ctx_r1 = \u0275\u0275nextContext();
     \u0275\u0275advance(11);
     \u0275\u0275property("placeholder", ctx_r1.mode === "add" ? "e.g. John Doe" : "");
@@ -207,19 +231,27 @@ function AddEmployee_div_23_Template(rf, ctx) {
     \u0275\u0275property("placeholder", ctx_r1.mode === "add" ? "e.g. Engineering" : "");
     \u0275\u0275advance(4);
     \u0275\u0275property("placeholder", ctx_r1.mode === "add" ? "e.g. Software Engineer" : "");
-    \u0275\u0275advance(5);
-    \u0275\u0275property("placeholder", ctx_r1.mode === "add" ? "YYYY-MM-DD" : "");
-    \u0275\u0275advance(4);
+    \u0275\u0275advance(6);
+    \u0275\u0275property("matDatepicker", picker1_r3);
+    \u0275\u0275advance();
+    \u0275\u0275property("for", picker1_r3);
+    \u0275\u0275advance(6);
+    \u0275\u0275property("ngClass", \u0275\u0275pureFunction1(19, _c0, !((tmp_9_0 = ctx_r1.employeeForm.get("type")) == null ? null : tmp_9_0.value)));
     \u0275\u0275attribute("placeholder", ctx_r1.mode === "add" ? "Select type" : null);
     \u0275\u0275advance(15);
+    \u0275\u0275property("ngClass", \u0275\u0275pureFunction1(21, _c0, !((tmp_11_0 = ctx_r1.employeeForm.get("assigning_manager")) == null ? null : tmp_11_0.value)));
     \u0275\u0275attribute("placeholder", ctx_r1.mode === "add" ? "Select a manager" : null);
     \u0275\u0275advance(10);
     \u0275\u0275property("placeholder", ctx_r1.mode === "add" ? "e.g. 9876543210" : "");
-    \u0275\u0275advance(4);
-    \u0275\u0275property("placeholder", ctx_r1.mode === "add" ? "YYYY-MM-DD" : "");
     \u0275\u0275advance(5);
+    \u0275\u0275property("matDatepicker", picker2_r4);
+    \u0275\u0275advance();
+    \u0275\u0275property("for", picker2_r4);
+    \u0275\u0275advance(7);
+    \u0275\u0275property("ngClass", \u0275\u0275pureFunction1(23, _c0, !((tmp_16_0 = ctx_r1.employeeForm.get("gender")) == null ? null : tmp_16_0.value)));
     \u0275\u0275attribute("placeholder", ctx_r1.mode === "add" ? "Select gender" : null);
     \u0275\u0275advance(12);
+    \u0275\u0275property("ngClass", \u0275\u0275pureFunction1(25, _c0, !((tmp_18_0 = ctx_r1.employeeForm.get("bloodgroup")) == null ? null : tmp_18_0.value)));
     \u0275\u0275attribute("placeholder", ctx_r1.mode === "add" ? "Select blood group" : null);
     \u0275\u0275advance(23);
     \u0275\u0275property("placeholder", ctx_r1.mode === "add" ? "e.g. 123 Main St, City, State" : "");
@@ -227,49 +259,49 @@ function AddEmployee_div_23_Template(rf, ctx) {
     \u0275\u0275property("placeholder", ctx_r1.mode === "add" ? "e.g. Mumbai" : "");
   }
 }
-function AddEmployee_div_24_Template(rf, ctx) {
+function AddEmployee_div_26_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "div")(1, "div", 52)(2, "h3", 42);
+    \u0275\u0275elementStart(0, "div")(1, "div", 60)(2, "h3", 48);
     \u0275\u0275text(3, "Financial & Compliance Information (Optional)");
     \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(4, "div", 28)(5, "div", 53)(6, "label");
+    \u0275\u0275elementStart(4, "div", 31)(5, "div", 61)(6, "label");
     \u0275\u0275text(7, "Aadhaar Number");
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(8, "div");
-    \u0275\u0275element(9, "input", 54);
+    \u0275\u0275element(9, "input", 62);
     \u0275\u0275elementEnd()()();
-    \u0275\u0275elementStart(10, "div", 28)(11, "div", 53)(12, "label");
+    \u0275\u0275elementStart(10, "div", 31)(11, "div", 61)(12, "label");
     \u0275\u0275text(13, "PAN Number");
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(14, "div");
-    \u0275\u0275element(15, "input", 55);
+    \u0275\u0275element(15, "input", 63);
     \u0275\u0275elementEnd()()();
-    \u0275\u0275elementStart(16, "div", 41)(17, "h3", 42);
+    \u0275\u0275elementStart(16, "div", 64)(17, "h3", 48);
     \u0275\u0275text(18, "Bank Details");
     \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(19, "div", 56)(20, "div", 28)(21, "div", 53)(22, "label");
+    \u0275\u0275elementStart(19, "div", 65)(20, "div", 31)(21, "div", 61)(22, "label");
     \u0275\u0275text(23, "Account Holder Name");
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(24, "div");
-    \u0275\u0275element(25, "input", 57);
+    \u0275\u0275element(25, "input", 66);
     \u0275\u0275elementEnd()()();
-    \u0275\u0275elementStart(26, "div", 28)(27, "div", 53)(28, "label");
+    \u0275\u0275elementStart(26, "div", 31)(27, "div", 61)(28, "label");
     \u0275\u0275text(29, "Bank Name");
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(30, "div");
-    \u0275\u0275element(31, "input", 58);
+    \u0275\u0275element(31, "input", 67);
     \u0275\u0275elementEnd()()();
-    \u0275\u0275elementStart(32, "div", 28)(33, "div", 53)(34, "label");
+    \u0275\u0275elementStart(32, "div", 31)(33, "div", 61)(34, "label");
     \u0275\u0275text(35, "Account Number");
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(36, "div");
-    \u0275\u0275element(37, "input", 59);
+    \u0275\u0275element(37, "input", 68);
     \u0275\u0275elementEnd()()();
-    \u0275\u0275elementStart(38, "div", 28)(39, "div", 53)(40, "label");
+    \u0275\u0275elementStart(38, "div", 31)(39, "div", 61)(40, "label");
     \u0275\u0275text(41, "IFSC Code");
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(42, "div");
-    \u0275\u0275element(43, "input", 60);
+    \u0275\u0275element(43, "input", 69);
     \u0275\u0275elementEnd()()()()();
   }
   if (rf & 2) {
@@ -288,12 +320,12 @@ function AddEmployee_div_24_Template(rf, ctx) {
     \u0275\u0275property("placeholder", ctx_r1.mode === "add" ? "e.g. HDFC0001234" : "");
   }
 }
-function AddEmployee_button_27_Template(rf, ctx) {
+function AddEmployee_button_29_Template(rf, ctx) {
   if (rf & 1) {
-    const _r3 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "button", 61);
-    \u0275\u0275listener("click", function AddEmployee_button_27_Template_button_click_0_listener() {
-      \u0275\u0275restoreView(_r3);
+    const _r5 = \u0275\u0275getCurrentView();
+    \u0275\u0275elementStart(0, "button", 70);
+    \u0275\u0275listener("click", function AddEmployee_button_29_Template_button_click_0_listener() {
+      \u0275\u0275restoreView(_r5);
       const ctx_r1 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r1.prevStep());
     });
@@ -301,19 +333,19 @@ function AddEmployee_button_27_Template(rf, ctx) {
     \u0275\u0275elementEnd();
   }
 }
-function AddEmployee_button_31_Template(rf, ctx) {
+function AddEmployee_button_33_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "button", 62);
+    \u0275\u0275elementStart(0, "button", 71);
     \u0275\u0275text(1, "Save");
     \u0275\u0275elementEnd();
   }
 }
-function AddEmployee_button_32_Template(rf, ctx) {
+function AddEmployee_button_34_Template(rf, ctx) {
   if (rf & 1) {
-    const _r4 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "button", 63);
-    \u0275\u0275listener("click", function AddEmployee_button_32_Template_button_click_0_listener() {
-      \u0275\u0275restoreView(_r4);
+    const _r6 = \u0275\u0275getCurrentView();
+    \u0275\u0275elementStart(0, "button", 72);
+    \u0275\u0275listener("click", function AddEmployee_button_34_Template_button_click_0_listener() {
+      \u0275\u0275restoreView(_r6);
       const ctx_r1 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r1.nextStep());
     });
@@ -583,47 +615,50 @@ var AddEmployee = class _AddEmployee {
   static \u0275fac = function AddEmployee_Factory(__ngFactoryType__) {
     return new (__ngFactoryType__ || _AddEmployee)(\u0275\u0275directiveInject(Router), \u0275\u0275directiveInject(FormBuilder), \u0275\u0275directiveInject(FetchResource), \u0275\u0275directiveInject(EmployeeManagement), \u0275\u0275directiveInject(ChangeDetectorRef), \u0275\u0275directiveInject(ToastrService));
   };
-  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _AddEmployee, selectors: [["app-add-employee"]], inputs: { open: "open", employeeData: "employeeData", mode: "mode" }, outputs: { close: "close" }, features: [\u0275\u0275NgOnChangesFeature], decls: 33, vars: 21, consts: [[1, "modal-overlay"], [1, "modal-dialog"], [1, "modal-header"], [1, "modal-title"], [1, "close-btn", 3, "click"], [1, "stepper-wrapper"], [1, "stepper"], [1, "step-circle"], [1, "step-line-container"], [1, "step-line-left"], [1, "step-line-right"], [1, "step-labels"], [1, "modal-content"], [3, "ngSubmit", "formGroup"], [4, "ngIf"], [1, "modal-footer"], [1, "footer-left"], ["type", "button", "style", "background-color: #f3f4f6; color: #333; padding: 8px 16px; border-radius: 6px; border: none; font-weight: 600; transition: background 0.2s; margin-right: 8px;", 3, "click", 4, "ngIf"], [1, "footer-right"], ["type", "button", "onmouseover", "this.style.backgroundColor='#b91c1c'", "onmouseout", "this.style.backgroundColor='#ef4444'", 2, "background-color", "#ef4444", "color", "#fff", "padding", "8px 16px", "border-radius", "6px", "border", "none", "font-weight", "600", "transition", "background 0.2s", "margin-right", "8px", 3, "click"], ["type", "submit", "style", "background-color: #22c55e; color: #fff; padding: 8px 16px; border-radius: 6px; border: none; font-weight: 600; transition: background 0.2s;", "onmouseover", "this.style.backgroundColor='#16a34a'", "onmouseout", "this.style.backgroundColor='#22c55e'", 4, "ngIf"], ["type", "button", "style", "background-color: #22c55e; color: #fff; padding: 8px 16px; border-radius: 6px; border: none; font-weight: 600; transition: background 0.2s; margin-right: 8px;", "onmouseover", "this.style.backgroundColor='#16a34a'", "onmouseout", "this.style.backgroundColor='#22c55e'", 3, "click", 4, "ngIf"], [1, "profile-upload-row"], [1, "profile-upload"], [1, "profile-img-placeholder", "pl-40", "h-[20vh]", "relative", "pt-4"], [1, "fa-solid", "fa-user-plus", "fa-3x", "text-[var(--THEME_COLOR_RED)]", "p-5", "rounded-full", "border-2"], [1, "profile-upload-label"], ["type", "file", 2, "display", "none"], [1, "form-row"], [1, "form-group"], ["formControlName", "name", 3, "blur", "placeholder"], ["formControlName", "email", 3, "blur", "placeholder"], ["formControlName", "department", 3, "placeholder"], ["formControlName", "designation", 3, "placeholder"], [1, "form-group", 2, "width", "46.5%"], ["type", "date", "formControlName", "joining_date", 3, "placeholder"], [1, "form-group", 2, "width", "49%"], ["formControlName", "type"], ["value", ""], [1, "form-group", "flex", "flex-col", 2, "width", "100%"], ["formControlName", "assigning_manager"], [1, "section-label", "py-2"], [1, "text-lg"], [1, "form-group", "w-[48%]"], ["formControlName", "phone_number", 3, "blur", "placeholder"], [1, "form-group", "flex", "flex-col", 2, "width", "48%"], ["type", "date", "formControlName", "dob", 3, "placeholder"], ["formControlName", "gender"], ["formControlName", "bloodgroup"], [1, "form-group", "flex", "flex-col", "w-[100%]"], ["formControlName", "address", 2, "padding", "8px 12px", "height", "20vh", "border", "1px solid #ddd", "border-radius", "4px", "font-size", "1rem", 3, "placeholder"], ["formControlName", "work_location", 3, "placeholder"], [1, "section-label", "py-4"], [1, "form-group", "w-full"], ["formControlName", "aadhaar", 3, "placeholder"], ["formControlName", "pan", 3, "placeholder"], [1, "bank-details-box", 2, "border", "1px solid #ddd", "border-radius", "6px", "padding", "16px", "margin-bottom", "16px"], ["formControlName", "accountHolder", 3, "placeholder"], ["formControlName", "bankName", 3, "placeholder"], ["formControlName", "accountNumber", 3, "placeholder"], ["formControlName", "ifsc", 3, "placeholder"], ["type", "button", 2, "background-color", "#f3f4f6", "color", "#333", "padding", "8px 16px", "border-radius", "6px", "border", "none", "font-weight", "600", "transition", "background 0.2s", "margin-right", "8px", 3, "click"], ["type", "submit", "onmouseover", "this.style.backgroundColor='#16a34a'", "onmouseout", "this.style.backgroundColor='#22c55e'", 2, "background-color", "#22c55e", "color", "#fff", "padding", "8px 16px", "border-radius", "6px", "border", "none", "font-weight", "600", "transition", "background 0.2s"], ["type", "button", "onmouseover", "this.style.backgroundColor='#16a34a'", "onmouseout", "this.style.backgroundColor='#22c55e'", 2, "background-color", "#22c55e", "color", "#fff", "padding", "8px 16px", "border-radius", "6px", "border", "none", "font-weight", "600", "transition", "background 0.2s", "margin-right", "8px", 3, "click"]], template: function AddEmployee_Template(rf, ctx) {
+  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _AddEmployee, selectors: [["app-add-employee"]], inputs: { open: "open", employeeData: "employeeData", mode: "mode" }, outputs: { close: "close" }, features: [\u0275\u0275NgOnChangesFeature], decls: 35, vars: 22, consts: [["picker1", ""], ["picker2", ""], [1, "modal-overlay"], [1, "modal-dialog"], [1, "modal-header"], [1, "modal-title", 2, "height", "10vh"], [1, "text-[#6F6C8F]", 2, "height", "10vh"], [1, "close-btn", 3, "click"], [1, "stepper-wrapper"], [1, "stepper"], [1, "step-circle"], [1, "step-line-container"], [1, "step-line-left"], [1, "step-line-right"], [1, "step-labels"], [1, "modal-content"], [3, "ngSubmit", "formGroup"], [4, "ngIf"], [1, "modal-footer"], [1, "footer-left"], ["type", "button", "style", "background-color: #f3f4f6; color: #333; padding: 8px 16px; border-radius: 6px; border: none; font-weight: 600; transition: background 0.2s; margin-right: 8px;", 3, "click", 4, "ngIf"], [1, "footer-right"], ["type", "button", "onmouseover", "this.style.backgroundColor='#b91c1c'", "onmouseout", "this.style.backgroundColor='#ef4444'", 2, "background-color", "#ef4444", "color", "#fff", "padding", "8px 16px", "border-radius", "6px", "border", "none", "font-weight", "600", "transition", "background 0.2s", "margin-right", "8px", 3, "click"], ["type", "submit", "style", "background-color: #22c55e; color: #fff; padding: 8px 16px; border-radius: 6px; border: none; font-weight: 600; transition: background 0.2s;", "onmouseover", "this.style.backgroundColor='#16a34a'", "onmouseout", "this.style.backgroundColor='#22c55e'", 4, "ngIf"], ["type", "button", "style", "background-color: #22c55e; color: #fff; padding: 8px 16px; border-radius: 6px; border: none; font-weight: 600; transition: background 0.2s; margin-right: 8px;", "onmouseover", "this.style.backgroundColor='#16a34a'", "onmouseout", "this.style.backgroundColor='#22c55e'", 3, "click", 4, "ngIf"], [1, "profile-upload-row"], [1, "profile-upload"], [1, "profile-img-placeholder", "h-[20vh]", "relative"], ["src", "assets/images/GroupAddEmp.svg", "alt", "Add Employee", 1, "profile-svg", 2, "width", "60%", "height", "75%", "display", "block", "margin", "2% auto"], [1, "profile-upload-label"], ["type", "file", 2, "display", "none"], [1, "form-row"], [1, "form-group"], [1, "label-name", "font-medium"], ["formControlName", "name", 3, "blur", "placeholder"], ["formControlName", "email", 3, "blur", "placeholder"], ["formControlName", "department", 3, "placeholder"], ["formControlName", "designation", 3, "placeholder"], [1, "form-group", 2, "width", "48%", "height", "12vh"], ["appearance", "outline", 2, "width", "100%"], ["type", "text", "matInput", "", "formControlName", "joining_date", "placeholder", "dd-mm-yyyy", "readonly", "", 3, "matDatepicker"], ["matSuffix", "", 3, "for"], [1, "form-group", "flex", "flex-col", 2, "width", "48%"], ["formControlName", "type", 2, "padding-top", "3%", "padding-bottom", "3%", 3, "ngClass"], ["value", "", "disabled", "", "selected", "", "hidden", ""], [1, "form-group", "flex", "flex-col", 2, "width", "100%", "height", "12vh"], ["formControlName", "assigning_manager", 2, "padding-top", "2%", "padding-bottom", "2%", 3, "ngClass"], [1, "section-label", "py-3"], [1, "text-lg"], [1, "form-row", 2, "margin-bottom", "2%"], [1, "form-group", 2, "width", "48%"], ["type", "tel", "formControlName", "phone_number", 3, "blur", "placeholder"], [1, "form-group", "flex", "flex-col", 2, "width", "48%", "height", "12vh"], ["type", "text", "matInput", "", "formControlName", "dob", "placeholder", "dd-mm-yyyy", "readonly", "", 3, "matDatepicker"], ["formControlName", "gender", 2, "padding-top", "3%", "padding-bottom", "3%", 3, "ngClass"], ["formControlName", "bloodgroup", 2, "padding-top", "3%", "padding-bottom", "3%", 3, "ngClass"], [1, "form-group", "flex", "flex-col", "w-[100%]", 2, "height", "20vh"], ["formControlName", "address", 2, "padding", "8px 12px", "height", "20vh", "border", "1px solid #ddd", "border-radius", "4px", "font-size", "1rem", 3, "placeholder"], [1, "form-group", "flex", "flex-col", 2, "width", "100%"], ["formControlName", "work_location", 3, "placeholder"], [1, "section-label", "py-4"], [1, "form-group", "w-full"], ["formControlName", "aadhaar", 3, "placeholder"], ["formControlName", "pan", 3, "placeholder"], [1, "section-label", "py-2"], [1, "bank-details-box", 2, "border", "1px solid #ddd", "border-radius", "6px", "padding", "16px", "margin-bottom", "16px"], ["formControlName", "accountHolder", 3, "placeholder"], ["formControlName", "bankName", 3, "placeholder"], ["formControlName", "accountNumber", 3, "placeholder"], ["formControlName", "ifsc", 3, "placeholder"], ["type", "button", 2, "background-color", "#f3f4f6", "color", "#333", "padding", "8px 16px", "border-radius", "6px", "border", "none", "font-weight", "600", "transition", "background 0.2s", "margin-right", "8px", 3, "click"], ["type", "submit", "onmouseover", "this.style.backgroundColor='#16a34a'", "onmouseout", "this.style.backgroundColor='#22c55e'", 2, "background-color", "#22c55e", "color", "#fff", "padding", "8px 16px", "border-radius", "6px", "border", "none", "font-weight", "600", "transition", "background 0.2s"], ["type", "button", "onmouseover", "this.style.backgroundColor='#16a34a'", "onmouseout", "this.style.backgroundColor='#22c55e'", 2, "background-color", "#22c55e", "color", "#fff", "padding", "8px 16px", "border-radius", "6px", "border", "none", "font-weight", "600", "transition", "background 0.2s", "margin-right", "8px", 3, "click"]], template: function AddEmployee_Template(rf, ctx) {
     if (rf & 1) {
-      \u0275\u0275elementStart(0, "div", 0)(1, "div", 1)(2, "div", 2)(3, "span", 3);
+      \u0275\u0275elementStart(0, "div", 2)(1, "div", 3)(2, "div", 4)(3, "span", 5);
       \u0275\u0275text(4);
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(5, "button", 4);
-      \u0275\u0275listener("click", function AddEmployee_Template_button_click_5_listener() {
+      \u0275\u0275elementStart(5, "p", 6);
+      \u0275\u0275text(6);
+      \u0275\u0275elementEnd();
+      \u0275\u0275elementStart(7, "button", 7);
+      \u0275\u0275listener("click", function AddEmployee_Template_button_click_7_listener() {
         return ctx.onClose();
       });
-      \u0275\u0275text(6, "\xD7");
+      \u0275\u0275text(8, "\xD7");
       \u0275\u0275elementEnd()();
-      \u0275\u0275elementStart(7, "div", 5)(8, "div", 6)(9, "div", 7);
-      \u0275\u0275text(10, "1");
+      \u0275\u0275elementStart(9, "div", 8)(10, "div", 9)(11, "div", 10);
+      \u0275\u0275text(12, "1");
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(11, "div", 8);
-      \u0275\u0275element(12, "div", 9)(13, "div", 10);
+      \u0275\u0275elementStart(13, "div", 11);
+      \u0275\u0275element(14, "div", 12)(15, "div", 13);
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(14, "div", 7);
-      \u0275\u0275text(15, "2");
+      \u0275\u0275elementStart(16, "div", 10);
+      \u0275\u0275text(17, "2");
       \u0275\u0275elementEnd()();
-      \u0275\u0275elementStart(16, "div", 11)(17, "span");
-      \u0275\u0275text(18, "Employee Details");
+      \u0275\u0275elementStart(18, "div", 14)(19, "span");
+      \u0275\u0275text(20, "Employee Details");
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(19, "span");
-      \u0275\u0275text(20, "Financial & Compliance");
+      \u0275\u0275elementStart(21, "span");
+      \u0275\u0275text(22, "Financial & Compliance");
       \u0275\u0275elementEnd()()();
-      \u0275\u0275elementStart(21, "div", 12)(22, "form", 13);
-      \u0275\u0275listener("ngSubmit", function AddEmployee_Template_form_ngSubmit_22_listener() {
+      \u0275\u0275elementStart(23, "div", 15)(24, "form", 16);
+      \u0275\u0275listener("ngSubmit", function AddEmployee_Template_form_ngSubmit_24_listener() {
         return ctx.onSave();
       });
-      \u0275\u0275template(23, AddEmployee_div_23_Template, 108, 13, "div", 14)(24, AddEmployee_div_24_Template, 44, 6, "div", 14);
-      \u0275\u0275elementStart(25, "div", 15)(26, "div", 16);
-      \u0275\u0275template(27, AddEmployee_button_27_Template, 2, 0, "button", 17);
+      \u0275\u0275template(25, AddEmployee_div_25_Template, 116, 27, "div", 17)(26, AddEmployee_div_26_Template, 44, 6, "div", 17);
+      \u0275\u0275elementStart(27, "div", 18)(28, "div", 19);
+      \u0275\u0275template(29, AddEmployee_button_29_Template, 2, 0, "button", 20);
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(28, "div", 18)(29, "button", 19);
-      \u0275\u0275listener("click", function AddEmployee_Template_button_click_29_listener() {
+      \u0275\u0275elementStart(30, "div", 21)(31, "button", 22);
+      \u0275\u0275listener("click", function AddEmployee_Template_button_click_31_listener() {
         return ctx.onClose();
       });
-      \u0275\u0275text(30, "Cancel");
+      \u0275\u0275text(32, "Cancel");
       \u0275\u0275elementEnd();
-      \u0275\u0275template(31, AddEmployee_button_31_Template, 2, 0, "button", 20)(32, AddEmployee_button_32_Template, 2, 0, "button", 21);
+      \u0275\u0275template(33, AddEmployee_button_33_Template, 2, 0, "button", 23)(34, AddEmployee_button_34_Template, 2, 0, "button", 24);
       \u0275\u0275elementEnd()()()()()();
     }
     if (rf & 2) {
@@ -631,6 +666,8 @@ var AddEmployee = class _AddEmployee {
       \u0275\u0275classProp("blur-loading", ctx.loading && ctx.step < 2);
       \u0275\u0275advance(3);
       \u0275\u0275textInterpolate(ctx.mode === "edit" ? "Edit Employee" : "Add New Employee");
+      \u0275\u0275advance(2);
+      \u0275\u0275textInterpolate(ctx.mode === "edit" ? "Update the employee's main details." : "Fill in the details below to add a new employee to the system");
       \u0275\u0275advance(5);
       \u0275\u0275classProp("active", ctx.step === 1)("completed", ctx.step > 1);
       \u0275\u0275advance(3);
@@ -654,7 +691,7 @@ var AddEmployee = class _AddEmployee {
       \u0275\u0275advance();
       \u0275\u0275property("ngIf", ctx.step < 2);
     }
-  }, dependencies: [CommonModule, NgIf, ReactiveFormsModule, \u0275NgNoValidate, NgSelectOption, \u0275NgSelectMultipleOption, DefaultValueAccessor, SelectControlValueAccessor, NgControlStatus, NgControlStatusGroup, FormGroupDirective, FormControlName], styles: [`
+  }, dependencies: [CommonModule, NgClass, NgIf, ReactiveFormsModule, \u0275NgNoValidate, NgSelectOption, \u0275NgSelectMultipleOption, DefaultValueAccessor, SelectControlValueAccessor, NgControlStatus, NgControlStatusGroup, FormGroupDirective, FormControlName, MatDatepickerModule, MatDatepicker, MatDatepickerInput, MatDatepickerToggle, MatFormFieldModule, MatFormField, MatSuffix, MatInputModule, MatInput, MatNativeDateModule], styles: [`
 
 .modal-overlay[_ngcontent-%COMP%] {
   position: fixed;
@@ -670,8 +707,7 @@ var AddEmployee = class _AddEmployee {
 }
 .modal-dialog[_ngcontent-%COMP%] {
   background: #fff;
-  border-radius: 8px 0 0 8px;
-  width: 35%;
+  width: 40%;
   min-width: 400px;
   height: 100vh;
   max-height: 100vh;
@@ -681,25 +717,33 @@ var AddEmployee = class _AddEmployee {
   margin: 0;
   display: flex;
   flex-direction: column;
+  padding: 1% 2%;
 }
 .modal-header[_ngcontent-%COMP%] {
+  height: 28vh;
   display: flex;
+  flex-direction: column;
   justify-content: space-between;
-  align-items: center;
-  padding: 32px 24px 8px 24px;
-  margin-bottom: 0;
 }
 .modal-title[_ngcontent-%COMP%] {
   font-size: 1.5rem;
   font-weight: bold;
   color: #FF0000;
 }
+.modal-content[_ngcontent-%COMP%] {
+  margin-bottom: 3%;
+}
 .close-btn[_ngcontent-%COMP%] {
+  width: 5%;
   background: none;
   border: none;
   font-size: 2rem;
   cursor: pointer;
   color: #888;
+  position: relative;
+  top: -65%;
+  left: 96%;
+  height: 10vh;
 }
 .modal-desc[_ngcontent-%COMP%] {
   color: #888;
@@ -707,7 +751,7 @@ var AddEmployee = class _AddEmployee {
   padding: 0 24px;
 }
 .stepper-wrapper[_ngcontent-%COMP%] {
-  width: 98%;
+  width: 95%;
   margin-bottom: 1%;
   height: 20vh;
   padding-left: 3%;
@@ -719,7 +763,7 @@ var AddEmployee = class _AddEmployee {
   justify-content: space-between;
   width: 100%;
   position: relative;
-  height: 48px;
+  height: 60%;
 }
 .stepper[_ngcontent-%COMP%]   .step-circle[_ngcontent-%COMP%] {
   width: 40px;
@@ -794,16 +838,23 @@ var AddEmployee = class _AddEmployee {
 }
 .form-row[_ngcontent-%COMP%] {
   display: flex;
-  gap: 5%;
-  margin-bottom: 3%;
+  gap: 8%;
+  margin-bottom: 4%;
   width: 100%;
 }
 .form-row[_ngcontent-%COMP%]   input[_ngcontent-%COMP%] {
   flex: 1;
   padding: 1% 12px;
-  border: 1px solid #ddd;
+  border: 1px solid #BABABA;
   border-radius: 4px;
   font-size: 1rem;
+  width: 100%;
+}
+.form-group[_ngcontent-%COMP%] {
+  display: flex;
+  flex-direction: column;
+  gap: 10%;
+  height: 10vh;
   width: 100%;
 }
 .modal-footer[_ngcontent-%COMP%] {
@@ -844,10 +895,10 @@ var AddEmployee = class _AddEmployee {
 .modal-content[_ngcontent-%COMP%] {
   flex: 1 1 auto;
   overflow-y: auto;
-  padding: 0 24px 24px 24px;
   scrollbar-width: thin;
   scrollbar-color: #b0b0b0 #f5f5f5;
-  padding-bottom: 80px;
+  padding-bottom: 5%;
+  padding-right: 3%;
 }
 .modal-content[_ngcontent-%COMP%]::-webkit-scrollbar {
   width: 0.5em;
@@ -912,15 +963,53 @@ textarea[_ngcontent-%COMP%]::placeholder {
   color: #8a99a7;
   opacity: 1;
 }
+select.placeholder[_ngcontent-%COMP%], 
+select[_ngcontent-%COMP%]:invalid, 
+select[_ngcontent-%COMP%]   option[value=""][_ngcontent-%COMP%] {
+  color: #8a99a7 !important;
+}
+.label-name[_ngcontent-%COMP%] {
+  font-family: "Outfit", sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 21.6px;
+  letter-spacing: 0px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.mat-mdc-form-field[_ngcontent-%COMP%] {
+  font-family: "Outfit", sans-serif;
+}
+  .mat-mdc-form-field-infix {
+  padding-top: 2% !important;
+  padding-bottom: 1% !important;
+  min-height: 4% !important;
+  width: 0px !important;
+}
+  .mat-mdc-text-field-wrapper {
+  padding: 0px !important;
+}
+  input::placeholder, 
+  textarea::placeholder {
+  color: #8a99a7 !important;
+  opacity: 1 !important;
+}
+  .mdc-notched-outline, 
+  .mdc-notched-outline__leading, 
+  .mdc-notched-outline__notch, 
+  .mdc-notched-outline__trailing {
+  border-color: #BABABA !important;
+}
 /*# sourceMappingURL=add-employee.css.map */`] });
 };
 (() => {
   (typeof ngDevMode === "undefined" || ngDevMode) && setClassMetadata(AddEmployee, [{
     type: Component,
-    args: [{ selector: "app-add-employee", standalone: true, imports: [CommonModule, ReactiveFormsModule], template: `<div class="modal-overlay">\r
+    args: [{ selector: "app-add-employee", standalone: true, imports: [CommonModule, ReactiveFormsModule, MatDatepickerModule, MatFormFieldModule, MatInputModule, MatNativeDateModule], template: `<div class="modal-overlay">\r
   <div class="modal-dialog" [class.blur-loading]="loading && step < 2">\r
     <div class="modal-header">\r
-      <span class="modal-title">{{ mode === 'edit' ? 'Edit Employee' : 'Add New Employee' }}</span>\r
+      <span class="modal-title" style="height: 10vh;">{{ mode === 'edit' ? 'Edit Employee' : 'Add New Employee' }}</span>\r
+      <p class="text-[#6F6C8F]" style="height: 10vh;">{{ mode === 'edit' ? "Update the employee's main details." : 'Fill in the details below to add a new employee to the system' }}</p>\r
       <button class="close-btn" (click)="onClose()">&times;</button>\r
     </div>\r
     <div class="stepper-wrapper">\r
@@ -942,8 +1031,8 @@ textarea[_ngcontent-%COMP%]::placeholder {
         <div *ngIf="step === 1">\r
           <div class="profile-upload-row">\r
             <div class="profile-upload">\r
-              <div class="profile-img-placeholder pl-40 h-[20vh] relative pt-4">\r
-                <i class="fa-solid fa-user-plus fa-3x text-[var(--THEME_COLOR_RED)] p-5 rounded-full border-2"></i>\r
+              <div class="profile-img-placeholder h-[20vh] relative ">\r
+                <img src="assets/images/GroupAddEmp.svg" alt="Add Employee" class="profile-svg" style="width: 60%; height: 75%; display: block; margin: 2% auto;" />\r
                 <label class="profile-upload-label">\r
                   <input type="file" style="display:none" />\r
                 </label>\r
@@ -952,7 +1041,7 @@ textarea[_ngcontent-%COMP%]::placeholder {
           </div>\r
           <div class="form-row">\r
             <div class="form-group">\r
-              <label>Full Name</label>\r
+              <label class="label-name font-medium">Full Name</label>\r
               <input formControlName="name" [placeholder]="mode === 'add' ? 'e.g. John Doe' : ''" (blur)="onNameBlur()" />\r
             </div>\r
             <div class="form-group">\r
@@ -971,14 +1060,25 @@ textarea[_ngcontent-%COMP%]::placeholder {
             </div>\r
           </div>\r
           <div class="form-row">\r
-            <div class="form-group" style="width: 46.5%;">\r
+            <div class="form-group" style="width: 48%; height: 12vh;">\r
               <label>Date of Joining</label>\r
-              <input type="date" formControlName="joining_date" [placeholder]="mode === 'add' ? 'YYYY-MM-DD' : ''" />\r
+              <mat-form-field appearance="outline" style="width: 100%;">\r
+                <input\r
+                  type="text"\r
+                  matInput\r
+                  [matDatepicker]="picker1"\r
+                  formControlName="joining_date"\r
+                  placeholder="dd-mm-yyyy"\r
+                  readonly\r
+                />\r
+                <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>\r
+                <mat-datepicker #picker1></mat-datepicker>\r
+              </mat-form-field>\r
             </div>\r
-            <div class="form-group" style="width: 49%;">\r
+            <div class="form-group flex flex-col" style="width: 48%;">\r
               <label>Employment Type</label>\r
-              <select formControlName="type" [attr.placeholder]="mode === 'add' ? 'Select type' : null">\r
-                <option value="">Select type</option>\r
+              <select formControlName="type" [ngClass]="{'placeholder': !employeeForm.get('type')?.value}" [attr.placeholder]="mode === 'add' ? 'Select type' : null" style="padding-top: 3%;padding-bottom: 3%;">\r
+                <option value="" disabled selected hidden>Select type</option>\r
                 <option>Full-time</option>\r
                 <option>Part-time</option>\r
                 <option>Contract</option>\r
@@ -987,29 +1087,40 @@ textarea[_ngcontent-%COMP%]::placeholder {
             </div>\r
           </div>\r
           <div class="form-row">\r
-            <div class="form-group flex flex-col "style="width: 100%;">\r
+            <div class="form-group flex flex-col "style="width: 100%; height: 12vh;">\r
               <label>Assigning Manager</label>\r
-              <select formControlName="assigning_manager" [attr.placeholder]="mode === 'add' ? 'Select a manager' : null">\r
-                <option value="">Select a manager</option>\r
+              <select formControlName="assigning_manager" [ngClass]="{'placeholder': !employeeForm.get('assigning_manager')?.value}" [attr.placeholder]="mode === 'add' ? 'Select a manager' : null" style="padding-top: 2%;padding-bottom: 2%;">\r
+                <option value="" disabled selected hidden>Select a manager</option>\r
               </select>\r
             </div>\r
           </div>\r
-          <div class="section-label py-2"><h3 class="text-lg">Personal Information (Optional)</h3></div>\r
-          <div class="form-row">\r
-            <div class="form-group w-[48%]">\r
+          <div class="section-label py-3"><h3 class="text-lg">Personal Information (Optional)</h3></div>\r
+          <div class="form-row" style="margin-bottom: 2%;">\r
+            <div class="form-group" style="width: 48%;">\r
               <label>Phone Number</label>\r
-              <input formControlName="phone_number" [placeholder]="mode === 'add' ? 'e.g. 9876543210' : ''" (blur)="onPhoneNumberBlur()" />\r
+              <input type="tel" formControlName="phone_number" [placeholder]="mode === 'add' ? 'e.g. 9876543210' : ''" (blur)="onPhoneNumberBlur()" />\r
             </div>\r
-            <div class="form-group flex flex-col " style="width: 48%;">\r
+            <div class="form-group flex flex-col" style="width: 48%; height: 12vh;">\r
               <label>Date of Birth</label>\r
-              <input type="date" formControlName="dob" [placeholder]="mode === 'add' ? 'YYYY-MM-DD' : ''" />\r
+              <mat-form-field appearance="outline" style="width: 100%;">\r
+                <input\r
+                  type="text"\r
+                  matInput\r
+                  [matDatepicker]="picker2"\r
+                  formControlName="dob"\r
+                  placeholder="dd-mm-yyyy"\r
+                  readonly\r
+                />\r
+                <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>\r
+                <mat-datepicker #picker2></mat-datepicker>\r
+              </mat-form-field>\r
             </div>\r
           </div>\r
           <div class="form-row">\r
             <div class="form-group flex flex-col" style="width: 48%;">\r
               <label>Gender</label>\r
-              <select formControlName="gender" [attr.placeholder]="mode === 'add' ? 'Select gender' : null">\r
-                <option value="">Select gender</option>\r
+              <select formControlName="gender" [ngClass]="{'placeholder': !employeeForm.get('gender')?.value}" [attr.placeholder]="mode === 'add' ? 'Select gender' : null" style="padding-top: 3%;padding-bottom: 3%;">\r
+                <option value="" disabled selected hidden>Select gender</option>\r
                 <option>Male</option>\r
                 <option>Female</option>\r
                 <option>Other</option>\r
@@ -1017,8 +1128,8 @@ textarea[_ngcontent-%COMP%]::placeholder {
             </div>\r
             <div class="form-group flex flex-col" style="width: 48%;">\r
               <label>Blood Group</label>\r
-              <select formControlName="bloodgroup" [attr.placeholder]="mode === 'add' ? 'Select blood group' : null">\r
-                <option value="">Select blood group</option>\r
+              <select formControlName="bloodgroup" [ngClass]="{'placeholder': !employeeForm.get('bloodgroup')?.value}" [attr.placeholder]="mode === 'add' ? 'Select blood group' : null" style="padding-top: 3%;padding-bottom: 3%;">\r
+                <option value="" disabled selected hidden>Select blood group</option>\r
                 <option>A+</option>\r
                 <option>A-</option>\r
                 <option>B+</option>\r
@@ -1031,7 +1142,7 @@ textarea[_ngcontent-%COMP%]::placeholder {
             </div>\r
           </div>\r
           <div class="form-row">\r
-            <div class="form-group flex flex-col w-[100%]">\r
+            <div class="form-group flex flex-col w-[100%]" style="height: 20vh;">\r
               <label>Address</label>\r
               <textarea formControlName="address" [placeholder]="mode === 'add' ? 'e.g. 123 Main St, City, State' : ''" style="padding: 8px 12px; height: 20vh;\r
               border: 1px solid #ddd;\r
@@ -1129,8 +1240,7 @@ textarea[_ngcontent-%COMP%]::placeholder {
 }
 .modal-dialog {
   background: #fff;
-  border-radius: 8px 0 0 8px;
-  width: 35%;
+  width: 40%;
   min-width: 400px;
   height: 100vh;
   max-height: 100vh;
@@ -1140,25 +1250,33 @@ textarea[_ngcontent-%COMP%]::placeholder {
   margin: 0;
   display: flex;
   flex-direction: column;
+  padding: 1% 2%;
 }
 .modal-header {
+  height: 28vh;
   display: flex;
+  flex-direction: column;
   justify-content: space-between;
-  align-items: center;
-  padding: 32px 24px 8px 24px;
-  margin-bottom: 0;
 }
 .modal-title {
   font-size: 1.5rem;
   font-weight: bold;
   color: #FF0000;
 }
+.modal-content {
+  margin-bottom: 3%;
+}
 .close-btn {
+  width: 5%;
   background: none;
   border: none;
   font-size: 2rem;
   cursor: pointer;
   color: #888;
+  position: relative;
+  top: -65%;
+  left: 96%;
+  height: 10vh;
 }
 .modal-desc {
   color: #888;
@@ -1166,7 +1284,7 @@ textarea[_ngcontent-%COMP%]::placeholder {
   padding: 0 24px;
 }
 .stepper-wrapper {
-  width: 98%;
+  width: 95%;
   margin-bottom: 1%;
   height: 20vh;
   padding-left: 3%;
@@ -1178,7 +1296,7 @@ textarea[_ngcontent-%COMP%]::placeholder {
   justify-content: space-between;
   width: 100%;
   position: relative;
-  height: 48px;
+  height: 60%;
 }
 .stepper .step-circle {
   width: 40px;
@@ -1253,16 +1371,23 @@ textarea[_ngcontent-%COMP%]::placeholder {
 }
 .form-row {
   display: flex;
-  gap: 5%;
-  margin-bottom: 3%;
+  gap: 8%;
+  margin-bottom: 4%;
   width: 100%;
 }
 .form-row input {
   flex: 1;
   padding: 1% 12px;
-  border: 1px solid #ddd;
+  border: 1px solid #BABABA;
   border-radius: 4px;
   font-size: 1rem;
+  width: 100%;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10%;
+  height: 10vh;
   width: 100%;
 }
 .modal-footer {
@@ -1303,10 +1428,10 @@ textarea[_ngcontent-%COMP%]::placeholder {
 .modal-content {
   flex: 1 1 auto;
   overflow-y: auto;
-  padding: 0 24px 24px 24px;
   scrollbar-width: thin;
   scrollbar-color: #b0b0b0 #f5f5f5;
-  padding-bottom: 80px;
+  padding-bottom: 5%;
+  padding-right: 3%;
 }
 .modal-content::-webkit-scrollbar {
   width: 0.5em;
@@ -1371,6 +1496,43 @@ textarea::placeholder {
   color: #8a99a7;
   opacity: 1;
 }
+select.placeholder,
+select:invalid,
+select option[value=""] {
+  color: #8a99a7 !important;
+}
+.label-name {
+  font-family: "Outfit", sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 21.6px;
+  letter-spacing: 0px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.mat-mdc-form-field {
+  font-family: "Outfit", sans-serif;
+}
+::ng-deep .mat-mdc-form-field-infix {
+  padding-top: 2% !important;
+  padding-bottom: 1% !important;
+  min-height: 4% !important;
+  width: 0px !important;
+}
+::ng-deep .mat-mdc-text-field-wrapper {
+  padding: 0px !important;
+}
+::ng-deep input::placeholder,
+::ng-deep textarea::placeholder {
+  color: #8a99a7 !important;
+  opacity: 1 !important;
+}
+::ng-deep .mdc-notched-outline,
+::ng-deep .mdc-notched-outline__leading,
+::ng-deep .mdc-notched-outline__notch,
+::ng-deep .mdc-notched-outline__trailing {
+  border-color: #BABABA !important;
+}
 /*# sourceMappingURL=add-employee.css.map */
 `] }]
   }], () => [{ type: Router }, { type: FormBuilder }, { type: FetchResource }, { type: EmployeeManagement }, { type: ChangeDetectorRef }, { type: ToastrService }], { open: [{
@@ -1384,10 +1546,10 @@ textarea::placeholder {
   }] });
 })();
 (() => {
-  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(AddEmployee, { className: "AddEmployee", filePath: "src/components/employee-management/add-employee/add-employee.ts", lineNumber: 16 });
+  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(AddEmployee, { className: "AddEmployee", filePath: "src/components/employee-management/add-employee/add-employee.ts", lineNumber: 20 });
 })();
 
 export {
   AddEmployee
 };
-//# sourceMappingURL=chunk-JNUER3I3.js.map
+//# sourceMappingURL=chunk-IJ33SVLU.js.map

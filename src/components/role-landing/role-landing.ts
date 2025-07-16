@@ -83,7 +83,12 @@ export class RoleLanding implements OnInit {
         };
         this.cookieService.set('loggedInUser', JSON.stringify(loggedInUser)); 
         this.toastr.success('Welcome ' + loggedInUser.name, 'Success');
-        this.router.navigate(['/dashboard']);
+        if(role == Role.Admin ){
+            this.router.navigate(['/dashboard']);
+        }
+        if(role == Role.Employee){
+          this.router.navigate(['/employee-dashboard'])
+        }
       } else {
         const error = this.fetchResource.error();
         if (error && typeof error === 'object' && error.message) {

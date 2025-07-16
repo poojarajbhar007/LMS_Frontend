@@ -5,11 +5,15 @@ import { Router } from '@angular/router';
 import { FetchResource } from '../../../shared/services/generic/fetch-resource';
 import { EmployeeManagement as EmployeeService } from '../../../shared/services/core-services/employee-management';
 import { ToastrService } from 'ngx-toastr';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatNativeDateModule } from '@angular/material/core';
 
 @Component({
   selector: 'app-add-employee',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, MatDatepickerModule, MatFormFieldModule, MatInputModule, MatNativeDateModule],
   templateUrl: './add-employee.html',
   styleUrl: './add-employee.css'
 })
