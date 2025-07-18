@@ -237,7 +237,7 @@
 }
 select, .modal-content select {
   color: #222;
-  border: 1px solid #616161;
+  border: 1px solid #bababa;
   border-radius: 4px;
   padding: 1% 40px 1% 16px;
   font-size: 1rem;
@@ -302,9 +302,9 @@ input::placeholder {
 
 select.placeholder {
   cursor: default !important;
-}
-select option {
-  color: #BABABA  !important;
+  color: #9eabb6  !important;
   background-color: #fff;
   font-weight: 400;
+  border-color: #bababa;
+  opacity: 1;
 }

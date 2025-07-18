@@ -1,6 +1,6 @@
 import {
   AddEmployee
-} from "./chunk-2NUHXUEU.js";
+} from "./chunk-JWTACH4L.js";
 import "./chunk-LMXYV5P5.js";
 import {
   Profile
@@ -499,4 +499,4 @@ var EmployeeManagement2 = class _EmployeeManagement {
 export {
   EmployeeManagement2 as EmployeeManagement
 };
-//# sourceMappingURL=chunk-BGMHD7ZR.js.map
+//# sourceMappingURL=chunk-E57T4R5D.js.map

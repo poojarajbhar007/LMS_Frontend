@@ -941,7 +941,7 @@ var AddEmployee = class _AddEmployee {
 select[_ngcontent-%COMP%], 
 .modal-content[_ngcontent-%COMP%]   select[_ngcontent-%COMP%] {
   color: #222;
-  border: 1px solid #616161;
+  border: 1px solid #bababa;
   border-radius: 4px;
   padding: 1% 40px 1% 16px;
   font-size: 1rem;
@@ -996,11 +996,11 @@ input[_ngcontent-%COMP%]::placeholder {
 }
 select.placeholder[_ngcontent-%COMP%] {
   cursor: default !important;
-}
-select[_ngcontent-%COMP%]   option[_ngcontent-%COMP%] {
-  color: #BABABA !important;
+  color: #9eabb6 !important;
   background-color: #fff;
   font-weight: 400;
+  border-color: #bababa;
+  opacity: 1;
 }
 /*# sourceMappingURL=add-employee.css.map */`] });
 };
@@ -1475,7 +1475,7 @@ select[_ngcontent-%COMP%]   option[_ngcontent-%COMP%] {
 select,
 .modal-content select {
   color: #222;
-  border: 1px solid #616161;
+  border: 1px solid #bababa;
   border-radius: 4px;
   padding: 1% 40px 1% 16px;
   font-size: 1rem;
@@ -1530,11 +1530,11 @@ input::placeholder {
 }
 select.placeholder {
   cursor: default !important;
-}
-select option {
-  color: #BABABA !important;
+  color: #9eabb6 !important;
   background-color: #fff;
   font-weight: 400;
+  border-color: #bababa;
+  opacity: 1;
 }
 /*# sourceMappingURL=add-employee.css.map */
 `] }]
@@ -1555,4 +1555,4 @@ select option {
 export {
   AddEmployee
 };
-//# sourceMappingURL=chunk-2NUHXUEU.js.map
+//# sourceMappingURL=chunk-JWTACH4L.js.map
