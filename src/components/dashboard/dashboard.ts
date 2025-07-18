@@ -19,6 +19,7 @@ export class Dashboard implements OnInit {
   currentUser = 'Admin';
   companyBanner = '';
   showProfileDropdown = false;
+  isSidebarCollapsed = false; // Add collapsed state
   
   menuItems = [
     { icon: 'Dashboard', name: 'Dashboard', active: true },
@@ -99,5 +100,9 @@ export class Dashboard implements OnInit {
       .join('')
       .toUpperCase()
       .substring(0, 2);
+  }
+
+  toggleSidebar(): void {
+    this.isSidebarCollapsed = !this.isSidebarCollapsed;
   }
 }

@@ -1,8 +1,18 @@
 <div class="flex h-screen bg-[var(--BACKGROUND_COLOR)]">
-  <div class="w-64 bg-[var(--THEME_COLOR_WHITE)] shadow-lg border-r border-[var(--BACKGROUND_COLOR)]">
-    <div class="p-6 border-b border-[var(--BACKGROUND_COLOR)]">
+  <button
+    (click)="toggleSidebar()"
+    class="sidebar-toggle-btn"
+    [ngClass]="{ 'collapsed': isSidebarCollapsed }"
+    [attr.aria-label]="isSidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'"
+  >
+    <i [ngClass]="['fa-solid', isSidebarCollapsed ? 'fa-arrow-right' : 'fa-arrow-left', 'text-[var(--THEME_COLOR_RED)]']"></i>
+  </button>
+
+  <div class="w-64 bg-[var(--THEME_COLOR_WHITE)] shadow-lg border-r border-[var(--BACKGROUND_COLOR)]" [ngClass]="{'collapsed': isSidebarCollapsed}">
+    <div class="p-6 border-b border-[var(--BACKGROUND_COLOR)] flex gap-5">
       <div class="flex items-center justify-center">
-        <img [src]="companyBanner" alt="Acelucid Logo" class="h-10 w-auto">
+        <img *ngIf="!isSidebarCollapsed" [src]="companyBanner" alt="Acelucid Logo" class="h-10 w-auto sidebar-logo">
+        <img *ngIf="isSidebarCollapsed" src="assets/AL.svg" alt="AL Logo" class="h-9 p-1 w-auto sidebar-logo">
       </div>
     </div>
 
@@ -24,14 +34,14 @@
               class="menu-icon mr-3 p-1"
               style="width: 24px; height: 24px;" />
 
-            <span class="font-medium">{{ item.name }}</span>
+            <span class="font-medium menu-text">{{ item.name }}</span>
         </div>
       }
     </nav>
   </div>
 
-  <div class="flex-1 flex flex-col">
-    <header class="bg-white shadow-sm border-b border-gray-200 px-6 py-4">
+  <div class="flex-1 flex flex-col" [ngClass]="{'expanded': isSidebarCollapsed}">
+    <header class="bg-white shadow-sm border-b border-gray-200 px-6 py-4" [ngClass]="{'expanded': isSidebarCollapsed}">
       <div class="flex justify-end">
         <div class="flex items-center space-x-4 pr-4">
           <button (click)="viewNotifications()" class="text-gray-400 hover:text-gray-600">

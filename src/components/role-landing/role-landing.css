@@ -11,3 +11,10 @@
     align-items: self-start !important;
     gap: 3%;
 }
+
+@media (hover: hover) {
+    .group-hover\:text-white:is(:where(.group):hover *) {
+        color: var(--color-white) !important;
+    }
+}
+

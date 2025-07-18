@@ -1,8 +1,6 @@
 @import "tailwindcss";
 @import '../node_modules/ngx-toastr/toastr.css';
 
-
-
 *{
     margin: 0px;
     overflow: hidden;
@@ -21,7 +19,7 @@
 }
 
 /* Add more weights as needed... */
-
+/*
 body {
   font-family: 'Outfit', sans-serif;
 }
@@ -36,3 +34,4 @@ color: #ff0000;
 strong{
     font-weight: 500;
 }
+*/

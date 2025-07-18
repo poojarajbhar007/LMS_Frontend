@@ -70,3 +70,81 @@
   background: #f5f5f5;
 }
 
+.sidebar-toggle-btn {
+  position: absolute;
+  top: 5%;
+  left: 14%;
+  z-index: 200;
+  background: transparent;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: left 0.3s;
+}
+
+.w-64.collapsed ~ .sidebar-toggle-btn,
+.sidebar-toggle-btn.collapsed {
+  left: 3%;
+}
+
+.sidebar-toggle-btn.collapsed {
+  left: 3% !important;
+}
+
+:host ::ng-deep .sidebar-toggle-btn.collapsed {
+  left: 3% !important;
+}
+
+.w-64 {
+  width: 256px;
+  min-width: 60px;
+  transition: width 0.3s;
+}
+
+.w-64.collapsed {
+  width: 5% !important;
+}
+
+.w-64.collapsed .font-medium {
+  display: none;
+}
+
+.w-64.collapsed .menu-icon {
+  margin-right: 0 !important;
+  display: flex;
+  justify-content: center;
+}
+
+.flex-1.expanded,
+header.expanded {
+  transition: margin-left 0.3s, width 0.3s;
+}
+
+.w-64.collapsed .p-6 {
+  padding-left: 0.5rem !important;
+  padding-right: 0.5rem !important;
+}
+
+.sidebar-logo {
+  transition: width 0.3s, height 0.3s, opacity 0.3s;
+}
+
+.menu-text {
+  transition: opacity 0.3s, width 0.3s, margin 0.3s;
+  white-space: nowrap;
+  display: inline-block;
+  overflow: hidden;
+}
+
+.w-64.collapsed .menu-text {
+  opacity: 0;
+  width: 0;
+  margin: 0;
+}
+
+.menu-icon {
+  transition: width 0.3s, height 0.3s, margin 0.3s;
+}
+

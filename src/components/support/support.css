@@ -11,8 +11,16 @@
 }
 
 .formContainer{
+    position: relative;
     box-shadow: 0px 5px 10px var(--BOX_SHADOW_COLOR);
+    right: 30%;
 }
+
 .formElement{
     margin-bottom: 2%;
+}
+
+::ng-deep input::placeholder,
+::ng-deep textarea::placeholder {
+  color: #A0A3BD !important;
 }
