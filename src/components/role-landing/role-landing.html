@@ -1,34 +1,34 @@
 <div id="LoginDiv">
-    <div id="LoginContainer">
+    <div id="LoginContainer" style="left: 0px;margin-top: 8%; height: 70vh;">
         <div id="logo" [ngStyle]="{ 'background-image': 'url(' + companyBanner + ')' }">
         </div>
         <div>
-            <h1 class="text-2xl font-semibold text-gray-900">Welcome, User!</h1>
+            <h2 class="text-2xl font-semibold text-gray-900" style="margin-bottom: 0px;">Welcome, User!</h2>
             <p class="text-gray-500 ">Please choose your role to continue:</p>
         </div>
         <button (click)="selectRole(Role.Admin)">
-            <div class="group bg-[var(--NEUTRAL_BUTTON_BACKGROUND_COLOR)] text-[var(--NEUTRAL_BUTTON_TEXT_COLOR)] border rounded-xl p-4 flex items-center gap-2 shadow cursor-pointer hover:bg-[var(--ACTION_BUTTON_HOVER_COLOR)] transition">
+            <div class="group bg-[var(--NEUTRAL_BUTTON_BACKGROUND_COLOR)] text-[var(--NEUTRAL_BUTTON_TEXT_COLOR)] border rounded-xl  flex items-center gap-2  cursor-pointer hover:bg-[var(--ACTION_BUTTON_HOVER_COLOR)] transition" style="padding: 0px 3%;">
                 <div class="bg-[var(--USER_ICON_BACKGROUND_COLOR)] bg-opacity-20 rounded-xl p-2 w-[25%] group-hover:bg-[var(--ADMIN_ICON_BACKGROUND_COLOR)]">
                     <i class="fa-solid fa-shield fa-3x text-[var(--USER_ICON_COLOR)] group-hover:text-[var(--THEME_COLOR_RED)]"></i>
                 </div>
                 <div class="text-left">
-                    <h2 class="font-bold text-lg">Admin</h2>
-                    <p class="text-sm">Set leave policies, manage employees, and handle all leave approvals across the organization.</p>
+                    <h4 class="font-bold text-lg group-hover:text-white" style="margin-top: 3%; font-size: 1.3rem ; margin-bottom: 0px;">Admin</h4>
+                    <p class="text-sm group-hover:text-white" style="color: #A0A3BD;">Set leave policies, manage employees, and handle all leave approvals across the organization.</p>
                 </div>
             </div>
         </button>
         <button (click)="selectRole(Role.Employee)">
-            <div class="group border rounded-xl p-4 flex items-center gap-2 text-left cursor-pointer hover:bg-[var(--ACTION_BUTTON_HOVER_COLOR)] transition">
-                <div class="bg-[var(--USER_ICON_BACKGROUND_COLOR)] bg-opacity-20 rounded-xl p-2 w-[25%] group-hover:bg-[var(--ADMIN_ICON_BACKGROUND_COLOR)]">
+            <div class="group border rounded-xl  flex items-center gap-2 text-left cursor-pointer hover:bg-[var(--ACTION_BUTTON_HOVER_COLOR)] transition" style="padding: 0px 3%; margin-bottom: 4%;">
+                <div class="bg-[var(--USER_ICON_BACKGROUND_COLOR)] bg-opacity-20 rounded-xl p-2 w-[25%] group-hover:bg-[var(--ADMIN_ICON_BACKGROUND_COLOR)] ">
                     <i class="fa-solid fa-user fa-3x text-[var(--USER_ICON_COLOR)] group-hover:text-[var(--THEME_COLOR_RED)]"style="padding-left: 13%;"></i>
                 </div>
                 <div>
-                    <h2 class="font-bold text-lg text-[var(--NEUTRAL_BUTTON_TEXT_COLOR)]">Employee</h2>
-                    <p class="text-sm">Submit leave requests, check approval status, and view your leave balance and history.</p>
+                    <h4 class="font-bold text-lg group-hover:text-white" style="margin-top: 3%; font-size: 1.3rem; margin-bottom: 0px;">Employee</h4>
+                    <p class="text-sm group-hover:text-white" style="color: #A0A3BD;">Submit leave requests, check approval status, and view your leave balance and history.</p>
                 </div>
             </div>
         </button>
-        <p class="w-full text-xs text-[var(--FOOTER_PARA_TEXT_COLOR)] pt-4 text-center">For Acelucid Technologies employees and admin only</p>
+        <p class="w-full  text-[var(--FOOTER_PARA_TEXT_COLOR)] text-center" style="border-top: 2px solid #BDBDBD; padding-top: 5%; color: #BCBCBC;">For Acelucid Technologies employees and admin only</p>
     </div>
     <div id="LoginPosterContainer" [ngStyle]="{ 'background-image': 'url(' + loginBanner + ')' }">
         <div class="fade-out"></div>

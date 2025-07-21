@@ -1,10 +1,10 @@
 <div id="LoginDiv">
     <div id="LoginContainer">
-        <div class="formContainer flex flex-col relative h-[70vh] w-full justify-center px-10 rounded-md gap-[3%]">
-            <h2 class="text-3xl font-bold text-[var(--TEXT_COLOR_BLACK)]  flex items-center ">
+        <div class="formContainer flex flex-col relative h-[70vh] w-full justify-center px-10 rounded-md ">
+            <h2 class="text-3xl font-bold text-[var(--TEXT_COLOR_BLACK)]  flex items-center " style="font-weight: 600;">
                 <i class="fa-solid fa-arrow-left pr-2 cursor-pointer text-[var(--TEXT_COLOR_BLACK)]" (click)="redirectToLogin()"></i>Need Help?
             </h2>
-            <p class="text-sm text-[var(--FOOTER_PARA_TEXT_COLOR)]">
+            <p class="text-sm text-[#6F6C8F]">
                 If you're having trouble signing in, you can reach out to your admin below.
             </p>
             <form class="w-full" [formGroup]="issueForm">
@@ -14,7 +14,7 @@
                     type="text"
                     [formControl]="name"
                     placeholder="Enter your name"
-                    class="placeholder-[var(--FOOTER_PARA_TEXT_COLOR)] w-full px-4 py-2 rounded-lg border border-[var(--BORDER_TOP_COLOR)] focus:ring-2 focus:ring-[var(--THEME_COLOR_RED)]"
+                    class="placeholder-[var(--FOOTER_PARA_TEXT_COLOR)] w-full px-3 py-2 rounded-lg border border-[var(--BORDER_TOP_COLOR)] focus:ring-2 focus:ring-[var(--THEME_COLOR_RED)]"
                     />
                     <div [hidden]="name.valid || name.untouched" >
                         <h5 class="text-[var(--ERROR_TEXT_COLOR)] text-sm" >
@@ -28,7 +28,7 @@
                     type="text"
                     [formControl]="email"
                     placeholder="Enter your work email"
-                    class="placeholder-[var(--FOOTER_PARA_TEXT_COLOR)] w-full px-4 py-2 rounded-lg border border-[var(--BORDER_TOP_COLOR)] focus:ring-2 focus:ring-[var(--THEME_COLOR_RED)]"
+                    class="placeholder-[var(--FOOTER_PARA_TEXT_COLOR)] w-full px-3 py-2 rounded-lg border border-[var(--BORDER_TOP_COLOR)] focus:ring-2 focus:ring-[var(--THEME_COLOR_RED)]"
                     />
                     <div [hidden]="email.valid || email.untouched" >
                         <h5 class="text-[var(--ERROR_TEXT_COLOR)] text-sm" >
@@ -42,7 +42,7 @@
                         rows="3"
                         [formControl]="description"
                         placeholder="Please describe the issue you’re experiencing..."
-                        class="placeholder-[var(--FOOTER_PARA_TEXT_COLOR)] w-full px-4 py-2 rounded-lg border border-[var(--BORDER_TOP_COLOR)] focus:ring-2 focus:ring-[var(--THEME_COLOR_RED)] resize-none"
+                        class="placeholder-[var(--FOOTER_PARA_TEXT_COLOR)] w-full px-3 py-2 rounded-lg border border-[var(--BORDER_TOP_COLOR)] focus:ring-2 focus:ring-[var(--THEME_COLOR_RED)] resize-none"
                         ></textarea>
                     <div [hidden]="description.valid || description.untouched" >
                         <h5 class="text-[var(--ERROR_TEXT_COLOR)] text-sm" >
@@ -54,10 +54,11 @@
                     [disabled]="!issueForm.valid"
                     (click)="sendIssue()"
                     type="submit"
-                    class="w-full py-2 mb-2
-                    rounded-lg bg-gradient-to-r from-[var(--THEME_COLOR_RED)] to-[var(--THEME_COLOR_RED)] text-[var(--THEME_COLOR_WHITE)] font-semibold 
-                     shadow hover:from-[var(--THEME_COLOR_RED)] hover:to-[var(--ACTION_BUTTON_HOVER_COLOR)] transition-all duration-200 cursor-pointer"
-                >
+                    class="w-full  mb-2
+                     bg-gradient-to-r from-[var(--THEME_COLOR_RED)] to-[var(--THEME_COLOR_RED)] text-[var(--THEME_COLOR_WHITE)] font-semibold 
+                     hover:from-[var(--THEME_COLOR_RED)] hover:to-[var(--ACTION_BUTTON_HOVER_COLOR)] transition-all duration-200 cursor-pointer"
+                    style="border-radius: 10px; box-shadow: 0px 5px 2px var(--BOX_SHADOW_COLOR); padding: 3%;"
+                     >
                     Send Message
                 </button>
             </form>

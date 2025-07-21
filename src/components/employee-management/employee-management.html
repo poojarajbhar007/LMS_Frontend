@@ -1,0 +1,109 @@
+<div class="employee-management-container">
+
+  <div class="flex items-center justify-between  pb-2">
+    <div>
+      <h1 class="text-3xl font-bold pb-1" style="color: #FF0000;">Employee Management</h1>
+      <p class="text-[#6b7280]">View, add, and manage your organization's employees.</p>
+    </div>
+    <div class="flex gap-2">
+      <button class="px-4 py-2 border rounded bg-[#F5F5F5] flex items-center gap-2 text-gray-700 font-semibold" (click)="onEmailSettings()">
+        <i class="fas fa-upload"></i> Email Settings
+      </button>
+      <button class="px-4 py-2 bg-red-600 text-white rounded  flex items-center gap-2 font-semibold" (click)="addNewEmployee()">
+        <i class="fas fa-plus-circle p-1"></i> Add New Employee
+      </button>
+      <button class="px-4 py-2 bg-[#F5F5F5] border rounded  flex items-center gap-2 text-gray-700 font-semibold" (click)="onBulkUpload()">
+        <i class="fas fa-upload"></i> Bulk Upload
+      </button>
+    </div>
+  </div>
+
+  <div class="px-8 py-6 border-2 border-[#CDCDCD] h-[70vh] bg-white" style="border-radius: 20px; ">
+    <div class="header-section">
+      <div class="title-section">
+        <h1 class="page-title">All Employees</h1>
+        <p class="text-[#6b7280]">A list of all employees in the system.</p>
+      </div>
+      
+      <div class="search-filter-section">
+        <div class="search-box">
+          <i class="fas fa-search search-icon"></i>
+          <input 
+            type="text" 
+            placeholder="Search employees..." 
+            [(ngModel)]="searchTerm"
+            (input)="onSearch()"
+            class="search-input">
+        </div>
+        <button class="filter-btn">
+          <img src="../../assets/images/filter_alt.svg" alt="Filter" class="inline w-4 h-4 mr-1 align-middle" />
+          <p class="font-bold" style="margin-bottom: 0px;">Filter</p>
+        </button>
+      </div>
+    </div>
+  
+    <div class="table-container">
+      <table class="employee-table">
+        <thead>
+          <tr>
+            <th class="col-employee">Employee</th>
+            <th class="col-id">Employee ID</th>
+            <th class="col-status">Status</th>
+            <th class="col-role">Role</th>
+            <th class="col-date">Joining Date</th>
+            <th class="col-action">Action</th>
+          </tr>
+        </thead>
+      </table>
+      <div class="employee-table-scroll">
+        <table class="employee-table">
+          <tbody>
+            @for (employee of filteredEmployees(); track employee.employee_id) {
+              <tr class="employee-row">
+                <td class="employee-cell">
+                  <div class="employee-info">
+                    <div class="avatar">
+                      <div class="avatar-placeholder">
+                        {{ getInitials(employee.name) }}
+                      </div>
+                    </div>
+                    <div class="employee-details">
+                      <div class="employee-name">
+                        {{ employee.name }}
+                        @if (employee.email_verified_at) {
+                          <i class="fas fa-check-circle verified-icon"></i>
+                        }
+                      </div>
+                      <div class="employee-email">{{ employee.email }}</div>
+                    </div>
+                  </div>
+                </td>
+                <td class="id-cell">{{ employee.employee_id }}</td>
+                <td class="status-cell">
+                  <span [class]="'status-badge status-' + employee.status.toLowerCase()">
+                    {{ employee.status }}
+                  </span>
+                </td>
+                
+                <td class="role-cell">{{ employee.designation }}</td>
+                
+                <td class="role-cell">{{ formatDate(employee.joining_date) }}</td>
+  
+                <td class="action-cell">
+                  <button (click)="viewEmployee(employee.employee_id)" class="view-btn">
+                    View
+                    <img src="../../assets/images/eye.svg" alt="View" class="inline w-4 h-4 ml-1 align-middle" />
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+
+  <app-add-employee *ngIf="showAddEmployeeModal" [open]="showAddEmployeeModal" [employeeData]="selectedEmployeeForEdit" [mode]="addEmployeeMode" (close)="closeAddEmployeeModal()"></app-add-employee>
+  <app-profile *ngIf="showProfileModal" [open]="showProfileModal" [employeeData]="selectedEmployee()" (close)="closeProfileModal()" (editEmployee)="openEditEmployeeFromProfile($event)"></app-profile>
+</div>

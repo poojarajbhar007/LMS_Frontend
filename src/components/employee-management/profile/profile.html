@@ -1,0 +1,94 @@
+<div *ngIf="open" class="profile-modal-overlay">
+  <form [formGroup]="profileForm">
+    <div class="profile-modal-dialog">
+      <div class="profile-modal-header">
+        <span class="profile-modal-title">Employee Profile</span>
+        <button class="profile-close-btn" (click)="onClose()">&times;</button>
+      </div>
+      <div class="profile-modal-desc">Detailed information about the employee.</div>
+      <div class="profile-scrollable-content">
+        <div class="profile-main">
+          <div class="profile-user-card">
+            <div class="profile-avatar"></div>
+            <div class="profile-user-info">
+              <div class="flex items-center gap-1 font-bold text-base">
+                {{ profileForm.value.name }}
+                <ng-container *ngIf="profileForm.value.email_verified_at">
+                  <i class="fas fa-check-circle text-yellow-400 text-xs"></i>
+                </ng-container>
+              </div>
+              <div class="text-gray-500 text-sm">{{ profileForm.value.email }}</div>
+            </div>
+            <div class="profile-status">
+              <span class="pr-[57%]">Status:</span>
+              <div class="profile-status-row">
+                <span [class.status-active]="profileForm.value.status.toLowerCase() === 'active'" [class.status-inactive]="profileForm.value.status.toLowerCase() !== 'active'">
+                  {{ profileForm.value.status.charAt(0).toUpperCase() + profileForm.value.status.slice(1).toLowerCase() }}
+                </span>
+                <button type="button" class="custom-switch" [class.active]="profileForm.value.status.toLowerCase() === 'active'" (click)="toggleStatus()">
+                  <span class="switch-knob"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="profile-section">
+            <div class="profile-section-title">Job Information</div>
+            <div class="profile-job-info-box">
+              <div class="profile-job-row">
+                <div><span class="profile-label">Employee ID</span><br>{{profileForm.value.employee_id}}</div>
+                <div><span class="profile-label">Employment Type</span><br>{{profileForm.value.type}}</div>
+              </div>
+              <div class="profile-job-row">
+                <div><span class="profile-label">Department</span><br>{{profileForm.value.department}}</div>
+                <div><span class="profile-label">Role</span><br>{{profileForm.value.designation}}</div>
+              </div>
+              <div class="profile-job-row">
+                <div><span class="profile-label">Joining Date</span><br>{{profileForm.value.joining_date}}</div>
+              </div>
+            </div>
+          </div>
+          <div class="profile-section">
+            <div class="profile-section-title">Personal Information</div>
+            <div class="profile-warning-box">
+              <i class="fas fa-exclamation-circle profile-warning-icon"></i>
+              <div class="profile-warning-content">
+                <span class="profile-warning-title">Incomplete Information</span>
+                <div class="profile-warning-desc">Some personal details are missing. Click 'Edit' to update the profile.</div>
+              </div>
+            </div>
+          </div>
+          <div class="profile-section">
+            <div class="profile-section-title">Financial & Compliance</div>
+            <div class="profile-warning-box">
+              <i class="fas fa-exclamation-circle profile-warning-icon"></i>
+              <div class="profile-warning-content">
+                <span class="profile-warning-title">Information Missing</span>
+                <div class="profile-warning-desc">Some Financial details are missing. Click 'Edit' to update the profile.</div>
+              </div>
+            </div>
+          </div>
+          <div class="profile-footer flex justify-end gap-4 pb-4">
+            <button class="px-6 py-2 border border-gray-300 rounded bg-white text-black font-semibold hover:bg-gray-100 transition" (click)="$event.stopPropagation(); openEditEmployee()">Edit</button>
+            <button class="px-6 py-2 rounded bg-red-500 text-white font-semibold hover:bg-red-600 transition" (click)="openDeleteConfirm()">Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+
+<div *ngIf="showDeleteConfirm" class="delete-confirm-overlay">
+  <div class="delete-confirm-dialog">
+    <div class="delete-confirm-icon">
+      <i class="fas fa-trash-alt"></i>
+    </div>
+    <div class="delete-confirm-title">Are you sure?</div>
+    <div class="delete-confirm-desc">
+      This action cannot be undone. This will permanently delete the employee profile for <span class="font-bold">{{ profileForm.value.name }}</span>.
+    </div>
+    <div class="delete-confirm-actions">
+      <button class="delete-cancel-btn" (click)="closeDeleteConfirm()">Cancel</button>
+      <button class="delete-confirm-btn" (click)="confirmDelete()">Yes</button>
+    </div>
+  </div>
+</div>

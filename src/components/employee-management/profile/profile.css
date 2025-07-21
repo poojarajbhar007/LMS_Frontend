@@ -1,0 +1,342 @@
+.profile-modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 1000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+}
+.profile-modal-dialog {
+  background: var(--THEME_COLOR_WHITE);
+  width: 40%;
+  height: 100vh;
+  overflow-y: auto;
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  padding-left: 1%;
+  padding-right: 1%;
+}
+.profile-modal-dialog::-webkit-scrollbar {
+  background: transparent;
+}
+.profile-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 5%;
+  padding-left: 4%;
+  padding-right: 4%;
+}
+
+.profile-modal-title {
+  font-size: 3.4vh;
+  font-weight: 500;
+  color:var(--THEME_COLOR_RED);
+}
+.profile-close-btn {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: #888;
+}
+.profile-modal-desc {
+  font-size:2.2vh;
+  font-weight: 400;
+  color: var(--TEXT_COLOR_GRAY);
+  margin-bottom: 5%;
+  padding: 0 4%;
+}
+.profile-main {
+  padding-bottom: 10%;
+  padding-top: 5%;
+  padding-left: 4%;
+  padding-right: 4%;
+}
+.profile-user-card {
+  display: flex;
+  align-items: center;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  padding: 5%;
+  margin-bottom: 18px;
+  gap: 3%;
+}
+.profile-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #e0e0e0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+}
+.profile-user-info {
+  flex: 1;
+}
+.profile-user-name {
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+.profile-user-email {
+  color: #888;
+  font-size: 0.95rem;
+}
+.profile-status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+.profile-status span {
+  font-size: 0.95rem;
+}
+.profile-status .active {
+  color: #008000;
+  font-weight: bold;
+}
+.profile-status .inactive {
+  color: #b40606;
+  font-weight: bold;
+}
+.profile-status-toggle input[type="checkbox"] {
+  accent-color: #FF0000;
+  width: 32px;
+  height: 18px;
+}
+.profile-section {
+  margin-bottom: 18px;
+}
+.profile-section-title {
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+.profile-job-info-box {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px;
+  background: #fff;
+  margin-bottom: 8px;
+}
+.profile-job-row {
+  display: flex;
+  margin-bottom: 8px;
+  column-gap: 40%;
+}
+.profile-label {
+  color: var(--TEXT_COLOR_GRAY);
+  font-weight: 400;
+  font-size:2.2vh;
+}
+.profile-warning-box {
+  border: 1.5px solid #ffd700;
+  background: none;
+  border-radius: 16px;
+  padding: 2% 5%;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 3%;
+  flex-direction: row;
+}
+.profile-warning-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.profile-warning-icon {
+  color: #CA8A04;
+  font-size: 1.5rem;
+  margin-right: 10px;
+  margin-top: 1%;
+  padding: 1%;
+}
+.profile-warning-title {
+  font-weight: 600;
+  color: #CA8A04;
+  margin-right: 0;
+  font-size: 1rem;
+  display: block;
+}
+.profile-warning-desc {
+  color: #CA8A04;
+  font-size: 80%; 
+  margin-top: 0;
+}
+.profile-scrollable-content {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  max-height: calc(100vh - 80px);
+  scrollbar-width: none; /* Firefox */
+}
+.profile-scrollable-content::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
+.toggle-btn {
+  min-width: 70px;
+  padding: 4px 16px;
+  border-radius: 16px;
+  border: none;
+  background: #ccc;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+.toggle-btn.active {
+  background: #FF0000;
+  color: #fff;
+}
+.toggle-btn:not(.active) {
+  background: #888;
+  color: #fff;
+}
+.profile-status-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+.status-active {
+  color: #008000;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+.status-inactive {
+  color: #b40606;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+.custom-switch {
+  width: 48px;
+  height: 28px;
+  border: none;
+  border-radius: 14px;
+  background: #888;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.3s;
+  padding: 0;
+  outline: none;
+  display: flex;
+  align-items: center;
+}
+.custom-switch.active {
+  background: #008000;
+}
+.switch-knob {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 20px;
+  height: 20px;
+  background: #fff;
+  border-radius: 50%;
+  transition: left 0.3s;
+}
+.custom-switch.active .switch-knob {
+  left: 24px;
+}
+.profile-footer {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  background: #fff;
+  padding: 16px 24px;
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.04);
+  display: flex;
+  justify-content: flex-end;
+  z-index: 10;
+}
+
+.profile-content {
+  padding-bottom: 80px; /* Ensure content is not hidden behind footer */
+}
+
+.delete-confirm-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.delete-confirm-dialog {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 4px 32px rgba(0,0,0,0.18);
+  padding: 40px 32px 32px 32px;
+  min-width: 350px;
+  width: 30%;
+  text-align: center;
+  position: relative;
+}
+.delete-confirm-icon {
+  background: #ffeaea;
+  border-radius: 50%;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px auto;
+  font-size: 2rem;
+  color: #ff3333;
+}
+.delete-confirm-title {
+  font-size: 1.4rem;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+.delete-confirm-desc {
+  color: #7a7a7a;
+  font-size: 1rem;
+  margin-bottom: 24px;
+}
+.delete-confirm-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.delete-cancel-btn {
+  background: #fff;
+  color: #222;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 10px 28px;
+  font-weight: 500;
+  font-size: 1rem;
+  transition: background 0.2s, color 0.2s;
+}
+.delete-cancel-btn:hover {
+  background: #f3f4f6;
+}
+.delete-confirm-btn {
+  background: #ff3333;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 28px;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: background 0.2s;
+}
+.delete-confirm-btn:hover {
+  background: #d60000;
+}
+.delete-cancel-btn, .delete-confirm-btn {
+  min-width: 120px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

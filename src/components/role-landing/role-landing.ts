@@ -27,7 +27,6 @@ export class RoleLanding implements OnInit {
   constructor(
     private location: Location,
     private route: ActivatedRoute,
-    private authentication: Authentication,
     private roleService: RoleService,
     private fetchResource: FetchResource,
     private toastr: ToastrService,
@@ -69,11 +68,27 @@ export class RoleLanding implements OnInit {
           emailId: result.user.email,
           token: result.token,
           isLoggedIn: true,
-          role: result.user.roles[0].name
+          role: result.user.roles[0]?.name ?? '',
+          designation: result.user.designation,
+          status: result.user.status,
+          joining_date: result.user.joining_date,
+          phone_number: result.user.phone_number,
+          dob: result.user.dob,
+          gender: result.user.gender,
+          bloodgroup: result.user.bloodgroup,
+          address: result.user.address,
+          work_location: result.user.work_location,
+          created_at: result.user.created_at,
+          updated_at: result.user.updated_at,
         };
         this.cookieService.set('loggedInUser', JSON.stringify(loggedInUser)); 
         this.toastr.success('Welcome ' + loggedInUser.name, 'Success');
-        this.router.navigate(['/dashboard']);
+        if(role == Role.Admin ){
+            this.router.navigate(['/dashboard']);
+        }
+        if(role == Role.Employee){
+          this.router.navigate(['/employee-dashboard'])
+        }
       } else {
         const error = this.fetchResource.error();
         if (error && typeof error === 'object' && error.message) {

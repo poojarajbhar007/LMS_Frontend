@@ -1,0 +1,221 @@
+<div class="modal-overlay">
+  <div class="modal-dialog" [class.blur-loading]="loading && step < 2">
+    <div class="modal-header">
+      <span class="modal-title" style="height: 10vh;">{{ mode === 'edit' ? 'Edit Employee' : 'Add New Employee' }}</span>
+      <p class="text-[#6F6C8F]" style="height: 10vh;">{{ mode === 'edit' ? "Update the employee's main details." : 'Fill in the details below to add a new employee to the system' }}</p>
+      <button type="button" (click)="onClose()" class="close-btn">&times;</button>
+    </div>
+    <div class="stepper-wrapper">
+      <div class="stepper">
+        <div class="step-circle" [class.active]="step === 1" [class.completed]="step > 1">1</div>
+        <div class="step-line-container">
+          <div class="step-line-left" [class.filled]="step > 1"></div>
+          <div class="step-line-right"></div>
+        </div>
+        <div class="step-circle" [class.active]="step === 2">2</div>
+      </div>
+      <div class="step-labels">
+        <span [class.active]="step === 1">Employee Details</span>
+        <span [class.active]="step === 2">Financial & Compliance</span>
+      </div>
+    </div>
+    <div class="modal-content">
+      <form [formGroup]="employeeForm" (ngSubmit)="onSave()" class="overflow-y-auto AddEmpForm">
+        <div *ngIf="step === 1" style="margin-right: 5%;">
+          <div class="profile-upload-row">
+            <div class="profile-upload">
+              <div class="profile-img-placeholder h-[20vh] relative ">
+                <img src="assets/images/GroupAddEmp.svg" alt="Add Employee" class="profile-svg" style="width: 60%; height: 75%; display: block; margin: 2% auto;" />
+                <label class="profile-upload-label">
+                  <input type="file" style="display:none" />
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="label-name font-medium">Full Name</label>
+              <input formControlName="name" [placeholder]="mode === 'add' ? 'e.g. John Doe' : ''" (blur)="onNameBlur()" />
+            </div>
+            <div class="form-group">
+              <label class="label-name font-medium">Email Address</label>
+              <input formControlName="email" [placeholder]="mode === 'add' ? 'e.g. john.doe@email.com' : ''" (blur)="onEmailBlur()" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="label-name font-medium">Department/Team</label>
+              <input formControlName="department" [placeholder]="mode === 'add' ? 'e.g. Engineering' : ''" />
+            </div>
+            <div class="form-group">
+              <label class="label-name font-medium">Designation/Job Title</label>
+              <input formControlName="designation" [placeholder]="mode === 'add' ? 'e.g. Software Engineer' : ''" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group" style="width: 48%; height: 12vh;">
+              <label class="label-name font-medium">Date of Joining</label>
+              <mat-form-field appearance="outline" style="width: 100%;">
+                <input
+                  type="text"
+                  matInput
+                  [matDatepicker]="picker1"
+                  formControlName="joining_date"
+                  placeholder="dd-mm-yyyy"
+                  readonly
+                />
+                <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+                <mat-datepicker #picker1></mat-datepicker>
+              </mat-form-field>
+            </div>
+            <div class="form-group flex flex-col" style="width: 48%;">
+              <label class="label-name font-medium">Employment Type</label>
+              <select formControlName="type" [ngClass]="{'placeholder': !employeeForm.get('type')?.value}" [attr.placeholder]="mode === 'add' ? 'Select type' : null" style="padding-top: 3%;padding-bottom: 3%;">
+                <option value="" disabled selected hidden>Select type</option>
+                <option>Full-time</option>
+                <option>Part-time</option>
+                <option>Contract</option>
+                <option>Intern</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group flex flex-col "style="width: 100%; height: 12vh;">
+              <label class="label-name font-medium">Assigning Manager</label>
+              <select formControlName="assigning_manager" [ngClass]="{'placeholder': !employeeForm.get('assigning_manager')?.value}" [attr.placeholder]="mode === 'add' ? 'Select a manager' : null" style="padding-top: 2%;padding-bottom: 2%;">
+                <option value="" disabled selected hidden>Select a manager</option>
+              </select>
+            </div>
+          </div>
+          <div class="section-label py-3"><h5>Personal Information (Optional)</h5></div>
+          <div class="form-row" style="margin-bottom: 2%;">
+            <div class="form-group" style="width: 48%;">
+              <label class="label-name font-medium">Phone Number</label>
+              <input type="tel" formControlName="phone_number" [placeholder]="mode === 'add' ? 'e.g. 9876543210' : ''" (blur)="onPhoneNumberBlur()" />
+            </div>
+            <div class="form-group flex flex-col" style="width: 48%; height: 12vh;">
+              <label class="label-name font-medium">Date of Birth</label>
+              <mat-form-field appearance="outline" style="width: 100%;">
+                <input
+                  type="text"
+                  matInput
+                  [matDatepicker]="picker2"
+                  formControlName="dob"
+                  placeholder="dd-mm-yyyy"
+                  readonly
+                />
+                <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+                <mat-datepicker #picker2></mat-datepicker>
+              </mat-form-field>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group flex flex-col" style="width: 48%;">
+              <label class="label-name font-medium">Gender</label>
+              <select formControlName="gender" [ngClass]="{'placeholder': !employeeForm.get('gender')?.value}" [attr.placeholder]="mode === 'add' ? 'Select gender' : null" style="padding-top: 3%;padding-bottom: 3%;">
+                <option value="" disabled selected hidden>Select gender</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group flex flex-col" style="width: 48%;">
+              <label class="label-name font-medium">Blood Group</label>
+              <select formControlName="bloodgroup" [ngClass]="{'placeholder': !employeeForm.get('bloodgroup')?.value}" [attr.placeholder]="mode === 'add' ? 'Select blood group' : null" style="padding-top: 3%;padding-bottom: 3%;"
+              >
+                <option value="" disabled selected hidden>Select blood group</option>
+                <option>A+</option>
+                <option>A-</option>
+                <option>B+</option>
+                <option>B-</option>
+                <option>AB+</option>
+                <option>AB-</option>
+                <option>O+</option>
+                <option>O-</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group flex flex-col w-[100%]" style="height: 20vh; gap: 7%;">
+              <label class="label-name font-medium">Address</label>
+              <textarea formControlName="address" [placeholder]="mode === 'add' ? 'e.g. 123 Main St, City, State' : ''" style="padding: 8px 12px; height: 20vh;
+              border: 1px solid #ddd;
+              border-radius: 4px;
+              font-size: 1rem;"></textarea>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group flex flex-col " style="width: 100%;">
+              <label class="label-name font-medium">Work Location</label>
+              <input formControlName="work_location" [placeholder]="mode === 'add' ? 'e.g. Mumbai' : ''" />
+            </div>
+          </div>
+        </div>
+        <div *ngIf="step === 2">
+          <div class="section-label pt-4"><h5 class="">Financial & Compliance Information (Optional)</h5></div>
+          <div class="form-row">
+            <div class="form-group w-full font-semibold">
+              <label>Aadhaar Number</label>
+              <div>
+                <input formControlName="aadhaar" [placeholder]="mode === 'add' ? 'e.g. 1234 5678 9012' : ''" />
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group w-full font-semibold">
+              <label>PAN Number</label>
+              <div>
+                <input formControlName="pan" [placeholder]="mode === 'add' ? 'e.g. ABCDE1234F' : ''" />
+              </div>
+            </div>
+          </div>
+          <div class="section-label py-2"><h5 class="">Bank Details</h5></div>
+          <div class="bank-details-box" style="border: 1px solid #ddd; border-radius: 6px; padding: 16px; margin-bottom: 16px;">
+            <div class="form-row">
+              <div class="form-group w-full font-semibold">
+                <label>Account Holder Name</label>
+                <div>
+                  <input formControlName="accountHolder" [placeholder]="mode === 'add' ? 'e.g. John Doe' : ''" />
+                </div>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group w-full font-semibold">
+                <label>Bank Name</label>
+                <div>
+                  <input formControlName="bankName" [placeholder]="mode === 'add' ? 'e.g. HDFC Bank' : ''" />
+                </div>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group w-full font-semibold">
+                <label>Account Number</label>
+                <div>
+                  <input formControlName="accountNumber" [placeholder]="mode === 'add' ? 'e.g. 1234567890' : ''" />
+                </div>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group w-full font-semibold">
+                <label>IFSC Code</label>
+                <div>
+                  <input formControlName="ifsc" [placeholder]="mode === 'add' ? 'e.g. HDFC0001234' : ''" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <div class="footer-left">
+            <button type="button" *ngIf="step > 1" (click)="prevStep()" style="background-color: #f3f4f6; color: #333; padding: 8px 16px; border-radius: 6px; border: none; font-weight: 600; transition: background 0.2s; margin-right: 8px;">Back</button>
+          </div>
+          <div class="footer-right">
+            <button type="button" (click)="onClose()" style="background-color: #ef4444; color: #fff; padding: 8px 16px; border-radius: 6px; border: none; font-weight: 600; transition: background 0.2s; margin-right: 8px;" onmouseover="this.style.backgroundColor='#b91c1c'" onmouseout="this.style.backgroundColor='#ef4444'">Cancel</button>
+            <button type="submit" *ngIf="step === 2" style="background-color: #22c55e; color: #fff; padding: 8px 16px; border-radius: 6px; border: none; font-weight: 600; transition: background 0.2s;" onmouseover="this.style.backgroundColor='#16a34a'" onmouseout="this.style.backgroundColor='#22c55e'">Save</button>
+            <button type="button" *ngIf="step < 2" (click)="nextStep()" style="background-color: #22c55e; color: #fff; padding: 8px 16px; border-radius: 6px; border: none; font-weight: 600; transition: background 0.2s; margin-right: 8px;" onmouseover="this.style.backgroundColor='#16a34a'" onmouseout="this.style.backgroundColor='#22c55e'">Save & Next</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

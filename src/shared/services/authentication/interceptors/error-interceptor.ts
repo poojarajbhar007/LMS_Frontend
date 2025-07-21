@@ -11,9 +11,12 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
   const router = inject(Router);
 
   return next(req).pipe(catchError(err => {
+      const isLoginRequest = req.url.includes('/auth/redirect/google');
       if([400,401].includes(err.status)){
-        toastr.error(err.error.errorMessage,"Error");
-        authService.logout();
+        if (!isLoginRequest) {
+          toastr.error(err.error.errorMessage,"Error");
+          authService.logout();
+        }
       }
       else if([500,501,503].includes(err.status)){
           router.navigateByUrl('Error');

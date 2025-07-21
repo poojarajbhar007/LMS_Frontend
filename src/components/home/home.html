@@ -1,0 +1,147 @@
+<main class="flex-1 p-10 overflow-auto "> 
+      <div class="flex justify-between items-center" style="margin-bottom: 1%;">
+        <div>
+          <h2 class="text-3xl font-semibold mb-1" style="color: var(--THEME_COLOR_RED) !important;">Welcome back, {{ currentUser }}</h2>
+          <p class="text-[var(--PARA_TEXT_COLOR)]">Here's what's happening with your team today.</p>
+        </div>
+        <button (click)="addNewEmployee()" 
+                class="bg-[var(--ACTION_BUTTON_BACKGROUND_COLOR)] hover:bg-[var(--ACTION_BUTTON_HOVER_COLOR)] text-[var(--ACTION_BUTTON_TEXT_COLOR)] px-4 py-2 flex items-center transition-colors"
+                style="border-radius:7px ;"
+                >
+          <i class="fas fa-plus mr-2"></i>
+          Add New Employee
+        </button>
+      </div>
+      <div class="mainContent overflow-y-auto" style="max-height: 70vh; scrollbar-width: none; -ms-overflow-style: none;">
+        <div style="margin-bottom: 2%;">
+          <p class="text-gray-900 flex items-center" style="margin-bottom: 3%; font-size: larger; font-weight: 500;">
+              <img src="assets/images/trending_up.svg" alt="Key Metrics" class="pr-2 w-10 h-7 inline-block align-middle" />
+              Key Metrics
+           </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            @for (metric of keyMetrics; track metric.title) {
+              <div class="relative bg-red-50 rounded-2xl min-h-[140px] flex flex-col justify-between px-7 py-6" style="background-color: #FEECEC; margin-bottom: 5%; box-shadow: 3px 0.4rem 0.2rem 0px rgba(0, 0, 0, 0.075) !important;;">
+                <div class="absolute top-0 right-0 w-12 h-12 bg-[#FCD9D9] rounded-bl-[80%]"></div>
+                <div class="flex items-center justify-between mb-2">
+                  <div class="bg-[#FFD1D1] rounded-lg p-2 flex items-center justify-center">
+                    <img *ngIf="metric.title === 'Total Employees'" src="assets/images/totalEmp.svg" alt="Total Employees" class="w-7 h-7" />
+                    <img *ngIf="metric.title === 'Leave Requests'" src="assets/images/leaveReq.svg" alt="Leave Requests" class="w-7 h-7" />
+                    <img *ngIf="metric.title === 'Pending Approvals'" src="assets/images/pending.svg" alt="Pending Approvals" class="w-7 h-7" />
+                    <img *ngIf="metric.title === 'Approval Rate'" src="assets/images/approved.svg" alt="Approval Rate" class="w-7 h-7" />
+                  </div>
+                  <div class="text-2xl font-bold text-[#EF4444]" style="padding-right: 10%;">{{ metric.value }}</div>
+                </div>
+                <div class="text-base font-semibold text-[#A96161] mb-0.5">{{ metric.title }}</div>
+                <div class="text-sm text-[#F15B6D] font-medium">{{ metric.change }}</div>
+              </div>
+            }
+          </div>
+        </div>
+        <div class="mb-8">
+          <p class="text-lg font-semibold text-gray-900 flex items-center" style="margin-bottom: 2%; font-size: larger; font-weight: 500;">
+            <img src="assets/images/calendar_today.svg" alt="Overview" class="pr-2 w-10 h-7 inline-block align-middle" />
+            Overview Panels
+          </p>
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+            <div class="bg-white rounded-xl border p-4 w-full">
+              <h4 class="font-bold text-2xl text-gray-900 mb-1 w-full">Events Calendar</h4>
+              <p class="text-base text-[#7B6F98] mb-4 w-full">Birthdays & holidays at a glance</p>
+              <div class="w-full flex flex-col items-center">
+                <div class="flex items-center justify-between w-full mb-2">
+                  <button (click)="goToPrevMonth()" class="text-2xl text-gray-400 hover:text-gray-600 px-2">&#60;</button>
+                  <span class="font-bold text-lg text-gray-900">{{ monthNames[currentMonth] }}</span>
+                  <button (click)="goToNextMonth()" class="text-2xl text-gray-400 hover:text-gray-600 px-2">&#62;</button>
+                </div>
+                <div class="grid grid-cols-7 text-center text-xs text-[#7B6F98] font-semibold mb-1 w-full">
+                  <div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div>
+                </div>
+                <div class="grid grid-cols-7 text-center text-base text-gray-900 gap-y-1 w-full mb-4">
+                  @for (day of daysInMonth; track day.date) {
+                    <button (click)="selectDate(day)"
+                      [disabled]="!day.isCurrentMonth"
+                      [ngClass]="{
+                        'bg-[#F15B6D] text-white font-bold rounded-full': selectedDate.toDateString() === day.date.toDateString() && day.isCurrentMonth,
+                        'text-gray-400': !day.isCurrentMonth,
+                        'hover:bg-[#FEECEC]': day.isCurrentMonth && selectedDate.toDateString() !== day.date.toDateString()
+                      }"
+                      class="w-8 h-8 flex items-center justify-center mx-auto mb-1 transition-colors">
+                      {{ day.date.getDate() }}
+                    </button>
+                  }
+                </div>
+                <hr class="w-full my-2 border-t border-gray-200" />
+                <div class="w-full mt-2">
+                  <div class="font-bold text-lg text-gray-900 mb-2">Events in June</div>
+                  @for (event of eventsInJune; track event.name) {
+                    <div class="flex items-center mb-3 gap-3">
+                      <div class="bg-[#FFE6E6] rounded-lg p-2 flex items-center justify-center mr-3">
+                        <img src="assets/images/gifts.svg" alt="Gift" class="w-6 h-6" />
+                      </div>
+                      <div>
+                        <div class="font-bold text-black leading-tight">{{ event.name }}</div>
+                        <div class="text-sm text-[#7B6F98]">{{ event.date }}</div>
+                      </div>
+                    </div>
+                  }
+                </div>
+              </div>
+            </div>
+  
+            <div class="bg-white rounded-lg border p-6 w-full h-[45vh]">
+              <h4 class="font-semibold text-gray-900 text-lg" style="margin-bottom: -1% !important;">Recent Joiners</h4>
+              <p class="text-sm text-gray-500 " style="margin-bottom: 5%;">New employees who joined recently</p>
+              
+              <div class="space-y-4">
+                @for (joiner of recentJoiners; track joiner.email) {
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center w-[50%] gap-2 pb-3">
+                      <div class="w-8 h-8 bg-gray-300 rounded-full mr-3 flex items-center justify-center">
+                        <span class="text-xs font-medium text-gray-600">OM</span>
+                      </div>
+                      <div>
+                        <div class="text-sm font-medium text-gray-900">{{ joiner.name }}</div>
+                        <div class="text-xs text-gray-500">{{ joiner.email }}</div>
+                      </div>
+                    </div>
+                    <div class="text-xs text-gray-500">{{ joiner.date }}</div>
+                  </div>
+                }
+              </div>
+            </div>
+    
+            <div class="bg-white rounded-2xl border p-6 flex flex-col justify-between w-full h-[45vh]">
+              <h4 class="font-semibold text-gray-900 text-lg" style="margin-bottom: -1% !important;">Monthly Leave Summary</h4>
+              <p class="text-base text-[var(--PARA_TEXT_COLOR)]" style="margin-bottom: 4%;">Overview for this month</p>
+              <div class="flex flex-col flex-1">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-semibold text-gray-900">Casual Leave</span>
+                  <span class="text-gray-400 font-semibold">12 days</span>
+                </div>
+                <div class="w-full h-2 bg-gray-200 rounded-full" style="margin-bottom: 2%;">
+                  <div class="h-2 bg-blue-500 rounded-full" style="width: 48%"></div>
+                </div>
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-semibold text-gray-900">Sick Leave</span>
+                  <span class="text-gray-400 font-semibold">5 days</span>
+                </div>
+                <div class="w-full h-2 bg-gray-200 rounded-full" style="margin-bottom: 2%;">
+                  <div class="h-2 bg-yellow-400 rounded-full" style="width: 20%"></div>
+                </div>
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-semibold text-gray-900">Earned Leave</span>
+                  <span class="text-gray-400 font-semibold">8 days</span>
+                </div>
+                <div class="w-full h-2 bg-gray-200 rounded-full" style="margin-bottom: 2%;">
+                  <div class="h-2 bg-green-500 rounded-full" style="width: 32%"></div>
+                </div>
+              </div>
+              <div class="flex justify-end mt-4">
+                <span class="font-semibold text-gray-900">Total Leave Days: <span class="font-bold">25</span></span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div> 
+  </main>

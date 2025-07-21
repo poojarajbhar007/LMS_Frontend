@@ -1,164 +1,63 @@
+<div class="flex h-screen bg-[var(--BACKGROUND_COLOR)]">
+  <button
+    (click)="toggleSidebar()"
+    class="sidebar-toggle-btn"
+    [ngClass]="{ 'collapsed': isSidebarCollapsed }"
+    [attr.aria-label]="isSidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'"
+  >
+    <i [ngClass]="['fa-solid', isSidebarCollapsed ? 'fa-arrow-right' : 'fa-arrow-left', 'text-[var(--THEME_COLOR_RED)]']"></i>
+  </button>
 
-<div class="flex h-screen bg-gray-50">
-  <div class="w-64 bg-white shadow-lg border-r border-gray-200">
-    <div class="p-6 border-b border-gray-200">
-      <div class="flex items-center">
-        <div id="logo" [ngStyle]="{ 'background-image': 'url(' + companyBanner + ')' }">
-        </div>
+  <div class="w-64 bg-[var(--THEME_COLOR_WHITE)] shadow-lg border-r border-[var(--BACKGROUND_COLOR)]" [ngClass]="{'collapsed': isSidebarCollapsed}">
+    <div class="p-6 border-b border-[var(--BACKGROUND_COLOR)] flex gap-5">
+      <div class="flex items-center justify-center">
+        <img *ngIf="!isSidebarCollapsed" [src]="companyBanner" alt="Acelucid Logo" class="h-10 w-auto sidebar-logo">
+        <img *ngIf="isSidebarCollapsed" src="assets/AL.svg" alt="AL Logo" class="h-9 p-1 w-auto sidebar-logo">
       </div>
     </div>
 
     <nav class="mt-6">
       @for (item of menuItems; track item.name) {
         <div (click)="selectMenuItem(item)"
-             [class]="item.active ? 'bg-red-50 border-r-2 border-red-500 text-red-600' : 'text-gray-600 hover:bg-gray-50'"
-             class="flex items-center px-6 py-3 cursor-pointer transition-colors">
-          <i [class]="'fas ' + item.icon + ' mr-3'"></i>
-          <span class="font-medium">{{ item.name }}</span>
+          class="relative flex items-center px-6 py-3 cursor-pointer transition-colors gap-1"
+          [ngClass]="{
+            'bg-[#ffe6e6] text-[var(--THEME_COLOR_RED)]': item.active,
+            'text-[var(--TEXT_COLOR_GRAY)] hover:bg-[var(--HOVER_COLOR)]': !item.active
+          }">
+
+          <div *ngIf="item.active"
+          class="absolute left-0 top-0 h-full w-1 bg-[var(--THEME_COLOR_RED)] rounded-r-3xl"></div>
+
+            <img 
+              [src]="'assets/images/adminDashboardIcons/' + item.icon + (item.active ? 'Active' : '') + '.svg'"
+              [alt]="item.name"
+              class="menu-icon mr-3 p-1"
+              style="width: 24px; height: 24px;" />
+
+            <span class="font-medium menu-text">{{ item.name }}</span>
         </div>
       }
     </nav>
   </div>
 
-  <div class="flex-1 flex flex-col">
-    <header class="bg-white shadow-sm border-b border-gray-200 px-6 py-4">
-      <div class="flex justify-between items-center">
-        <h1 class="text-gray-500 text-sm">Admin Dashboard</h1>
-        <div class="flex items-center space-x-4">
+  <div class="flex-1 flex flex-col" [ngClass]="{'expanded': isSidebarCollapsed}">
+    <header class="bg-white shadow-sm border-b border-gray-200 px-6 py-4" [ngClass]="{'expanded': isSidebarCollapsed}">
+      <div class="flex justify-end">
+        <div class="flex items-center space-x-4 pr-4">
           <button (click)="viewNotifications()" class="text-gray-400 hover:text-gray-600">
-            <i class="fas fa-bell text-lg"></i>
+            <img src="assets/images/topBarNotification.svg" alt="Notifications" class="pr-2" />
           </button>
-          <button (click)="viewProfile()" class="w-8 h-8 bg-gray-300 rounded-full hover:bg-gray-400 transition-colors"></button>
+          <button (click)="viewProfile()" class="w-8 h-8 bg-gray-300 rounded-full hover:bg-gray-400 transition-colors relative" style="background: transparent">
+            <div class="avatar-placeholder">
+              {{ getInitials(currentUser) }}
+            </div>
+          </button>
         </div>
       </div>
     </header>
-
-    <main class="flex-1 p-6 overflow-auto">
-      <div class="flex justify-between items-center mb-6">
-        <div>
-          <h2 class="text-2xl font-semibold text-gray-900 mb-1">Welcome back, {{ currentUser }}</h2>
-          <p class="text-gray-500">Here's what's happening with your team today.</p>
-        </div>
-        <button (click)="addNewEmployee()" 
-                class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg flex items-center transition-colors">
-          <i class="fas fa-plus mr-2"></i>
-          Add New Employee
-        </button>
-      </div>
-
-      <div class="mb-8">
-        <h3 class="text-lg font-semibold text-gray-900 mb-4 flex items-center">
-          <i class="fas fa-chart-line text-red-500 mr-2"></i>
-          Key Metrics
-        </h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          @for (metric of keyMetrics; track metric.title) {
-            <div [class]="metric.color" class="p-6 rounded-lg border">
-              <div class="flex items-center mb-3">
-                <i [class]="'fas ' + metric.icon + ' text-red-500 text-lg'"></i>
-              </div>
-              <div class="text-2xl font-bold text-gray-900 mb-1">{{ metric.value }}</div>
-              <div class="text-sm font-medium text-gray-700 mb-1">{{ metric.title }}</div>
-              <div class="text-xs text-gray-500">{{ metric.change }}</div>
-            </div>
-          }
-        </div>
-      </div>
-
-      <div class="mb-8">
-        <h3 class="text-lg font-semibold text-gray-900 mb-4 flex items-center">
-          <i class="fas fa-th-large text-red-500 mr-2"></i>
-          Overview Panels
-        </h3>
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div class="bg-white rounded-lg border p-6">
-            <h4 class="font-semibold text-gray-900 mb-2">Events Calendar</h4>
-            <p class="text-sm text-gray-500 mb-4">Birthdays & holidays at a glance</p>
-            
-            <div class="flex justify-between items-center mb-4">
-              <button class="text-gray-400 hover:text-gray-600">
-                <i class="fas fa-chevron-left"></i>
-              </button>
-              <span class="font-medium">February</span>
-              <button class="text-gray-400 hover:text-gray-600">
-                <i class="fas fa-chevron-right"></i>
-              </button>
-            </div>
-
-            <div class="grid grid-cols-7 gap-1 mb-4">
-              @for (day of ['S', 'M', 'T', 'W', 'T', 'F', 'S']; track day) {
-                <div class="text-center text-xs text-gray-500 font-medium p-2">
-                  {{ day }}
-                </div>
-              }
-              @for (date of [null, null, null, null, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]; track $index) {
-                <div class="text-center text-sm p-2 hover:bg-gray-50 rounded cursor-pointer">
-                  {{ date }}
-                </div>
-              }
-            </div>
-
-            <div>
-              <h5 class="text-sm font-medium text-gray-900 mb-2">Events in June</h5>
-              @for (event of eventsInJune; track event.name) {
-                <div class="flex items-center mb-2">
-                  <i class="fas fa-gift text-red-500 mr-2"></i>
-                  <div>
-                    <div class="text-sm font-medium text-gray-900">{{ event.name }}</div>
-                    <div class="text-xs text-gray-500">{{ event.date }}</div>
-                  </div>
-                </div>
-              }
-            </div>
-          </div>
-
-          <div class="bg-white rounded-lg border p-6">
-            <h4 class="font-semibold text-gray-900 mb-2">Recent Joiners</h4>
-            <p class="text-sm text-gray-500 mb-4">New employees who joined recently</p>
-            
-            <div class="space-y-3">
-              @for (joiner of recentJoiners; track joiner.email) {
-                <div class="flex items-center justify-between">
-                  <div class="flex items-center">
-                    <div class="w-8 h-8 bg-gray-300 rounded-full mr-3 flex items-center justify-center">
-                      <span class="text-xs font-medium text-gray-600">OM</span>
-                    </div>
-                    <div>
-                      <div class="text-sm font-medium text-gray-900">{{ joiner.name }}</div>
-                      <div class="text-xs text-gray-500">{{ joiner.email }}</div>
-                    </div>
-                  </div>
-                  <div class="text-xs text-gray-500">{{ joiner.date }}</div>
-                </div>
-              }
-            </div>
-          </div>
-
-          <div class="bg-white rounded-lg border p-6">
-            <h4 class="font-semibold text-gray-900 mb-2">Monthly Leave Summary</h4>
-            <p class="text-sm text-gray-500 mb-4">Overview for June 2025</p>
-            
-            <div class="space-y-4">
-              @for (leave of leaveTypes; track leave.type) {
-                <div class="flex items-center justify-between">
-                  <div class="flex items-center">
-                    <div [class]="leave.color" class="w-3 h-3 rounded mr-3"></div>
-                    <span class="text-sm text-gray-700">{{ leave.type }}</span>
-                  </div>
-                  <span class="text-sm font-medium text-gray-900">{{ leave.days }} days</span>
-                </div>
-              }
-              
-              <div class="border-t pt-3 mt-4">
-                <div class="flex justify-between">
-                  <span class="text-sm font-medium text-gray-900">Total Leave Days:</span>
-                  <span class="text-sm font-bold text-gray-900">25</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </main>
+    <div *ngIf="showProfileDropdown" class="profile-dropdown-menu">
+      <button (click)="logoutAndCloseDropdown()" class="dropdown-item">Logout</button>
+    </div>
+    <router-outlet></router-outlet>
   </div>
 </div>

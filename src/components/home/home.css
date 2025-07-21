@@ -1,0 +1,8 @@
+.mainContent::-webkit-scrollbar {
+  display: none;
+}
+.mainContent {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+

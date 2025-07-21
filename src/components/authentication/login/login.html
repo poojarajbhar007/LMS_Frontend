@@ -5,10 +5,12 @@
             </div>
             <div class="welcome">Welcome to Leave Manager</div>
             <div class="description">Apply for and approve leaves securely with Acelucid’s official HR portal</div>
-            <div class="login-button">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg" alt="Google" class="google-icon" />
-                <button (click)="login()">Log in with Google</button>
-            </div>
+            <button (click)="login()" style="width: 52%;">
+                <div class="login-button">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg" alt="Google" class="google-icon" />
+                    <p>Log in with Google</p>
+                </div>
+            </button>
             <div id="helpContainer">
                 <div class="help-text">Having trouble signing in? <span class="contact-admin cursor-pointer" (click)="redirectToSupport()">Contact your admin</span></div>
                 <div class="note"><p>For Acelucid Technologies employees and admin only</p></div>
@@ -16,12 +18,14 @@
         }
         @else{
             <div id="AccessDeniedBlock">
-                <i class="fa-solid fa-circle-exclamation fa-3x" style="color: var(--THEME_COLOR_RED);position: relative;"></i>
-                <h2 class="text-xl font-bold text-[var(--TEXT_COLOR_BLACK)] mb-2">Access Denied</h2>
-                <p class="text-[var(--TEXT_COLOR_GRAY)] text-sm w-4/5" style="text-align: center;">
+                <div style="padding: 4%; background-color: #FEE2E2; border-radius: 53%;height: 8vh;width: 15%;">
+                    <img src="assets/images/accessDenied.svg" alt="Access Denied" style="width: 100%; height: 3vh; position: relative;" />
+                </div>
+                <h2 class="text-xl font-bold text-[var(--TEXT_COLOR_BLACK)]" style="margin-top: 5%; margin-bottom: 2% !important;">Access Denied</h2>
+                <p class="text-[var(--TEXT_COLOR_GRAY)] text-sm " style="text-align: center; width: 65%;">
                     You are not currently registered in the Leave Management System. Please contact your administrator to request access.
                 </p>
-                <div class="login-button bg-[var(--ACTION_BUTTON_BACKGROUND_COLOR)] text-[var(--ACTION_BUTTON_TEXT_COLOR)]">
+                <div class="login-button text-[var(--ACTION_BUTTON_TEXT_COLOR)]" style="background-color: var(--ACTION_BUTTON_BACKGROUND_COLOR);width: 75%; border-radius: 15px;box-shadow: 0px 3px 1px 0px var(--BOX_SHADOW_COLOR);">
                     <button (click)="backToLogin()">Back to Login</button>
                 </div>
             </div>
