@@ -8,7 +8,7 @@
 
 .welcome {
     font-size: xx-large;
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .description {
@@ -24,6 +24,7 @@
 }
 
 .help-text {
+    font-weight: 500;
     font-size: 90%;
     color: #757575;
 }

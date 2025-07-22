@@ -161,7 +161,7 @@
 .form-group{
   display: flex;
   flex-direction: column;
-  gap: 10%;
+  gap: 5%;
   height: 10vh;
   width: 100%;
 }

@@ -24598,6 +24598,7 @@ export {
   ɵɵtwoWayProperty,
   ɵɵtwoWayBindingSet,
   ɵɵtwoWayListener,
+  ɵɵinterpolate1,
   ɵɵProvidersFeature,
   ɵɵpureFunction0,
   ɵɵpureFunction1,
@@ -24677,4 +24678,4 @@ export {
    * found in the LICENSE file at https://angular.dev/license
    *)
 */
-//# sourceMappingURL=chunk-KVOD6I4T.js.map
+//# sourceMappingURL=chunk-AWFGLTNQ.js.map

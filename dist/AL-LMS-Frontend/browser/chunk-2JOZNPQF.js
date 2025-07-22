@@ -8,7 +8,7 @@ import {
   signal,
   throwError,
   ɵɵdefineInjectable
-} from "./chunk-KVOD6I4T.js";
+} from "./chunk-AWFGLTNQ.js";
 
 // src/shared/pipes/operators/api-response.operator.ts
 function apiResponseHandler() {
@@ -101,4 +101,4 @@ export {
   apiResponseHandler,
   FetchResource
 };
-//# sourceMappingURL=chunk-5PCAZVLB.js.map
+//# sourceMappingURL=chunk-2JOZNPQF.js.map

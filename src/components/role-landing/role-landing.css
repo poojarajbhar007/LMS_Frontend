@@ -12,6 +12,28 @@
     gap: 3%;
 }
 
+.shield-icon {
+  width: 48px;
+  height: 48px;
+  transition: filter 0.2s;
+  margin-left: 2%;
+}
+
+.group:hover .group-hover-shield {
+  content: url('/assets/images/WhiteShield.svg');
+}
+
+.emp-icon {
+  width: 48px;
+  height: 48px;
+  transition: filter 0.2s;
+  margin-left: 4%;
+}
+
+.group:hover .group-hover-emp {
+  content: url('/assets/images/WhiteEmp.svg');
+}
+
 @media (hover: hover) {
     .group-hover\:text-white:is(:where(.group):hover *) {
         color: var(--color-white) !important;

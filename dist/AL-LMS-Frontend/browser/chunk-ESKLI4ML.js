@@ -1,6 +1,6 @@
 import {
   isPlatformBrowser
-} from "./chunk-SLMQWO3C.js";
+} from "./chunk-IMHD6IOX.js";
 import {
   DOCUMENT,
   Inject,
@@ -9,7 +9,7 @@ import {
   setClassMetadata,
   ɵɵdefineInjectable,
   ɵɵinject
-} from "./chunk-KVOD6I4T.js";
+} from "./chunk-AWFGLTNQ.js";
 
 // node_modules/ngx-cookie-service/fesm2022/ngx-cookie-service.mjs
 var _CookieService = class _CookieService {
@@ -235,4 +235,4 @@ var CookieService = _CookieService;
 export {
   CookieService
 };
-//# sourceMappingURL=chunk-K6QY5S3D.js.map
+//# sourceMappingURL=chunk-ESKLI4ML.js.map

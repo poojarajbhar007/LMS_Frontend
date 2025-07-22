@@ -1,25 +1,25 @@
 import {
   FormsModule
-} from "./chunk-G2WBTRTS.js";
+} from "./chunk-RWDM7C2F.js";
 import {
   COMPANY_BANNER
 } from "./chunk-INDIXEVP.js";
 import {
   CookieService
-} from "./chunk-K6QY5S3D.js";
+} from "./chunk-ESKLI4ML.js";
 import {
   Router,
   RouterOutlet
-} from "./chunk-KULC5E4C.js";
+} from "./chunk-WDAE2IRA.js";
 import {
   ToastrService
-} from "./chunk-6W7XB6RC.js";
+} from "./chunk-R7FDHPG3.js";
 import "./chunk-NIQOFRBQ.js";
 import {
   CommonModule,
   NgClass,
   NgIf
-} from "./chunk-SLMQWO3C.js";
+} from "./chunk-IMHD6IOX.js";
 import {
   Component,
   setClassMetadata,
@@ -46,7 +46,7 @@ import {
   ɵɵtext,
   ɵɵtextInterpolate,
   ɵɵtextInterpolate1
-} from "./chunk-KVOD6I4T.js";
+} from "./chunk-AWFGLTNQ.js";
 
 // src/components/dashboard/dashboard.ts
 var _c0 = (a0) => ({ "collapsed": a0 });
@@ -144,6 +144,14 @@ var Dashboard = class _Dashboard {
     } else {
       this.currentUser = "Admin";
     }
+    const currentUrl = this.router.url;
+    this.menuItems.forEach((item) => {
+      if (item.name === "Dashboard" && /^\/dashboard(\/home)?\/?$/.test(currentUrl) || item.name === "Employee Management" && currentUrl.startsWith("/dashboard/employee") || item.name === "Admin Management" && currentUrl.startsWith("/dashboard/admin") || item.name === "Leave Management" && currentUrl.startsWith("/dashboard/leave") || item.name === "Holiday Management" && currentUrl.startsWith("/dashboard/holiday") || item.name === "Reports & Analytics" && currentUrl.startsWith("/dashboard/reports") || item.name === "Notifications" && currentUrl.startsWith("/dashboard/notifications") || item.name === "Settings" && currentUrl.startsWith("/dashboard/settings")) {
+        item.active = true;
+      } else {
+        item.active = false;
+      }
+    });
   }
   selectMenuItem(item) {
     this.menuItems.forEach((menuItem) => menuItem.active = false);
@@ -189,7 +197,7 @@ var Dashboard = class _Dashboard {
   static \u0275fac = function Dashboard_Factory(__ngFactoryType__) {
     return new (__ngFactoryType__ || _Dashboard)(\u0275\u0275directiveInject(ToastrService), \u0275\u0275directiveInject(Router), \u0275\u0275directiveInject(CookieService));
   };
-  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _Dashboard, selectors: [["app-dashboard"]], decls: 22, vars: 20, consts: [[1, "flex", "h-screen", "bg-[var(--BACKGROUND_COLOR)]"], [1, "sidebar-toggle-btn", 3, "click", "ngClass"], [3, "ngClass"], [1, "w-64", "bg-[var(--THEME_COLOR_WHITE)]", "shadow-lg", "border-r", "border-[var(--BACKGROUND_COLOR)]", 3, "ngClass"], [1, "p-6", "border-b", "border-[var(--BACKGROUND_COLOR)]", "flex", "gap-5"], [1, "flex", "items-center", "justify-center"], ["alt", "Acelucid Logo", "class", "h-10 w-auto sidebar-logo", 3, "src", 4, "ngIf"], ["src", "assets/AL.svg", "alt", "AL Logo", "class", "h-9 p-1 w-auto sidebar-logo", 4, "ngIf"], [1, "mt-6"], [1, "relative", "flex", "items-center", "px-6", "py-3", "cursor-pointer", "transition-colors", "gap-1", 3, "ngClass"], [1, "flex-1", "flex", "flex-col", 3, "ngClass"], [1, "bg-white", "shadow-sm", "border-b", "border-gray-200", "px-6", "py-4", 3, "ngClass"], [1, "flex", "justify-end"], [1, "flex", "items-center", "space-x-4", "pr-4"], [1, "text-gray-400", "hover:text-gray-600", 3, "click"], ["src", "assets/images/topBarNotification.svg", "alt", "Notifications", 1, "pr-2"], [1, "w-8", "h-8", "bg-gray-300", "rounded-full", "hover:bg-gray-400", "transition-colors", "relative", 2, "background", "transparent", 3, "click"], [1, "avatar-placeholder"], ["class", "profile-dropdown-menu", 4, "ngIf"], ["alt", "Acelucid Logo", 1, "h-10", "w-auto", "sidebar-logo", 3, "src"], ["src", "assets/AL.svg", "alt", "AL Logo", 1, "h-9", "p-1", "w-auto", "sidebar-logo"], [1, "relative", "flex", "items-center", "px-6", "py-3", "cursor-pointer", "transition-colors", "gap-1", 3, "click", "ngClass"], ["class", "absolute left-0 top-0 h-full w-1 bg-[var(--THEME_COLOR_RED)] rounded-r-3xl", 4, "ngIf"], [1, "menu-icon", "mr-3", "p-1", 2, "width", "24px", "height", "24px", 3, "src", "alt"], [1, "font-medium", "menu-text"], [1, "absolute", "left-0", "top-0", "h-full", "w-1", "bg-[var(--THEME_COLOR_RED)]", "rounded-r-3xl"], [1, "profile-dropdown-menu"], [1, "dropdown-item", 3, "click"]], template: function Dashboard_Template(rf, ctx) {
+  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _Dashboard, selectors: [["app-dashboard"]], decls: 22, vars: 20, consts: [[1, "flex", "h-screen", "bg-[var(--BACKGROUND_COLOR)]"], [1, "sidebar-toggle-btn", 3, "click", "ngClass"], [3, "ngClass"], [1, "w-64", "bg-[var(--THEME_COLOR_WHITE)]", "shadow-lg", "border-r", "border-[var(--BACKGROUND_COLOR)]", 3, "ngClass"], [1, "p-6", "border-[var(--BACKGROUND_COLOR)]", "flex", "gap-5"], [1, "flex", "items-center", "justify-center"], ["alt", "Acelucid Logo", "class", "h-10 w-auto sidebar-logo", 3, "src", 4, "ngIf"], ["src", "assets/AL.svg", "alt", "AL Logo", "class", "h-9 p-1 w-auto sidebar-logo", 4, "ngIf"], [2, "margin-top", "25%"], [1, "relative", "flex", "items-center", "px-6", "py-3", "cursor-pointer", "transition-colors", "gap-1", 3, "ngClass"], [1, "flex-1", "flex", "flex-col", 3, "ngClass"], [1, "bg-white", "shadow-sm", "border-b", "border-gray-200", "px-6", "py-4", 3, "ngClass"], [1, "flex", "justify-end"], [1, "flex", "items-center", "space-x-6", "pr-6"], [1, "text-gray-400", "hover:text-gray-600", 3, "click"], ["src", "assets/images/topBarNotification.svg", "alt", "Notifications", 1, "pr-4", "h-[3vh]"], [1, "w-8", "h-8", "bg-gray-300", "rounded-full", "hover:bg-gray-400", "transition-colors", "relative", 2, "background", "transparent", 3, "click"], [1, "avatar-placeholder"], ["class", "profile-dropdown-menu", 4, "ngIf"], ["alt", "Acelucid Logo", 1, "h-10", "w-auto", "sidebar-logo", 3, "src"], ["src", "assets/AL.svg", "alt", "AL Logo", 1, "h-9", "p-1", "w-auto", "sidebar-logo"], [1, "relative", "flex", "items-center", "px-6", "py-3", "cursor-pointer", "transition-colors", "gap-1", 3, "click", "ngClass"], ["class", "absolute left-0 top-0 h-full w-1 bg-[var(--THEME_COLOR_RED)] rounded-r-3xl", 4, "ngIf"], [1, "menu-icon", "mr-3", "p-1", 2, "width", "24px", "height", "24px", 3, "src", "alt"], [1, "font-medium", "menu-text"], [1, "absolute", "left-0", "top-0", "h-full", "w-1", "bg-[var(--THEME_COLOR_RED)]", "rounded-r-3xl"], [1, "profile-dropdown-menu"], [1, "dropdown-item", 3, "click"]], template: function Dashboard_Template(rf, ctx) {
     if (rf & 1) {
       \u0275\u0275elementStart(0, "div", 0)(1, "button", 1);
       \u0275\u0275listener("click", function Dashboard_Template_button_click_1_listener() {
@@ -269,14 +277,14 @@ var Dashboard = class _Dashboard {
   </button>
 
   <div class="w-64 bg-[var(--THEME_COLOR_WHITE)] shadow-lg border-r border-[var(--BACKGROUND_COLOR)]" [ngClass]="{'collapsed': isSidebarCollapsed}">
-    <div class="p-6 border-b border-[var(--BACKGROUND_COLOR)] flex gap-5">
+    <div class="p-6 border-[var(--BACKGROUND_COLOR)] flex gap-5">
       <div class="flex items-center justify-center">
         <img *ngIf="!isSidebarCollapsed" [src]="companyBanner" alt="Acelucid Logo" class="h-10 w-auto sidebar-logo">
         <img *ngIf="isSidebarCollapsed" src="assets/AL.svg" alt="AL Logo" class="h-9 p-1 w-auto sidebar-logo">
       </div>
     </div>
 
-    <nav class="mt-6">
+    <nav style="margin-top: 25%;">
       @for (item of menuItems; track item.name) {
         <div (click)="selectMenuItem(item)"
           class="relative flex items-center px-6 py-3 cursor-pointer transition-colors gap-1"
@@ -303,9 +311,9 @@ var Dashboard = class _Dashboard {
   <div class="flex-1 flex flex-col" [ngClass]="{'expanded': isSidebarCollapsed}">
     <header class="bg-white shadow-sm border-b border-gray-200 px-6 py-4" [ngClass]="{'expanded': isSidebarCollapsed}">
       <div class="flex justify-end">
-        <div class="flex items-center space-x-4 pr-4">
-          <button (click)="viewNotifications()" class="text-gray-400 hover:text-gray-600">
-            <img src="assets/images/topBarNotification.svg" alt="Notifications" class="pr-2" />
+        <div class="flex items-center space-x-6 pr-6">
+          <button (click)="viewNotifications()" class="text-gray-400 hover:text-gray-600 ">
+            <img src="assets/images/topBarNotification.svg" alt="Notifications" class="pr-4 h-[3vh]" />
           </button>
           <button (click)="viewProfile()" class="w-8 h-8 bg-gray-300 rounded-full hover:bg-gray-400 transition-colors relative" style="background: transparent">
             <div class="avatar-placeholder">
@@ -330,4 +338,4 @@ var Dashboard = class _Dashboard {
 export {
   Dashboard
 };
-//# sourceMappingURL=chunk-QJXWA7PN.js.map
+//# sourceMappingURL=chunk-FMM62OTZ.js.map

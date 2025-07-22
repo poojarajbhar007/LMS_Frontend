@@ -2,9 +2,9 @@
     <div id="LoginContainer">
         <div class="formContainer flex flex-col relative h-[70vh] w-full justify-center px-10 rounded-md ">
             <h2 class="text-3xl font-bold text-[var(--TEXT_COLOR_BLACK)]  flex items-center " style="font-weight: 600;">
-                <i class="fa-solid fa-arrow-left pr-2 cursor-pointer text-[var(--TEXT_COLOR_BLACK)]" (click)="redirectToLogin()"></i>Need Help?
+                <i class="fa-solid fa-arrow-left text-xl pr-2 pt-1 cursor-pointer text-[var(--TEXT_COLOR_BLACK)]" (click)="redirectToLogin()"></i>Need Help?
             </h2>
-            <p class="text-sm text-[#6F6C8F]">
+            <p class="text-sm text-[#6F6C8F] mb-4" style="font-weight: 500;">
                 If you're having trouble signing in, you can reach out to your admin below.
             </p>
             <form class="w-full" [formGroup]="issueForm">

@@ -1,6 +1,6 @@
 import {
   getDOM
-} from "./chunk-SLMQWO3C.js";
+} from "./chunk-IMHD6IOX.js";
 import {
   ChangeDetectorRef,
   Directive,
@@ -47,7 +47,7 @@ import {
   ɵɵdirectiveInject,
   ɵɵgetInheritedFactory,
   ɵɵlistener
-} from "./chunk-KVOD6I4T.js";
+} from "./chunk-AWFGLTNQ.js";
 
 // node_modules/@angular/forms/fesm2022/forms.mjs
 var BaseControlValueAccessor = class _BaseControlValueAccessor {
@@ -6820,6 +6820,7 @@ export {
   SelectControlValueAccessor,
   NgSelectOption,
   ɵNgSelectMultipleOption,
+  PatternValidator,
   FormBuilder,
   FormsModule,
   ReactiveFormsModule
@@ -6833,4 +6834,4 @@ export {
    * License: MIT
    *)
 */
-//# sourceMappingURL=chunk-G2WBTRTS.js.map
+//# sourceMappingURL=chunk-RWDM7C2F.js.map

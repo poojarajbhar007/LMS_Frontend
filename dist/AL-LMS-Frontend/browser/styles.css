@@ -12437,9 +12437,6 @@ fieldset:disabled .btn {
   .mt-5 {
     margin-top: calc(var(--spacing) * 5);
   }
-  .mt-6 {
-    margin-top: calc(var(--spacing) * 6);
-  }
   .mt-auto {
     margin-top: auto;
   }
@@ -12554,6 +12551,9 @@ fieldset:disabled .btn {
   .h-100 {
     height: calc(var(--spacing) * 100);
   }
+  .h-\[3vh\] {
+    height: 3vh;
+  }
   .h-\[20vh\] {
     height: 20vh;
   }
@@ -12611,8 +12611,8 @@ fieldset:disabled .btn {
   .w-100 {
     width: calc(var(--spacing) * 100);
   }
-  .w-\[25\%\] {
-    width: 25%;
+  .w-\[22\%\] {
+    width: 22%;
   }
   .w-\[50\%\] {
     width: 50%;
@@ -12731,15 +12731,10 @@ fieldset:disabled .btn {
   .gap-8 {
     gap: calc(var(--spacing) * 8);
   }
-  :where(.space-y-4 > :not(:last-child)) {
-    --tw-space-y-reverse: 0;
-    margin-block-start: calc(calc(var(--spacing) * 4) * var(--tw-space-y-reverse));
-    margin-block-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse)));
-  }
-  :where(.space-x-4 > :not(:last-child)) {
+  :where(.space-x-6 > :not(:last-child)) {
     --tw-space-x-reverse: 0;
-    margin-inline-start: calc(calc(var(--spacing) * 4) * var(--tw-space-x-reverse));
-    margin-inline-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-x-reverse)));
+    margin-inline-start: calc(calc(var(--spacing) * 6) * var(--tw-space-x-reverse));
+    margin-inline-end: calc(calc(var(--spacing) * 6) * calc(1 - var(--tw-space-x-reverse)));
   }
   .gap-y-1 {
     row-gap: calc(var(--spacing) * 1);
@@ -12877,9 +12872,6 @@ fieldset:disabled .btn {
   .bg-\[\#F5F5F5\] {
     background-color: #F5F5F5;
   }
-  .bg-\[\#F15B6D\] {
-    background-color: #F15B6D;
-  }
   .bg-\[\#FCD9D9\] {
     background-color: #FCD9D9;
   }
@@ -12987,9 +12979,6 @@ fieldset:disabled .btn {
   }
   .p-6 {
     padding: calc(var(--spacing) * 6);
-  }
-  .p-10 {
-    padding: calc(var(--spacing) * 10);
   }
   .px-0 {
     padding-inline: calc(var(--spacing) * 0);
@@ -13101,6 +13090,9 @@ fieldset:disabled .btn {
   }
   .pr-4 {
     padding-right: calc(var(--spacing) * 4);
+  }
+  .pr-6 {
+    padding-right: calc(var(--spacing) * 6);
   }
   .pr-\[57\%\] {
     padding-right: 57%;
@@ -13218,9 +13210,6 @@ fieldset:disabled .btn {
   .text-\[\#EF4444\] {
     color: #EF4444;
   }
-  .text-\[\#F15B6D\] {
-    color: #F15B6D;
-  }
   .text-\[var\(--ACTION_BUTTON_TEXT_COLOR\)\] {
     color: var(--ACTION_BUTTON_TEXT_COLOR);
   }
@@ -13248,9 +13237,6 @@ fieldset:disabled .btn {
   .text-\[var\(--THEME_COLOR_WHITE\)\] {
     color: var(--THEME_COLOR_WHITE);
   }
-  .text-\[var\(--USER_ICON_COLOR\)\] {
-    color: var(--USER_ICON_COLOR);
-  }
   .text-black {
     color: var(--color-black);
   }
@@ -13268,6 +13254,9 @@ fieldset:disabled .btn {
   }
   .text-gray-900 {
     color: var(--color-gray-900);
+  }
+  .text-red-500 {
+    color: var(--color-red-500);
   }
   .text-white {
     color: var(--color-white);
@@ -13437,11 +13426,6 @@ fieldset:disabled .btn {
   @media (hover: hover) {
     .group-hover\:bg-\[var\(--ADMIN_ICON_BACKGROUND_COLOR\)\]:is(:where(.group):hover *) {
       background-color: var(--ADMIN_ICON_BACKGROUND_COLOR);
-    }
-  }
-  @media (hover: hover) {
-    .group-hover\:text-\[var\(--THEME_COLOR_RED\)\]:is(:where(.group):hover *) {
-      color: var(--THEME_COLOR_RED);
     }
   }
   @media (hover: hover) {
@@ -13716,12 +13700,14 @@ button.toast-close-button {
   src: url(/assets/fonts/Outfit/Outfit-Bold.ttf) format("truetype");
   font-weight: 700;
 }
+body {
+  font-family: "Outfit", sans-serif;
+}
 @property --tw-rotate-x { syntax: "*"; inherits: false; }
 @property --tw-rotate-y { syntax: "*"; inherits: false; }
 @property --tw-rotate-z { syntax: "*"; inherits: false; }
 @property --tw-skew-x { syntax: "*"; inherits: false; }
 @property --tw-skew-y { syntax: "*"; inherits: false; }
-@property --tw-space-y-reverse { syntax: "*"; inherits: false; initial-value: 0; }
 @property --tw-space-x-reverse { syntax: "*"; inherits: false; initial-value: 0; }
 @property --tw-border-style { syntax: "*"; inherits: false; initial-value: solid; }
 @property --tw-gradient-position { syntax: "*"; inherits: false; }
@@ -13811,7 +13797,6 @@ button.toast-close-button {
       --tw-rotate-z: initial;
       --tw-skew-x: initial;
       --tw-skew-y: initial;
-      --tw-space-y-reverse: 0;
       --tw-space-x-reverse: 0;
       --tw-border-style: solid;
       --tw-gradient-position: initial;
@@ -13877,7 +13862,7 @@ button.toast-close-button {
   --TEXT_COLOR_GRAY: #6F6C8F;
   --PARA_TEXT_COLOR: #555;
   --FOOTER_PARA_TEXT_COLOR: #888;
-  --ACTION_BUTTON_HOVER_COLOR: #f34343;
+  --ACTION_BUTTON_HOVER_COLOR: #FF0000;
   --ACTION_BUTTON_TEXT_COLOR:#FFFFFF;
   --ACTION_BUTTON_BACKGROUND_COLOR:#FF0000;
   --NEUTRAL_BUTTON_HOVER_COLOR:#e6e6e6;
@@ -13893,7 +13878,7 @@ button.toast-close-button {
   --SUCCESS_COLOR:#008000;
   --SUCCESS_TEXT_COLOR: #035b03;
   --USER_ICON_COLOR: #a0a3bd;
-  --USER_ICON_BACKGROUND_COLOR: #f3f4f6;
+  --USER_ICON_BACKGROUND_COLOR: #ecedf4;
   --ADMIN_ICON_BACKGROUND_COLOR: #ff6666;
   --HOVER_COLOR: #dee1e4;
 }

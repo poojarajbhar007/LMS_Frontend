@@ -3,16 +3,16 @@ import {
   MatFormFieldModule,
   MatInputModule,
   MatNativeDateModule
-} from "./chunk-LMXYV5P5.js";
+} from "./chunk-5SE4J5UH.js";
 import {
   FormsModule
-} from "./chunk-G2WBTRTS.js";
-import "./chunk-JKJ7Y2G5.js";
+} from "./chunk-RWDM7C2F.js";
+import "./chunk-653V35DB.js";
 import {
   CommonModule,
   NgClass,
   NgIf
-} from "./chunk-SLMQWO3C.js";
+} from "./chunk-IMHD6IOX.js";
 import {
   Component,
   setClassMetadata,
@@ -35,10 +35,10 @@ import {
   ɵɵtext,
   ɵɵtextInterpolate,
   ɵɵtextInterpolate1
-} from "./chunk-KVOD6I4T.js";
+} from "./chunk-AWFGLTNQ.js";
 
 // src/components/home/home.ts
-var _c0 = (a0, a1, a2) => ({ "bg-[#F15B6D] text-white font-bold rounded-full": a0, "text-gray-400": a1, "hover:bg-[#FEECEC]": a2 });
+var _c0 = (a0, a1, a2) => ({ "bg-[var(--THEME_COLOR_RED)] text-white font-bold rounded-full": a0, "text-gray-400": a1, "hover:bg-[#FEECEC]": a2 });
 var _forTrack0 = ($index, $item) => $item.title;
 var _forTrack1 = ($index, $item) => $item.date;
 var _forTrack2 = ($index, $item) => $item.name;
@@ -149,7 +149,7 @@ function Home_For_67_Template(rf, ctx) {
     \u0275\u0275elementStart(8, "div", 70);
     \u0275\u0275text(9);
     \u0275\u0275elementEnd()()();
-    \u0275\u0275elementStart(10, "div", 70);
+    \u0275\u0275elementStart(10, "div", 71);
     \u0275\u0275text(11);
     \u0275\u0275elementEnd()();
   }
@@ -277,7 +277,7 @@ var Home = class _Home {
   static \u0275fac = function Home_Factory(__ngFactoryType__) {
     return new (__ngFactoryType__ || _Home)();
   };
-  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _Home, selectors: [["app-home"]], decls: 100, vars: 2, consts: [[1, "flex-1", "p-10", "overflow-auto"], [1, "flex", "justify-between", "items-center", 2, "margin-bottom", "1%"], [1, "text-3xl", "font-semibold", "mb-1", 2, "color", "var(--THEME_COLOR_RED) !important"], [1, "text-[var(--PARA_TEXT_COLOR)]"], [1, "bg-[var(--ACTION_BUTTON_BACKGROUND_COLOR)]", "hover:bg-[var(--ACTION_BUTTON_HOVER_COLOR)]", "text-[var(--ACTION_BUTTON_TEXT_COLOR)]", "px-4", "py-2", "flex", "items-center", "transition-colors", 2, "border-radius", "7px", 3, "click"], [1, "fas", "fa-plus", "mr-2"], [1, "mainContent", "overflow-y-auto", 2, "max-height", "70vh", "scrollbar-width", "none", "-ms-overflow-style", "none"], [2, "margin-bottom", "2%"], [1, "text-gray-900", "flex", "items-center", 2, "margin-bottom", "3%", "font-size", "larger", "font-weight", "500"], ["src", "assets/images/trending_up.svg", "alt", "Key Metrics", 1, "pr-2", "w-10", "h-7", "inline-block", "align-middle"], [1, "grid", "grid-cols-1", "md:grid-cols-2", "lg:grid-cols-4", "gap-8"], [1, "relative", "bg-red-50", "rounded-2xl", "min-h-[140px]", "flex", "flex-col", "justify-between", "px-7", "py-6", 2, "background-color", "#FEECEC", "margin-bottom", "5%", "box-shadow", "3px 0.4rem 0.2rem 0px rgba(0, 0, 0, 0.075) !important"], [1, "mb-8"], [1, "text-lg", "font-semibold", "text-gray-900", "flex", "items-center", 2, "margin-bottom", "2%", "font-size", "larger", "font-weight", "500"], ["src", "assets/images/calendar_today.svg", "alt", "Overview", 1, "pr-2", "w-10", "h-7", "inline-block", "align-middle"], [1, "grid", "grid-cols-1", "lg:grid-cols-3", "gap-6"], [1, "bg-white", "rounded-xl", "border", "p-4", "w-full"], [1, "font-bold", "text-2xl", "text-gray-900", "mb-1", "w-full"], [1, "text-base", "text-[#7B6F98]", "mb-4", "w-full"], [1, "w-full", "flex", "flex-col", "items-center"], [1, "flex", "items-center", "justify-between", "w-full", "mb-2"], [1, "text-2xl", "text-gray-400", "hover:text-gray-600", "px-2", 3, "click"], [1, "font-bold", "text-lg", "text-gray-900"], [1, "grid", "grid-cols-7", "text-center", "text-xs", "text-[#7B6F98]", "font-semibold", "mb-1", "w-full"], [1, "grid", "grid-cols-7", "text-center", "text-base", "text-gray-900", "gap-y-1", "w-full", "mb-4"], [1, "w-8", "h-8", "flex", "items-center", "justify-center", "mx-auto", "mb-1", "transition-colors", 3, "disabled", "ngClass"], [1, "w-full", "my-2", "border-t", "border-gray-200"], [1, "w-full", "mt-2"], [1, "font-bold", "text-lg", "text-gray-900", "mb-2"], [1, "flex", "items-center", "mb-3", "gap-3"], [1, "bg-white", "rounded-lg", "border", "p-6", "w-full", "h-[45vh]"], [1, "font-semibold", "text-gray-900", "text-lg", 2, "margin-bottom", "-1% !important"], [1, "text-sm", "text-gray-500", 2, "margin-bottom", "5%"], [1, "space-y-4"], [1, "flex", "items-center", "justify-between"], [1, "bg-white", "rounded-2xl", "border", "p-6", "flex", "flex-col", "justify-between", "w-full", "h-[45vh]"], [1, "text-base", "text-[var(--PARA_TEXT_COLOR)]", 2, "margin-bottom", "4%"], [1, "flex", "flex-col", "flex-1"], [1, "flex", "items-center", "justify-between", "mb-1"], [1, "font-semibold", "text-gray-900"], [1, "text-gray-400", "font-semibold"], [1, "w-full", "h-2", "bg-gray-200", "rounded-full", 2, "margin-bottom", "2%"], [1, "h-2", "bg-blue-500", "rounded-full", 2, "width", "48%"], [1, "h-2", "bg-yellow-400", "rounded-full", 2, "width", "20%"], [1, "h-2", "bg-green-500", "rounded-full", 2, "width", "32%"], [1, "flex", "justify-end", "mt-4"], [1, "font-bold"], [1, "absolute", "top-0", "right-0", "w-12", "h-12", "bg-[#FCD9D9]", "rounded-bl-[80%]"], [1, "flex", "items-center", "justify-between", "mb-2"], [1, "bg-[#FFD1D1]", "rounded-lg", "p-2", "flex", "items-center", "justify-center"], ["src", "assets/images/totalEmp.svg", "alt", "Total Employees", "class", "w-7 h-7", 4, "ngIf"], ["src", "assets/images/leaveReq.svg", "alt", "Leave Requests", "class", "w-7 h-7", 4, "ngIf"], ["src", "assets/images/pending.svg", "alt", "Pending Approvals", "class", "w-7 h-7", 4, "ngIf"], ["src", "assets/images/approved.svg", "alt", "Approval Rate", "class", "w-7 h-7", 4, "ngIf"], [1, "text-2xl", "font-bold", "text-[#EF4444]", 2, "padding-right", "10%"], [1, "text-base", "font-semibold", "text-[#A96161]", "mb-0.5"], [1, "text-sm", "text-[#F15B6D]", "font-medium"], ["src", "assets/images/totalEmp.svg", "alt", "Total Employees", 1, "w-7", "h-7"], ["src", "assets/images/leaveReq.svg", "alt", "Leave Requests", 1, "w-7", "h-7"], ["src", "assets/images/pending.svg", "alt", "Pending Approvals", 1, "w-7", "h-7"], ["src", "assets/images/approved.svg", "alt", "Approval Rate", 1, "w-7", "h-7"], [1, "w-8", "h-8", "flex", "items-center", "justify-center", "mx-auto", "mb-1", "transition-colors", 3, "click", "disabled", "ngClass"], [1, "bg-[#FFE6E6]", "rounded-lg", "p-2", "flex", "items-center", "justify-center", "mr-3"], ["src", "assets/images/gifts.svg", "alt", "Gift", 1, "w-6", "h-6"], [1, "font-bold", "text-black", "leading-tight"], [1, "text-sm", "text-[#7B6F98]"], [1, "flex", "items-center", "w-[50%]", "gap-2", "pb-3"], [1, "w-8", "h-8", "bg-gray-300", "rounded-full", "mr-3", "flex", "items-center", "justify-center"], [1, "text-xs", "font-medium", "text-gray-600"], [1, "text-sm", "font-medium", "text-gray-900"], [1, "text-xs", "text-gray-500"]], template: function Home_Template(rf, ctx) {
+  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _Home, selectors: [["app-home"]], decls: 100, vars: 2, consts: [[1, "flex-1", "px-10", "py-2", "overflow-auto"], [1, "flex", "justify-between", "items-center", 2, "margin-bottom", "1%"], [1, "text-3xl", "font-semibold", "mb-1", 2, "color", "#ff1916 !important"], [1, "text-[var(--PARA_TEXT_COLOR)]"], [1, "bg-[var(--ACTION_BUTTON_BACKGROUND_COLOR)]", "hover:bg-[var(--ACTION_BUTTON_HOVER_COLOR)]", "text-[var(--ACTION_BUTTON_TEXT_COLOR)]", "px-4", "py-2", "flex", "items-center", "transition-colors", 2, "border-radius", "7px", "margin-bottom", "2%", 3, "click"], [1, "fas", "fa-plus", "mr-2"], [1, "mainContent", "overflow-y-auto", 2, "max-height", "70vh", "scrollbar-width", "none", "-ms-overflow-style", "none", "padding-bottom", "2%"], [2, "margin-bottom", "2%"], [1, "text-gray-900", "flex", "items-center", 2, "margin-bottom", "3%", "font-size", "larger", "font-weight", "500"], ["src", "assets/images/trending_up.svg", "alt", "Key Metrics", 1, "pr-2", "w-10", "h-7", "inline-block", "align-middle"], [1, "grid", "grid-cols-1", "md:grid-cols-2", "lg:grid-cols-4", "gap-8"], [1, "relative", "bg-red-50", "rounded-2xl", "min-h-[140px]", "flex", "flex-col", "justify-between", "px-7", "py-6", 2, "background-color", "#FEECEC", "margin-bottom", "5%", "box-shadow", "3px 0.4rem 0.2rem 0px rgba(0, 0, 0, 0.075) !important"], [1, "mb-8"], [1, "text-lg", "font-semibold", "text-gray-900", "flex", "items-center", 2, "margin-bottom", "2%", "font-size", "larger", "font-weight", "500"], ["src", "assets/images/calendar_today.svg", "alt", "Overview", 1, "pr-2", "w-10", "h-7", "inline-block", "align-middle"], [1, "grid", "grid-cols-1", "lg:grid-cols-3", "gap-6"], [1, "bg-white", "rounded-xl", "border", "p-4", "w-full"], [1, "font-bold", "text-2xl", "text-gray-900", "w-full", "mb-0"], [1, "text-base", "text-[#7B6F98]", "mb-4", "w-full"], [1, "w-full", "flex", "flex-col", "items-center"], [1, "flex", "items-center", "justify-between", "w-full", "mb-2"], [1, "text-2xl", "text-gray-400", "hover:text-gray-600", "px-2", 3, "click"], [1, "font-bold", "text-lg", "text-gray-900"], [1, "grid", "grid-cols-7", "text-center", "text-xs", "text-[#7B6F98]", "font-semibold", "mb-1", "w-full"], [1, "grid", "grid-cols-7", "text-center", "text-base", "text-gray-900", "gap-y-1", "w-full", "mb-4"], [1, "w-8", "h-8", "flex", "items-center", "justify-center", "mx-auto", "mb-1", "transition-colors", 3, "disabled", "ngClass"], [1, "w-full", "my-2", "border-t", "border-gray-200"], [1, "w-full", "mt-2"], [1, "font-bold", "text-lg", "text-gray-900", "mb-4"], [1, "flex", "items-center", "mb-4", "gap-3"], [1, "bg-white", "rounded-lg", "border", "p-6", "w-full", "h-[45vh]"], [1, "font-semibold", "text-gray-900", "text-lg", 2, "margin-bottom", "-1% !important"], [1, "text-base", "text-gray-500", 2, "margin-bottom", "5%"], [1, ""], [1, "flex", "items-center", "justify-between"], [1, "bg-white", "rounded-2xl", "border", "p-6", "flex", "flex-col", "justify-between", "w-full", "h-[45vh]"], [1, "text-base", "text-[var(--PARA_TEXT_COLOR)]", 2, "margin-bottom", "4%"], [1, "flex", "flex-col", "flex-1"], [1, "flex", "items-center", "justify-between", "mb-1"], [1, "font-semibold", "text-gray-900"], [1, "text-gray-400", "font-semibold"], [1, "w-full", "h-2", "bg-gray-200", "rounded-full", 2, "margin-bottom", "4%"], [1, "h-2", "bg-blue-500", "rounded-full", 2, "width", "48%"], [1, "h-2", "bg-yellow-400", "rounded-full", 2, "width", "20%"], [1, "h-2", "bg-green-500", "rounded-full", 2, "width", "32%"], [1, "flex", "justify-end", "mt-4"], [1, "font-bold"], [1, "absolute", "top-0", "right-0", "w-12", "h-12", "bg-[#FCD9D9]", "rounded-bl-[80%]"], [1, "flex", "items-center", "justify-between", "mb-2"], [1, "bg-[#FFD1D1]", "rounded-lg", "p-2", "flex", "items-center", "justify-center"], ["src", "assets/images/totalEmp.svg", "alt", "Total Employees", "class", "w-7 h-7", 4, "ngIf"], ["src", "assets/images/leaveReq.svg", "alt", "Leave Requests", "class", "w-7 h-7", 4, "ngIf"], ["src", "assets/images/pending.svg", "alt", "Pending Approvals", "class", "w-7 h-7", 4, "ngIf"], ["src", "assets/images/approved.svg", "alt", "Approval Rate", "class", "w-7 h-7", 4, "ngIf"], [1, "text-2xl", "font-bold", "text-[#EF4444]", 2, "padding-right", "10%"], [1, "text-base", "font-semibold", "text-[#A96161]", "mb-0.5"], [1, "text-sm", "text-[var(--THEME_COLOR_RED)]", "font-medium"], ["src", "assets/images/totalEmp.svg", "alt", "Total Employees", 1, "w-7", "h-7"], ["src", "assets/images/leaveReq.svg", "alt", "Leave Requests", 1, "w-7", "h-7"], ["src", "assets/images/pending.svg", "alt", "Pending Approvals", 1, "w-7", "h-7"], ["src", "assets/images/approved.svg", "alt", "Approval Rate", 1, "w-7", "h-7"], [1, "w-8", "h-8", "flex", "items-center", "justify-center", "mx-auto", "mb-1", "transition-colors", 3, "click", "disabled", "ngClass"], [1, "bg-[#FFE6E6]", "rounded-lg", "p-2", "flex", "items-center", "justify-center", "mr-3"], ["src", "assets/images/gifts.svg", "alt", "Gift", 1, "w-6", "h-6"], [1, "font-bold", "text-black", "leading-tight"], [1, "text-sm", "text-[#7B6F98]"], [1, "flex", "items-center", "w-[50%]", "gap-2", "pb-4"], [1, "w-8", "h-8", "bg-gray-300", "rounded-full", "mr-3", "flex", "items-center", "justify-center"], [1, "text-xs", "font-medium", "text-gray-600"], [1, "text-sm", "font-medium", "text-gray-900"], [1, "text-xs", "text-gray-500"], [1, "text-xs", "text-gray-500", 2, "padding-bottom", "5%"]], template: function Home_Template(rf, ctx) {
     if (rf & 1) {
       \u0275\u0275elementStart(0, "main", 0)(1, "div", 1)(2, "div")(3, "h2", 2);
       \u0275\u0275text(4);
@@ -437,21 +437,21 @@ var Home = class _Home {
       MatInputModule,
       MatFormFieldModule,
       MatNativeDateModule
-    ], template: `<main class="flex-1 p-10 overflow-auto "> \r
+    ], template: `<main class="flex-1 px-10 py-2 overflow-auto "> \r
       <div class="flex justify-between items-center" style="margin-bottom: 1%;">\r
         <div>\r
-          <h2 class="text-3xl font-semibold mb-1" style="color: var(--THEME_COLOR_RED) !important;">Welcome back, {{ currentUser }}</h2>\r
+          <h2 class="text-3xl font-semibold mb-1" style="color: #ff1916 !important;">Welcome back, {{ currentUser }}</h2>\r
           <p class="text-[var(--PARA_TEXT_COLOR)]">Here's what's happening with your team today.</p>\r
         </div>\r
         <button (click)="addNewEmployee()" \r
                 class="bg-[var(--ACTION_BUTTON_BACKGROUND_COLOR)] hover:bg-[var(--ACTION_BUTTON_HOVER_COLOR)] text-[var(--ACTION_BUTTON_TEXT_COLOR)] px-4 py-2 flex items-center transition-colors"\r
-                style="border-radius:7px ;"\r
+                style="border-radius:7px ; margin-bottom: 2%;" \r
                 >\r
           <i class="fas fa-plus mr-2"></i>\r
           Add New Employee\r
         </button>\r
       </div>\r
-      <div class="mainContent overflow-y-auto" style="max-height: 70vh; scrollbar-width: none; -ms-overflow-style: none;">\r
+      <div class="mainContent overflow-y-auto" style="max-height: 70vh; scrollbar-width: none; -ms-overflow-style: none; padding-bottom: 2%;">\r
         <div style="margin-bottom: 2%;">\r
           <p class="text-gray-900 flex items-center" style="margin-bottom: 3%; font-size: larger; font-weight: 500;">\r
               <img src="assets/images/trending_up.svg" alt="Key Metrics" class="pr-2 w-10 h-7 inline-block align-middle" />\r
@@ -471,7 +471,7 @@ var Home = class _Home {
                   <div class="text-2xl font-bold text-[#EF4444]" style="padding-right: 10%;">{{ metric.value }}</div>\r
                 </div>\r
                 <div class="text-base font-semibold text-[#A96161] mb-0.5">{{ metric.title }}</div>\r
-                <div class="text-sm text-[#F15B6D] font-medium">{{ metric.change }}</div>\r
+                <div class="text-sm text-[var(--THEME_COLOR_RED)] font-medium">{{ metric.change }}</div>\r
               </div>\r
             }\r
           </div>\r
@@ -484,8 +484,8 @@ var Home = class _Home {
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">\r
 \r
             <div class="bg-white rounded-xl border p-4 w-full">\r
-              <h4 class="font-bold text-2xl text-gray-900 mb-1 w-full">Events Calendar</h4>\r
-              <p class="text-base text-[#7B6F98] mb-4 w-full">Birthdays & holidays at a glance</p>\r
+              <h4 class="font-bold text-2xl text-gray-900  w-full mb-0">Events Calendar</h4>\r
+              <p class="text-base text-[#7B6F98] mb-4 w-full" >Birthdays & holidays at a glance</p>\r
               <div class="w-full flex flex-col items-center">\r
                 <div class="flex items-center justify-between w-full mb-2">\r
                   <button (click)="goToPrevMonth()" class="text-2xl text-gray-400 hover:text-gray-600 px-2">&#60;</button>\r
@@ -500,7 +500,7 @@ var Home = class _Home {
                     <button (click)="selectDate(day)"\r
                       [disabled]="!day.isCurrentMonth"\r
                       [ngClass]="{\r
-                        'bg-[#F15B6D] text-white font-bold rounded-full': selectedDate.toDateString() === day.date.toDateString() && day.isCurrentMonth,\r
+                        'bg-[var(--THEME_COLOR_RED)] text-white font-bold rounded-full': selectedDate.toDateString() === day.date.toDateString() && day.isCurrentMonth,\r
                         'text-gray-400': !day.isCurrentMonth,\r
                         'hover:bg-[#FEECEC]': day.isCurrentMonth && selectedDate.toDateString() !== day.date.toDateString()\r
                       }"\r
@@ -511,9 +511,9 @@ var Home = class _Home {
                 </div>\r
                 <hr class="w-full my-2 border-t border-gray-200" />\r
                 <div class="w-full mt-2">\r
-                  <div class="font-bold text-lg text-gray-900 mb-2">Events in June</div>\r
+                  <div class="font-bold text-lg text-gray-900 mb-4">Events in June</div>\r
                   @for (event of eventsInJune; track event.name) {\r
-                    <div class="flex items-center mb-3 gap-3">\r
+                    <div class="flex items-center mb-4 gap-3">\r
                       <div class="bg-[#FFE6E6] rounded-lg p-2 flex items-center justify-center mr-3">\r
                         <img src="assets/images/gifts.svg" alt="Gift" class="w-6 h-6" />\r
                       </div>\r
@@ -529,12 +529,12 @@ var Home = class _Home {
   \r
             <div class="bg-white rounded-lg border p-6 w-full h-[45vh]">\r
               <h4 class="font-semibold text-gray-900 text-lg" style="margin-bottom: -1% !important;">Recent Joiners</h4>\r
-              <p class="text-sm text-gray-500 " style="margin-bottom: 5%;">New employees who joined recently</p>\r
+              <p class="text-base text-gray-500 " style="margin-bottom: 5%;">New employees who joined recently</p>\r
               \r
-              <div class="space-y-4">\r
+              <div class="">\r
                 @for (joiner of recentJoiners; track joiner.email) {\r
                   <div class="flex items-center justify-between">\r
-                    <div class="flex items-center w-[50%] gap-2 pb-3">\r
+                    <div class="flex items-center w-[50%] gap-2 pb-4">\r
                       <div class="w-8 h-8 bg-gray-300 rounded-full mr-3 flex items-center justify-center">\r
                         <span class="text-xs font-medium text-gray-600">OM</span>\r
                       </div>\r
@@ -543,7 +543,7 @@ var Home = class _Home {
                         <div class="text-xs text-gray-500">{{ joiner.email }}</div>\r
                       </div>\r
                     </div>\r
-                    <div class="text-xs text-gray-500">{{ joiner.date }}</div>\r
+                    <div class="text-xs text-gray-500" style="padding-bottom: 5%;">{{ joiner.date }}</div>\r
                   </div>\r
                 }\r
               </div>\r
@@ -557,21 +557,21 @@ var Home = class _Home {
                   <span class="font-semibold text-gray-900">Casual Leave</span>\r
                   <span class="text-gray-400 font-semibold">12 days</span>\r
                 </div>\r
-                <div class="w-full h-2 bg-gray-200 rounded-full" style="margin-bottom: 2%;">\r
+                <div class="w-full h-2 bg-gray-200 rounded-full" style="margin-bottom: 4%;">\r
                   <div class="h-2 bg-blue-500 rounded-full" style="width: 48%"></div>\r
                 </div>\r
                 <div class="flex items-center justify-between mb-1">\r
                   <span class="font-semibold text-gray-900">Sick Leave</span>\r
                   <span class="text-gray-400 font-semibold">5 days</span>\r
                 </div>\r
-                <div class="w-full h-2 bg-gray-200 rounded-full" style="margin-bottom: 2%;">\r
+                <div class="w-full h-2 bg-gray-200 rounded-full" style="margin-bottom: 4%;">\r
                   <div class="h-2 bg-yellow-400 rounded-full" style="width: 20%"></div>\r
                 </div>\r
                 <div class="flex items-center justify-between mb-1">\r
                   <span class="font-semibold text-gray-900">Earned Leave</span>\r
                   <span class="text-gray-400 font-semibold">8 days</span>\r
                 </div>\r
-                <div class="w-full h-2 bg-gray-200 rounded-full" style="margin-bottom: 2%;">\r
+                <div class="w-full h-2 bg-gray-200 rounded-full" style="margin-bottom: 4%;">\r
                   <div class="h-2 bg-green-500 rounded-full" style="width: 32%"></div>\r
                 </div>\r
               </div>\r
@@ -592,4 +592,4 @@ var Home = class _Home {
 export {
   Home
 };
-//# sourceMappingURL=chunk-LPISMKXX.js.map
+//# sourceMappingURL=chunk-3Q36IUNE.js.map
