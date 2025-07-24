@@ -6,131 +6,26 @@ import { Support } from '../components/support/support';
 import { LeaveTypes } from '../components/leave-management/leave-types/leave-types';
 
 export const routes: Routes = [
-  { path: 'login', component: Login },
-  { path: 'choose-role', component: RoleLanding },
-  {
-    path: 'dashboard',
-    loadComponent: () =>
-      import('../components/dashboard/dashboard').then((m) => m.Dashboard),
-    children: [
-      { path: '', redirectTo: '/dashboard/home', pathMatch: 'full' },
-      {
-        path: 'home',
-        loadComponent: () =>
-          import('../components/home/home').then((m) => m.Home),
-      },
-      {
-        path: 'employee',
-        loadComponent: () =>
-          import('../components/employee-management/employee-management').then(
-            (m) => m.EmployeeManagement
-          ),
-      },
-      {
-        path: 'save',
-        loadComponent: () =>
-          import(
-            '../components/employee-management/add-employee/add-employee'
-          ).then((m) => m.AddEmployee),
-      },
-      {
-        path: 'profile',
-        loadComponent: () =>
-          import('../components/employee-management/profile/profile').then(
-            (m) => m.Profile
-          ),
-      },
-      {
-        path: 'admin',
-        loadComponent: () =>
-          import('../components/admin-management/admin-management').then(
-            (m) => m.AdminManagement
-          ),
-      },
-      {
-        path: 'leave',
-        loadComponent: () =>
-          import('../components/leave-management/leave-management').then(
-            (m) => m.LeaveManagement
-          ),
-      },
-    ],
+  {path:'login', component: Login},  
+  {path:'choose-role', component: RoleLanding}, 
+  {path:'dashboard', loadComponent: () => import('../components/dashboard/dashboard').then(m => m.Dashboard),
+    children:[
+      {path:'', redirectTo:'/dashboard/home', pathMatch:'full'},
+      {path:'home', loadComponent: () => import('../components/home/home').then(m => m.Home)},
+      {path:'employee', loadComponent: () => import('../components/employee-management/employee-management').then(m => m.EmployeeManagement)},
+      {path:'save', loadComponent: () => import('../components/employee-management/add-employee/add-employee').then(m => m.AddEmployee)},
+      {path: 'profile', loadComponent: () => import('../components/employee-management/profile/profile').then(m => m.Profile)},
+       { path: 'admin', loadComponent: () => import('../components/admin-management/admin-management').then(m => m.AdminManagement) }
+    ]
   },
-  {
-    path: 'employee-dashboard',
-    loadComponent: () =>
-      import('../employee-module/employee-dashboard/employee-dashboard').then(
-        (m) => m.EmployeeDashboard
-      ),
-    children: [
-      { path: '', redirectTo: '/employee-dashboard/home', pathMatch: 'full' },
-      {
-        path: 'home',
-        loadComponent: () =>
-          import('../employee-module/employee-home/employee-home').then(
-            (m) => m.EmployeeHome
-          ),
-      },
-
-         {
-      path: 'leave',
-      loadComponent: () =>
-        import('../employee-module/leave-module/leave-tabs/leave-tabs').then(
-          (m) => m.LeaveTabs
-        ),
-      children: [
-        {
-          path: '',
-          redirectTo: 'apply',
-          pathMatch: 'full',
-        },
-        {
-          path: 'apply',
-          loadComponent: () =>
-            import('../employee-module/leave-module/apply-leave/apply-leave').then(
-              (m) => m.ApplyLeave
-            ),
-        },
-        {
-          path: 'pending',
-          loadComponent: () =>
-            import('../employee-module/leave-module/pending-leave/pending-leave').then(
-              (m) => m.PendingLeave
-            ),
-        },
-        {
-          path: 'pending/:id',
-          loadComponent: () =>
-            import('../employee-module/leave-module/pending-leave-detail/pending-leave-detail').then(
-            (m) => m.PendingLeaveDetail
-        ),
-      },
-        {
-          path: 'history',
-          loadComponent: () =>
-            import('../employee-module/leave-module/history-leave/history-leave').then(
-              (m) => m.HistoryLeave
-            ),
-        },
-        {
-          path: 'history/:id',
-          loadComponent: () =>
-            import('../employee-module/leave-module/history-leave-detail/history-leave-detail').then(
-              (m) => m.HistoryLeaveDetail
-            ),
-        },
-      ],
-    }
-    // ,
-    // {
-    //   path:'leave-balance',
-    //   loadComponent:() => import('../employee-module/leave-module/leave-balance/leave-balance').then(m => m.LeaveBalance)  ,
-    // }
-    ],
+   {path:'employee-dashboard', loadComponent: () => import('../employee-module/employee-dashboard/employee-dashboard').then(m => m.EmployeeDashboard),
+    children:[
+      {path:'', redirectTo:'/employee-dashboard/home', pathMatch:'full'},
+      {path:'home', loadComponent: () => import('../employee-module/employee-home/employee-home').then(m => m.EmployeeHome)},
+    ]
   },
-  { path: 'support', component: Support },
-  { path: 'leave-type', component: LeaveTypes },
-  { path: '', redirectTo: '/login', pathMatch: 'full' },
-  { path: 'Error', component: Error },
-  { path: '**', component: Error },
+  {path: 'support', component: Support},
+  {path:'', redirectTo:'/login', pathMatch:'full'},
+  {path:'Error',component: Error},
+  {path:'**', component: Error}
 ];

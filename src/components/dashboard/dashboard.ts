@@ -103,6 +103,14 @@ export class Dashboard implements OnInit {
           }
         });
       }
+      if (item.name === 'Admin Management') {
+        this.router.navigate(['/dashboard/admin']).then(success => {
+          if (success) {
+          } else {
+            this.toastr.error('Failed to load Admin Management', 'Navigation Error');
+          }
+        });
+      }
     }
   }
 
