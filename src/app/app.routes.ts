@@ -14,6 +14,7 @@ export const routes: Routes = [
       {path:'employee', loadComponent: () => import('../components/employee-management/employee-management').then(m => m.EmployeeManagement)},
       {path:'save', loadComponent: () => import('../components/employee-management/add-employee/add-employee').then(m => m.AddEmployee)},
       {path: 'profile', loadComponent: () => import('../components/employee-management/profile/profile').then(m => m.Profile)},
+       { path: 'admin', loadComponent: () => import('../components/admin-management/admin-management').then(m => m.AdminManagement) }
     ]
   },
    {path:'employee-dashboard', loadComponent: () => import('../employee-module/employee-dashboard/employee-dashboard').then(m => m.EmployeeDashboard),
