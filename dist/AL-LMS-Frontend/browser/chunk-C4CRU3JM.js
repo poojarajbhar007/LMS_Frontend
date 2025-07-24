@@ -3,11 +3,12 @@ import {
   MatFormFieldModule,
   MatInputModule,
   MatNativeDateModule
-} from "./chunk-5SE4J5UH.js";
+} from "./chunk-NCGT6334.js";
 import {
   FormsModule
 } from "./chunk-RWDM7C2F.js";
-import "./chunk-653V35DB.js";
+import "./chunk-U5KJXHGB.js";
+import "./chunk-W64DYMAF.js";
 import {
   CommonModule,
   NgClass,
@@ -277,7 +278,7 @@ var Home = class _Home {
   static \u0275fac = function Home_Factory(__ngFactoryType__) {
     return new (__ngFactoryType__ || _Home)();
   };
-  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _Home, selectors: [["app-home"]], decls: 100, vars: 2, consts: [[1, "flex-1", "px-10", "py-2", "overflow-auto"], [1, "flex", "justify-between", "items-center", 2, "margin-bottom", "1%"], [1, "text-3xl", "font-semibold", "mb-1", 2, "color", "#ff1916 !important"], [1, "text-[var(--PARA_TEXT_COLOR)]"], [1, "bg-[var(--ACTION_BUTTON_BACKGROUND_COLOR)]", "hover:bg-[var(--ACTION_BUTTON_HOVER_COLOR)]", "text-[var(--ACTION_BUTTON_TEXT_COLOR)]", "px-4", "py-2", "flex", "items-center", "transition-colors", 2, "border-radius", "7px", "margin-bottom", "2%", 3, "click"], [1, "fas", "fa-plus", "mr-2"], [1, "mainContent", "overflow-y-auto", 2, "max-height", "70vh", "scrollbar-width", "none", "-ms-overflow-style", "none", "padding-bottom", "2%"], [2, "margin-bottom", "2%"], [1, "text-gray-900", "flex", "items-center", 2, "margin-bottom", "3%", "font-size", "larger", "font-weight", "500"], ["src", "assets/images/trending_up.svg", "alt", "Key Metrics", 1, "pr-2", "w-10", "h-7", "inline-block", "align-middle"], [1, "grid", "grid-cols-1", "md:grid-cols-2", "lg:grid-cols-4", "gap-8"], [1, "relative", "bg-red-50", "rounded-2xl", "min-h-[140px]", "flex", "flex-col", "justify-between", "px-7", "py-6", 2, "background-color", "#FEECEC", "margin-bottom", "5%", "box-shadow", "3px 0.4rem 0.2rem 0px rgba(0, 0, 0, 0.075) !important"], [1, "mb-8"], [1, "text-lg", "font-semibold", "text-gray-900", "flex", "items-center", 2, "margin-bottom", "2%", "font-size", "larger", "font-weight", "500"], ["src", "assets/images/calendar_today.svg", "alt", "Overview", 1, "pr-2", "w-10", "h-7", "inline-block", "align-middle"], [1, "grid", "grid-cols-1", "lg:grid-cols-3", "gap-6"], [1, "bg-white", "rounded-xl", "border", "p-4", "w-full"], [1, "font-bold", "text-2xl", "text-gray-900", "w-full", "mb-0"], [1, "text-base", "text-[#7B6F98]", "mb-4", "w-full"], [1, "w-full", "flex", "flex-col", "items-center"], [1, "flex", "items-center", "justify-between", "w-full", "mb-2"], [1, "text-2xl", "text-gray-400", "hover:text-gray-600", "px-2", 3, "click"], [1, "font-bold", "text-lg", "text-gray-900"], [1, "grid", "grid-cols-7", "text-center", "text-xs", "text-[#7B6F98]", "font-semibold", "mb-1", "w-full"], [1, "grid", "grid-cols-7", "text-center", "text-base", "text-gray-900", "gap-y-1", "w-full", "mb-4"], [1, "w-8", "h-8", "flex", "items-center", "justify-center", "mx-auto", "mb-1", "transition-colors", 3, "disabled", "ngClass"], [1, "w-full", "my-2", "border-t", "border-gray-200"], [1, "w-full", "mt-2"], [1, "font-bold", "text-lg", "text-gray-900", "mb-4"], [1, "flex", "items-center", "mb-4", "gap-3"], [1, "bg-white", "rounded-lg", "border", "p-6", "w-full", "h-[45vh]"], [1, "font-semibold", "text-gray-900", "text-lg", 2, "margin-bottom", "-1% !important"], [1, "text-base", "text-gray-500", 2, "margin-bottom", "5%"], [1, ""], [1, "flex", "items-center", "justify-between"], [1, "bg-white", "rounded-2xl", "border", "p-6", "flex", "flex-col", "justify-between", "w-full", "h-[45vh]"], [1, "text-base", "text-[var(--PARA_TEXT_COLOR)]", 2, "margin-bottom", "4%"], [1, "flex", "flex-col", "flex-1"], [1, "flex", "items-center", "justify-between", "mb-1"], [1, "font-semibold", "text-gray-900"], [1, "text-gray-400", "font-semibold"], [1, "w-full", "h-2", "bg-gray-200", "rounded-full", 2, "margin-bottom", "4%"], [1, "h-2", "bg-blue-500", "rounded-full", 2, "width", "48%"], [1, "h-2", "bg-yellow-400", "rounded-full", 2, "width", "20%"], [1, "h-2", "bg-green-500", "rounded-full", 2, "width", "32%"], [1, "flex", "justify-end", "mt-4"], [1, "font-bold"], [1, "absolute", "top-0", "right-0", "w-12", "h-12", "bg-[#FCD9D9]", "rounded-bl-[80%]"], [1, "flex", "items-center", "justify-between", "mb-2"], [1, "bg-[#FFD1D1]", "rounded-lg", "p-2", "flex", "items-center", "justify-center"], ["src", "assets/images/totalEmp.svg", "alt", "Total Employees", "class", "w-7 h-7", 4, "ngIf"], ["src", "assets/images/leaveReq.svg", "alt", "Leave Requests", "class", "w-7 h-7", 4, "ngIf"], ["src", "assets/images/pending.svg", "alt", "Pending Approvals", "class", "w-7 h-7", 4, "ngIf"], ["src", "assets/images/approved.svg", "alt", "Approval Rate", "class", "w-7 h-7", 4, "ngIf"], [1, "text-2xl", "font-bold", "text-[#EF4444]", 2, "padding-right", "10%"], [1, "text-base", "font-semibold", "text-[#A96161]", "mb-0.5"], [1, "text-sm", "text-[var(--THEME_COLOR_RED)]", "font-medium"], ["src", "assets/images/totalEmp.svg", "alt", "Total Employees", 1, "w-7", "h-7"], ["src", "assets/images/leaveReq.svg", "alt", "Leave Requests", 1, "w-7", "h-7"], ["src", "assets/images/pending.svg", "alt", "Pending Approvals", 1, "w-7", "h-7"], ["src", "assets/images/approved.svg", "alt", "Approval Rate", 1, "w-7", "h-7"], [1, "w-8", "h-8", "flex", "items-center", "justify-center", "mx-auto", "mb-1", "transition-colors", 3, "click", "disabled", "ngClass"], [1, "bg-[#FFE6E6]", "rounded-lg", "p-2", "flex", "items-center", "justify-center", "mr-3"], ["src", "assets/images/gifts.svg", "alt", "Gift", 1, "w-6", "h-6"], [1, "font-bold", "text-black", "leading-tight"], [1, "text-sm", "text-[#7B6F98]"], [1, "flex", "items-center", "w-[50%]", "gap-2", "pb-4"], [1, "w-8", "h-8", "bg-gray-300", "rounded-full", "mr-3", "flex", "items-center", "justify-center"], [1, "text-xs", "font-medium", "text-gray-600"], [1, "text-sm", "font-medium", "text-gray-900"], [1, "text-xs", "text-gray-500"], [1, "text-xs", "text-gray-500", 2, "padding-bottom", "5%"]], template: function Home_Template(rf, ctx) {
+  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _Home, selectors: [["app-home"]], decls: 100, vars: 2, consts: [[1, "flex-1", "px-10", "py-2", "overflow-auto"], [1, "flex", "justify-between", "items-center", 2, "margin-bottom", "1%"], [1, "text-3xl", "font-semibold", "mb-1", 2, "color", "#ff1916 !important"], [1, "text-[var(--PARA_TEXT_COLOR)]"], [1, "bg-[var(--ACTION_BUTTON_BACKGROUND_COLOR)]", "hover:bg-[var(--ACTION_BUTTON_HOVER_COLOR)]", "text-[var(--ACTION_BUTTON_TEXT_COLOR)]", "px-4", "py-2", "flex", "items-center", "transition-colors", 2, "border-radius", "7px", "margin-bottom", "2%", 3, "click"], [1, "fas", "fa-plus", "mr-2"], [1, "mainContent", "overflow-y-auto", 2, "max-height", "70vh", "scrollbar-width", "none", "-ms-overflow-style", "none", "padding-bottom", "2%"], [2, "margin-bottom", "2%"], [1, "text-gray-900", "flex", "items-center", 2, "margin-bottom", "3%", "font-size", "larger", "font-weight", "500"], ["src", "assets/images/trending_up.svg", "alt", "Key Metrics", 1, "pr-2", "w-10", "h-7", "inline-block", "align-middle"], [1, "grid", "grid-cols-1", "md:grid-cols-2", "lg:grid-cols-4", "grid-cols-3-1366", "gap-8"], [1, "relative", "bg-red-50", "rounded-2xl", "min-h-[140px]", "flex", "flex-col", "justify-between", "px-7", "py-6", 2, "background-color", "#FEECEC", "margin-bottom", "5%", "box-shadow", "3px 0.4rem 0.2rem 0px rgba(0, 0, 0, 0.075) !important"], [1, "mb-8"], [1, "text-lg", "font-semibold", "text-gray-900", "flex", "items-center", 2, "margin-bottom", "2%", "font-size", "larger", "font-weight", "500"], ["src", "assets/images/calendar_today.svg", "alt", "Overview", 1, "pr-2", "w-10", "h-7", "inline-block", "align-middle"], [1, "grid", "grid-cols-1", "lg:grid-cols-3", "grid-cols-2-1366", "gap-6"], [1, "bg-white", "rounded-xl", "border", "p-4", "w-full"], [1, "font-bold", "text-2xl", "text-gray-900", "w-full", "mb-0"], [1, "text-base", "text-[#7B6F98]", "mb-4", "w-full"], [1, "w-full", "flex", "flex-col", "items-center"], [1, "flex", "items-center", "justify-between", "w-full", "mb-2"], [1, "text-2xl", "text-gray-400", "hover:text-gray-600", "px-2", 3, "click"], [1, "font-bold", "text-lg", "text-gray-900"], [1, "grid", "grid-cols-7", "text-center", "text-xs", "text-[#7B6F98]", "font-semibold", "mb-1", "w-full"], [1, "grid", "grid-cols-7", "text-center", "text-base", "text-gray-900", "gap-y-1", "w-full", "mb-4"], [1, "w-8", "h-8", "flex", "items-center", "justify-center", "mx-auto", "mb-1", "transition-colors", 3, "disabled", "ngClass"], [1, "w-full", "my-2", "border-t", "border-gray-200"], [1, "w-full", "mt-2"], [1, "font-bold", "text-lg", "text-gray-900", "mb-4"], [1, "flex", "items-center", "mb-4", "gap-3"], [1, "bg-white", "rounded-lg", "border", "p-6", "w-full", "h-[45vh]"], [1, "font-semibold", "text-gray-900", "text-lg", 2, "margin-bottom", "-1% !important"], [1, "text-base", "text-gray-500", 2, "margin-bottom", "5%"], [1, ""], [1, "flex", "items-center", "justify-between"], [1, "bg-white", "rounded-2xl", "border", "p-6", "flex", "flex-col", "justify-between", "w-full", "h-[45vh]"], [1, "text-base", "text-[var(--PARA_TEXT_COLOR)]", 2, "margin-bottom", "4%"], [1, "flex", "flex-col", "flex-1"], [1, "flex", "items-center", "justify-between", "mb-1"], [1, "font-semibold", "text-gray-900"], [1, "text-gray-400", "font-semibold", 2, "font-weight", "400"], [1, "w-full", "h-2", "bg-gray-200", "rounded-full", 2, "margin-bottom", "4%"], [1, "h-2", "bg-blue-500", "rounded-full", 2, "width", "48%"], [1, "h-2", "bg-yellow-400", "rounded-full", 2, "width", "20%"], [1, "h-2", "bg-green-500", "rounded-full", 2, "width", "32%"], [1, "flex", "justify-end", "mt-4"], [1, "font-bold"], [1, "absolute", "top-0", "right-0", "w-12", "h-12", "bg-[#FCD9D9]", "rounded-bl-[80%]"], [1, "flex", "items-center", "justify-between", "mb-2"], [1, "bg-[#FFD1D1]", "rounded-lg", "p-2", "flex", "items-center", "justify-center"], ["src", "assets/images/totalEmp.svg", "alt", "Total Employees", "class", "w-7 h-7", 4, "ngIf"], ["src", "assets/images/leaveReq.svg", "alt", "Leave Requests", "class", "w-7 h-7", 4, "ngIf"], ["src", "assets/images/pending.svg", "alt", "Pending Approvals", "class", "w-7 h-7", 4, "ngIf"], ["src", "assets/images/approved.svg", "alt", "Approval Rate", "class", "w-7 h-7", 4, "ngIf"], [1, "text-2xl", "font-bold", "text-[#EF4444]", 2, "padding-right", "10%"], [1, "text-base", "font-semibold", "text-[#A96161]", "mb-0.5"], [1, "text-sm", "text-[var(--THEME_COLOR_RED)]", "font-medium"], ["src", "assets/images/totalEmp.svg", "alt", "Total Employees", 1, "w-7", "h-7"], ["src", "assets/images/leaveReq.svg", "alt", "Leave Requests", 1, "w-7", "h-7"], ["src", "assets/images/pending.svg", "alt", "Pending Approvals", 1, "w-7", "h-7"], ["src", "assets/images/approved.svg", "alt", "Approval Rate", 1, "w-7", "h-7"], [1, "w-8", "h-8", "flex", "items-center", "justify-center", "mx-auto", "mb-1", "transition-colors", 3, "click", "disabled", "ngClass"], [1, "bg-[#FFE6E6]", "rounded-lg", "p-2", "flex", "items-center", "justify-center", "mr-3"], ["src", "assets/images/gifts.svg", "alt", "Gift", 1, "w-6", "h-6"], [1, "font-bold", "text-black", "leading-tight"], [1, "text-sm", "text-[#7B6F98]"], [1, "flex", "items-center", "w-[50%]", "gap-2", "pb-4"], [1, "w-8", "h-8", "bg-gray-300", "rounded-full", "mr-3", "flex", "items-center", "justify-center"], [1, "text-xs", "font-medium", "text-gray-600"], [1, "text-sm", "font-medium", "text-gray-900"], [1, "text-xs", "text-gray-500"], [1, "text-xs", "text-gray-500", 2, "padding-bottom", "5%"]], template: function Home_Template(rf, ctx) {
     if (rf & 1) {
       \u0275\u0275elementStart(0, "main", 0)(1, "div", 1)(2, "div")(3, "h2", 2);
       \u0275\u0275text(4);
@@ -425,7 +426,7 @@ var Home = class _Home {
     MatInputModule,
     MatFormFieldModule,
     MatNativeDateModule
-  ], styles: ["\n\n.mainContent[_ngcontent-%COMP%]::-webkit-scrollbar {\n  display: none;\n}\n.mainContent[_ngcontent-%COMP%] {\n  scrollbar-width: none;\n  -ms-overflow-style: none;\n}\n/*# sourceMappingURL=home.css.map */"] });
+  ], styles: ["\n\n.mainContent[_ngcontent-%COMP%]::-webkit-scrollbar {\n  display: none;\n}\n.mainContent[_ngcontent-%COMP%] {\n  scrollbar-width: none;\n  -ms-overflow-style: none;\n}\n@media screen and (max-width: 1366px) {\n  .grid-cols-3-1366[_ngcontent-%COMP%] {\n    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;\n  }\n  .grid-cols-2-1366[_ngcontent-%COMP%] {\n    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;\n  }\n}\n/*# sourceMappingURL=home.css.map */"] });
 };
 (() => {
   (typeof ngDevMode === "undefined" || ngDevMode) && setClassMetadata(Home, [{
@@ -457,7 +458,7 @@ var Home = class _Home {
               <img src="assets/images/trending_up.svg" alt="Key Metrics" class="pr-2 w-10 h-7 inline-block align-middle" />\r
               Key Metrics\r
            </p>\r
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">\r
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 grid-cols-3-1366 gap-8">\r
             @for (metric of keyMetrics; track metric.title) {\r
               <div class="relative bg-red-50 rounded-2xl min-h-[140px] flex flex-col justify-between px-7 py-6" style="background-color: #FEECEC; margin-bottom: 5%; box-shadow: 3px 0.4rem 0.2rem 0px rgba(0, 0, 0, 0.075) !important;;">\r
                 <div class="absolute top-0 right-0 w-12 h-12 bg-[#FCD9D9] rounded-bl-[80%]"></div>\r
@@ -481,7 +482,7 @@ var Home = class _Home {
             <img src="assets/images/calendar_today.svg" alt="Overview" class="pr-2 w-10 h-7 inline-block align-middle" />\r
             Overview Panels\r
           </p>\r
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">\r
+          <div class="grid grid-cols-1 lg:grid-cols-3 grid-cols-2-1366 gap-6">\r
 \r
             <div class="bg-white rounded-xl border p-4 w-full">\r
               <h4 class="font-bold text-2xl text-gray-900  w-full mb-0">Events Calendar</h4>\r
@@ -555,21 +556,21 @@ var Home = class _Home {
               <div class="flex flex-col flex-1">\r
                 <div class="flex items-center justify-between mb-1">\r
                   <span class="font-semibold text-gray-900">Casual Leave</span>\r
-                  <span class="text-gray-400 font-semibold">12 days</span>\r
+                  <span class="text-gray-400 font-semibold" style="font-weight: 400;">12 days</span>\r
                 </div>\r
                 <div class="w-full h-2 bg-gray-200 rounded-full" style="margin-bottom: 4%;">\r
                   <div class="h-2 bg-blue-500 rounded-full" style="width: 48%"></div>\r
                 </div>\r
                 <div class="flex items-center justify-between mb-1">\r
                   <span class="font-semibold text-gray-900">Sick Leave</span>\r
-                  <span class="text-gray-400 font-semibold">5 days</span>\r
+                  <span class="text-gray-400 font-semibold" style="font-weight: 400;">5 days</span>\r
                 </div>\r
                 <div class="w-full h-2 bg-gray-200 rounded-full" style="margin-bottom: 4%;">\r
                   <div class="h-2 bg-yellow-400 rounded-full" style="width: 20%"></div>\r
                 </div>\r
                 <div class="flex items-center justify-between mb-1">\r
                   <span class="font-semibold text-gray-900">Earned Leave</span>\r
-                  <span class="text-gray-400 font-semibold">8 days</span>\r
+                  <span class="text-gray-400 font-semibold" style="font-weight: 400;">8 days</span>\r
                 </div>\r
                 <div class="w-full h-2 bg-gray-200 rounded-full" style="margin-bottom: 4%;">\r
                   <div class="h-2 bg-green-500 rounded-full" style="width: 32%"></div>\r
@@ -583,7 +584,7 @@ var Home = class _Home {
           </div>\r
         </div>\r
       </div> \r
-  </main>`, styles: ["/* src/components/home/home.css */\n.mainContent::-webkit-scrollbar {\n  display: none;\n}\n.mainContent {\n  scrollbar-width: none;\n  -ms-overflow-style: none;\n}\n/*# sourceMappingURL=home.css.map */\n"] }]
+  </main>`, styles: ["/* src/components/home/home.css */\n.mainContent::-webkit-scrollbar {\n  display: none;\n}\n.mainContent {\n  scrollbar-width: none;\n  -ms-overflow-style: none;\n}\n@media screen and (max-width: 1366px) {\n  .grid-cols-3-1366 {\n    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;\n  }\n  .grid-cols-2-1366 {\n    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;\n  }\n}\n/*# sourceMappingURL=home.css.map */\n"] }]
   }], null, null);
 })();
 (() => {
@@ -592,4 +593,4 @@ var Home = class _Home {
 export {
   Home
 };
-//# sourceMappingURL=chunk-3Q36IUNE.js.map
+//# sourceMappingURL=chunk-C4CRU3JM.js.map

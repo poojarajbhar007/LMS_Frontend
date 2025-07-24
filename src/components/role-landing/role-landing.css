@@ -40,3 +40,10 @@
     }
 }
 
+@media screen and (max-width: 1024px) and (min-height: 1366px) {
+  #logo{
+    width: 65%;
+    height: 5vh;
+  }
+}
+

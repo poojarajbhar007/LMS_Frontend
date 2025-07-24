@@ -23,7 +23,7 @@ import {
   _countGroupLabelsBeforeOption,
   _getOptionScrollPosition,
   createRepositionScrollStrategy
-} from "./chunk-5SE4J5UH.js";
+} from "./chunk-NCGT6334.js";
 import {
   EmployeeManagement
 } from "./chunk-J2LNJMHD.js";
@@ -51,9 +51,13 @@ import {
   Router
 } from "./chunk-WDAE2IRA.js";
 import {
+  CdkScrollableModule,
+  ViewportRuler,
+  _animationsDisabled
+} from "./chunk-U5KJXHGB.js";
+import {
   A,
   ActiveDescendantKeyManager,
-  CdkScrollableModule,
   DOWN_ARROW,
   Directionality,
   ENTER,
@@ -64,13 +68,11 @@ import {
   RIGHT_ARROW,
   SPACE,
   UP_ARROW,
-  ViewportRuler,
   _IdGenerator,
-  _animationsDisabled,
   addAriaReferencedId,
   hasModifierKey,
   removeAriaReferencedId
-} from "./chunk-653V35DB.js";
+} from "./chunk-W64DYMAF.js";
 import {
   ToastrService
 } from "./chunk-R7FDHPG3.js";
@@ -1847,8 +1849,8 @@ function AddEmployee_div_25_ng_container_12_p_1_ng_template_2_Template(rf, ctx) 
 }
 function AddEmployee_div_25_ng_container_12_p_1_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "p", 67);
-    \u0275\u0275template(1, AddEmployee_div_25_ng_container_12_p_1_span_1_Template, 2, 0, "span", 68)(2, AddEmployee_div_25_ng_container_12_p_1_ng_template_2_Template, 1, 1, "ng-template", null, 2, \u0275\u0275templateRefExtractor);
+    \u0275\u0275elementStart(0, "p", 69);
+    \u0275\u0275template(1, AddEmployee_div_25_ng_container_12_p_1_span_1_Template, 2, 0, "span", 70)(2, AddEmployee_div_25_ng_container_12_p_1_ng_template_2_Template, 1, 1, "ng-template", null, 2, \u0275\u0275templateRefExtractor);
     \u0275\u0275elementEnd();
   }
   if (rf & 2) {
@@ -1861,7 +1863,7 @@ function AddEmployee_div_25_ng_container_12_p_1_Template(rf, ctx) {
 function AddEmployee_div_25_ng_container_12_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275elementContainerStart(0);
-    \u0275\u0275template(1, AddEmployee_div_25_ng_container_12_p_1_Template, 4, 2, "p", 66);
+    \u0275\u0275template(1, AddEmployee_div_25_ng_container_12_p_1_Template, 4, 2, "p", 68);
     \u0275\u0275elementContainerEnd();
   }
   if (rf & 2) {
@@ -1902,7 +1904,7 @@ function AddEmployee_div_25_ng_container_17_p_1_ng_template_2_ng_template_1_Temp
 }
 function AddEmployee_div_25_ng_container_17_p_1_ng_template_2_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275template(0, AddEmployee_div_25_ng_container_17_p_1_ng_template_2_span_0_Template, 2, 0, "span", 68)(1, AddEmployee_div_25_ng_container_17_p_1_ng_template_2_ng_template_1_Template, 1, 1, "ng-template", null, 4, \u0275\u0275templateRefExtractor);
+    \u0275\u0275template(0, AddEmployee_div_25_ng_container_17_p_1_ng_template_2_span_0_Template, 2, 0, "span", 70)(1, AddEmployee_div_25_ng_container_17_p_1_ng_template_2_ng_template_1_Template, 1, 1, "ng-template", null, 4, \u0275\u0275templateRefExtractor);
   }
   if (rf & 2) {
     const emailDomain_r5 = \u0275\u0275reference(2);
@@ -1912,8 +1914,8 @@ function AddEmployee_div_25_ng_container_17_p_1_ng_template_2_Template(rf, ctx) 
 }
 function AddEmployee_div_25_ng_container_17_p_1_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "p", 67);
-    \u0275\u0275template(1, AddEmployee_div_25_ng_container_17_p_1_span_1_Template, 2, 0, "span", 68)(2, AddEmployee_div_25_ng_container_17_p_1_ng_template_2_Template, 3, 2, "ng-template", null, 3, \u0275\u0275templateRefExtractor);
+    \u0275\u0275elementStart(0, "p", 69);
+    \u0275\u0275template(1, AddEmployee_div_25_ng_container_17_p_1_span_1_Template, 2, 0, "span", 70)(2, AddEmployee_div_25_ng_container_17_p_1_ng_template_2_Template, 3, 2, "ng-template", null, 3, \u0275\u0275templateRefExtractor);
     \u0275\u0275elementEnd();
   }
   if (rf & 2) {
@@ -1926,7 +1928,7 @@ function AddEmployee_div_25_ng_container_17_p_1_Template(rf, ctx) {
 function AddEmployee_div_25_ng_container_17_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275elementContainerStart(0);
-    \u0275\u0275template(1, AddEmployee_div_25_ng_container_17_p_1_Template, 4, 2, "p", 69);
+    \u0275\u0275template(1, AddEmployee_div_25_ng_container_17_p_1_Template, 4, 2, "p", 71);
     \u0275\u0275elementContainerEnd();
   }
   if (rf & 2) {
@@ -1937,7 +1939,7 @@ function AddEmployee_div_25_ng_container_17_Template(rf, ctx) {
 }
 function AddEmployee_div_25_ng_container_23_p_1_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "p", 67);
+    \u0275\u0275elementStart(0, "p", 69);
     \u0275\u0275text(1, "Department is required");
     \u0275\u0275elementEnd();
   }
@@ -1945,7 +1947,7 @@ function AddEmployee_div_25_ng_container_23_p_1_Template(rf, ctx) {
 function AddEmployee_div_25_ng_container_23_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275elementContainerStart(0);
-    \u0275\u0275template(1, AddEmployee_div_25_ng_container_23_p_1_Template, 2, 0, "p", 66);
+    \u0275\u0275template(1, AddEmployee_div_25_ng_container_23_p_1_Template, 2, 0, "p", 68);
     \u0275\u0275elementContainerEnd();
   }
   if (rf & 2) {
@@ -1956,7 +1958,7 @@ function AddEmployee_div_25_ng_container_23_Template(rf, ctx) {
 }
 function AddEmployee_div_25_ng_container_28_p_1_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "p", 67);
+    \u0275\u0275elementStart(0, "p", 69);
     \u0275\u0275text(1, "Designation is required");
     \u0275\u0275elementEnd();
   }
@@ -1964,7 +1966,7 @@ function AddEmployee_div_25_ng_container_28_p_1_Template(rf, ctx) {
 function AddEmployee_div_25_ng_container_28_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275elementContainerStart(0);
-    \u0275\u0275template(1, AddEmployee_div_25_ng_container_28_p_1_Template, 2, 0, "p", 66);
+    \u0275\u0275template(1, AddEmployee_div_25_ng_container_28_p_1_Template, 2, 0, "p", 68);
     \u0275\u0275elementContainerEnd();
   }
   if (rf & 2) {
@@ -1982,7 +1984,7 @@ function AddEmployee_div_25_ng_container_52_p_1_span_1_Template(rf, ctx) {
 }
 function AddEmployee_div_25_ng_container_52_p_1_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "p", 67);
+    \u0275\u0275elementStart(0, "p", 69);
     \u0275\u0275template(1, AddEmployee_div_25_ng_container_52_p_1_span_1_Template, 2, 0, "span", 22);
     \u0275\u0275elementEnd();
   }
@@ -1995,7 +1997,7 @@ function AddEmployee_div_25_ng_container_52_p_1_Template(rf, ctx) {
 function AddEmployee_div_25_ng_container_52_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275elementContainerStart(0);
-    \u0275\u0275template(1, AddEmployee_div_25_ng_container_52_p_1_Template, 2, 1, "p", 66);
+    \u0275\u0275template(1, AddEmployee_div_25_ng_container_52_p_1_Template, 2, 1, "p", 68);
     \u0275\u0275elementContainerEnd();
   }
   if (rf & 2) {
@@ -2029,8 +2031,8 @@ function AddEmployee_div_25_ng_container_68_p_1_ng_template_2_Template(rf, ctx) 
 }
 function AddEmployee_div_25_ng_container_68_p_1_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "p", 67);
-    \u0275\u0275template(1, AddEmployee_div_25_ng_container_68_p_1_span_1_Template, 2, 0, "span", 68)(2, AddEmployee_div_25_ng_container_68_p_1_ng_template_2_Template, 1, 1, "ng-template", null, 5, \u0275\u0275templateRefExtractor);
+    \u0275\u0275elementStart(0, "p", 69);
+    \u0275\u0275template(1, AddEmployee_div_25_ng_container_68_p_1_span_1_Template, 2, 0, "span", 70)(2, AddEmployee_div_25_ng_container_68_p_1_ng_template_2_Template, 1, 1, "ng-template", null, 5, \u0275\u0275templateRefExtractor);
     \u0275\u0275elementEnd();
   }
   if (rf & 2) {
@@ -2043,7 +2045,7 @@ function AddEmployee_div_25_ng_container_68_p_1_Template(rf, ctx) {
 function AddEmployee_div_25_ng_container_68_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275elementContainerStart(0);
-    \u0275\u0275template(1, AddEmployee_div_25_ng_container_68_p_1_Template, 4, 2, "p", 66);
+    \u0275\u0275template(1, AddEmployee_div_25_ng_container_68_p_1_Template, 4, 2, "p", 68);
     \u0275\u0275elementContainerEnd();
   }
   if (rf & 2) {
@@ -2131,16 +2133,16 @@ function AddEmployee_div_25_Template(rf, ctx) {
     \u0275\u0275elementEnd();
     \u0275\u0275template(68, AddEmployee_div_25_ng_container_68_Template, 2, 1, "ng-container", 22);
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(69, "div", 48)(70, "label", 39);
+    \u0275\u0275elementStart(69, "div", 58)(70, "label", 39);
     \u0275\u0275text(71, "Date of Birth");
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(72, "mat-form-field", 45);
-    \u0275\u0275element(73, "input", 58)(74, "mat-datepicker-toggle", 47)(75, "mat-datepicker", null, 1);
+    \u0275\u0275element(73, "input", 59)(74, "mat-datepicker-toggle", 47)(75, "mat-datepicker", null, 1);
     \u0275\u0275elementEnd()()();
-    \u0275\u0275elementStart(77, "div", 37)(78, "div", 59)(79, "label", 39);
+    \u0275\u0275elementStart(77, "div", 37)(78, "div", 60)(79, "label", 39);
     \u0275\u0275text(80, "Gender");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(81, "select", 60)(82, "option", 53);
+    \u0275\u0275elementStart(81, "select", 61)(82, "option", 53);
     \u0275\u0275text(83, "Select gender");
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(84, "option");
@@ -2152,10 +2154,10 @@ function AddEmployee_div_25_Template(rf, ctx) {
     \u0275\u0275elementStart(88, "option");
     \u0275\u0275text(89, "Other");
     \u0275\u0275elementEnd()()();
-    \u0275\u0275elementStart(90, "div", 59)(91, "label", 39);
+    \u0275\u0275elementStart(90, "div", 60)(91, "label", 39);
     \u0275\u0275text(92, "Blood Group");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(93, "select", 61)(94, "option", 53);
+    \u0275\u0275elementStart(93, "select", 62)(94, "option", 53);
     \u0275\u0275text(95, "Select blood group");
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(96, "option");
@@ -2182,15 +2184,15 @@ function AddEmployee_div_25_Template(rf, ctx) {
     \u0275\u0275elementStart(110, "option");
     \u0275\u0275text(111, "O-");
     \u0275\u0275elementEnd()()()();
-    \u0275\u0275elementStart(112, "div", 37)(113, "div", 62)(114, "label", 39);
+    \u0275\u0275elementStart(112, "div", 63)(113, "div", 64)(114, "label", 39);
     \u0275\u0275text(115, "Address");
     \u0275\u0275elementEnd();
-    \u0275\u0275element(116, "textarea", 63);
+    \u0275\u0275element(116, "textarea", 65);
     \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(117, "div", 37)(118, "div", 64)(119, "label", 39);
+    \u0275\u0275elementStart(117, "div", 37)(118, "div", 66)(119, "label", 39);
     \u0275\u0275text(120, "Work Location");
     \u0275\u0275elementEnd();
-    \u0275\u0275element(121, "input", 65);
+    \u0275\u0275element(121, "input", 67);
     \u0275\u0275elementEnd()()();
   }
   if (rf & 2) {
@@ -2258,7 +2260,7 @@ function AddEmployee_div_26_ng_container_10_p_1_span_1_Template(rf, ctx) {
 }
 function AddEmployee_div_26_ng_container_10_p_1_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "p", 67);
+    \u0275\u0275elementStart(0, "p", 69);
     \u0275\u0275template(1, AddEmployee_div_26_ng_container_10_p_1_span_1_Template, 2, 0, "span", 22);
     \u0275\u0275elementEnd();
   }
@@ -2271,7 +2273,7 @@ function AddEmployee_div_26_ng_container_10_p_1_Template(rf, ctx) {
 function AddEmployee_div_26_ng_container_10_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275elementContainerStart(0);
-    \u0275\u0275template(1, AddEmployee_div_26_ng_container_10_p_1_Template, 2, 1, "p", 66);
+    \u0275\u0275template(1, AddEmployee_div_26_ng_container_10_p_1_Template, 2, 1, "p", 68);
     \u0275\u0275elementContainerEnd();
   }
   if (rf & 2) {
@@ -2289,7 +2291,7 @@ function AddEmployee_div_26_ng_container_17_p_1_span_1_Template(rf, ctx) {
 }
 function AddEmployee_div_26_ng_container_17_p_1_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "p", 67);
+    \u0275\u0275elementStart(0, "p", 69);
     \u0275\u0275template(1, AddEmployee_div_26_ng_container_17_p_1_span_1_Template, 2, 0, "span", 22);
     \u0275\u0275elementEnd();
   }
@@ -2302,7 +2304,7 @@ function AddEmployee_div_26_ng_container_17_p_1_Template(rf, ctx) {
 function AddEmployee_div_26_ng_container_17_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275elementContainerStart(0);
-    \u0275\u0275template(1, AddEmployee_div_26_ng_container_17_p_1_Template, 2, 1, "p", 66);
+    \u0275\u0275template(1, AddEmployee_div_26_ng_container_17_p_1_Template, 2, 1, "p", 68);
     \u0275\u0275elementContainerEnd();
   }
   if (rf & 2) {
@@ -2320,7 +2322,7 @@ function AddEmployee_div_26_ng_container_28_p_1_span_1_Template(rf, ctx) {
 }
 function AddEmployee_div_26_ng_container_28_p_1_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "p", 67);
+    \u0275\u0275elementStart(0, "p", 69);
     \u0275\u0275template(1, AddEmployee_div_26_ng_container_28_p_1_span_1_Template, 2, 0, "span", 22);
     \u0275\u0275elementEnd();
   }
@@ -2333,7 +2335,7 @@ function AddEmployee_div_26_ng_container_28_p_1_Template(rf, ctx) {
 function AddEmployee_div_26_ng_container_28_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275elementContainerStart(0);
-    \u0275\u0275template(1, AddEmployee_div_26_ng_container_28_p_1_Template, 2, 1, "p", 66);
+    \u0275\u0275template(1, AddEmployee_div_26_ng_container_28_p_1_Template, 2, 1, "p", 68);
     \u0275\u0275elementContainerEnd();
   }
   if (rf & 2) {
@@ -2351,7 +2353,7 @@ function AddEmployee_div_26_ng_container_35_p_1_span_1_Template(rf, ctx) {
 }
 function AddEmployee_div_26_ng_container_35_p_1_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "p", 67);
+    \u0275\u0275elementStart(0, "p", 69);
     \u0275\u0275template(1, AddEmployee_div_26_ng_container_35_p_1_span_1_Template, 2, 0, "span", 22);
     \u0275\u0275elementEnd();
   }
@@ -2364,7 +2366,7 @@ function AddEmployee_div_26_ng_container_35_p_1_Template(rf, ctx) {
 function AddEmployee_div_26_ng_container_35_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275elementContainerStart(0);
-    \u0275\u0275template(1, AddEmployee_div_26_ng_container_35_p_1_Template, 2, 1, "p", 66);
+    \u0275\u0275template(1, AddEmployee_div_26_ng_container_35_p_1_Template, 2, 1, "p", 68);
     \u0275\u0275elementContainerEnd();
   }
   if (rf & 2) {
@@ -2382,7 +2384,7 @@ function AddEmployee_div_26_ng_container_42_p_1_span_1_Template(rf, ctx) {
 }
 function AddEmployee_div_26_ng_container_42_p_1_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "p", 67);
+    \u0275\u0275elementStart(0, "p", 69);
     \u0275\u0275template(1, AddEmployee_div_26_ng_container_42_p_1_span_1_Template, 2, 0, "span", 22);
     \u0275\u0275elementEnd();
   }
@@ -2395,7 +2397,7 @@ function AddEmployee_div_26_ng_container_42_p_1_Template(rf, ctx) {
 function AddEmployee_div_26_ng_container_42_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275elementContainerStart(0);
-    \u0275\u0275template(1, AddEmployee_div_26_ng_container_42_p_1_Template, 2, 1, "p", 66);
+    \u0275\u0275template(1, AddEmployee_div_26_ng_container_42_p_1_Template, 2, 1, "p", 68);
     \u0275\u0275elementContainerEnd();
   }
   if (rf & 2) {
@@ -2413,7 +2415,7 @@ function AddEmployee_div_26_ng_container_49_p_1_span_1_Template(rf, ctx) {
 }
 function AddEmployee_div_26_ng_container_49_p_1_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "p", 67);
+    \u0275\u0275elementStart(0, "p", 69);
     \u0275\u0275template(1, AddEmployee_div_26_ng_container_49_p_1_span_1_Template, 2, 0, "span", 22);
     \u0275\u0275elementEnd();
   }
@@ -2426,7 +2428,7 @@ function AddEmployee_div_26_ng_container_49_p_1_Template(rf, ctx) {
 function AddEmployee_div_26_ng_container_49_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275elementContainerStart(0);
-    \u0275\u0275template(1, AddEmployee_div_26_ng_container_49_p_1_Template, 2, 1, "p", 66);
+    \u0275\u0275template(1, AddEmployee_div_26_ng_container_49_p_1_Template, 2, 1, "p", 68);
     \u0275\u0275elementContainerEnd();
   }
   if (rf & 2) {
@@ -2437,52 +2439,52 @@ function AddEmployee_div_26_ng_container_49_Template(rf, ctx) {
 }
 function AddEmployee_div_26_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "div")(1, "div", 70)(2, "h5", 71);
+    \u0275\u0275elementStart(0, "div")(1, "div", 72)(2, "h5", 73);
     \u0275\u0275text(3, "Financial & Compliance Information (Optional)");
     \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(4, "div", 37)(5, "div", 72)(6, "label");
+    \u0275\u0275elementStart(4, "div", 37)(5, "div", 74)(6, "label");
     \u0275\u0275text(7, "Aadhaar Number");
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(8, "div");
-    \u0275\u0275element(9, "input", 73);
+    \u0275\u0275element(9, "input", 75);
     \u0275\u0275template(10, AddEmployee_div_26_ng_container_10_Template, 2, 1, "ng-container", 22);
     \u0275\u0275elementEnd()()();
-    \u0275\u0275elementStart(11, "div", 37)(12, "div", 72)(13, "label");
+    \u0275\u0275elementStart(11, "div", 37)(12, "div", 74)(13, "label");
     \u0275\u0275text(14, "PAN Number");
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(15, "div");
-    \u0275\u0275element(16, "input", 74);
+    \u0275\u0275element(16, "input", 76);
     \u0275\u0275template(17, AddEmployee_div_26_ng_container_17_Template, 2, 1, "ng-container", 22);
     \u0275\u0275elementEnd()()();
-    \u0275\u0275elementStart(18, "div", 75)(19, "h5", 71);
+    \u0275\u0275elementStart(18, "div", 77)(19, "h5", 73);
     \u0275\u0275text(20, "Bank Details");
     \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(21, "div", 76)(22, "div", 37)(23, "div", 72)(24, "label");
+    \u0275\u0275elementStart(21, "div", 78)(22, "div", 37)(23, "div", 74)(24, "label");
     \u0275\u0275text(25, "Account Holder Name");
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(26, "div");
-    \u0275\u0275element(27, "input", 77);
+    \u0275\u0275element(27, "input", 79);
     \u0275\u0275template(28, AddEmployee_div_26_ng_container_28_Template, 2, 1, "ng-container", 22);
     \u0275\u0275elementEnd()()();
-    \u0275\u0275elementStart(29, "div", 37)(30, "div", 72)(31, "label");
+    \u0275\u0275elementStart(29, "div", 37)(30, "div", 74)(31, "label");
     \u0275\u0275text(32, "Bank Name");
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(33, "div");
-    \u0275\u0275element(34, "input", 78);
+    \u0275\u0275element(34, "input", 80);
     \u0275\u0275template(35, AddEmployee_div_26_ng_container_35_Template, 2, 1, "ng-container", 22);
     \u0275\u0275elementEnd()()();
-    \u0275\u0275elementStart(36, "div", 37)(37, "div", 72)(38, "label");
+    \u0275\u0275elementStart(36, "div", 37)(37, "div", 74)(38, "label");
     \u0275\u0275text(39, "Account Number");
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(40, "div");
-    \u0275\u0275element(41, "input", 79);
+    \u0275\u0275element(41, "input", 81);
     \u0275\u0275template(42, AddEmployee_div_26_ng_container_42_Template, 2, 1, "ng-container", 22);
     \u0275\u0275elementEnd()()();
-    \u0275\u0275elementStart(43, "div", 37)(44, "div", 72)(45, "label");
+    \u0275\u0275elementStart(43, "div", 37)(44, "div", 74)(45, "label");
     \u0275\u0275text(46, "IFSC Code");
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(47, "div");
-    \u0275\u0275element(48, "input", 80);
+    \u0275\u0275element(48, "input", 82);
     \u0275\u0275template(49, AddEmployee_div_26_ng_container_49_Template, 2, 1, "ng-container", 22);
     \u0275\u0275elementEnd()()()()();
   }
@@ -2517,7 +2519,7 @@ function AddEmployee_div_26_Template(rf, ctx) {
 function AddEmployee_button_29_Template(rf, ctx) {
   if (rf & 1) {
     const _r21 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "button", 81);
+    \u0275\u0275elementStart(0, "button", 83);
     \u0275\u0275listener("click", function AddEmployee_button_29_Template_button_click_0_listener() {
       \u0275\u0275restoreView(_r21);
       const ctx_r9 = \u0275\u0275nextContext();
@@ -2529,7 +2531,7 @@ function AddEmployee_button_29_Template(rf, ctx) {
 }
 function AddEmployee_button_33_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "button", 82);
+    \u0275\u0275elementStart(0, "button", 84);
     \u0275\u0275text(1, "Save");
     \u0275\u0275elementEnd();
   }
@@ -2537,7 +2539,7 @@ function AddEmployee_button_33_Template(rf, ctx) {
 function AddEmployee_button_34_Template(rf, ctx) {
   if (rf & 1) {
     const _r22 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "button", 83);
+    \u0275\u0275elementStart(0, "button", 85);
     \u0275\u0275listener("click", function AddEmployee_button_34_Template_button_click_0_listener() {
       \u0275\u0275restoreView(_r22);
       const ctx_r9 = \u0275\u0275nextContext();
@@ -2833,7 +2835,7 @@ var AddEmployee = class _AddEmployee {
   static \u0275fac = function AddEmployee_Factory(__ngFactoryType__) {
     return new (__ngFactoryType__ || _AddEmployee)(\u0275\u0275directiveInject(Router), \u0275\u0275directiveInject(FormBuilder), \u0275\u0275directiveInject(FetchResource), \u0275\u0275directiveInject(EmployeeManagement), \u0275\u0275directiveInject(ChangeDetectorRef), \u0275\u0275directiveInject(ToastrService));
   };
-  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _AddEmployee, selectors: [["app-add-employee"]], inputs: { open: "open", employeeData: "employeeData", mode: "mode" }, outputs: { close: "close", employeeChanged: "employeeChanged" }, features: [\u0275\u0275NgOnChangesFeature], decls: 35, vars: 22, consts: [["picker1", ""], ["picker2", ""], ["nameInvalid", ""], ["emailFormat", ""], ["emailDomain", ""], ["phoneInvalid", ""], [1, "modal-overlay"], [1, "modal-dialog"], [1, "modal-header"], [1, "modal-title", 2, "height", "10vh"], [1, "text-[#6F6C8F]", 2, "height", "10vh"], ["type", "button", 1, "close-btn", 3, "click"], [1, "stepper-wrapper"], [1, "stepper"], [1, "step-circle"], [1, "step-line-container"], [1, "step-line-left"], [1, "step-line-right"], [1, "step-labels"], [1, "modal-content"], [1, "overflow-y-auto", "AddEmpForm", 3, "ngSubmit", "formGroup"], ["style", "margin-right: 5%;", 4, "ngIf"], [4, "ngIf"], [1, "modal-footer"], [1, "footer-left"], ["type", "button", "style", "background-color: #f3f4f6; color: #333; padding: 8px 16px; border-radius: 6px; border: none; font-weight: 600; transition: background 0.2s; margin-right: 8px;", 3, "click", 4, "ngIf"], [1, "footer-right"], ["type", "button", "onmouseover", "this.style.backgroundColor='#b91c1c'", "onmouseout", "this.style.backgroundColor='#ef4444'", 2, "background-color", "#ef4444", "color", "#fff", "padding", "8px 16px", "border-radius", "6px", "border", "none", "font-weight", "600", "transition", "background 0.2s", "margin-right", "8px", 3, "click"], ["type", "submit", "style", "background-color: #22c55e; color: #fff; padding: 8px 16px; border-radius: 6px; border: none; font-weight: 600; transition: background 0.2s;", "onmouseover", "this.style.backgroundColor='#16a34a'", "onmouseout", "this.style.backgroundColor='#22c55e'", 4, "ngIf"], ["type", "button", "style", "background-color: #22c55e; color: #fff; padding: 8px 16px; border-radius: 6px; border: none; font-weight: 600; transition: background 0.2s; margin-right: 8px;", "onmouseover", "this.style.backgroundColor='#16a34a'", "onmouseout", "this.style.backgroundColor='#22c55e'", 3, "click", 4, "ngIf"], [2, "margin-right", "5%"], [1, "profile-upload-row"], [1, "profile-upload"], [1, "profile-img-placeholder", "h-[20vh]", "relative"], ["src", "assets/images/GroupAddEmp.svg", "alt", "Add Employee", 1, "profile-svg", 2, "width", "60%", "height", "75%", "display", "block", "margin", "2% auto"], [1, "profile-upload-label"], ["type", "file", 2, "display", "none"], [1, "form-row"], [1, "form-group"], [1, "label-name", "font-medium"], ["formControlName", "name", 3, "placeholder"], ["formControlName", "email", 3, "placeholder"], ["formControlName", "department", 3, "placeholder"], ["formControlName", "designation", 3, "placeholder"], [1, "form-group", 2, "width", "48%", "height", "12vh"], ["appearance", "outline", 2, "width", "100%"], ["type", "text", "matInput", "", "formControlName", "joining_date", "placeholder", "dd-mm-yyyy", "readonly", "", 3, "matDatepicker"], ["matSuffix", "", 3, "for"], [1, "form-group", "flex", "flex-col", 2, "width", "48%", "height", "12vh"], ["formControlName", "type", 2, "padding-top", "3%", "padding-bottom", "3%", 3, "ngClass"], ["value", "", "disabled", "", "hidden", ""], [1, "form-group", "flex", "flex-col", 2, "width", "100%", "height", "12vh"], ["formControlName", "assigning_manager", 2, "padding-top", "2%", "padding-bottom", "2%", 3, "ngClass"], ["value", "", "disabled", "", "selected", "", "hidden", ""], [1, "section-label", "py-3"], [1, "form-row", 2, "margin-bottom", "2%"], [1, "form-group", 2, "width", "48%"], ["type", "text", "inputmode", "numeric", "pattern", "[0-9]*", "formControlName", "phone_number", 3, "keypress", "placeholder"], ["type", "text", "matInput", "", "formControlName", "dob", "placeholder", "dd-mm-yyyy", "readonly", "", 3, "matDatepicker"], [1, "form-group", "flex", "flex-col", 2, "width", "48%"], ["formControlName", "gender", 2, "padding-top", "3%", "padding-bottom", "3%", 3, "ngClass"], ["formControlName", "bloodgroup", 2, "padding-top", "3%", "padding-bottom", "3%", 3, "ngClass"], [1, "form-group", "flex", "flex-col", "w-[100%]", 2, "height", "20vh", "gap", "7%"], ["formControlName", "address", 2, "padding", "8px 12px", "height", "20vh", "border", "1px solid #ddd", "border-radius", "4px", "font-size", "1rem", 3, "placeholder"], [1, "form-group", "flex", "flex-col", 2, "width", "100%"], ["formControlName", "work_location", 3, "placeholder"], ["class", "text-red-500 text-sm", "style", "margin-top: 0px; margin-bottom: 0%;", 4, "ngIf"], [1, "text-red-500", "text-sm", 2, "margin-top", "0px", "margin-bottom", "0%"], [4, "ngIf", "ngIfElse"], ["class", "text-red-500 text-sm ", "style", "margin-top: 0px; margin-bottom: 0%;", 4, "ngIf"], [1, "section-label", "pt-4"], [1, ""], [1, "form-group", "w-full", "font-semibold", 2, "height", "11vh"], ["formControlName", "aadhaar", 3, "placeholder"], ["formControlName", "pan", 3, "placeholder"], [1, "section-label", "py-2"], [1, "bank-details-box", 2, "border", "1px solid #ddd", "border-radius", "6px", "padding", "16px", "margin-bottom", "16px"], ["formControlName", "accountHolder", 3, "placeholder"], ["formControlName", "bankName", 3, "placeholder"], ["formControlName", "accountNumber", 3, "placeholder"], ["formControlName", "ifsc", 3, "placeholder"], ["type", "button", 2, "background-color", "#f3f4f6", "color", "#333", "padding", "8px 16px", "border-radius", "6px", "border", "none", "font-weight", "600", "transition", "background 0.2s", "margin-right", "8px", 3, "click"], ["type", "submit", "onmouseover", "this.style.backgroundColor='#16a34a'", "onmouseout", "this.style.backgroundColor='#22c55e'", 2, "background-color", "#22c55e", "color", "#fff", "padding", "8px 16px", "border-radius", "6px", "border", "none", "font-weight", "600", "transition", "background 0.2s"], ["type", "button", "onmouseover", "this.style.backgroundColor='#16a34a'", "onmouseout", "this.style.backgroundColor='#22c55e'", 2, "background-color", "#22c55e", "color", "#fff", "padding", "8px 16px", "border-radius", "6px", "border", "none", "font-weight", "600", "transition", "background 0.2s", "margin-right", "8px", 3, "click"]], template: function AddEmployee_Template(rf, ctx) {
+  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _AddEmployee, selectors: [["app-add-employee"]], inputs: { open: "open", employeeData: "employeeData", mode: "mode" }, outputs: { close: "close", employeeChanged: "employeeChanged" }, features: [\u0275\u0275NgOnChangesFeature], decls: 35, vars: 22, consts: [["picker1", ""], ["picker2", ""], ["nameInvalid", ""], ["emailFormat", ""], ["emailDomain", ""], ["phoneInvalid", ""], [1, "modal-overlay"], [1, "modal-dialog"], [1, "modal-header"], [1, "modal-title", 2, "height", "10vh"], [1, "text-[#6F6C8F]", 2, "height", "10vh"], ["type", "button", 1, "close-btn", 3, "click"], [1, "stepper-wrapper"], [1, "stepper"], [1, "step-circle"], [1, "step-line-container"], [1, "step-line-left"], [1, "step-line-right"], [1, "step-labels"], [1, "modal-content"], [1, "overflow-y-auto", "AddEmpForm", 3, "ngSubmit", "formGroup"], ["style", "margin-right: 5%;", 4, "ngIf"], [4, "ngIf"], [1, "modal-footer"], [1, "footer-left"], ["type", "button", "style", "background-color: #f3f4f6; color: #333; padding: 8px 16px; border-radius: 6px; border: none; font-weight: 600; transition: background 0.2s; margin-right: 8px;", 3, "click", 4, "ngIf"], [1, "footer-right"], ["type", "button", "onmouseover", "this.style.backgroundColor='#b91c1c'", "onmouseout", "this.style.backgroundColor='#ef4444'", 2, "background-color", "#ef4444", "color", "#fff", "padding", "8px 16px", "border-radius", "6px", "border", "none", "font-weight", "600", "transition", "background 0.2s", "margin-right", "8px", 3, "click"], ["type", "submit", "style", "background-color: #22c55e; color: #fff; padding: 8px 16px; border-radius: 6px; border: none; font-weight: 600; transition: background 0.2s;", "onmouseover", "this.style.backgroundColor='#16a34a'", "onmouseout", "this.style.backgroundColor='#22c55e'", 4, "ngIf"], ["type", "button", "style", "background-color: #22c55e; color: #fff; padding: 8px 16px; border-radius: 6px; border: none; font-weight: 600; transition: background 0.2s; margin-right: 8px;", "onmouseover", "this.style.backgroundColor='#16a34a'", "onmouseout", "this.style.backgroundColor='#22c55e'", 3, "click", 4, "ngIf"], [2, "margin-right", "5%"], [1, "profile-upload-row"], [1, "profile-upload"], [1, "profile-img-placeholder", "h-[20vh]", "relative"], ["src", "assets/images/GroupAddEmp.svg", "alt", "Add Employee", 1, "profile-svg", 2, "width", "60%", "height", "75%", "display", "block", "margin", "2% auto"], [1, "profile-upload-label"], ["type", "file", 2, "display", "none"], [1, "form-row"], [1, "form-group"], [1, "label-name", "font-medium"], ["formControlName", "name", 3, "placeholder"], ["formControlName", "email", 3, "placeholder"], ["formControlName", "department", 3, "placeholder"], ["formControlName", "designation", 3, "placeholder"], [1, "form-group", 2, "width", "48%", "height", "12vh"], ["appearance", "outline", 2, "width", "100%"], ["type", "text", "matInput", "", "formControlName", "joining_date", "placeholder", "dd-mm-yyyy", "readonly", "", 3, "matDatepicker"], ["matSuffix", "", 3, "for"], [1, "form-group", "flex", "flex-col", 2, "width", "48%", "height", "12vh"], ["formControlName", "type", 2, "padding-top", "3%", "padding-bottom", "3%", 3, "ngClass"], ["value", "", "disabled", "", "hidden", ""], [1, "form-group", "flex", "flex-col", 2, "width", "100%", "height", "12vh"], ["formControlName", "assigning_manager", 2, "padding-top", "2%", "padding-bottom", "2%", 3, "ngClass"], ["value", "", "disabled", "", "selected", "", "hidden", ""], [1, "section-label", "py-3"], [1, "form-row", 2, "margin-bottom", "2%"], [1, "form-group", 2, "width", "48%"], ["type", "text", "inputmode", "numeric", "pattern", "[0-9]*", "formControlName", "phone_number", 3, "keypress", "placeholder"], [1, "form-group", "flex", "flex-col", "dob", 2, "width", "48%", "height", "12vh"], ["type", "text", "matInput", "", "formControlName", "dob", "placeholder", "dd-mm-yyyy", "readonly", "", 3, "matDatepicker"], [1, "form-group", "flex", "flex-col", 2, "width", "48%"], ["formControlName", "gender", 2, "padding-top", "3%", "padding-bottom", "3%", 3, "ngClass"], ["formControlName", "bloodgroup", 2, "padding-top", "3%", "padding-bottom", "3%", 3, "ngClass"], [1, "form-row", "textArea"], [1, "form-group", "flex", "flex-col", "w-[100%]", 2, "height", "20vh", "gap", "7%"], ["formControlName", "address", 2, "padding", "8px 12px", "height", "20vh", "border", "1px solid #ddd", "border-radius", "4px", "font-size", "1rem", 3, "placeholder"], [1, "form-group", "flex", "flex-col", 2, "width", "100%"], ["formControlName", "work_location", 3, "placeholder"], ["class", "text-red-500 text-sm", "style", "margin-top: 0px; margin-bottom: 0%;", 4, "ngIf"], [1, "text-red-500", "text-sm", 2, "margin-top", "0px", "margin-bottom", "0%"], [4, "ngIf", "ngIfElse"], ["class", "text-red-500 text-sm ", "style", "margin-top: 0px; margin-bottom: 0%;", 4, "ngIf"], [1, "section-label", "pt-4"], [1, ""], [1, "form-group", "w-full", "font-semibold", 2, "height", "11vh"], ["formControlName", "aadhaar", 3, "placeholder"], ["formControlName", "pan", 3, "placeholder"], [1, "section-label", "py-2"], [1, "bank-details-box", 2, "border", "1px solid #ddd", "border-radius", "6px", "padding", "16px", "margin-bottom", "16px"], ["formControlName", "accountHolder", 3, "placeholder"], ["formControlName", "bankName", 3, "placeholder"], ["formControlName", "accountNumber", 3, "placeholder"], ["formControlName", "ifsc", 3, "placeholder"], ["type", "button", 2, "background-color", "#f3f4f6", "color", "#333", "padding", "8px 16px", "border-radius", "6px", "border", "none", "font-weight", "600", "transition", "background 0.2s", "margin-right", "8px", 3, "click"], ["type", "submit", "onmouseover", "this.style.backgroundColor='#16a34a'", "onmouseout", "this.style.backgroundColor='#22c55e'", 2, "background-color", "#22c55e", "color", "#fff", "padding", "8px 16px", "border-radius", "6px", "border", "none", "font-weight", "600", "transition", "background 0.2s"], ["type", "button", "onmouseover", "this.style.backgroundColor='#16a34a'", "onmouseout", "this.style.backgroundColor='#22c55e'", 2, "background-color", "#22c55e", "color", "#fff", "padding", "8px 16px", "border-radius", "6px", "border", "none", "font-weight", "600", "transition", "background 0.2s", "margin-right", "8px", 3, "click"]], template: function AddEmployee_Template(rf, ctx) {
     if (rf & 1) {
       \u0275\u0275elementStart(0, "div", 6)(1, "div", 7)(2, "div", 8)(3, "span", 9);
       \u0275\u0275text(4);
@@ -3118,7 +3120,7 @@ var AddEmployee = class _AddEmployee {
 }
 .modal-content[_ngcontent-%COMP%] {
   flex: 1 1 auto;
-  padding-bottom: 10%;
+  padding-bottom: 11%;
   padding-right: 2%;
 }
 .AddEmpForm[_ngcontent-%COMP%] {
@@ -3217,6 +3219,49 @@ select.placeholder[_ngcontent-%COMP%] {
   font-weight: 400;
   border-color: #bababa;
   opacity: 1;
+}
+@media screen and (min-width: 1366px) {
+  .modal-content[_ngcontent-%COMP%] {
+    padding-bottom: 18%;
+  }
+  .form-group[_ngcontent-%COMP%] {
+    height: 6vh;
+  }
+  .form-row[_ngcontent-%COMP%] {
+    height: 7vh;
+  }
+  .dob[_ngcontent-%COMP%] {
+    height: 108% !important;
+  }
+  .textArea[_ngcontent-%COMP%] {
+    height: 20vh;
+  }
+}
+@media screen and (max-width: 1024px) and (min-height: 1366px) {
+  .modal-content[_ngcontent-%COMP%] {
+    padding-bottom: 27%;
+  }
+  .modal-dialog[_ngcontent-%COMP%] {
+    width: 50%;
+  }
+  .modal-header[_ngcontent-%COMP%] {
+    height: 10vh;
+  }
+  .stepper-wrapper[_ngcontent-%COMP%] {
+    height: 10vh;
+  }
+  .form-group[_ngcontent-%COMP%] {
+    height: 5vh;
+  }
+  .form-row[_ngcontent-%COMP%] {
+    height: 7vh;
+  }
+  .textArea[_ngcontent-%COMP%] {
+    height: 20vh;
+  }
+  .dob[_ngcontent-%COMP%] {
+    height: 7vh !important;
+  }
 }
 /*# sourceMappingURL=add-employee.css.map */`] });
 };
@@ -3377,7 +3422,7 @@ select.placeholder[_ngcontent-%COMP%] {
                 </p>\r
               </ng-container>\r
             </div>\r
-            <div class="form-group flex flex-col" style="width: 48%; height: 12vh;">\r
+            <div class="form-group flex flex-col dob" style="width: 48%; height: 12vh;">\r
               <label class="label-name font-medium">Date of Birth</label>\r
               <mat-form-field appearance="outline" style="width: 100%;">\r
                 <input\r
@@ -3419,7 +3464,7 @@ select.placeholder[_ngcontent-%COMP%] {
               </select>\r
             </div>\r
           </div>\r
-          <div class="form-row">\r
+          <div class="form-row textArea">\r
             <div class="form-group flex flex-col w-[100%]" style="height: 20vh; gap: 7%;">\r
               <label class="label-name font-medium">Address</label>\r
               <textarea formControlName="address" [placeholder]="mode === 'add' ? 'e.g. 123 Main St, City, State' : ''" style="padding: 8px 12px; height: 20vh;\r
@@ -3741,7 +3786,7 @@ select.placeholder[_ngcontent-%COMP%] {
 }
 .modal-content {
   flex: 1 1 auto;
-  padding-bottom: 10%;
+  padding-bottom: 11%;
   padding-right: 2%;
 }
 .AddEmpForm {
@@ -3841,6 +3886,49 @@ select.placeholder {
   border-color: #bababa;
   opacity: 1;
 }
+@media screen and (min-width: 1366px) {
+  .modal-content {
+    padding-bottom: 18%;
+  }
+  .form-group {
+    height: 6vh;
+  }
+  .form-row {
+    height: 7vh;
+  }
+  .dob {
+    height: 108% !important;
+  }
+  .textArea {
+    height: 20vh;
+  }
+}
+@media screen and (max-width: 1024px) and (min-height: 1366px) {
+  .modal-content {
+    padding-bottom: 27%;
+  }
+  .modal-dialog {
+    width: 50%;
+  }
+  .modal-header {
+    height: 10vh;
+  }
+  .stepper-wrapper {
+    height: 10vh;
+  }
+  .form-group {
+    height: 5vh;
+  }
+  .form-row {
+    height: 7vh;
+  }
+  .textArea {
+    height: 20vh;
+  }
+  .dob {
+    height: 7vh !important;
+  }
+}
 /*# sourceMappingURL=add-employee.css.map */
 `] }]
   }], () => [{ type: Router }, { type: FormBuilder }, { type: FetchResource }, { type: EmployeeManagement }, { type: ChangeDetectorRef }, { type: ToastrService }], { open: [{
@@ -3862,4 +3950,4 @@ select.placeholder {
 export {
   AddEmployee
 };
-//# sourceMappingURL=chunk-532KPZSW.js.map
+//# sourceMappingURL=chunk-3YJPKQGV.js.map
