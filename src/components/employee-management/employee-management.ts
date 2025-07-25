@@ -54,8 +54,6 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
         const error = this.fetchResource.error();
         if (error && typeof error === 'object' && error.message) {
           this.toastr.error(error.message, 'Error');
-        } else {
-          this.toastr.error('Failed to load employees', 'Error');
         }
         return;
       }
@@ -131,12 +129,14 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
     this.showProfileModal = false;
   }
 
-  editEmployee(employee: Employee): void {
-    console.log('Edit employee:', employee);
+  async handleEmployeeDeleted(): Promise<void> {
+    this.closeProfileModal();
+    await this.loadEmployees();
   }
 
-  deleteEmployee(employeeId: number): void {
-    console.log('Delete employee:', employeeId);
+  async handleEmployeeChanged(): Promise<void> {
+    await this.loadEmployees();
+    // Do not close the add-employee modal here
   }
 
   getInitials(name: string): string {

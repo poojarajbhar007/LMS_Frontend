@@ -1,22 +1,23 @@
 <div class="flex h-screen bg-[var(--BACKGROUND_COLOR)]">
-  <button
-    (click)="toggleSidebar()"
+  <button mat-icon-button 
+  (click)="toggleSidebar()"
     class="sidebar-toggle-btn"
     [ngClass]="{ 'collapsed': isSidebarCollapsed }"
     [attr.aria-label]="isSidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'"
+    style="border: 0px;"
   >
-    <i [ngClass]="['fa-solid', isSidebarCollapsed ? 'fa-arrow-right' : 'fa-arrow-left', 'text-[var(--THEME_COLOR_RED)]']"></i>
+    <mat-icon>{{ isSidebarCollapsed ? 'chevron_right' : 'chevron_left' }}</mat-icon>
   </button>
 
   <div class="w-64 bg-[var(--THEME_COLOR_WHITE)] shadow-lg border-r border-[var(--BACKGROUND_COLOR)]" [ngClass]="{'collapsed': isSidebarCollapsed}">
-    <div class="p-6 border-b border-[var(--BACKGROUND_COLOR)] flex gap-5">
+    <div class="p-6 border-[var(--BACKGROUND_COLOR)] flex gap-5">
       <div class="flex items-center justify-center">
         <img *ngIf="!isSidebarCollapsed" [src]="companyBanner" alt="Acelucid Logo" class="h-10 w-auto sidebar-logo">
         <img *ngIf="isSidebarCollapsed" src="assets/AL.svg" alt="AL Logo" class="h-9 p-1 w-auto sidebar-logo">
       </div>
     </div>
 
-    <nav class="mt-6">
+    <nav style="margin-top: 25%;">
       @for (item of menuItems; track item.name) {
         <div (click)="selectMenuItem(item)"
           class="relative flex items-center px-6 py-3 cursor-pointer transition-colors gap-1"
@@ -31,7 +32,7 @@
             <img 
               [src]="'assets/images/adminDashboardIcons/' + item.icon + (item.active ? 'Active' : '') + '.svg'"
               [alt]="item.name"
-              class="menu-icon mr-3 p-1"
+              class="menu-icon mr-3 p-1 icons-dashboard"
               style="width: 24px; height: 24px;" />
 
             <span class="font-medium menu-text">{{ item.name }}</span>
@@ -41,11 +42,11 @@
   </div>
 
   <div class="flex-1 flex flex-col" [ngClass]="{'expanded': isSidebarCollapsed}">
-    <header class="bg-white shadow-sm border-b border-gray-200 px-6 py-4" [ngClass]="{'expanded': isSidebarCollapsed}">
+    <header class="bg-white shadow-sm border-b border-gray-200 px-6 py-3" [ngClass]="{'expanded': isSidebarCollapsed}">
       <div class="flex justify-end">
-        <div class="flex items-center space-x-4 pr-4">
-          <button (click)="viewNotifications()" class="text-gray-400 hover:text-gray-600">
-            <img src="assets/images/topBarNotification.svg" alt="Notifications" class="pr-2" />
+        <div class="flex items-center space-x-6 pr-6">
+          <button (click)="viewNotifications()" class="text-gray-400 hover:text-gray-600 ">
+            <img src="assets/images/topBarNotification.svg" alt="Notifications" class="pr-4 h-[3vh]" />
           </button>
           <button (click)="viewProfile()" class="w-8 h-8 bg-gray-300 rounded-full hover:bg-gray-400 transition-colors relative" style="background: transparent">
             <div class="avatar-placeholder">

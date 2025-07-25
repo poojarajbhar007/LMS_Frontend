@@ -161,7 +161,7 @@
 .form-group{
   display: flex;
   flex-direction: column;
-  gap: 10%;
+  gap: 5%;
   height: 10vh;
   width: 100%;
 }
@@ -203,7 +203,7 @@
 }
 .modal-content {
   flex: 1 1 auto;
-  padding-bottom: 10%;
+  padding-bottom: 11%;
   padding-right: 2%;
 }
 .AddEmpForm{
@@ -307,4 +307,59 @@ select.placeholder {
   font-weight: 400;
   border-color: #bababa;
   opacity: 1;
+}
+
+@media screen and (min-width: 1366px) {
+  .modal-content{
+    padding-bottom: 18%;
+    }
+    .form-group{
+      height: 6vh;
+    }
+
+    .form-row{
+      height: 7vh;
+    }
+
+    .dob{
+      height: 108% !important;
+    }
+    .textArea{
+      height: 20vh;
+    }
+}
+
+@media screen and (max-width: 1024px) and (min-height: 1366px){
+
+  .modal-content{
+    padding-bottom: 27%;
+    }
+    
+    .modal-dialog{
+       width: 50%;
+    }
+    .modal-header{
+      height: 10vh;
+    }
+    
+    .stepper-wrapper{
+      height: 10vh;
+    }
+    
+    .form-group{
+      height: 5vh;
+    }
+
+    .form-row{
+      height: 7vh;
+    }
+
+    .textArea{
+      height: 20vh;
+    }
+
+    .dob{
+      height: 7vh !important;
+    }
+
 }

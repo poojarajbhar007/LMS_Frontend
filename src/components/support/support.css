@@ -14,13 +14,31 @@
     position: relative;
     box-shadow: 0px 5px 10px var(--BOX_SHADOW_COLOR);
     right: 30%;
+    padding-top: 2%;
 }
 
 .formElement{
-    margin-bottom: 2%;
+    margin-bottom: 5%;
+}
+
+.formElement label{
+    margin-bottom: -2%;
 }
 
 ::ng-deep input::placeholder,
 ::ng-deep textarea::placeholder {
   color: #A0A3BD !important;
+}
+
+@media screen and (max-width: 1024px) and (min-height: 1366px) {
+    .formContainer{
+        height: 55vh;
+        padding-top: 30%;
+    }
+}
+@media screen and (min-width: 1366px) {
+  .formContainer{
+    height: 55vh;
+    padding-top: 10%;
+  }
 }

@@ -33,7 +33,6 @@ export class Login implements OnInit {
     this.route.queryParams.subscribe(params => {
       const error = params['error'];
       const message = params['message'];
-
       if (error && message) {
         this.isRegistered.set(false);
       } else {

@@ -8,7 +8,7 @@
 
 .welcome {
     font-size: xx-large;
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .description {
@@ -24,6 +24,7 @@
 }
 
 .help-text {
+    font-weight: 500;
     font-size: 90%;
     color: #757575;
 }
@@ -121,5 +122,35 @@
   right: 16px;
 }
 .custom-error-popup .close-btn:hover {
-  color: #b71c1c; /* Darker red on hover */
+  color: #b71c1c; 
 }
+
+@media screen and (max-width: 1024px) and (min-height: 1366px) {
+    #LoginContainer{
+        margin-top: -5%;
+    }
+    #logo{
+        width: 38%;
+        height: 6vh;
+    }
+    .welcome{
+        font-size: x-large;
+    }
+    .description{
+        font-size: small;
+    }
+    .login-button{
+        height: 4vh;
+    }
+    #login-button{
+        width: 63% !important;
+    }
+    #helpContainer{
+        height: 15vh;
+        width: 65%;
+    }
+    #access-denied-icon{
+        height: 5vh !important;
+    }
+}
+

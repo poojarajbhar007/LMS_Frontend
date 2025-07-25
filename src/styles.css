@@ -18,20 +18,9 @@
   font-weight: 700;
 }
 
-/* Add more weights as needed... */
-/*
-body {
-  font-family: 'Outfit', sans-serif;
+html, body {
+  min-width: 700px;
+  width: 100%;
+  height: 100vh;
+  overflow-x: auto;
 }
-
-html, body { height: 100%; }
-body { margin: 0; }
-
-.r-color{
-color: #ff0000;
-}
-
-strong{
-    font-weight: 500;
-}
-*/

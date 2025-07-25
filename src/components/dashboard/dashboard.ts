@@ -5,11 +5,13 @@ import { Router, RouterOutlet } from '@angular/router';
 import { CookieService } from 'ngx-cookie-service';
 import { COMPANY_BANNER } from '../../shared/constants/imagePath';
 import { FormsModule } from '@angular/forms';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-dashboard',
   imports: [CommonModule, 
     FormsModule,
+    MatIconModule,
     RouterOutlet],
   templateUrl: './dashboard.html',
   styleUrls: ['./dashboard.css'],
@@ -19,7 +21,7 @@ export class Dashboard implements OnInit {
   currentUser = 'Admin';
   companyBanner = '';
   showProfileDropdown = false;
-  isSidebarCollapsed = false; // Add collapsed state
+  isSidebarCollapsed = false; 
   
   menuItems = [
     { icon: 'Dashboard', name: 'Dashboard', active: true },
@@ -46,6 +48,24 @@ export class Dashboard implements OnInit {
     } else {
       this.currentUser = 'Admin';
     }
+
+    const currentUrl = this.router.url;
+    this.menuItems.forEach(item => {
+      if (
+        (item.name === 'Dashboard' && (/^\/dashboard(\/home)?\/?$/.test(currentUrl))) ||
+        (item.name === 'Employee Management' && currentUrl.startsWith('/dashboard/employee')) ||
+        (item.name === 'Admin Management' && currentUrl.startsWith('/dashboard/admin')) ||
+        (item.name === 'Leave Management' && currentUrl.startsWith('/dashboard/leave')) ||
+        (item.name === 'Holiday Management' && currentUrl.startsWith('/dashboard/holiday')) ||
+        (item.name === 'Reports & Analytics' && currentUrl.startsWith('/dashboard/reports')) ||
+        (item.name === 'Notifications' && currentUrl.startsWith('/dashboard/notifications')) ||
+        (item.name === 'Settings' && currentUrl.startsWith('/dashboard/settings'))
+      ) {
+        item.active = true;
+      } else {
+        item.active = false;
+      }
+    });
   }
   
   selectMenuItem(item: any): void {

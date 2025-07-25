@@ -1,67 +1,69 @@
 <div id="LoginDiv">
     <div id="LoginContainer">
-        <div class="formContainer flex flex-col relative h-[70vh] w-full justify-center px-10 rounded-md ">
-            <h2 class="text-3xl font-bold text-[var(--TEXT_COLOR_BLACK)]  flex items-center " style="font-weight: 600;">
-                <i class="fa-solid fa-arrow-left pr-2 cursor-pointer text-[var(--TEXT_COLOR_BLACK)]" (click)="redirectToLogin()"></i>Need Help?
-            </h2>
-            <p class="text-sm text-[#6F6C8F]">
-                If you're having trouble signing in, you can reach out to your admin below.
-            </p>
-            <form class="w-full" [formGroup]="issueForm">
-                <div class="formElement">
-                    <label class="block text-sm font-semibold text-[var(--TEXT_COLOR_BLACK)] pb-2">Name</label>
-                    <input
-                    type="text"
-                    [formControl]="name"
-                    placeholder="Enter your name"
-                    class="placeholder-[var(--FOOTER_PARA_TEXT_COLOR)] w-full px-3 py-2 rounded-lg border border-[var(--BORDER_TOP_COLOR)] focus:ring-2 focus:ring-[var(--THEME_COLOR_RED)]"
-                    />
-                    <div [hidden]="name.valid || name.untouched" >
-                        <h5 class="text-[var(--ERROR_TEXT_COLOR)] text-sm" >
-                            Valid name is required
-                        </h5>
+        <div class="formContainer flex flex-col relative h-[70vh] w-full  px-10 rounded-md ">
+            <div>
+                <h2 class="text-3xl font-bold text-[var(--TEXT_COLOR_BLACK)]  flex items-center " style="font-weight: 600;">
+                    <i class="fa-solid fa-arrow-left text-xl pr-2 pt-1 cursor-pointer text-[var(--TEXT_COLOR_BLACK)]" (click)="redirectToLogin()"></i>Need Help?
+                </h2>
+                <p class="text-sm text-[#6F6C8F] mb-4" style="font-weight: 500;">
+                    If you're having trouble signing in, you can reach out to your admin below.
+                </p>
+                <form class="w-full" [formGroup]="issueForm">
+                    <div class="formElement">
+                        <label class="block text-sm font-semibold text-[var(--TEXT_COLOR_BLACK)] pb-2">Name</label>
+                        <input
+                        type="text"
+                        [formControl]="name"
+                        placeholder="Enter your name"
+                        class="placeholder-[var(--FOOTER_PARA_TEXT_COLOR)] w-full px-3 py-2 rounded-lg border border-[var(--BORDER_TOP_COLOR)] focus:ring-2 focus:ring-[var(--THEME_COLOR_RED)]"
+                        />
+                        <div [hidden]="name.valid || name.untouched" >
+                            <h5 class="text-[var(--ERROR_TEXT_COLOR)] text-sm" >
+                                Valid name is required
+                            </h5>
+                        </div>
                     </div>
-                </div>
-                <div class="formElement">
-                    <label class="block text-sm font-semibold text-[var(--TEXT_COLOR_BLACK)] pb-2">Email</label>
-                    <input
-                    type="text"
-                    [formControl]="email"
-                    placeholder="Enter your work email"
-                    class="placeholder-[var(--FOOTER_PARA_TEXT_COLOR)] w-full px-3 py-2 rounded-lg border border-[var(--BORDER_TOP_COLOR)] focus:ring-2 focus:ring-[var(--THEME_COLOR_RED)]"
-                    />
-                    <div [hidden]="email.valid || email.untouched" >
-                        <h5 class="text-[var(--ERROR_TEXT_COLOR)] text-sm" >
-                            Valid email is required
-                        </h5>
+                    <div class="formElement">
+                        <label class="block text-sm font-semibold text-[var(--TEXT_COLOR_BLACK)] pb-2">Email</label>
+                        <input
+                        type="text"
+                        [formControl]="email"
+                        placeholder="Enter your work email"
+                        class="placeholder-[var(--FOOTER_PARA_TEXT_COLOR)] w-full px-3 py-2 rounded-lg border border-[var(--BORDER_TOP_COLOR)] focus:ring-2 focus:ring-[var(--THEME_COLOR_RED)]"
+                        />
+                        <div [hidden]="email.valid || email.untouched" >
+                            <h5 class="text-[var(--ERROR_TEXT_COLOR)] text-sm" >
+                                Valid email is required
+                            </h5>
+                        </div>
                     </div>
-                </div>
-                <div class="formElement">
-                    <label class="block text-sm font-semibold text-[var(--TEXT_COLOR_BLACK)] pb-2">Issue Description</label>
-                    <textarea
-                        rows="3"
-                        [formControl]="description"
-                        placeholder="Please describe the issue you’re experiencing..."
-                        class="placeholder-[var(--FOOTER_PARA_TEXT_COLOR)] w-full px-3 py-2 rounded-lg border border-[var(--BORDER_TOP_COLOR)] focus:ring-2 focus:ring-[var(--THEME_COLOR_RED)] resize-none"
-                        ></textarea>
-                    <div [hidden]="description.valid || description.untouched" >
-                        <h5 class="text-[var(--ERROR_TEXT_COLOR)] text-sm" >
-                            Description is required
-                        </h5>
+                    <div class="formElement">
+                        <label class="block text-sm font-semibold text-[var(--TEXT_COLOR_BLACK)] pb-2">Issue Description</label>
+                        <textarea
+                            rows="3"
+                            [formControl]="description"
+                            placeholder="Please describe the issue you’re experiencing..."
+                            class="placeholder-[var(--FOOTER_PARA_TEXT_COLOR)] w-full px-3 py-2 rounded-lg border border-[var(--BORDER_TOP_COLOR)] focus:ring-2 focus:ring-[var(--THEME_COLOR_RED)] resize-none"
+                            ></textarea>
+                        <div [hidden]="description.valid || description.untouched" >
+                            <h5 class="text-[var(--ERROR_TEXT_COLOR)] text-sm" >
+                                Description is required
+                            </h5>
+                        </div>
                     </div>
-                </div>
-                <button
-                    [disabled]="!issueForm.valid"
-                    (click)="sendIssue()"
-                    type="submit"
-                    class="w-full  mb-2
-                     bg-gradient-to-r from-[var(--THEME_COLOR_RED)] to-[var(--THEME_COLOR_RED)] text-[var(--THEME_COLOR_WHITE)] font-semibold 
-                     hover:from-[var(--THEME_COLOR_RED)] hover:to-[var(--ACTION_BUTTON_HOVER_COLOR)] transition-all duration-200 cursor-pointer"
-                    style="border-radius: 10px; box-shadow: 0px 5px 2px var(--BOX_SHADOW_COLOR); padding: 3%;"
-                     >
-                    Send Message
-                </button>
-            </form>
+                    <button
+                        [disabled]="!issueForm.valid"
+                        (click)="sendIssue()"
+                        type="submit"
+                        class="w-full  mb-2 submitBtn
+                         bg-gradient-to-r from-[var(--THEME_COLOR_RED)] to-[var(--THEME_COLOR_RED)] text-[var(--THEME_COLOR_WHITE)] font-semibold 
+                         hover:from-[var(--THEME_COLOR_RED)] hover:to-[var(--ACTION_BUTTON_HOVER_COLOR)] transition-all duration-200 cursor-pointer"
+                        style="border-radius: 10px; box-shadow: 0px 5px 2px var(--BOX_SHADOW_COLOR); padding: 3%;"
+                         >
+                        Send Message
+                    </button>
+                </form>
+            </div>
         </div>
     </div>
     <div id="LoginPosterContainer" [ngStyle]="{ 'background-image': 'url(' + loginBanner + ')' }">
