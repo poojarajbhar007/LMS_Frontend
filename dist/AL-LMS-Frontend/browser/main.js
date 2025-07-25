@@ -4,7 +4,7 @@ import {
   ROLE_SELECTION,
   SUPPORT_URL,
   apiResponseHandler
-} from "./chunk-2JOZNPQF.js";
+} from "./chunk-GKIFUXEM.js";
 import {
   DefaultValueAccessor,
   FormControl,
@@ -16,35 +16,37 @@ import {
   ReactiveFormsModule,
   Validators,
   ɵNgNoValidate
-} from "./chunk-RWDM7C2F.js";
+} from "./chunk-DIVXCG2E.js";
 import {
   COMPANY_BANNER,
   LOGIN_BANNER
 } from "./chunk-INDIXEVP.js";
 import {
   CookieService
-} from "./chunk-ESKLI4ML.js";
+} from "./chunk-PJFJDI2N.js";
 import {
   ActivatedRoute,
   Router,
   RouterOutlet,
   provideRouter
-} from "./chunk-WDAE2IRA.js";
+} from "./chunk-UYVRW2UH.js";
+import {
+  ToastrService,
+  provideToastr
+} from "./chunk-XCDCXQX6.js";
 import {
   DomRendererFactory2,
   HttpClient,
-  ToastrService,
   bootstrapApplication,
   provideHttpClient,
-  provideToastr,
   withInterceptors
-} from "./chunk-R7FDHPG3.js";
+} from "./chunk-74ALUVFA.js";
 import "./chunk-NIQOFRBQ.js";
 import {
   CommonModule,
   Location,
   NgStyle
-} from "./chunk-IMHD6IOX.js";
+} from "./chunk-MVXUIN46.js";
 import {
   ANIMATION_MODULE_TYPE,
   ChangeDetectionScheduler,
@@ -85,7 +87,7 @@ import {
   ɵɵresetView,
   ɵɵrestoreView,
   ɵɵtext
-} from "./chunk-AWFGLTNQ.js";
+} from "./chunk-CGOL3XHO.js";
 
 // node_modules/@angular/platform-browser/fesm2022/animations/async.mjs
 var ANIMATION_PREFIX = "@";
@@ -121,7 +123,7 @@ var AsyncAnimationRendererFactory = class _AsyncAnimationRendererFactory {
    * @internal
    */
   loadImpl() {
-    const loadFn = () => this.moduleImpl ?? import("./chunk-AGZ3AKNE.js").then((m) => m);
+    const loadFn = () => this.moduleImpl ?? import("./chunk-MHCEPWOO.js").then((m) => m);
     let moduleImplPromise;
     if (this.loadingSchedulerFn) {
       moduleImplPromise = this.loadingSchedulerFn(loadFn);
@@ -1012,21 +1014,57 @@ var routes = [
   { path: "choose-role", component: RoleLanding },
   {
     path: "dashboard",
-    loadComponent: () => import("./chunk-YZADSIHP.js").then((m) => m.Dashboard),
+    loadComponent: () => import("./chunk-RIW5LSMS.js").then((m) => m.Dashboard),
     children: [
       { path: "", redirectTo: "/dashboard/home", pathMatch: "full" },
-      { path: "home", loadComponent: () => import("./chunk-C4CRU3JM.js").then((m) => m.Home) },
-      { path: "employee", loadComponent: () => import("./chunk-E3D7SFDH.js").then((m) => m.EmployeeManagement) },
-      { path: "save", loadComponent: () => import("./chunk-HQ2ZUWKZ.js").then((m) => m.AddEmployee) },
-      { path: "profile", loadComponent: () => import("./chunk-N7ONFTKE.js").then((m) => m.Profile) }
+      { path: "home", loadComponent: () => import("./chunk-U4RHMIBP.js").then((m) => m.Home) },
+      { path: "employee", loadComponent: () => import("./chunk-NJB5KSM6.js").then((m) => m.EmployeeManagement) },
+      { path: "save", loadComponent: () => import("./chunk-LZRZUZXT.js").then((m) => m.AddEmployee) },
+      { path: "profile", loadComponent: () => import("./chunk-2N3B4COP.js").then((m) => m.Profile) }
     ]
   },
   {
     path: "employee-dashboard",
-    loadComponent: () => import("./chunk-LOHEGYH3.js").then((m) => m.EmployeeDashboard),
+    loadComponent: () => import("./chunk-PXFL7SVM.js").then((m) => m.EmployeeDashboard),
     children: [
       { path: "", redirectTo: "/employee-dashboard/home", pathMatch: "full" },
-      { path: "home", loadComponent: () => import("./chunk-HGP7VQZY.js").then((m) => m.EmployeeHome) }
+      { path: "home", loadComponent: () => import("./chunk-ZWMMKEXV.js").then((m) => m.EmployeeHome) },
+      {
+        path: "leave",
+        loadComponent: () => import("./chunk-LVA5SH7I.js").then((m) => m.LeaveTabs),
+        children: [
+          {
+            path: "",
+            redirectTo: "apply",
+            pathMatch: "full"
+          },
+          {
+            path: "apply",
+            loadComponent: () => import("./chunk-AMJHOZQU.js").then((m) => m.ApplyLeave)
+          },
+          {
+            path: "pending",
+            loadComponent: () => import("./chunk-F2RS6BIZ.js").then((m) => m.PendingLeave)
+          },
+          {
+            path: "pending/:id",
+            loadComponent: () => import("./chunk-BJINNC3M.js").then((m) => m.PendingLeaveDetail)
+          },
+          {
+            path: "history",
+            loadComponent: () => import("./chunk-ML54GMJB.js").then((m) => m.HistoryLeave)
+          },
+          {
+            path: "history/:id",
+            loadComponent: () => import("./chunk-NTK3RUNO.js").then((m) => m.HistoryLeaveDetail)
+          }
+        ]
+      }
+      // ,
+      // {
+      //   path:'leave-balance',
+      //   loadComponent:() => import('../employee-module/leave-module/leave-balance/leave-balance').then(m => m.LeaveBalance)  ,
+      // }
     ]
   },
   { path: "support", component: Support2 },
