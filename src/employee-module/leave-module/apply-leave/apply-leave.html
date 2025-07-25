@@ -1,0 +1,166 @@
+
+<form [formGroup]="leaveForm" (ngSubmit)="onSubmit()" class="px-5 py-3 bg-white rounded shadow-sm">
+  <h5 class="fw-bold">Apply for Leave</h5>
+  <small class="text-muted">Complete the form below to submit your leave application</small>
+
+  <!-- Leave Details -->
+  <div class="d-flex justify-content-between align-items-center mt-3">
+    <div class="d-flex align-items-center">
+      <i class="bi bi-calendar-event-fill r-color  me-2"></i>
+      <strong>Leave Details</strong>
+    </div>
+    <div class="text-muted small">
+      Leave balance: <span class="text-danger fw-bold">03</span> |
+      Applying for: <span class="text-success fw-bold">01</span>
+    </div>
+  </div>
+
+  <!-- Leave Type -->
+  <div class="row my-3">
+    <div class="row">
+      <div class="col-md-6">
+        <label class="form-label">Leave Type</label>
+        <select class="form-select" formControlName="leaveType">
+          <option value="">Select leave type</option>
+          <option>Casual Leave</option>
+          <option>Sick Leave</option>
+        </select>
+        <div *ngIf="f['leaveType'].touched && f['leaveType'].invalid" class="text-danger small">Leave type is required.</div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">From Date</label>
+      <input type="date" class="form-control" formControlName="fromDate" />
+      <div *ngIf="f['fromDate'].touched && f['fromDate'].invalid" class="text-danger small">From Date is required.</div>
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">To Date</label>
+      <input type="date" class="form-control" formControlName="toDate" />
+      <div *ngIf="f['toDate'].touched && f['toDate'].invalid" class="text-danger small">To Date is required.</div>
+    </div>
+  </div>
+
+  <!-- Sessions -->
+  <div class="row mb-3">
+    <div class="col-md-6">
+      <label class="form-label">From Session</label>
+      <select class="form-select" formControlName="fromSession">
+        <option value="">Select</option>
+        <option>Session 1</option>
+        <option>Session 2</option>
+      </select>
+      <div *ngIf="f['fromSession'].touched && f['fromSession'].invalid" class="text-danger small">From Session is required.</div>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">To Session</label>
+      <select class="form-select" formControlName="toSession">
+        <option value="">Select</option>
+        <option>Session 1</option>
+        <option>Session 2</option>
+      </select>
+      <div *ngIf="f['toSession'].touched && f['toSession'].invalid " class="text-danger small">To Session is required.</div>
+    </div>
+  </div>
+
+  <!-- Reporting & Approval -->
+  <div class="row mb-4 align-items-center">
+    <div class="col-12 mb-3 mt-3 d-flex align-items-center">
+      <i class="bi bi-person r-color me-2" style="font-size: 1.5rem;"></i>
+      <h5 class="m-0">Reporting & Approval</h5>
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">Reporting Manager</label>
+      <div class="d-flex align-items-center gap-2">
+        <div class="rounded-circle bg-secondary text-white d-flex justify-content-center align-items-center"
+          style="width: 45px; height: 45px;">
+          <i class="bi bi-person" style="font-size: 1.5rem;"></i>
+        </div>
+
+        <div style="min-width: 150px;">
+          <mat-select placeholder="Applying To" formControlName="selectedManager">
+            <mat-option *ngFor="let manager of managerList" [value]="manager">
+              {{ manager.name }} <small class="text-muted">({{ manager.email }})</small>
+            </mat-option>
+          </mat-select>
+        </div>
+      </div>
+      <div *ngIf="f['selectedManager'].touched && f['selectedManager'].invalid" class="text-danger small mt-1">
+        Reporting Manager is required.
+      </div>
+    </div>
+
+    <!-- CC to -->
+    <div class="col-md-6">
+      <label class="form-label">CC to</label>
+      <div class="d-flex align-items-center gap-2">
+        <div class="rounded-circle border border-secondary text-secondary d-flex justify-content-center align-items-center"
+          style="width: 40px; height: 40px;">
+          <i class="bi bi-plus fs-5"></i>
+        </div>
+
+        <select class="form-select w-auto" (change)="addCcUser($event)">
+          <option value="" disabled selected>Add</option>
+          <option *ngFor="let user of managerList" [value]="user.email">
+            {{ user.name }} ({{ user.email }})
+          </option>
+        </select>
+      </div>
+
+      <div *ngIf="ccList.length > 0" class="mt-2 d-flex align-center">
+        <strong class="me-1">CC'd:</strong>
+        <span *ngFor="let cc of ccList" class="badge badgeCC bg-secondary me-1" [title]="cc.name">
+          {{ getInitials(cc.name) }}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reason -->
+  <div class="mb-3">
+    <i class="bi bi-chat-left r-color me-2" style="font-size: 1.5rem;"></i>
+    <label class="form-label">Reason</label>
+    <textarea class="form-control" rows="3" placeholder="Provide reason..." formControlName="reason"></textarea>
+    <div *ngIf="f['reason'].touched && f['reason'].invalid" class="text-danger small">
+      Reason is required (min 10 chars).
+    </div>
+  </div>
+
+  <!-- Contact -->
+  <div class="mb-3">
+    <i class="fa-regular fa-address-book r-color me-2" style="font-size: 1.5rem;"></i>
+    <label class="form-label">Contact Details</label>
+    <input type="text" class="form-control" placeholder="Add your contact details" formControlName="contact" />
+     <div *ngIf="leaveForm.get('contact')?.touched && leaveForm.get('contact')?.invalid" class="text-danger small">
+  <div *ngIf="leaveForm.get('contact')?.errors?.['required']">
+    Contact number is required.
+  </div>
+  <div *ngIf="leaveForm.get('contact')?.errors?.['pattern']">
+    Contact must be a valid number.
+  </div>
+</div>
+  </div>
+
+  <!-- File Upload -->
+  <div class="mb-3">
+    <div class="d-flex align-items-center mb-2">
+      <i class="bi bi-paperclip r-color me-2 tilted-icon" style="font-size: 1.5rem;"></i>
+      <span>Attach File</span>
+    </div>
+
+    <div class="border border-danger border-dashed p-3 text-center rounded">
+      <small class="text-muted d-block mb-2">
+        File Types: .pdf, .xls, .xlsx, .doc, .docx, .txt, .ppt, .pptx, .gif, .jpg, .jpeg, .png
+      </small>
+      <input type="file" class="form-control d-inline-block w-auto" (change)="onFileChange($event)" />
+    </div>
+  </div>
+
+  <!-- Buttons -->
+  <div class="text-end">
+    <button class="btn btn-secondary me-2" type="button">Cancel</button>
+    <button class="btn btn-danger" [disabled]="leaveForm.invalid"  type="submit">Submit</button>
+  </div>
+</form>

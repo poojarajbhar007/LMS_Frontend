@@ -20,6 +20,61 @@ export const routes: Routes = [
     children:[
       {path:'', redirectTo:'/employee-dashboard/home', pathMatch:'full'},
       {path:'home', loadComponent: () => import('../employee-module/employee-home/employee-home').then(m => m.EmployeeHome)},
+
+         {
+      path: 'leave',
+      loadComponent: () =>
+        import('../employee-module/leave-module/leave-tabs/leave-tabs').then(
+          (m) => m.LeaveTabs
+        ),
+      children: [
+        {
+          path: '',
+          redirectTo: 'apply',
+          pathMatch: 'full',
+        },
+        {
+          path: 'apply',
+          loadComponent: () =>
+            import('../employee-module/leave-module/apply-leave/apply-leave').then(
+              (m) => m.ApplyLeave
+            ),
+        },
+        {
+          path: 'pending',
+          loadComponent: () =>
+            import('../employee-module/leave-module/pending-leave/pending-leave').then(
+              (m) => m.PendingLeave
+            ),
+        },
+        {
+          path: 'pending/:id',
+          loadComponent: () =>
+            import('../employee-module/leave-module/pending-leave-detail/pending-leave-detail').then(
+            (m) => m.PendingLeaveDetail
+        ),
+      },
+        {
+          path: 'history',
+          loadComponent: () =>
+            import('../employee-module/leave-module/history-leave/history-leave').then(
+              (m) => m.HistoryLeave
+            ),
+        },
+        {
+          path: 'history/:id',
+          loadComponent: () =>
+            import('../employee-module/leave-module/history-leave-detail/history-leave-detail').then(
+              (m) => m.HistoryLeaveDetail
+            ),
+        },
+      ],
+    }
+    // ,
+    // {
+    //   path:'leave-balance',
+    //   loadComponent:() => import('../employee-module/leave-module/leave-balance/leave-balance').then(m => m.LeaveBalance)  ,
+    // }
     ]
   },
   {path: 'support', component: Support},
