@@ -1016,8 +1016,8 @@ var routes = [
     children: [
       { path: "", redirectTo: "/dashboard/home", pathMatch: "full" },
       { path: "home", loadComponent: () => import("./chunk-C4CRU3JM.js").then((m) => m.Home) },
-      { path: "employee", loadComponent: () => import("./chunk-FFLUVY5X.js").then((m) => m.EmployeeManagement) },
-      { path: "save", loadComponent: () => import("./chunk-L6J3ANTM.js").then((m) => m.AddEmployee) },
+      { path: "employee", loadComponent: () => import("./chunk-E3D7SFDH.js").then((m) => m.EmployeeManagement) },
+      { path: "save", loadComponent: () => import("./chunk-HQ2ZUWKZ.js").then((m) => m.AddEmployee) },
       { path: "profile", loadComponent: () => import("./chunk-N7ONFTKE.js").then((m) => m.Profile) }
     ]
   },

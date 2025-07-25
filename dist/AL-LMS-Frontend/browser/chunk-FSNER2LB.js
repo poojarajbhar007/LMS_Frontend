@@ -3220,7 +3220,7 @@ select.placeholder[_ngcontent-%COMP%] {
   border-color: #bababa;
   opacity: 1;
 }
-@media screen and (min-width: 1366px) {
+@media screen and (max-width: 1024px) {
   .modal-content[_ngcontent-%COMP%] {
     padding-bottom: 18%;
   }
@@ -3886,7 +3886,7 @@ select.placeholder {
   border-color: #bababa;
   opacity: 1;
 }
-@media screen and (min-width: 1366px) {
+@media screen and (max-width: 1024px) {
   .modal-content {
     padding-bottom: 18%;
   }
@@ -3950,4 +3950,4 @@ select.placeholder {
 export {
   AddEmployee
 };
-//# sourceMappingURL=chunk-3YJPKQGV.js.map
+//# sourceMappingURL=chunk-FSNER2LB.js.map
