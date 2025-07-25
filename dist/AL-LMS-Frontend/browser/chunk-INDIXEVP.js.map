@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "sources": ["src/shared/constants/imagePath.ts"],
-  "sourcesContent": ["export const LOGIN_BANNER = \"assets/images/login-banner.jpg\";\r\nexport const COMPANY_BANNER = \"assets/Acelucid-Logo.svg\";\r\nexport const COMPANY_LOGO = \"assets/AL.icon.svg\";"],
-  "mappings": ";AAAO,IAAM,eAAe;AACrB,IAAM,iBAAiB;",
-  "names": []
-}
