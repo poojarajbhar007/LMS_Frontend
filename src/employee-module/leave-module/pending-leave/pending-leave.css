@@ -1,0 +1,31 @@
+.container{
+    border-radius: 15px;
+
+}
+
+.card {
+  border-radius: 1rem !important;
+}
+
+.badge {
+  font-size: 0.8rem;
+}
+
+.status{
+    background-color: #fff2C9;
+    color: #CA8B06;
+}
+
+
+
+.bgR{
+    background-color: #ff0000;
+    color: white;
+}
+
+.bg-subtle{
+  background-color:   #EFF6FF;
+  color: #6F6C8F;
+  font-size: 14px;
+  font-weight: 300;
+}

@@ -1,0 +1,18 @@
+<div class="container d-flex justify-content-center mt-3 mb-3">
+  <ul class="nav nav-tabs custom-tab-container shadow-sm">
+    <li class="nav-item flex-fill text-center">
+      <a class="nav-link custom-tab" routerLink="apply" routerLinkActive="active-tab" [routerLinkActiveOptions]="{ exact: true }">Apply Leave</a>
+    </li>
+    <li class="nav-item flex-fill text-center">
+      <a class="nav-link custom-tab" routerLink="pending" routerLinkActive="active-tab">Pending</a>
+    </li>
+    <li class="nav-item flex-fill text-center">
+      <a class="nav-link custom-tab" routerLink="history" routerLinkActive="active-tab">History</a>
+    </li>
+  </ul>
+</div>
+
+<div class="px-5">
+<router-outlet></router-outlet>
+
+</div>

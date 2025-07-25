@@ -32,8 +32,10 @@
 
       <!-- Dropdown Items -->
       <div *ngIf="leaveExpanded" class="ms-4 mt-1" [ngClass]="{ 'd-none': collapsed }">
-        <a routerLink="/leave/apply" routerLinkActive="active" class="nav-link small">Apply Leave</a>
-        <a routerLink="/leave/history" routerLinkActive="active" class="nav-link small">Leave History</a>
+        <a routerLink="/employee-dashboard/leave/apply" routerLinkActive="active" class="nav-link small">Apply Leave</a>
+        <a routerLink="/employee-dashboard/leave/history" routerLinkActive="active" class="nav-link small">Leave History</a>
+        <a routerLink="/employee-dashboard/leave-balance" routerLinkActive="active" class="nav-link small">Leave Balance</a>
+
       </div>
 
 
