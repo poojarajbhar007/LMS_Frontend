@@ -349,8 +349,7 @@
     font-size: 1.5vh;
   }
 }
-
-@media screen and (min-width: 1366px) {
+@media screen and (max-width: 1024px)  {
   .profile-label{
     font-size: 1.7vh;
   }

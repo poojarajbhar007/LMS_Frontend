@@ -6,7 +6,7 @@
   -ms-overflow-style: none;
 }
 
-@media screen and (max-width: 1366px) {
+@media screen and (max-width: 1024px)  {
   .grid-cols-3-1366 {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   }

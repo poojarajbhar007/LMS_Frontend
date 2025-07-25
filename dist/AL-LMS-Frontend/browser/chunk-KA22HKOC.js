@@ -428,7 +428,7 @@ var Home = class _Home {
     MatInputModule,
     MatFormFieldModule,
     MatNativeDateModule
-  ], styles: ["\n\n.mainContent[_ngcontent-%COMP%]::-webkit-scrollbar {\n  display: none;\n}\n.mainContent[_ngcontent-%COMP%] {\n  scrollbar-width: none;\n  -ms-overflow-style: none;\n}\n@media screen and (max-width: 1366px) {\n  .grid-cols-3-1366[_ngcontent-%COMP%] {\n    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;\n  }\n  .grid-cols-2-1366[_ngcontent-%COMP%] {\n    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;\n  }\n}\n/*# sourceMappingURL=home.css.map */"] });
+  ], styles: ["\n\n.mainContent[_ngcontent-%COMP%]::-webkit-scrollbar {\n  display: none;\n}\n.mainContent[_ngcontent-%COMP%] {\n  scrollbar-width: none;\n  -ms-overflow-style: none;\n}\n@media screen and (max-width: 1024px) {\n  .grid-cols-3-1366[_ngcontent-%COMP%] {\n    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;\n  }\n  .grid-cols-2-1366[_ngcontent-%COMP%] {\n    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;\n  }\n}\n/*# sourceMappingURL=home.css.map */"] });
 };
 (() => {
   (typeof ngDevMode === "undefined" || ngDevMode) && setClassMetadata(Home, [{
@@ -586,7 +586,7 @@ var Home = class _Home {
           </div>\r
         </div>\r
       </div> \r
-  </main>`, styles: ["/* src/components/home/home.css */\n.mainContent::-webkit-scrollbar {\n  display: none;\n}\n.mainContent {\n  scrollbar-width: none;\n  -ms-overflow-style: none;\n}\n@media screen and (max-width: 1366px) {\n  .grid-cols-3-1366 {\n    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;\n  }\n  .grid-cols-2-1366 {\n    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;\n  }\n}\n/*# sourceMappingURL=home.css.map */\n"] }]
+  </main>`, styles: ["/* src/components/home/home.css */\n.mainContent::-webkit-scrollbar {\n  display: none;\n}\n.mainContent {\n  scrollbar-width: none;\n  -ms-overflow-style: none;\n}\n@media screen and (max-width: 1024px) {\n  .grid-cols-3-1366 {\n    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;\n  }\n  .grid-cols-2-1366 {\n    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;\n  }\n}\n/*# sourceMappingURL=home.css.map */\n"] }]
   }], null, null);
 })();
 (() => {
@@ -595,4 +595,4 @@ var Home = class _Home {
 export {
   Home
 };
-//# sourceMappingURL=chunk-U4RHMIBP.js.map
+//# sourceMappingURL=chunk-KA22HKOC.js.map
