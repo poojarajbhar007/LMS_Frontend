@@ -86,8 +86,7 @@
           <tr class="align-middle">
             <td class="d-flex align-items-center gap-2">
               <button
-                class="w-8 h-8 bg-gray-300 rounded-full hover:bg-gray-400 transition-colors relative"
-                style="background: transparent"
+                class="w-8 h-8 bg-light rounded-circle transition-colors relative"
                 aria-label="View profile"
               >
                 <div class="avatar-placeholder">{{ getInitials("User") }}</div>
@@ -100,10 +99,20 @@
               </div>
             </td>
             <td>Active</td>
-            <td>Super Admin</td>
+            <td>
+              <span
+                class="badge rounded-pill border border-danger text-danger px-3 py-1 me-2"
+                >Admin</span
+              >
+              <span
+                class="badge rounded-pill border border-danger text-danger px-3 py-1"
+                >Employee</span
+              >
+            </td>
             <td>
               <button
-                class="btn btn-danger btn-sm"
+              style=" background-color: #ef4444;"
+                class="btn btn-sm text-white"
                 data-bs-toggle="tooltip"
                 data-bs-placement="bottom"
                 title="Remove admin privileges from this user"
@@ -112,7 +121,6 @@
               </button>
             </td>
           </tr>
-          <!-- Repeat for more rows -->
         </tbody>
       </table>
     </div>
