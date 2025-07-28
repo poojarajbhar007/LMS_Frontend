@@ -1,0 +1,90 @@
+<!--  main container for Leave types -->
+<div class="admin-management-container px-10 py-2">
+    <!-- header Section -->
+    <div class="flex items-center justify-between pb-2">
+        <div>
+            <h2 class="text-3xl font-bold mb-0" style="color: #ff1916">
+                Leave Types
+            </h2>
+            <p class="text-[#6b7280]">
+                Define and manage different types of leave available to employees.
+            </p>
+        </div>
+        <button style="background-color: #f05656"
+            class="px-4 py-2 text-white rounded flex items-center gap-2 font-semibold">
+            <i class="fas fa-plus-circle p-1"></i> Add New Leave Type
+        </button>
+    </div>
+
+    <!-- Admin Table -->
+    <div class="table-responsive">
+        <table class="table rounded">
+            <thead>
+                <tr>
+                    <th class="text-secondary">Type Name</th>
+                    <th class="text-secondary">Type</th>
+                    <th class="text-secondary">Max Days/Year</th>
+                    <th class="text-secondary">Carry Forward</th>
+                    <th class="text-secondary">Encashable</th>
+                    <th class="text-secondary">Notice Period</th>
+                    <th class="text-secondary">Gender</th>
+                    <th class="text-secondary">Status</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Sample Data Row -->
+                <tr class="align-middle">
+                    <td class="d-flex align-items-center gap-2">
+                        <div>
+                            Casual Leave
+                            <div style="font-size: smaller; color: gray">
+                                Short-term leave for personal matters
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="badge rounded-pill border border-danger text-light px-3 py-1 me-2"
+                            style="background-color: #f16868">Paid</span>
+                    </td>
+
+                    <td>
+                        <div>
+                            12 Days
+                            <div style="font-size: smaller; color: gray">Annual</div>
+                        </div>
+                    </td>
+
+                    <td>
+                        <div>
+                            Yes
+                            <div style="font-size: smaller; color: gray">Max: 5 days</div>
+                        </div>
+                    </td>
+                    <td>No</td>
+                    <td>3 days</td>
+                    <td>
+                        <span class="badge rounded-pill border text-dark px-3 py-1 me-2">All</span>
+                    </td>
+                    <td>
+                        <span style="background-color: #f16868"
+                            class="badge rounded-pill border border-danger text-light px-3 py-1 me-2">Active</span>
+                    </td>
+                    <td>
+                        <div class="dropdown">
+                            <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                Actions
+                            </button>
+                            <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                <li><a class="dropdown-item" href="#">Edit</a></li>
+                                <li><a class="dropdown-item" href="#">Delete</a></li>
+                                <li><a class="dropdown-item" href="#">View Details</a></li>
+                            </ul>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
