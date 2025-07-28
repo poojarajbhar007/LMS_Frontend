@@ -15,6 +15,7 @@
   color: #333;
   padding: 0.75rem 1rem;
   border-radius: 0.375rem;
+  margin-bottom: 2px;
 
 
   img{
@@ -51,35 +52,6 @@
     display: flex;
 }
 
-
-
-
-
-/* .sidenav {
-  width: 240px;
-  transition: width 0.3s ease;
-  overflow-x: hidden;
-}
-
-.sidenav.collapsed {
-  width: 70px;
-}
-
-.nav-link {
-  transition: padding 0.2s;
-  white-space: nowrap;
-}
-
-.sidenav.collapsed .nav-link span {
-  display: none;
-}
-
-.sidenav.collapsed .nav-link {
-  justify-content: center;
-} */
-
-
-
 mat-toolbar {
   background-color: #fff;
   border-bottom: 1px solid #eee;
@@ -106,4 +78,8 @@ mat-icon {
 
 .container-view{
   margin-top: 3rem;
+}
+
+.small{
+  font-size: 13px;
 }

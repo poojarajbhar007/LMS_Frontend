@@ -24,7 +24,7 @@
       <div class="nav-link d-flex justify-content-between align-items-center" (click)="toggleLeaveDropdown()"
         style="cursor: pointer;">
         <div class="d-flex align-items-center">
-          <i class="bi bi-calendar2-week me-2"></i>
+          <i class="bi bi-calendar2-week me-2" routerLink="/employee-dashboard/leave/apply" ></i>
           <span *ngIf="!collapsed">Leave</span>
         </div>
         <i class="bi" [ngClass]="leaveExpanded ? 'bi-chevron-up' : 'bi-chevron-down'" *ngIf="!collapsed"></i>
@@ -68,11 +68,26 @@
     <mat-toolbar color="primary" class="fixed-toolbar d-flex justify-content-between">
       <span></span>
       <div class="d-flex align-items-center">
+        <button>
         <i class="bi bi-bell me-2"></i>
-        <div
-          class="user-circle bg-secondary text-white rounded-circle d-flex justify-content-center align-items-center">
-          {{ getInitials(currentUser) }}
+        </button>
+        <div class="user-circle bg-secondary text-white rounded-circle d-flex justify-content-center align-items-center">
+          <button [matMenuTriggerFor]="profileMenu"
+            class="w-2 h-8 bg-gray-300 rounded-full hover:bg-gray-400 transition-colors relative"
+            style="background: transparent">
+            <div class="avatar-placeholder">
+              {{ getInitials(currentUser) }}
+            </div>
+          </button>
         </div>
+
+        <!-- Material Dropdown Menu -->
+        <mat-menu #profileMenu="matMenu">
+          <button mat-menu-item (click)="logout()" >
+            Logout
+          </button>
+        </mat-menu>
+              
       </div>
     </mat-toolbar>
 

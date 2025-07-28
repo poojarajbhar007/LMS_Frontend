@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, ViewChild } from '@angular/core';
 import {MatToolbarModule} from '@angular/material/toolbar';
 import { MatIconModule } from '@angular/material/icon';
 import {MatSidenavModule} from '@angular/material/sidenav';
@@ -8,6 +8,7 @@ import { CommonModule } from '@angular/common';
 import { ToastrService } from 'ngx-toastr';
 import { CookieService } from 'ngx-cookie-service';
 import { COMPANY_BANNER } from '../../shared/constants/imagePath';
+import { MatMenuModule } from '@angular/material/menu';
 
 
 
@@ -19,16 +20,19 @@ import { COMPANY_BANNER } from '../../shared/constants/imagePath';
     MatToolbarModule,
     MatIconModule,
     MatButtonModule,
-    RouterOutlet,CommonModule,RouterModule ],
+    RouterOutlet,CommonModule,RouterModule,MatMenuModule ],
   templateUrl: './employee-dashboard.html',
   styleUrl: './employee-dashboard.css'
 })
 export class EmployeeDashboard {
 
+  @ViewChild('myDropdown') dropdown!: ElementRef;
   currentUser = 'Employee';
   companyBanner = '';
   isSidebarOpen = true;
   collapsed = false;
+  dropdownOpen = false;
+
 
    constructor(
     private toastr: ToastrService,
@@ -46,7 +50,6 @@ export class EmployeeDashboard {
     }
   }
 
-  dropdownOpen = false;
 
 toggleDropdown() {
   this.dropdownOpen = !this.dropdownOpen;
@@ -74,8 +77,14 @@ toggleLeaveDropdown() {
   }
 
 
-logout(){
+  logout(): void {
+    this.cookieService.deleteAll();
+    this.toastr.success('Logged out successfully', 'Success');
+    this.router.navigate(['/login']);
+  }
 
-}
+  toggleDropdowns() {
+    this.dropdown.nativeElement.classList.toggle('show');
+  }
 
 }

@@ -1,0 +1,48 @@
+<div class="container py-1 px-5">
+  <h2 class=" r-color" style="font-weight: 600;">Leave Balance</h2>
+  <p class="text-muted">View your current leave entitlements and usage</p>
+
+  <div class="row ">
+    <div class="col-12 col-sm-6 col-md-4 d-flex justify-content-center p-2" *ngFor="let leave of leaveStats">
+      <div class="card p-3  shadow-sm w-100" [style.border-radius.px]="20" [style.background-color]="leave.background">
+
+        <div class="d-flex justify-content-between align-items-start">
+          <h5 class="fw-medium mb-2">{{ leave.type }}</h5>
+          <span [style.background-color]="leave.color" class="badge  text-white rounded-pill">{{ leave.code }}</span>
+        </div>
+
+        <div class="d-flex align-items-center justify-content-between">
+          <div class="position-relative me-3">
+            <svg width="144" height="144" viewBox="0 0 36 36" class="circular-chart">
+              <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                fill="none" stroke="#eee" stroke-width="4" />
+              <path class="circle" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                fill="none" [attr.stroke-dasharray]="getRemainingPercent(leave)" [attr.stroke]="leave.color"
+                stroke-width="4" stroke-linecap="round" />
+              <text x="18" y="20.35" class="percentage" text-anchor="middle" [attr.fill]="leave.color" font-size="7">
+                {{ getRemaining(leave) }}
+              </text>
+              <text x="18" y="26" text-anchor="middle" fill="#888" font-size="4">Remaining</text>
+            </svg>
+          </div>
+
+          <div>
+            <p class="mb-1 fw-medium">Used: {{ leave.used }}</p>
+            <p class="mb-0 fw-medium">Total: {{ leave.total }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notes -->
+  <div class="card shadow-sm mt-5 p-4">
+    <div class="d-flex align-items-center mb-3">
+      <i class="bi bi-info-circle-fill text-danger me-2"></i>
+      <strong class="fw-bold">Important Notes</strong>
+    </div>
+
+    <ul class="notes-list ps-3 m-0">
+      <li *ngFor="let note of importantNotes">{{ note }}</li>
+    </ul>
+  </div>

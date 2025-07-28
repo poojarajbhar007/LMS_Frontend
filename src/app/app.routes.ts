@@ -70,11 +70,11 @@ export const routes: Routes = [
         },
       ],
     }
-    // ,
-    // {
-    //   path:'leave-balance',
-    //   loadComponent:() => import('../employee-module/leave-module/leave-balance/leave-balance').then(m => m.LeaveBalance)  ,
-    // }
+    ,
+    {
+      path:'leave-balance',
+      loadComponent:() => import('../employee-module/leave-module/leave-balance/leave-balance').then(m => m.LeaveBalance)  ,
+    }
     ]
   },
   {path: 'support', component: Support},
