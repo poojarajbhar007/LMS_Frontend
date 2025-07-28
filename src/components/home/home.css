@@ -6,3 +6,12 @@
   -ms-overflow-style: none;
 }
 
+@media screen and (max-width: 1366px) {
+  .grid-cols-3-1366 {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .grid-cols-2-1366{
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}

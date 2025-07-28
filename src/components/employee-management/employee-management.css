@@ -4,11 +4,7 @@
   min-height: 100vh;
 }
 
-/* Header Section */
 .header-section {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
   margin-bottom: 0.5%;
 }
 
@@ -32,8 +28,9 @@
   font-weight: 400;
 }
 
-/* Search and Filter Section */
 .search-filter-section {
+  margin-bottom: 5%;
+  margin-left: 20%;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -284,26 +281,24 @@
 .col-employee, .col-id, .col-status, .col-role, .col-date, .col-action {
   width: 16.66%;
 }
-@media (max-width: 1024px) {
-  .employee-management-container {
-    padding: 20px;
-  }
-  
-  .header-section {
-    flex-direction: column;
-    gap: 20px;
-    align-items: stretch;
-  }
-  
-  .search-filter-section {
-    justify-content: flex-end;
-  }
-  
-  .search-box {
-    width: 280px;
-  }
+
+.employee-management-container {
+  padding: 20px;
 }
 
+.header-section {
+  flex-direction: column;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.search-filter-section {
+  justify-content: flex-end;
+}
+
+.search-box {
+  width: 280px;
+}
 @media (max-width: 768px) {
   .page-title {
     font-size: 24px;
@@ -365,3 +360,57 @@
 .p-4.border-2 {
   border: 1px solid #c3bebe;
 }
+
+@media screen and (max-width: 1024px) and (min-height: 1366px){
+  .employee-management-buttons{
+    margin-left: 0% !important;
+    padding-left: 0% !important;
+    padding-right: 0% !important;
+    height: 4.5vh;
+  }
+
+  .employee-management-buttons button{
+    height: auto;
+  }
+  
+  table th, td{
+    padding-left: 0px !important;
+  } 
+  .employee-management-container {
+    padding: 20px;
+  }
+  
+  .header-section {
+    flex-direction: column;
+    gap: 20px;
+    align-items: stretch;
+  }
+  
+  .search-filter-section {
+    justify-content: flex-end;
+    margin-left: 0% ;
+  }
+  
+  .search-box {
+    width: 190px;
+  }
+
+  .employee-management-icon{
+    display: none !important;
+  }
+
+  .view-btn{
+    width: 56%;
+    gap: 5px;
+    font-size: 11px;
+  }
+
+  .modal-content{
+    padding-bottom: 27%;
+  }
+
+  .modal-dialog{
+    width: 50%;
+  }
+}
+

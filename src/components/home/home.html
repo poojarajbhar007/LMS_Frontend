@@ -18,7 +18,7 @@
               <img src="assets/images/trending_up.svg" alt="Key Metrics" class="pr-2 w-10 h-7 inline-block align-middle" />
               Key Metrics
            </p>
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 grid-cols-3-1366 gap-8">
             @for (metric of keyMetrics; track metric.title) {
               <div class="relative bg-red-50 rounded-2xl min-h-[140px] flex flex-col justify-between px-7 py-6" style="background-color: #FEECEC; margin-bottom: 5%; box-shadow: 3px 0.4rem 0.2rem 0px rgba(0, 0, 0, 0.075) !important;;">
                 <div class="absolute top-0 right-0 w-12 h-12 bg-[#FCD9D9] rounded-bl-[80%]"></div>
@@ -42,7 +42,7 @@
             <img src="assets/images/calendar_today.svg" alt="Overview" class="pr-2 w-10 h-7 inline-block align-middle" />
             Overview Panels
           </p>
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="grid grid-cols-1 lg:grid-cols-3 grid-cols-2-1366 gap-6">
 
             <div class="bg-white rounded-xl border p-4 w-full">
               <h4 class="font-bold text-2xl text-gray-900  w-full mb-0">Events Calendar</h4>
@@ -116,21 +116,21 @@
               <div class="flex flex-col flex-1">
                 <div class="flex items-center justify-between mb-1">
                   <span class="font-semibold text-gray-900">Casual Leave</span>
-                  <span class="text-gray-400 font-semibold">12 days</span>
+                  <span class="text-gray-400 font-semibold" style="font-weight: 400;">12 days</span>
                 </div>
                 <div class="w-full h-2 bg-gray-200 rounded-full" style="margin-bottom: 4%;">
                   <div class="h-2 bg-blue-500 rounded-full" style="width: 48%"></div>
                 </div>
                 <div class="flex items-center justify-between mb-1">
                   <span class="font-semibold text-gray-900">Sick Leave</span>
-                  <span class="text-gray-400 font-semibold">5 days</span>
+                  <span class="text-gray-400 font-semibold" style="font-weight: 400;">5 days</span>
                 </div>
                 <div class="w-full h-2 bg-gray-200 rounded-full" style="margin-bottom: 4%;">
                   <div class="h-2 bg-yellow-400 rounded-full" style="width: 20%"></div>
                 </div>
                 <div class="flex items-center justify-between mb-1">
                   <span class="font-semibold text-gray-900">Earned Leave</span>
-                  <span class="text-gray-400 font-semibold">8 days</span>
+                  <span class="text-gray-400 font-semibold" style="font-weight: 400;">8 days</span>
                 </div>
                 <div class="w-full h-2 bg-gray-200 rounded-full" style="margin-bottom: 4%;">
                   <div class="h-2 bg-green-500 rounded-full" style="width: 32%"></div>

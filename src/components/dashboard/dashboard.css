@@ -148,3 +148,27 @@ header.expanded {
   transition: width 0.3s, height 0.3s, margin 0.3s;
 }
 
+@media screen and (max-width: 1024px) and (min-height: 1366px) {
+  .sidebar-toggle-btn.collapsed {
+    left: 4% !important;
+  }
+  .sidebar-toggle-btn{
+    top: 2.3%;
+    left: 20%;
+  }
+  header button img{
+    height: 2vh !important;
+  }
+  .icons-dashboard{
+    padding: 0px !important;
+  } 
+}
+
+@media screen and (min-width: 1366px) {
+  .sidebar-toggle-btn{
+    top: 3.5%;
+  }
+  .sidebar-toggle-btn.collapsed {
+    top: 3%;
+  }
+}

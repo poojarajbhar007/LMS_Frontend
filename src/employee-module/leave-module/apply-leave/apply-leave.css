@@ -1,0 +1,49 @@
+.form-label{
+    margin-bottom: 0.1rem;
+    margin-top: 1rem;
+}
+
+
+
+/* select {
+  appearance: none;
+  -webkit-appearance: none; 
+  -moz-appearance: none;    
+  background: transparent;
+} */
+
+
+.border-dashed {
+  border-style: dashed !important;
+}
+
+
+.tilted-icon {
+  transform: rotate(-145deg);
+}
+
+
+.btn-danger{
+    background: #ff0000;
+}
+
+
+
+.zindex-dropdown {
+  z-index: 1000;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+
+.zindex-dropdown {
+  z-index: 1050;
+}
+
+
+.badgeCC{
+    padding: 7px;
+    border-radius: 1rem;
+    font-size: 1rem;
+    cursor: pointer;
+}
