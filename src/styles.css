@@ -3,7 +3,7 @@
 
 *{
     margin: 0px;
-    overflow: hidden;
+    /* overflow: hidden; */
 }
 
 @font-face {
