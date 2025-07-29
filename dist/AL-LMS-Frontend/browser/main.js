@@ -1017,15 +1017,15 @@ var routes = [
     loadComponent: () => import("./chunk-7ZSP7TAH.js").then((m) => m.Dashboard),
     children: [
       { path: "", redirectTo: "/dashboard/home", pathMatch: "full" },
-      { path: "home", loadComponent: () => import("./chunk-3U4GBCN5.js").then((m) => m.Home) },
-      { path: "employee", loadComponent: () => import("./chunk-I5X7M32E.js").then((m) => m.EmployeeManagement) },
-      { path: "save", loadComponent: () => import("./chunk-7MYVXZFN.js").then((m) => m.AddEmployee) },
+      { path: "home", loadComponent: () => import("./chunk-JOFDH43J.js").then((m) => m.Home) },
+      { path: "employee", loadComponent: () => import("./chunk-6Q22LEDR.js").then((m) => m.EmployeeManagement) },
+      { path: "save", loadComponent: () => import("./chunk-VHOIBOK2.js").then((m) => m.AddEmployee) },
       { path: "profile", loadComponent: () => import("./chunk-MRYH4U3S.js").then((m) => m.Profile) }
     ]
   },
   {
     path: "employee-dashboard",
-    loadComponent: () => import("./chunk-SXT57LVY.js").then((m) => m.EmployeeDashboard),
+    loadComponent: () => import("./chunk-CDHI4V7Z.js").then((m) => m.EmployeeDashboard),
     children: [
       { path: "", redirectTo: "/employee-dashboard/home", pathMatch: "full" },
       { path: "home", loadComponent: () => import("./chunk-ZERBU5XY.js").then((m) => m.EmployeeHome) },
@@ -1040,7 +1040,7 @@ var routes = [
           },
           {
             path: "apply",
-            loadComponent: () => import("./chunk-KOQVGWIB.js").then((m) => m.ApplyLeave)
+            loadComponent: () => import("./chunk-FH7QYMCY.js").then((m) => m.ApplyLeave)
           },
           {
             path: "pending",
@@ -1059,12 +1059,11 @@ var routes = [
             loadComponent: () => import("./chunk-OC4VSUG7.js").then((m) => m.HistoryLeaveDetail)
           }
         ]
+      },
+      {
+        path: "leave-balance",
+        loadComponent: () => import("./chunk-4QQZ4VMT.js").then((m) => m.LeaveBalance)
       }
-      // ,
-      // {
-      //   path:'leave-balance',
-      //   loadComponent:() => import('../employee-module/leave-module/leave-balance/leave-balance').then(m => m.LeaveBalance)  ,
-      // }
     ]
   },
   { path: "support", component: Support2 },

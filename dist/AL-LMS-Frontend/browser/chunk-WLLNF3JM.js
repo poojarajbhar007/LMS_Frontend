@@ -1,6 +1,4 @@
 import {
-  CdkConnectedOverlay,
-  CdkOverlayOrigin,
   ErrorStateMatcher,
   MAT_FORM_FIELD,
   MAT_OPTGROUP,
@@ -9,12 +7,10 @@ import {
   MatFormFieldModule,
   MatOption,
   MatOptionModule,
-  OverlayModule,
   _ErrorStateTracker,
   _countGroupLabelsBeforeOption,
-  _getOptionScrollPosition,
-  createRepositionScrollStrategy
-} from "./chunk-CMT5IJSB.js";
+  _getOptionScrollPosition
+} from "./chunk-QGMV6P27.js";
 import {
   FormGroupDirective,
   NgControl,
@@ -22,11 +18,15 @@ import {
   Validators
 } from "./chunk-DNJQ6FIT.js";
 import {
+  CdkConnectedOverlay,
+  CdkOverlayOrigin,
   CdkScrollableModule,
+  OverlayModule,
   ViewportRuler,
   _ViewRepeaterOperation,
-  _animationsDisabled
-} from "./chunk-Y5JRNM5A.js";
+  _animationsDisabled,
+  createRepositionScrollStrategy
+} from "./chunk-CF2J3KB7.js";
 import {
   A,
   ActiveDescendantKeyManager,
@@ -1818,4 +1818,4 @@ export {
   MatSelect,
   MatSelectModule
 };
-//# sourceMappingURL=chunk-BQQRK4R5.js.map
+//# sourceMappingURL=chunk-WLLNF3JM.js.map

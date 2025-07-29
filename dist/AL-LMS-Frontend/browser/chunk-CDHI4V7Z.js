@@ -1,4 +1,10 @@
 import {
+  MatMenu,
+  MatMenuItem,
+  MatMenuModule,
+  MatMenuTrigger
+} from "./chunk-47CFYOSQ.js";
+import {
   MatIcon,
   MatIconModule
 } from "./chunk-KELOANG2.js";
@@ -24,7 +30,7 @@ import {
   ViewportRuler,
   _animationsDisabled,
   coerceBooleanProperty
-} from "./chunk-Y5JRNM5A.js";
+} from "./chunk-CF2J3KB7.js";
 import {
   Directionality,
   ESCAPE,
@@ -110,6 +116,7 @@ import {
   ɵɵpureFunction0,
   ɵɵpureFunction1,
   ɵɵqueryRefresh,
+  ɵɵreference,
   ɵɵresetView,
   ɵɵrestoreView,
   ɵɵsanitizeUrl,
@@ -1602,9 +1609,10 @@ var MatSidenavModule = class _MatSidenavModule {
 })();
 
 // src/employee-module/employee-dashboard/employee-dashboard.ts
-var _c03 = () => ({ exact: true });
-var _c13 = (a0) => ({ "margin-left": a0 });
-var _c22 = (a0) => ({ "d-none": a0 });
+var _c03 = ["myDropdown"];
+var _c13 = () => ({ exact: true });
+var _c22 = (a0) => ({ "margin-left": a0 });
+var _c32 = (a0) => ({ "d-none": a0 });
 function EmployeeDashboard_span_10_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275elementStart(0, "span");
@@ -1621,28 +1629,28 @@ function EmployeeDashboard_span_14_Template(rf, ctx) {
 }
 function EmployeeDashboard_i_15_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275element(0, "i", 28);
+    \u0275\u0275element(0, "i", 32);
   }
   if (rf & 2) {
-    const ctx_r0 = \u0275\u0275nextContext();
-    \u0275\u0275property("ngClass", ctx_r0.leaveExpanded ? "bi-chevron-up" : "bi-chevron-down");
+    const ctx_r1 = \u0275\u0275nextContext();
+    \u0275\u0275property("ngClass", ctx_r1.leaveExpanded ? "bi-chevron-up" : "bi-chevron-down");
   }
 }
 function EmployeeDashboard_div_16_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "div", 29)(1, "a", 30);
+    \u0275\u0275elementStart(0, "div", 33)(1, "a", 34);
     \u0275\u0275text(2, "Apply Leave");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(3, "a", 31);
+    \u0275\u0275elementStart(3, "a", 35);
     \u0275\u0275text(4, "Leave History");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(5, "a", 32);
+    \u0275\u0275elementStart(5, "a", 36);
     \u0275\u0275text(6, "Leave Balance");
     \u0275\u0275elementEnd()();
   }
   if (rf & 2) {
-    const ctx_r0 = \u0275\u0275nextContext();
-    \u0275\u0275property("ngClass", \u0275\u0275pureFunction1(1, _c22, ctx_r0.collapsed));
+    const ctx_r1 = \u0275\u0275nextContext();
+    \u0275\u0275property("ngClass", \u0275\u0275pureFunction1(1, _c32, ctx_r1.collapsed));
   }
 }
 function EmployeeDashboard_span_19_Template(rf, ctx) {
@@ -1684,10 +1692,12 @@ var EmployeeDashboard = class _EmployeeDashboard {
   toastr;
   router;
   cookieService;
+  dropdown;
   currentUser = "Employee";
   companyBanner = "";
   isSidebarOpen = true;
   collapsed = false;
+  dropdownOpen = false;
   constructor(toastr, router, cookieService) {
     this.toastr = toastr;
     this.router = router;
@@ -1702,7 +1712,6 @@ var EmployeeDashboard = class _EmployeeDashboard {
       this.currentUser = "Employee";
     }
   }
-  dropdownOpen = false;
   toggleDropdown() {
     this.dropdownOpen = !this.dropdownOpen;
   }
@@ -1717,68 +1726,94 @@ var EmployeeDashboard = class _EmployeeDashboard {
     return name.split(" ").map((word) => word.charAt(0)).join("").toUpperCase().substring(0, 2);
   }
   logout() {
+    this.cookieService.deleteAll();
+    this.toastr.success("Logged out successfully", "Success");
+    this.router.navigate(["/login"]);
+  }
+  toggleDropdowns() {
+    this.dropdown.nativeElement.classList.toggle("show");
   }
   static \u0275fac = function EmployeeDashboard_Factory(__ngFactoryType__) {
     return new (__ngFactoryType__ || _EmployeeDashboard)(\u0275\u0275directiveInject(ToastrService), \u0275\u0275directiveInject(Router), \u0275\u0275directiveInject(CookieService));
   };
-  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _EmployeeDashboard, selectors: [["app-employee-dashboard"]], decls: 41, vars: 23, consts: [[1, "sidenav-container"], [1, "sidenav", 3, "mode", "opened"], [1, "logo", "d-flex", "align-items-center", "justify-content-between", "p-3"], ["alt", "Logo", 3, "src"], ["mat-icon-button", "", 1, "ms-auto", 3, "click"], [1, "nav", "p-2"], ["routerLink", "/employee-dashboard/home", "routerLinkActive", "active", 1, "nav-link", "d-flex", "align-items-center", 3, "routerLinkActiveOptions"], [1, "bi", "bi-grid-fill", "me-2"], [4, "ngIf"], [1, "nav-link", "d-flex", "justify-content-between", "align-items-center", 2, "cursor", "pointer", 3, "click"], [1, "d-flex", "align-items-center"], [1, "bi", "bi-calendar2-week", "me-2"], ["class", "bi", 3, "ngClass", 4, "ngIf"], ["class", "ms-4 mt-1", 3, "ngClass", 4, "ngIf"], ["routerLink", "/documents", 1, "nav-link", "d-flex", "align-items-center"], [1, "bi", "bi-file-earmark-text", "me-2"], ["routerLink", "/people", 1, "nav-link", "d-flex", "align-items-center"], [1, "bi", "bi-people", "me-2"], ["routerLink", "/holidays", 1, "nav-link", "d-flex", "align-items-center"], [1, "bi", "bi-calendar", "me-2"], ["routerLink", "/notifications", 1, "nav-link", "d-flex", "align-items-center"], [1, "bi", "bi-bell", "me-2"], ["routerLink", "/settings", 1, "nav-link", "d-flex", "align-items-center"], [1, "bi", "bi-gear", "me-2"], [3, "ngStyle"], ["color", "primary", 1, "fixed-toolbar", "d-flex", "justify-content-between"], [1, "user-circle", "bg-secondary", "text-white", "rounded-circle", "d-flex", "justify-content-center", "align-items-center"], [1, "py-4", "px-3", "container-view"], [1, "bi", 3, "ngClass"], [1, "ms-4", "mt-1", 3, "ngClass"], ["routerLink", "/employee-dashboard/leave/apply", "routerLinkActive", "active", 1, "nav-link", "small"], ["routerLink", "/employee-dashboard/leave/history", "routerLinkActive", "active", 1, "nav-link", "small"], ["routerLink", "/employee-dashboard/leave-balance", "routerLinkActive", "active", 1, "nav-link", "small"]], template: function EmployeeDashboard_Template(rf, ctx) {
+  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _EmployeeDashboard, selectors: [["app-employee-dashboard"]], viewQuery: function EmployeeDashboard_Query(rf, ctx) {
     if (rf & 1) {
-      \u0275\u0275elementStart(0, "mat-sidenav-container", 0)(1, "mat-sidenav", 1)(2, "div", 2);
-      \u0275\u0275element(3, "img", 3);
-      \u0275\u0275elementStart(4, "button", 4);
+      \u0275\u0275viewQuery(_c03, 5);
+    }
+    if (rf & 2) {
+      let _t;
+      \u0275\u0275queryRefresh(_t = \u0275\u0275loadQuery()) && (ctx.dropdown = _t.first);
+    }
+  }, decls: 48, vars: 24, consts: [["profileMenu", "matMenu"], [1, "sidenav-container"], [1, "sidenav", 3, "mode", "opened"], [1, "logo", "d-flex", "align-items-center", "justify-content-between", "p-3"], ["alt", "Logo", 3, "src"], ["mat-icon-button", "", 1, "ms-auto", 3, "click"], [1, "nav", "p-2"], ["routerLink", "/employee-dashboard/home", "routerLinkActive", "active", 1, "nav-link", "d-flex", "align-items-center", 3, "routerLinkActiveOptions"], [1, "bi", "bi-grid-fill", "me-2"], [4, "ngIf"], [1, "nav-link", "d-flex", "justify-content-between", "align-items-center", 2, "cursor", "pointer", 3, "click"], [1, "d-flex", "align-items-center"], ["routerLink", "/employee-dashboard/leave/apply", 1, "bi", "bi-calendar2-week", "me-2"], ["class", "bi", 3, "ngClass", 4, "ngIf"], ["class", "ms-4 mt-1", 3, "ngClass", 4, "ngIf"], ["routerLink", "/documents", 1, "nav-link", "d-flex", "align-items-center"], [1, "bi", "bi-file-earmark-text", "me-2"], ["routerLink", "/people", 1, "nav-link", "d-flex", "align-items-center"], [1, "bi", "bi-people", "me-2"], ["routerLink", "/holidays", 1, "nav-link", "d-flex", "align-items-center"], [1, "bi", "bi-calendar", "me-2"], ["routerLink", "/notifications", 1, "nav-link", "d-flex", "align-items-center"], [1, "bi", "bi-bell", "me-2"], ["routerLink", "/settings", 1, "nav-link", "d-flex", "align-items-center"], [1, "bi", "bi-gear", "me-2"], [3, "ngStyle"], ["color", "primary", 1, "fixed-toolbar", "d-flex", "justify-content-between"], [1, "user-circle", "bg-secondary", "text-white", "rounded-circle", "d-flex", "justify-content-center", "align-items-center"], [1, "w-2", "h-8", "bg-gray-300", "rounded-full", "hover:bg-gray-400", "transition-colors", "relative", 2, "background", "transparent", 3, "matMenuTriggerFor"], [1, "avatar-placeholder"], ["mat-menu-item", "", 3, "click"], [1, "py-4", "px-3", "container-view"], [1, "bi", 3, "ngClass"], [1, "ms-4", "mt-1", 3, "ngClass"], ["routerLink", "/employee-dashboard/leave/apply", "routerLinkActive", "active", 1, "nav-link", "small"], ["routerLink", "/employee-dashboard/leave/history", "routerLinkActive", "active", 1, "nav-link", "small"], ["routerLink", "/employee-dashboard/leave-balance", "routerLinkActive", "active", 1, "nav-link", "small"]], template: function EmployeeDashboard_Template(rf, ctx) {
+    if (rf & 1) {
+      const _r1 = \u0275\u0275getCurrentView();
+      \u0275\u0275elementStart(0, "mat-sidenav-container", 1)(1, "mat-sidenav", 2)(2, "div", 3);
+      \u0275\u0275element(3, "img", 4);
+      \u0275\u0275elementStart(4, "button", 5);
       \u0275\u0275listener("click", function EmployeeDashboard_Template_button_click_4_listener() {
-        return ctx.toggleSidebar();
+        \u0275\u0275restoreView(_r1);
+        return \u0275\u0275resetView(ctx.toggleSidebar());
       });
       \u0275\u0275elementStart(5, "mat-icon");
       \u0275\u0275text(6);
       \u0275\u0275elementEnd()()();
-      \u0275\u0275elementStart(7, "div", 5)(8, "a", 6);
-      \u0275\u0275element(9, "i", 7);
-      \u0275\u0275template(10, EmployeeDashboard_span_10_Template, 2, 0, "span", 8);
+      \u0275\u0275elementStart(7, "div", 6)(8, "a", 7);
+      \u0275\u0275element(9, "i", 8);
+      \u0275\u0275template(10, EmployeeDashboard_span_10_Template, 2, 0, "span", 9);
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(11, "div", 9);
+      \u0275\u0275elementStart(11, "div", 10);
       \u0275\u0275listener("click", function EmployeeDashboard_Template_div_click_11_listener() {
-        return ctx.toggleLeaveDropdown();
+        \u0275\u0275restoreView(_r1);
+        return \u0275\u0275resetView(ctx.toggleLeaveDropdown());
       });
-      \u0275\u0275elementStart(12, "div", 10);
-      \u0275\u0275element(13, "i", 11);
-      \u0275\u0275template(14, EmployeeDashboard_span_14_Template, 2, 0, "span", 8);
+      \u0275\u0275elementStart(12, "div", 11);
+      \u0275\u0275element(13, "i", 12);
+      \u0275\u0275template(14, EmployeeDashboard_span_14_Template, 2, 0, "span", 9);
       \u0275\u0275elementEnd();
-      \u0275\u0275template(15, EmployeeDashboard_i_15_Template, 1, 1, "i", 12);
+      \u0275\u0275template(15, EmployeeDashboard_i_15_Template, 1, 1, "i", 13);
       \u0275\u0275elementEnd();
-      \u0275\u0275template(16, EmployeeDashboard_div_16_Template, 7, 3, "div", 13);
-      \u0275\u0275elementStart(17, "a", 14);
-      \u0275\u0275element(18, "i", 15);
-      \u0275\u0275template(19, EmployeeDashboard_span_19_Template, 2, 0, "span", 8);
+      \u0275\u0275template(16, EmployeeDashboard_div_16_Template, 7, 3, "div", 14);
+      \u0275\u0275elementStart(17, "a", 15);
+      \u0275\u0275element(18, "i", 16);
+      \u0275\u0275template(19, EmployeeDashboard_span_19_Template, 2, 0, "span", 9);
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(20, "a", 16);
-      \u0275\u0275element(21, "i", 17);
-      \u0275\u0275template(22, EmployeeDashboard_span_22_Template, 2, 0, "span", 8);
+      \u0275\u0275elementStart(20, "a", 17);
+      \u0275\u0275element(21, "i", 18);
+      \u0275\u0275template(22, EmployeeDashboard_span_22_Template, 2, 0, "span", 9);
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(23, "a", 18);
-      \u0275\u0275element(24, "i", 19);
-      \u0275\u0275template(25, EmployeeDashboard_span_25_Template, 2, 0, "span", 8);
+      \u0275\u0275elementStart(23, "a", 19);
+      \u0275\u0275element(24, "i", 20);
+      \u0275\u0275template(25, EmployeeDashboard_span_25_Template, 2, 0, "span", 9);
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(26, "a", 20);
-      \u0275\u0275element(27, "i", 21);
-      \u0275\u0275template(28, EmployeeDashboard_span_28_Template, 2, 0, "span", 8);
+      \u0275\u0275elementStart(26, "a", 21);
+      \u0275\u0275element(27, "i", 22);
+      \u0275\u0275template(28, EmployeeDashboard_span_28_Template, 2, 0, "span", 9);
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(29, "a", 22);
-      \u0275\u0275element(30, "i", 23);
-      \u0275\u0275template(31, EmployeeDashboard_span_31_Template, 2, 0, "span", 8);
+      \u0275\u0275elementStart(29, "a", 23);
+      \u0275\u0275element(30, "i", 24);
+      \u0275\u0275template(31, EmployeeDashboard_span_31_Template, 2, 0, "span", 9);
       \u0275\u0275elementEnd()()();
-      \u0275\u0275elementStart(32, "mat-sidenav-content", 24)(33, "mat-toolbar", 25);
+      \u0275\u0275elementStart(32, "mat-sidenav-content", 25)(33, "mat-toolbar", 26);
       \u0275\u0275element(34, "span");
-      \u0275\u0275elementStart(35, "div", 10);
-      \u0275\u0275element(36, "i", 21);
-      \u0275\u0275elementStart(37, "div", 26);
-      \u0275\u0275text(38);
+      \u0275\u0275elementStart(35, "div", 11)(36, "button");
+      \u0275\u0275element(37, "i", 22);
+      \u0275\u0275elementEnd();
+      \u0275\u0275elementStart(38, "div", 27)(39, "button", 28)(40, "div", 29);
+      \u0275\u0275text(41);
       \u0275\u0275elementEnd()()();
-      \u0275\u0275elementStart(39, "div", 27);
-      \u0275\u0275element(40, "router-outlet");
+      \u0275\u0275elementStart(42, "mat-menu", null, 0)(44, "button", 30);
+      \u0275\u0275listener("click", function EmployeeDashboard_Template_button_click_44_listener() {
+        \u0275\u0275restoreView(_r1);
+        return \u0275\u0275resetView(ctx.logout());
+      });
+      \u0275\u0275text(45, " Logout ");
+      \u0275\u0275elementEnd()()()();
+      \u0275\u0275elementStart(46, "div", 31);
+      \u0275\u0275element(47, "router-outlet");
       \u0275\u0275elementEnd()()();
     }
     if (rf & 2) {
+      const profileMenu_r3 = \u0275\u0275reference(43);
       \u0275\u0275advance();
       \u0275\u0275classProp("collapsed", ctx.collapsed);
       \u0275\u0275property("mode", "side")("opened", true);
@@ -1788,7 +1823,7 @@ var EmployeeDashboard = class _EmployeeDashboard {
       \u0275\u0275advance(3);
       \u0275\u0275textInterpolate(ctx.collapsed ? "chevron_right" : "chevron_left");
       \u0275\u0275advance(2);
-      \u0275\u0275property("routerLinkActiveOptions", \u0275\u0275pureFunction0(20, _c03));
+      \u0275\u0275property("routerLinkActiveOptions", \u0275\u0275pureFunction0(21, _c13));
       \u0275\u0275advance(2);
       \u0275\u0275property("ngIf", !ctx.collapsed);
       \u0275\u0275advance(4);
@@ -1808,11 +1843,13 @@ var EmployeeDashboard = class _EmployeeDashboard {
       \u0275\u0275advance(3);
       \u0275\u0275property("ngIf", !ctx.collapsed);
       \u0275\u0275advance();
-      \u0275\u0275property("ngStyle", \u0275\u0275pureFunction1(21, _c13, ctx.collapsed ? "60px" : "180px"));
-      \u0275\u0275advance(6);
+      \u0275\u0275property("ngStyle", \u0275\u0275pureFunction1(22, _c22, ctx.collapsed ? "60px" : "180px"));
+      \u0275\u0275advance(7);
+      \u0275\u0275property("matMenuTriggerFor", profileMenu_r3);
+      \u0275\u0275advance(2);
       \u0275\u0275textInterpolate1(" ", ctx.getInitials(ctx.currentUser), " ");
     }
-  }, dependencies: [MatSidenavModule, MatSidenav, MatSidenavContainer, MatSidenavContent, MatToolbarModule, MatToolbar, MatIconModule, MatIcon, MatButtonModule, MatIconButton, RouterOutlet, CommonModule, NgClass, NgIf, NgStyle, RouterModule, RouterLink, RouterLinkActive], styles: ["\n\n.sidenav-container[_ngcontent-%COMP%] {\n  height: 100vh;\n}\n.sidenav[_ngcontent-%COMP%] {\n  width: auto;\n  background-color: #fff;\n  border-right: 1px solid #eee;\n  border-radius: 0;\n}\n.nav-link[_ngcontent-%COMP%] {\n  display: flex;\n  font-size: 0.95rem;\n  color: #333;\n  padding: 0.75rem 1rem;\n  border-radius: 0.375rem;\n}\n.nav-link[_ngcontent-%COMP%]   img[_ngcontent-%COMP%] {\n  margin-right: 8px;\n}\n.nav-link[_ngcontent-%COMP%]   i[_ngcontent-%COMP%] {\n  margin-right: 8px;\n}\n.nav-link.active[_ngcontent-%COMP%], \n.nav-link[_ngcontent-%COMP%]:hover {\n  background-color: #fdecec;\n  color: #ff0000;\n  font-weight: 500;\n}\n.user-circle[_ngcontent-%COMP%] {\n  width: 25px;\n  height: 25px;\n  font-size: 12px;\n  margin-right: 1rem;\n}\n.nav[_ngcontent-%COMP%] {\n  display: flex;\n  flex-direction: column;\n}\n.logo[_ngcontent-%COMP%] {\n  display: flex;\n}\nmat-toolbar[_ngcontent-%COMP%] {\n  background-color: #fff;\n  border-bottom: 1px solid #eee;\n}\nmat-icon[_ngcontent-%COMP%] {\n  font-size: 24px;\n}\n.fixed-toolbar[_ngcontent-%COMP%] {\n  position: fixed;\n  top: 0;\n  left: 0;\n  right: 0;\n  height: 64px;\n  z-index: 1000;\n}\n.pt-toolbar[_ngcontent-%COMP%] {\n  padding-top: 64px;\n}\n.container-view[_ngcontent-%COMP%] {\n  margin-top: 3rem;\n}\n/*# sourceMappingURL=employee-dashboard.css.map */"] });
+  }, dependencies: [MatSidenavModule, MatSidenav, MatSidenavContainer, MatSidenavContent, MatToolbarModule, MatToolbar, MatIconModule, MatIcon, MatButtonModule, MatIconButton, RouterOutlet, CommonModule, NgClass, NgIf, NgStyle, RouterModule, RouterLink, RouterLinkActive, MatMenuModule, MatMenu, MatMenuItem, MatMenuTrigger], styles: ["\n\n.sidenav-container[_ngcontent-%COMP%] {\n  height: 100vh;\n}\n.sidenav[_ngcontent-%COMP%] {\n  width: auto;\n  background-color: #fff;\n  border-right: 1px solid #eee;\n  border-radius: 0;\n}\n.nav-link[_ngcontent-%COMP%] {\n  display: flex;\n  font-size: 0.95rem;\n  color: #333;\n  padding: 0.75rem 1rem;\n  border-radius: 0.375rem;\n  margin-bottom: 2px;\n}\n.nav-link[_ngcontent-%COMP%]   img[_ngcontent-%COMP%] {\n  margin-right: 8px;\n}\n.nav-link[_ngcontent-%COMP%]   i[_ngcontent-%COMP%] {\n  margin-right: 8px;\n}\n.nav-link.active[_ngcontent-%COMP%], \n.nav-link[_ngcontent-%COMP%]:hover {\n  background-color: #fdecec;\n  color: #ff0000;\n  font-weight: 500;\n}\n.user-circle[_ngcontent-%COMP%] {\n  width: 25px;\n  height: 25px;\n  font-size: 12px;\n  margin-right: 1rem;\n}\n.nav[_ngcontent-%COMP%] {\n  display: flex;\n  flex-direction: column;\n}\n.logo[_ngcontent-%COMP%] {\n  display: flex;\n}\nmat-toolbar[_ngcontent-%COMP%] {\n  background-color: #fff;\n  border-bottom: 1px solid #eee;\n}\nmat-icon[_ngcontent-%COMP%] {\n  font-size: 24px;\n}\n.fixed-toolbar[_ngcontent-%COMP%] {\n  position: fixed;\n  top: 0;\n  left: 0;\n  right: 0;\n  height: 64px;\n  z-index: 1000;\n}\n.pt-toolbar[_ngcontent-%COMP%] {\n  padding-top: 64px;\n}\n.container-view[_ngcontent-%COMP%] {\n  margin-top: 3rem;\n}\n.small[_ngcontent-%COMP%] {\n  font-size: 13px;\n}\n/*# sourceMappingURL=employee-dashboard.css.map */"] });
 };
 (() => {
   (typeof ngDevMode === "undefined" || ngDevMode) && setClassMetadata(EmployeeDashboard, [{
@@ -1824,7 +1861,8 @@ var EmployeeDashboard = class _EmployeeDashboard {
       MatButtonModule,
       RouterOutlet,
       CommonModule,
-      RouterModule
+      RouterModule,
+      MatMenuModule
     ], template: `<mat-sidenav-container class="sidenav-container">\r
   <mat-sidenav [mode]="'side'" [opened]="true" class="sidenav" [class.collapsed]="collapsed">\r
     <!-- Logo & Toggle Button -->\r
@@ -1851,7 +1889,7 @@ var EmployeeDashboard = class _EmployeeDashboard {
       <div class="nav-link d-flex justify-content-between align-items-center" (click)="toggleLeaveDropdown()"\r
         style="cursor: pointer;">\r
         <div class="d-flex align-items-center">\r
-          <i class="bi bi-calendar2-week me-2"></i>\r
+          <i class="bi bi-calendar2-week me-2" routerLink="/employee-dashboard/leave/apply" ></i>\r
           <span *ngIf="!collapsed">Leave</span>\r
         </div>\r
         <i class="bi" [ngClass]="leaveExpanded ? 'bi-chevron-up' : 'bi-chevron-down'" *ngIf="!collapsed"></i>\r
@@ -1895,11 +1933,26 @@ var EmployeeDashboard = class _EmployeeDashboard {
     <mat-toolbar color="primary" class="fixed-toolbar d-flex justify-content-between">\r
       <span></span>\r
       <div class="d-flex align-items-center">\r
+        <button>\r
         <i class="bi bi-bell me-2"></i>\r
-        <div\r
-          class="user-circle bg-secondary text-white rounded-circle d-flex justify-content-center align-items-center">\r
-          {{ getInitials(currentUser) }}\r
+        </button>\r
+        <div class="user-circle bg-secondary text-white rounded-circle d-flex justify-content-center align-items-center">\r
+          <button [matMenuTriggerFor]="profileMenu"\r
+            class="w-2 h-8 bg-gray-300 rounded-full hover:bg-gray-400 transition-colors relative"\r
+            style="background: transparent">\r
+            <div class="avatar-placeholder">\r
+              {{ getInitials(currentUser) }}\r
+            </div>\r
+          </button>\r
         </div>\r
+\r
+        <!-- Material Dropdown Menu -->\r
+        <mat-menu #profileMenu="matMenu">\r
+          <button mat-menu-item (click)="logout()" >\r
+            Logout\r
+          </button>\r
+        </mat-menu>\r
+              \r
       </div>\r
     </mat-toolbar>\r
 \r
@@ -1908,13 +1961,16 @@ var EmployeeDashboard = class _EmployeeDashboard {
       <router-outlet></router-outlet>\r
     </div>\r
   </mat-sidenav-content>\r
-</mat-sidenav-container>`, styles: ["/* src/employee-module/employee-dashboard/employee-dashboard.css */\n.sidenav-container {\n  height: 100vh;\n}\n.sidenav {\n  width: auto;\n  background-color: #fff;\n  border-right: 1px solid #eee;\n  border-radius: 0;\n}\n.nav-link {\n  display: flex;\n  font-size: 0.95rem;\n  color: #333;\n  padding: 0.75rem 1rem;\n  border-radius: 0.375rem;\n}\n.nav-link img {\n  margin-right: 8px;\n}\n.nav-link i {\n  margin-right: 8px;\n}\n.nav-link.active,\n.nav-link:hover {\n  background-color: #fdecec;\n  color: #ff0000;\n  font-weight: 500;\n}\n.user-circle {\n  width: 25px;\n  height: 25px;\n  font-size: 12px;\n  margin-right: 1rem;\n}\n.nav {\n  display: flex;\n  flex-direction: column;\n}\n.logo {\n  display: flex;\n}\nmat-toolbar {\n  background-color: #fff;\n  border-bottom: 1px solid #eee;\n}\nmat-icon {\n  font-size: 24px;\n}\n.fixed-toolbar {\n  position: fixed;\n  top: 0;\n  left: 0;\n  right: 0;\n  height: 64px;\n  z-index: 1000;\n}\n.pt-toolbar {\n  padding-top: 64px;\n}\n.container-view {\n  margin-top: 3rem;\n}\n/*# sourceMappingURL=employee-dashboard.css.map */\n"] }]
-  }], () => [{ type: ToastrService }, { type: Router }, { type: CookieService }], null);
+</mat-sidenav-container>`, styles: ["/* src/employee-module/employee-dashboard/employee-dashboard.css */\n.sidenav-container {\n  height: 100vh;\n}\n.sidenav {\n  width: auto;\n  background-color: #fff;\n  border-right: 1px solid #eee;\n  border-radius: 0;\n}\n.nav-link {\n  display: flex;\n  font-size: 0.95rem;\n  color: #333;\n  padding: 0.75rem 1rem;\n  border-radius: 0.375rem;\n  margin-bottom: 2px;\n}\n.nav-link img {\n  margin-right: 8px;\n}\n.nav-link i {\n  margin-right: 8px;\n}\n.nav-link.active,\n.nav-link:hover {\n  background-color: #fdecec;\n  color: #ff0000;\n  font-weight: 500;\n}\n.user-circle {\n  width: 25px;\n  height: 25px;\n  font-size: 12px;\n  margin-right: 1rem;\n}\n.nav {\n  display: flex;\n  flex-direction: column;\n}\n.logo {\n  display: flex;\n}\nmat-toolbar {\n  background-color: #fff;\n  border-bottom: 1px solid #eee;\n}\nmat-icon {\n  font-size: 24px;\n}\n.fixed-toolbar {\n  position: fixed;\n  top: 0;\n  left: 0;\n  right: 0;\n  height: 64px;\n  z-index: 1000;\n}\n.pt-toolbar {\n  padding-top: 64px;\n}\n.container-view {\n  margin-top: 3rem;\n}\n.small {\n  font-size: 13px;\n}\n/*# sourceMappingURL=employee-dashboard.css.map */\n"] }]
+  }], () => [{ type: ToastrService }, { type: Router }, { type: CookieService }], { dropdown: [{
+    type: ViewChild,
+    args: ["myDropdown"]
+  }] });
 })();
 (() => {
-  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(EmployeeDashboard, { className: "EmployeeDashboard", filePath: "src/employee-module/employee-dashboard/employee-dashboard.ts", lineNumber: 26 });
+  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(EmployeeDashboard, { className: "EmployeeDashboard", filePath: "src/employee-module/employee-dashboard/employee-dashboard.ts", lineNumber: 27 });
 })();
 export {
   EmployeeDashboard
 };
-//# sourceMappingURL=chunk-SXT57LVY.js.map
+//# sourceMappingURL=chunk-CDHI4V7Z.js.map
