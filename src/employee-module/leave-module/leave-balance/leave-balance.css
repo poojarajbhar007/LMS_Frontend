@@ -1,0 +1,30 @@
+.circular-chart {
+  display: block;
+  /* transform: rotate(-180deg); */
+  margin: 10px auto;
+  max-width: 100%;
+    transform-origin: center;
+
+}
+.circle-bg {
+  stroke: #eee;
+}
+.circle {
+  transition: stroke-dasharray 0.3s ease;
+}
+
+.important-notes-box {
+  border: 1px solid #d6e4ff;
+  background-color: #fff;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.05);
+}
+
+
+.notes-list {
+  list-style-type: disc;         /* show bullets */
+  list-style-position: outside;  /* bullet outside the text */
+  padding-left: 1.5rem;          /* spacing for bullet */
+  margin: 0;
+  font-size: 16px;
+  color: #6f6c8f;
+}
