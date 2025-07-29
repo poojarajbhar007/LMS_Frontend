@@ -1,26 +1,28 @@
 <div class="flex h-screen bg-[var(--BACKGROUND_COLOR)]">
-  <button mat-icon-button 
-  (click)="toggleSidebar()"
-    class="sidebar-toggle-btn"
-    [ngClass]="{ 'collapsed': isSidebarCollapsed }"
-    [attr.aria-label]="isSidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'"
-    style="border: 0px;"
-  >
-    <mat-icon>{{ isSidebarCollapsed ? 'chevron_right' : 'chevron_left' }}</mat-icon>
-  </button>
 
-  <div class="w-64 bg-[var(--THEME_COLOR_WHITE)] shadow-lg border-r border-[var(--BACKGROUND_COLOR)]" [ngClass]="{'collapsed': isSidebarCollapsed}">
-    <div class="p-6 border-[var(--BACKGROUND_COLOR)] flex gap-5">
-      <div class="flex items-center justify-center">
-        <img *ngIf="!isSidebarCollapsed" [src]="companyBanner" alt="Acelucid Logo" class="h-10 w-auto sidebar-logo">
-        <img *ngIf="isSidebarCollapsed" src="assets/AL.svg" alt="AL Logo" class="h-9 p-1 w-auto sidebar-logo">
+  <div class="sideNav w-64 bg-[var(--THEME_COLOR_WHITE)] shadow-lg border-r border-[var(--BACKGROUND_COLOR)]" [ngClass]="{'collapsed': isSidebarCollapsed}">
+    <div class="p-6 border-[var(--BACKGROUND_COLOR)] flex gap-2">
+        <div class="flex items-center justify-center">
+          <img *ngIf="!isSidebarCollapsed" [src]="companyBanner" alt="Acelucid Logo" class="h-10 w-auto sidebar-logo">
+          <img *ngIf="isSidebarCollapsed" src="assets/AL.svg" alt="AL Logo" class="h-9 p-1 w-auto sidebar-logo">
+        </div>
+        <div>
+        <button mat-icon-button 
+      (click)="toggleSidebar()"
+        class="sidebar-toggle-btn"
+        [ngClass]="{ 'collapsed': isSidebarCollapsed }"
+        [attr.aria-label]="isSidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'"
+        style="border: 0px;"
+      >
+        <mat-icon>{{ isSidebarCollapsed ? 'chevron_right' : 'chevron_left' }}</mat-icon>
+      </button>
       </div>
     </div>
 
     <nav style="margin-top: 25%;">
       @for (item of menuItems; track item.name) {
         <div (click)="selectMenuItem(item)"
-          class="relative flex items-center px-6 py-3 cursor-pointer transition-colors gap-1"
+          class="relative flex items-center px-6 py-3 cursor-pointer transition-colors gap-1 sideNavel-item"
           [ngClass]="{
             'bg-[#ffe6e6] text-[var(--THEME_COLOR_RED)]': item.active,
             'text-[var(--TEXT_COLOR_GRAY)] hover:bg-[var(--HOVER_COLOR)]': !item.active

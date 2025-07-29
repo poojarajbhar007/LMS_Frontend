@@ -175,7 +175,7 @@ export class AddEmployee implements OnInit, OnChanges {
             this.cdr.detectChanges();
           }
         } catch (error: any) {
-          this.toastr.error(error?.message || 'Failed to update employee details', 'Error');
+          this.toastr.error(error?.errors?.message || 'Failed to update employee details', 'Error');
           this.loading = false;
           this.cdr.detectChanges();
         } finally {
@@ -209,7 +209,7 @@ export class AddEmployee implements OnInit, OnChanges {
             this.cdr.detectChanges();
           }
         } catch (error: any) {
-          this.toastr.error(error?.message || 'Failed to add employee', 'Error');
+          this.toastr.error(this.fetchResource.error()?.message || 'Failed to add employee', 'Error');
           this.loading = false;
           this.cdr.detectChanges();
         } finally {
@@ -228,7 +228,6 @@ export class AddEmployee implements OnInit, OnChanges {
   
   onSave() {
     if (this.mode === 'add' && this.step === 2) {
-      // Mark all step 2 required fields as touched to show errors
       const fieldsToTouch = [
         'aadhaar',
         'pan',
@@ -241,7 +240,6 @@ export class AddEmployee implements OnInit, OnChanges {
         this.employeeForm.get(field)?.markAsTouched();
         this.employeeForm.get(field)?.updateValueAndValidity();
       });
-      // If any are invalid, do not proceed
       if (
         this.employeeForm.get('aadhaar')?.invalid ||
         this.employeeForm.get('pan')?.invalid ||
@@ -280,7 +278,6 @@ export class AddEmployee implements OnInit, OnChanges {
         this.cdr.detectChanges();
       });
     } else if (this.mode === 'edit' && this.step === 2) {
-      // Mark all step 2 required fields as touched to show errors
       const fieldsToTouch = [
         'aadhaar',
         'pan',
@@ -293,7 +290,6 @@ export class AddEmployee implements OnInit, OnChanges {
         this.employeeForm.get(field)?.markAsTouched();
         this.employeeForm.get(field)?.updateValueAndValidity();
       });
-      // If any are invalid, do not proceed
       if (
         this.employeeForm.get('aadhaar')?.invalid ||
         this.employeeForm.get('pan')?.invalid ||

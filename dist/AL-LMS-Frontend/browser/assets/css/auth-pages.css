@@ -55,3 +55,14 @@
     color: #090350;
 }
 
+@media (min-width: 801px) and (max-width: 1228px) {
+    .quote{
+        top: 80%;
+    }
+}
+
+@media (min-width: 500px) and (max-width: 800.98px) {
+    .quote{
+        top: 70%;
+    }
+}

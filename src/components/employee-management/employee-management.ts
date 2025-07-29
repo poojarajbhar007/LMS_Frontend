@@ -1,6 +1,7 @@
 import { Component, OnInit, AfterViewInit, ViewChild, effect, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { MatTableModule } from '@angular/material/table';
 import { ToastrService } from 'ngx-toastr';
 import { FetchResource } from '../../shared/services/generic/fetch-resource';
 import { EmployeeManagement as EmployeeService } from '../../shared/services/core-services/employee-management';
@@ -10,7 +11,7 @@ import { Profile } from './profile/profile';
 
 @Component({
   selector: 'app-employee-management',
-  imports: [CommonModule, FormsModule, AddEmployee, Profile],
+  imports: [CommonModule, FormsModule, MatTableModule, AddEmployee, Profile],
   templateUrl: './employee-management.html',
   styleUrl: './employee-management.css',
   standalone: true
@@ -25,6 +26,9 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
   addEmployeeMode: 'add' | 'edit' = 'add';
   @ViewChild(Profile) profileComponent?: Profile;
   selectedEmployee = signal<Employee | null>(null);
+  
+  // Material table columns
+  displayedColumns: string[] = ['employee', 'employeeId', 'status', 'role', 'joiningDate', 'action'];
 
   constructor(
     private toastr: ToastrService,

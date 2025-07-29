@@ -9,9 +9,52 @@
 @media screen and (max-width: 1024px)  {
   .grid-cols-3-1366 {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  } 
+  .Overview-grid-cols{
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  } 
+  .RecentJoiners{
+    height: 47vh !important;
   }
-
+}
+@media (min-width: 720px) and (max-width: 870px) {
   .grid-cols-2-1366{
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .Overview-grid-cols{
+    grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+  } 
+  .RecentJoiners{
+    height: 47vh !important;
+  }
+  .addEmp{
+    font-size: xx-small !important;
+  }
+  h2{
+    font-size: x-large;
+  }
+  p{
+    font-size: small;
+  }
+}
+@media (min-width: 500px) and (max-width: 719.98px){
+  .grid-cols-1{
+    grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+  }
+  .RecentJoiners{
+    height: 47vh !important;
+  }
+  .addEmp{
+    font-size: xx-small !important;
+  }
+  .addIcon{
+    margin-left: -20%;
+    padding: 10%;
+  }
+  h2{
+    font-size: x-large;
+  }
+  p{
+    font-size: small;
   }
 }

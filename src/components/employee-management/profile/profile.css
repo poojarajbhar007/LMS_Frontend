@@ -202,7 +202,7 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  margin-top: 8px;
+  margin-top: -5px;
 }
 .status-active {
   color: #008000;
@@ -340,17 +340,47 @@
   align-items: center;
   justify-content: center;
 }
-@media screen and (max-width: 1024px) and (min-height: 1366px){
-  .profile-modal-dialog{
-    width: 55%;
-  }
 
-  .profile-label{
-    font-size: 1.5vh;
-  }
+@media (min-width: 500px) and (max-width: 767.98px){
+    .profile-modal-dialog{
+      width: 70%;
+    }
+    .profile-warning-icon{
+      padding: 2%;
+    }
+
+    .profile-warning-content{
+      font-size: small;
+    }
+    .profile-job-info-box{
+      font-size: small;
+    }
+    .profile-main{
+      padding-bottom: 20%;
+    }
 }
-@media screen and (max-width: 1024px)  {
-  .profile-label{
-    font-size: 1.7vh;
-  }
+
+@media (min-width: 768px) and (max-width: 991.98px){
+    .profile-modal-dialog{
+      width: 60%;
+    }
+    .profile-warning-icon{
+      padding: 2%;
+    }
+
+    .profile-warning-content{
+      font-size: small;
+    }
+    .profile-job-info-box{
+      font-size: small;
+    }
+    .profile-main{
+      padding-bottom: 20%;
+    }
+}
+
+@media (min-width: 992px) and (max-width: 1185.98px){
+  .profile-modal-dialog{
+      width: 50%;
+    }
 }

@@ -51,7 +51,6 @@ export class Login implements OnInit {
   
   backToLogin() :void {
     this.isRegistered.set(true);
-    // Remove error and message query params from the URL
     this.router.navigate([], {
       queryParams: { error: null, message: null },
       queryParamsHandling: 'merge',

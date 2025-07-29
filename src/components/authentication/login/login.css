@@ -125,32 +125,95 @@
   color: #b71c1c; 
 }
 
-@media screen and (max-width: 1024px) and (min-height: 1366px) {
-    #LoginContainer{
-        margin-top: -5%;
+@media (min-width: 992px) and (max-width: 1399.98px) {
+    #logo{
+        width: 38%;
+        height: 6vh;
+    }
+    .login-button{
+        height: 4vh;
+    }
+    .welcome{
+        margin-top: 1%;
+        font-size: x-large;
+    }
+    #helpContainer{
+        height: 23vh;
+    }
+    .description{
+        font-size: small;
+    }
+    #access-denied-icon{
+        height: 6vh !important;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 991.98px){
+   #LoginContainer{
+        left: 8% !important;
     }
     #logo{
         width: 38%;
         height: 6vh;
     }
+    .login-button{
+        height: 5vh;
+    }
     .welcome{
+        margin-top: 1%;
         font-size: x-large;
     }
     .description{
         font-size: small;
     }
-    .login-button{
-        height: 4vh;
+   #helpContainer{
+        height: 23vh;
     }
-    #login-button{
-        width: 63% !important;
+    .help-text{
+        font-size: 80%;
+        text-align: center;
+    }
+    #access-denied-icon{
+        height: 6vh !important;
+    }
+}
+
+@media (min-width: 500px) and (max-width: 767.98px){
+    #LoginContainer{
+        left: 8% !important;
+    }
+    #logo{
+        width: 38%;
+        height: 6vh;
+    }
+    .login-button{
+        height: 5vh;
+        font-size: 70%;
+    }
+    .welcome{
+        font-size: large;
+        width: 80%;
+    }
+    .description{
+        font-size: x-small;
     }
     #helpContainer{
-        height: 15vh;
-        width: 65%;
+        height: 25vh;
+    }
+    .help-text{
+        font-size: 80%;
+        text-align: center;
+    }
+    .note{
+        font-size: small;
     }
     #access-denied-icon{
         height: 5vh !important;
     }
+    #AccessDeniedBlock{
+        width: 70%;
+    }
+    #AccessDeniedBlock p{
+        width: 100% !important;
+    }
 }
-
