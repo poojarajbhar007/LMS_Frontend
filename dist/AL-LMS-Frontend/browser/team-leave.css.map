@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "sources": ["src/employee-module/team-leave/team-leave.css"],
-  "sourcesContent": [".record{\r\n    display: flex;\r\n    flex-direction: column;\r\n    margin-right: 2rem;\r\n}\r\n\r\n.btn{\r\n    margin-right: 4px;\r\n}\r\n\r\n.badge{\r\n    width: max-content;\r\n}\r\n\r\n\r\n.Forward{\r\n    margin-right: 2px;\r\n}"],
-  "mappings": ";AAAA,CAAA;AACI,WAAA;AACA,kBAAA;AACA,gBAAA;AACJ;AAEA,CAAA;AACI,gBAAA;AACJ;AAEA,CAAA;AACI,SAAA;AACJ;AAGA,CAAA;AACI,gBAAA;AACJ;",
-  "names": []
-}

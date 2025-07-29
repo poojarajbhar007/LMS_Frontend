@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "sources": ["src/employee-module/leave-module/leave-balance/leave-balance.css"],
-  "sourcesContent": [".circular-chart {\r\n  display: block;\r\n  /* transform: rotate(-180deg); */\r\n  margin: 10px auto;\r\n  max-width: 100%;\r\n    transform-origin: center;\r\n\r\n}\r\n.circle-bg {\r\n  stroke: #eee;\r\n}\r\n.circle {\r\n  transition: stroke-dasharray 0.3s ease;\r\n}\r\n\r\n.important-notes-box {\r\n  border: 1px solid #d6e4ff;\r\n  background-color: #fff;\r\n  box-shadow: 0 0 4px rgba(0, 0, 0, 0.05);\r\n}\r\n\r\n\r\n.notes-list {\r\n  list-style-type: disc;         /* show bullets */\r\n  list-style-position: outside;  /* bullet outside the text */\r\n  padding-left: 1.5rem;          /* spacing for bullet */\r\n  margin: 0;\r\n  font-size: 16px;\r\n  color: #6f6c8f;\r\n}\r\n"],
-  "mappings": ";AAAA,CAAA;AACE,WAAA;AAEA,UAAA,KAAA;AACA,aAAA;AACE,oBAAA;AAEJ;AACA,CAAA;AACE,UAAA;AACF;AACA,CAAA;AACE,cAAA,iBAAA,KAAA;AACF;AAEA,CAAA;AACE,UAAA,IAAA,MAAA;AACA,oBAAA;AACA,cAAA,EAAA,EAAA,IAAA,KAAA,CAAA,EAAA,CAAA,EAAA,CAAA,EAAA;AACF;AAGA,CAAA;AACE,mBAAA;AACA,uBAAA;AACA,gBAAA;AACA,UAAA;AACA,aAAA;AACA,SAAA;AACF;",
-  "names": []
-}
