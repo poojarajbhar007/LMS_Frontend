@@ -1,6 +1,6 @@
 import {
   AddEmployee
-} from "./chunk-C2TGPN6H.js";
+} from "./chunk-AN7VYEP6.js";
 import {
   _DisposeViewRepeaterStrategy
 } from "./chunk-WLLNF3JM.js";
@@ -8,13 +8,13 @@ import "./chunk-N625XL6U.js";
 import "./chunk-QGMV6P27.js";
 import {
   Profile
-} from "./chunk-TDJ2FU3U.js";
+} from "./chunk-6DFBYG6F.js";
 import {
   EmployeeManagement
-} from "./chunk-FUHIFWV4.js";
+} from "./chunk-E4SDOMF7.js";
 import {
   FetchResource
-} from "./chunk-DPRSOPV4.js";
+} from "./chunk-OJS7QDI2.js";
 import {
   DefaultValueAccessor,
   FormsModule,
@@ -3807,7 +3807,6 @@ var EmployeeManagement2 = class _EmployeeManagement {
   addEmployeeMode = "add";
   profileComponent;
   selectedEmployee = signal(null);
-  // Material table columns
   displayedColumns = ["employee", "employeeId", "status", "role", "joiningDate", "action"];
   constructor(toastr, fetchResource, employeeService) {
     this.toastr = toastr;
@@ -3884,7 +3883,6 @@ var EmployeeManagement2 = class _EmployeeManagement {
     this.toastr.info("Email Settings feature clicked", "Info");
   }
   onBulkUpload() {
-    this.showProfileModal = true;
   }
   closeProfileModal() {
     this.showProfileModal = false;
@@ -4148,4 +4146,4 @@ var EmployeeManagement2 = class _EmployeeManagement {
 export {
   EmployeeManagement2 as EmployeeManagement
 };
-//# sourceMappingURL=chunk-6Q22LEDR.js.map
+//# sourceMappingURL=chunk-CL6KU5DR.js.map

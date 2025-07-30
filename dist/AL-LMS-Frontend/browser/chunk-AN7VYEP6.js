@@ -17,10 +17,10 @@ import {
 } from "./chunk-QGMV6P27.js";
 import {
   EmployeeManagement
-} from "./chunk-FUHIFWV4.js";
+} from "./chunk-E4SDOMF7.js";
 import {
   FetchResource
-} from "./chunk-DPRSOPV4.js";
+} from "./chunk-OJS7QDI2.js";
 import {
   DefaultValueAccessor,
   FormBuilder,
@@ -942,12 +942,12 @@ var AddEmployee = class _AddEmployee {
             this.cdr.detectChanges();
             this.employeeChanged.emit();
           } else {
-            this.toastr.error("Failed to update employee details", "Error");
+            this.toastr.error(this.fetchResource.error()?.message || "Failed to update employee details", "Error");
             this.loading = false;
             this.cdr.detectChanges();
           }
         } catch (error) {
-          this.toastr.error(error?.errors?.message || "Failed to update employee details", "Error");
+          this.toastr.error(this.fetchResource.error()?.message || "Failed to update employee details", "Error");
           this.loading = false;
           this.cdr.detectChanges();
         } finally {
@@ -974,7 +974,7 @@ var AddEmployee = class _AddEmployee {
             this.cdr.detectChanges();
             this.employeeChanged.emit();
           } else {
-            this.toastr.error("Failed to add employee", "Error");
+            this.toastr.error(this.fetchResource.error()?.message || "Failed to add employee", "Error");
             this.loading = false;
             this.cdr.detectChanges();
           }
@@ -2123,4 +2123,4 @@ select.placeholder {
 export {
   AddEmployee
 };
-//# sourceMappingURL=chunk-C2TGPN6H.js.map
+//# sourceMappingURL=chunk-AN7VYEP6.js.map

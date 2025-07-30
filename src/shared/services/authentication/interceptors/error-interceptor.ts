@@ -21,8 +21,7 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
       else if([500,501,503].includes(err.status)){
           router.navigateByUrl('Error');
       }
-      const error = err.error?.message || err.statusText;
-      return throwError(() => error);
+      return throwError(() => err);
     })
   );
 };

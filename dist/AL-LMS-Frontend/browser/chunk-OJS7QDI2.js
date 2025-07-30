@@ -26,8 +26,13 @@ function apiResponseHandler() {
       if (res.success === void 0) {
         return res;
       }
-      if (res.success === false) {
-        throw new Error(res.message || res.error || "API call failed");
+      if (res.success === false || res.status === "fail") {
+        console.error("API Error:", res);
+        throw {
+          status: res.statusCode || 422,
+          error: res,
+          message: res.message || "Validation error"
+        };
       }
       if (res !== null && res !== void 0) {
         return res;
@@ -35,7 +40,7 @@ function apiResponseHandler() {
     }
     return res;
   }), catchError((error) => {
-    return throwError(() => error.error?.message || error.message || "An error occurred");
+    return throwError(() => error);
   }));
 }
 
@@ -52,12 +57,24 @@ var FetchResource = class _FetchResource {
     this._error.set(null);
     try {
       const result = await firstValueFrom(observable$.pipe(apiResponseHandler()));
-      console.log("Fetch result:", result);
       this._data.set(result);
       return result;
     } catch (err) {
       const status = err?.status ?? null;
-      const message = typeof err === "string" ? err : err?.message || err?.error?.errorMessage || "Unknown error";
+      let message = "Unknown error";
+      if (typeof err === "string") {
+        message = err;
+      } else if (err?.error?.errors && typeof err.error.errors === "object") {
+        const firstFieldKey = Object.keys(err.error.errors)[0];
+        const firstErrorMessages = err.error.errors[firstFieldKey];
+        if (Array.isArray(firstErrorMessages) && firstErrorMessages.length > 0) {
+          message = firstErrorMessages[0];
+        }
+      } else if (err?.message) {
+        message = err.message;
+      } else if (err?.error?.errorMessage) {
+        message = err.error.errorMessage;
+      }
       this._error.set({ message, status });
       this._data.set(null);
       return null;
@@ -101,4 +118,4 @@ export {
   apiResponseHandler,
   FetchResource
 };
-//# sourceMappingURL=chunk-DPRSOPV4.js.map
+//# sourceMappingURL=chunk-OJS7QDI2.js.map

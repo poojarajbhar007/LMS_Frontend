@@ -20,15 +20,25 @@ export class FetchResource {
       const result = await firstValueFrom(
         observable$.pipe(apiResponseHandler<T>())
       );
-      console.log('Fetch result:', result);
       this._data.set(result);
       return result;
     } catch (err: any) {
       const status = err?.status ?? null;
-      const message =
-        typeof err === 'string'
-          ? err
-          : err?.message || err?.error?.errorMessage || 'Unknown error';
+      let message = 'Unknown error';
+
+      if (typeof err === 'string') {
+        message = err;
+      } else if (err?.error?.errors && typeof err.error.errors === 'object') {
+        const firstFieldKey = Object.keys(err.error.errors)[0];
+        const firstErrorMessages = err.error.errors[firstFieldKey];
+        if (Array.isArray(firstErrorMessages) && firstErrorMessages.length > 0) {
+          message = firstErrorMessages[0];
+        }
+      } else if (err?.message) {
+        message = err.message;
+      } else if (err?.error?.errorMessage) {
+        message = err.error.errorMessage;
+      }
       this._error.set({ message, status });
       this._data.set(null);
       return null;

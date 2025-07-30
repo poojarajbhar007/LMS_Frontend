@@ -167,7 +167,9 @@ var Dashboard = class _Dashboard {
         this.router.navigate(["/dashboard/employee"]).then((success) => {
           if (success) {
           } else {
-            this.toastr.error("Failed to load Employee Management", "Navigation Error");
+            if (this.getActiveMenuItemName() !== "Employee Management") {
+              this.toastr.error("Failed to load Employee Management", "Navigation Error");
+            }
           }
         });
       }
@@ -349,4 +351,4 @@ var Dashboard = class _Dashboard {
 export {
   Dashboard
 };
-//# sourceMappingURL=chunk-7ZSP7TAH.js.map
+//# sourceMappingURL=chunk-3Z4KND7N.js.map

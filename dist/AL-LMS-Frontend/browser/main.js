@@ -4,7 +4,7 @@ import {
   ROLE_SELECTION,
   SUPPORT_URL,
   apiResponseHandler
-} from "./chunk-DPRSOPV4.js";
+} from "./chunk-OJS7QDI2.js";
 import {
   DefaultValueAccessor,
   FormControl,
@@ -1014,13 +1014,13 @@ var routes = [
   { path: "choose-role", component: RoleLanding },
   {
     path: "dashboard",
-    loadComponent: () => import("./chunk-7ZSP7TAH.js").then((m) => m.Dashboard),
+    loadComponent: () => import("./chunk-3Z4KND7N.js").then((m) => m.Dashboard),
     children: [
       { path: "", redirectTo: "/dashboard/home", pathMatch: "full" },
       { path: "home", loadComponent: () => import("./chunk-JOFDH43J.js").then((m) => m.Home) },
-      { path: "employee", loadComponent: () => import("./chunk-6Q22LEDR.js").then((m) => m.EmployeeManagement) },
-      { path: "save", loadComponent: () => import("./chunk-VHOIBOK2.js").then((m) => m.AddEmployee) },
-      { path: "profile", loadComponent: () => import("./chunk-MRYH4U3S.js").then((m) => m.Profile) }
+      { path: "employee", loadComponent: () => import("./chunk-CL6KU5DR.js").then((m) => m.EmployeeManagement) },
+      { path: "save", loadComponent: () => import("./chunk-JVYI7DKD.js").then((m) => m.AddEmployee) },
+      { path: "profile", loadComponent: () => import("./chunk-5POJESO3.js").then((m) => m.Profile) }
     ]
   },
   {
@@ -1202,8 +1202,7 @@ var errorInterceptor = (req, next) => {
     } else if ([500, 501, 503].includes(err.status)) {
       router.navigateByUrl("Error");
     }
-    const error = err.error?.message || err.statusText;
-    return throwError(() => error);
+    return throwError(() => err);
   }));
 };
 

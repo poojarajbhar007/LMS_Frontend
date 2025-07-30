@@ -26,8 +26,7 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
   addEmployeeMode: 'add' | 'edit' = 'add';
   @ViewChild(Profile) profileComponent?: Profile;
   selectedEmployee = signal<Employee | null>(null);
-  
-  // Material table columns
+
   displayedColumns: string[] = ['employee', 'employeeId', 'status', 'role', 'joiningDate', 'action'];
 
   constructor(
@@ -126,7 +125,6 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
   }
 
   onBulkUpload(): void {
-    this.showProfileModal = true;
   }
 
   closeProfileModal(): void {

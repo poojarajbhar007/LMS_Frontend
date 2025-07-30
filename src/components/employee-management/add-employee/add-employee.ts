@@ -170,12 +170,12 @@ export class AddEmployee implements OnInit, OnChanges {
             this.cdr.detectChanges();
             this.employeeChanged.emit();
           } else {
-            this.toastr.error('Failed to update employee details', 'Error');
+            this.toastr.error(this.fetchResource.error()?.message || 'Failed to update employee details', 'Error');
             this.loading = false;
             this.cdr.detectChanges();
           }
         } catch (error: any) {
-          this.toastr.error(error?.errors?.message || 'Failed to update employee details', 'Error');
+          this.toastr.error(this.fetchResource.error()?.message || 'Failed to update employee details', 'Error');
           this.loading = false;
           this.cdr.detectChanges();
         } finally {
@@ -204,7 +204,7 @@ export class AddEmployee implements OnInit, OnChanges {
             this.cdr.detectChanges();
             this.employeeChanged.emit();
           } else {
-            this.toastr.error('Failed to add employee', 'Error');
+            this.toastr.error(this.fetchResource.error()?.message || 'Failed to add employee', 'Error');
             this.loading = false;
             this.cdr.detectChanges();
           }
