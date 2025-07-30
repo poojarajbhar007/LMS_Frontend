@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "sources": ["src/employee-module/employee-home/employee-home.css"],
-  "sourcesContent": [".btn-danger{\r\n    background-color: #ff0000;\r\n}"],
-  "mappings": ";AAAA,CAAA;AACI,oBAAA;AACJ;",
-  "names": []
-}
