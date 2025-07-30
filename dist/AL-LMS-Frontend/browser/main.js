@@ -574,6 +574,7 @@ var RoleLanding = class _RoleLanding {
   loginBanner = "";
   companyBanner = "";
   Role = Role;
+  AdminCategory = "Admin";
   constructor(location, route, roleService, fetchResource, toastr, router, cookieService) {
     this.location = location;
     this.route = route;
@@ -624,6 +625,8 @@ var RoleLanding = class _RoleLanding {
           created_at: result.user.created_at,
           updated_at: result.user.updated_at
         };
+        console.log("Token: ", loggedInUser.token);
+        console.log("Role: ", loggedInUser.role);
         this.cookieService.set("loggedInUser", JSON.stringify(loggedInUser));
         this.toastr.success("Welcome " + loggedInUser.name, "Success");
         if (role == Role.Admin) {

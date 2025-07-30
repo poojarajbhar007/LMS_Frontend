@@ -23,6 +23,7 @@ export class RoleLanding implements OnInit {
   loginBanner :string = '';
   companyBanner :string ='';
   Role = Role;
+  AdminCategory :string = 'Admin';
 
   constructor(
     private location: Location,
@@ -52,6 +53,7 @@ export class RoleLanding implements OnInit {
 
   async selectRole(role: Role): Promise<void> {
     const session_token = this.cookieService.get('session_token');
+    
     const request: roleRequest = {
       session_token: session_token,
       role: role
@@ -81,6 +83,8 @@ export class RoleLanding implements OnInit {
           created_at: result.user.created_at,
           updated_at: result.user.updated_at,
         };
+        console.log("Token: ", loggedInUser.token);
+        console.log("Role: ", loggedInUser.role);
         this.cookieService.set('loggedInUser', JSON.stringify(loggedInUser)); 
         this.toastr.success('Welcome ' + loggedInUser.name, 'Success');
         if(role == Role.Admin ){
