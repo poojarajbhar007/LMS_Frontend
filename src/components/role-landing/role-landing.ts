@@ -83,11 +83,10 @@ export class RoleLanding implements OnInit {
           created_at: result.user.created_at,
           updated_at: result.user.updated_at,
         };
-        console.log("Token: ", loggedInUser.token);
-        console.log("Role: ", loggedInUser.role);
+        localStorage.setItem("adminToken", loggedInUser.token);
         this.cookieService.set('loggedInUser', JSON.stringify(loggedInUser)); 
         this.toastr.success('Welcome ' + loggedInUser.name, 'Success');
-        if(role == Role.Admin ){
+        if(role == Role.SuperAdmin ){
             this.router.navigate(['/dashboard']);
         }
         if(role == Role.Employee){

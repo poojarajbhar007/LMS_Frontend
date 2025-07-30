@@ -1,4 +1,5 @@
 export enum Role {
   Admin = 'admin',
-  Employee = 'employee'
+  Employee = 'employee',
+  SuperAdmin = 'super-admin',
 }
