@@ -23,8 +23,6 @@ export class RoleLanding implements OnInit {
   companyBanner :string ='';
   Role = Role;
   AdminCategory :string = 'Admin';
-  token: string | null = null;
-  user: string | null = null;
   roles: string[] = [];
 
 
@@ -41,30 +39,14 @@ export class RoleLanding implements OnInit {
   async ngOnInit(): Promise<void> {
 
     this.route.queryParamMap.subscribe(params => {
-      console.log('Inside subscription');
-
-      this.token = params.get('token');
-      console.log('Token:', this.token);
-
-      this.user = params.get('user');
-      console.log('User:', this.user);
-
       const rolesParam = params.get('roles');
-      console.log('RolesParam:', rolesParam);
-
-      if (rolesParam) {
-        try {
-          this.roles = JSON.parse(rolesParam);
-        } catch (e) {
-          console.error('Error parsing roles:', e);
-        }
+      if(rolesParam?.length === 3){
+        this.AdminCategory = 'Super Admin';
       }
     });
-
-    console.log('After subscription');
     this.loginBanner = LOGIN_BANNER;
     this.companyBanner = COMPANY_BANNER;
-    const token = this.route.snapshot.queryParamMap.get('session_token');
+    const token = this.route.snapshot.queryParamMap.get('token');
     if (!token) {
       this.toastr.error('Session token not found');
       return Promise.reject('Session token not found');
@@ -77,6 +59,10 @@ export class RoleLanding implements OnInit {
     return Promise.resolve();
   }
 
+  get adminRole(): Role {
+  return this.AdminCategory === 'Super Admin' ? Role.SuperAdmin : Role.Admin;
+  }
+  
   async selectRole(role: Role): Promise<void> {
     const session_token = this.cookieService.get('session_token');
     

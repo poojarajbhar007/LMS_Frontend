@@ -86,7 +86,8 @@ import {
   ɵɵpureFunction1,
   ɵɵresetView,
   ɵɵrestoreView,
-  ɵɵtext
+  ɵɵtext,
+  ɵɵtextInterpolate
 } from "./chunk-DAHV56RU.js";
 
 // node_modules/@angular/platform-browser/fesm2022/animations/async.mjs
@@ -576,8 +577,6 @@ var RoleLanding = class _RoleLanding {
   companyBanner = "";
   Role = Role;
   AdminCategory = "Admin";
-  token = null;
-  user = null;
   roles = [];
   constructor(location, route, roleService, fetchResource, toastr, router, cookieService) {
     this.location = location;
@@ -590,25 +589,14 @@ var RoleLanding = class _RoleLanding {
   }
   async ngOnInit() {
     this.route.queryParamMap.subscribe((params) => {
-      console.log("Inside subscription");
-      this.token = params.get("token");
-      console.log("Token:", this.token);
-      this.user = params.get("user");
-      console.log("User:", this.user);
       const rolesParam = params.get("roles");
-      console.log("RolesParam:", rolesParam);
-      if (rolesParam) {
-        try {
-          this.roles = JSON.parse(rolesParam);
-        } catch (e) {
-          console.error("Error parsing roles:", e);
-        }
+      if (rolesParam?.length === 3) {
+        this.AdminCategory = "Super Admin";
       }
     });
-    console.log("After subscription");
     this.loginBanner = LOGIN_BANNER;
     this.companyBanner = COMPANY_BANNER;
-    const token = this.route.snapshot.queryParamMap.get("session_token");
+    const token = this.route.snapshot.queryParamMap.get("token");
     if (!token) {
       this.toastr.error("Session token not found");
       return Promise.reject("Session token not found");
@@ -617,6 +605,9 @@ var RoleLanding = class _RoleLanding {
     this.location.replaceState(this.router.url.split("?")[0]);
     this.toastr.success("Select role to continue", "Success");
     return Promise.resolve();
+  }
+  get adminRole() {
+    return this.AdminCategory === "Super Admin" ? Role.SuperAdmin : Role.Admin;
   }
   async selectRole(role) {
     const session_token = this.cookieService.get("session_token");
@@ -670,7 +661,7 @@ var RoleLanding = class _RoleLanding {
   static \u0275fac = function RoleLanding_Factory(__ngFactoryType__) {
     return new (__ngFactoryType__ || _RoleLanding)(\u0275\u0275directiveInject(Location), \u0275\u0275directiveInject(ActivatedRoute), \u0275\u0275directiveInject(RoleService), \u0275\u0275directiveInject(FetchResource), \u0275\u0275directiveInject(ToastrService), \u0275\u0275directiveInject(Router), \u0275\u0275directiveInject(CookieService));
   };
-  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _RoleLanding, selectors: [["app-role-landing"]], decls: 35, vars: 6, consts: [["id", "LoginDiv"], ["id", "LoginContainer", 2, "left", "0px", "margin-top", "8%", "height", "70vh"], ["id", "logo", 3, "ngStyle"], [1, "text-2xl", "font-semibold", "text-gray-900", 2, "margin-bottom", "0px", "font-weight", "700"], [1, "text-[#6F6C8F]", 2, "font-weight", "500"], [3, "click"], [1, "group", "bg-[var(--NEUTRAL_BUTTON_BACKGROUND_COLOR)]", "text-[var(--NEUTRAL_BUTTON_TEXT_COLOR)]", "border", "rounded-xl", "flex", "items-center", "gap-2", "cursor-pointer", "hover:bg-[var(--ACTION_BUTTON_HOVER_COLOR)]", "transition", 2, "padding", "0px 3%"], ["id", "shield", 1, "bg-[var(--USER_ICON_BACKGROUND_COLOR)]", "bg-opacity-20", "rounded-xl", "p-2", "w-[22%]", "group-hover:bg-[var(--ADMIN_ICON_BACKGROUND_COLOR)]"], ["src", "assets/images/GreyShield.svg", "alt", "Shield", 1, "shield-icon", "group-hover-shield"], [1, "text-left"], [1, "font-bold", "text-lg", "group-hover:text-white", 2, "margin-top", "3%", "font-size", "1.3rem", "margin-bottom", "0px", "font-weight", "700"], [1, "text-sm", "group-hover:text-white", 2, "color", "#A0A3BD", "font-weight", "500"], [1, "group", "border", "rounded-xl", "flex", "items-center", "gap-2", "text-left", "cursor-pointer", "hover:bg-[var(--ACTION_BUTTON_HOVER_COLOR)]", "transition", 2, "padding", "0px 3%", "margin-bottom", "4%"], ["id", "emp-icon", 1, "bg-[var(--USER_ICON_BACKGROUND_COLOR)]", "bg-opacity-20", "rounded-xl", "p-2", "w-[22%]", "group-hover:bg-[var(--ADMIN_ICON_BACKGROUND_COLOR)]"], ["src", "assets/images/GreyEmp.svg", "alt", "Employee", 1, "emp-icon", "group-hover-emp"], [1, "w-full", "text-[var(--FOOTER_PARA_TEXT_COLOR)]", "text-center", 2, "border-top", "2px solid #BDBDBD", "padding-top", "5%", "color", "#BCBCBC"], ["id", "LoginPosterContainer", 3, "ngStyle"], [1, "fade-out"], [1, "quote"], [1, "quote-text"], [1, "quote-author"]], template: function RoleLanding_Template(rf, ctx) {
+  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _RoleLanding, selectors: [["app-role-landing"]], decls: 35, vars: 7, consts: [["id", "LoginDiv"], ["id", "LoginContainer", 2, "left", "0px", "margin-top", "8%", "height", "70vh"], ["id", "logo", 3, "ngStyle"], [1, "text-2xl", "font-semibold", "text-gray-900", 2, "margin-bottom", "0px", "font-weight", "700"], [1, "text-[#6F6C8F]", 2, "font-weight", "500"], [3, "click"], [1, "group", "bg-[var(--NEUTRAL_BUTTON_BACKGROUND_COLOR)]", "text-[var(--NEUTRAL_BUTTON_TEXT_COLOR)]", "border", "rounded-xl", "flex", "items-center", "gap-2", "cursor-pointer", "hover:bg-[var(--ACTION_BUTTON_HOVER_COLOR)]", "transition", 2, "padding", "0px 3%"], ["id", "shield", 1, "bg-[var(--USER_ICON_BACKGROUND_COLOR)]", "bg-opacity-20", "rounded-xl", "p-2", "w-[22%]", "group-hover:bg-[var(--ADMIN_ICON_BACKGROUND_COLOR)]"], ["src", "assets/images/GreyShield.svg", "alt", "Shield", 1, "shield-icon", "group-hover-shield"], [1, "text-left"], [1, "font-bold", "text-lg", "group-hover:text-white", 2, "margin-top", "3%", "font-size", "1.3rem", "margin-bottom", "0px", "font-weight", "700"], [1, "text-sm", "group-hover:text-white", 2, "color", "#A0A3BD", "font-weight", "500"], [1, "group", "border", "rounded-xl", "flex", "items-center", "gap-2", "text-left", "cursor-pointer", "hover:bg-[var(--ACTION_BUTTON_HOVER_COLOR)]", "transition", 2, "padding", "0px 3%", "margin-bottom", "4%"], ["id", "emp-icon", 1, "bg-[var(--USER_ICON_BACKGROUND_COLOR)]", "bg-opacity-20", "rounded-xl", "p-2", "w-[22%]", "group-hover:bg-[var(--ADMIN_ICON_BACKGROUND_COLOR)]"], ["src", "assets/images/GreyEmp.svg", "alt", "Employee", 1, "emp-icon", "group-hover-emp"], [1, "w-full", "text-[var(--FOOTER_PARA_TEXT_COLOR)]", "text-center", 2, "border-top", "2px solid #BDBDBD", "padding-top", "5%", "color", "#BCBCBC"], ["id", "LoginPosterContainer", 3, "ngStyle"], [1, "fade-out"], [1, "quote"], [1, "quote-text"], [1, "quote-author"]], template: function RoleLanding_Template(rf, ctx) {
     if (rf & 1) {
       \u0275\u0275elementStart(0, "div", 0)(1, "div", 1);
       \u0275\u0275element(2, "div", 2);
@@ -682,13 +673,13 @@ var RoleLanding = class _RoleLanding {
       \u0275\u0275elementEnd()();
       \u0275\u0275elementStart(8, "button", 5);
       \u0275\u0275listener("click", function RoleLanding_Template_button_click_8_listener() {
-        return ctx.selectRole(ctx.Role.SuperAdmin);
+        return ctx.selectRole(ctx.adminRole);
       });
       \u0275\u0275elementStart(9, "div", 6)(10, "div", 7);
       \u0275\u0275element(11, "img", 8);
       \u0275\u0275elementEnd();
       \u0275\u0275elementStart(12, "div", 9)(13, "h4", 10);
-      \u0275\u0275text(14, "Admin");
+      \u0275\u0275text(14);
       \u0275\u0275elementEnd();
       \u0275\u0275elementStart(15, "p", 11);
       \u0275\u0275text(16, "Set leave policies, manage employees, and handle all leave approvals across the organization.");
@@ -720,9 +711,11 @@ var RoleLanding = class _RoleLanding {
     }
     if (rf & 2) {
       \u0275\u0275advance(2);
-      \u0275\u0275property("ngStyle", \u0275\u0275pureFunction1(2, _c02, "url(" + ctx.companyBanner + ")"));
-      \u0275\u0275advance(26);
-      \u0275\u0275property("ngStyle", \u0275\u0275pureFunction1(4, _c02, "url(" + ctx.loginBanner + ")"));
+      \u0275\u0275property("ngStyle", \u0275\u0275pureFunction1(3, _c02, "url(" + ctx.companyBanner + ")"));
+      \u0275\u0275advance(12);
+      \u0275\u0275textInterpolate(ctx.AdminCategory);
+      \u0275\u0275advance(14);
+      \u0275\u0275property("ngStyle", \u0275\u0275pureFunction1(5, _c02, "url(" + ctx.loginBanner + ")"));
     }
   }, dependencies: [CommonModule, NgStyle], styles: ["\n\n#logo[_ngcontent-%COMP%] {\n  width: 45%;\n  height: 10vh;\n  background-repeat: no-repeat;\n  background-size: contain;\n  position: relative;\n}\n#LoginContainer[_ngcontent-%COMP%] {\n  padding: 0px 10%;\n  align-items: self-start !important;\n  gap: 3%;\n}\n.shield-icon[_ngcontent-%COMP%] {\n  width: 48px;\n  height: 48px;\n  transition: filter 0.2s;\n  margin-left: 2%;\n}\n.group[_ngcontent-%COMP%]:hover   .group-hover-shield[_ngcontent-%COMP%] {\n  content: url(/assets/images/WhiteShield.svg);\n}\n.emp-icon[_ngcontent-%COMP%] {\n  width: 48px;\n  height: 48px;\n  transition: filter 0.2s;\n  margin-left: 4%;\n}\n.group[_ngcontent-%COMP%]:hover   .group-hover-emp[_ngcontent-%COMP%] {\n  content: url(/assets/images/WhiteEmp.svg);\n}\n@media (hover: hover) {\n  .group-hover\\:text-white[_ngcontent-%COMP%]:is(:where(.group):hover *) {\n    color: var(--color-white) !important;\n  }\n}\n@media (min-width: 992px) and (max-width: 1024px) {\n  #logo[_ngcontent-%COMP%] {\n    width: 65%;\n    height: 5vh;\n  }\n}\n@media (min-width: 500px) and (max-width: 991.98px) {\n  #logo[_ngcontent-%COMP%] {\n    width: 65%;\n    height: 5vh;\n  }\n  h4[_ngcontent-%COMP%] {\n    font-size: 120%;\n  }\n  p[_ngcontent-%COMP%] {\n    font-size: 80%;\n  }\n  #LoginContainer[_ngcontent-%COMP%] {\n    padding: 0px 5%;\n    height: 65vh;\n  }\n  #shield[_ngcontent-%COMP%], \n   #emp-icon[_ngcontent-%COMP%] {\n    width: 38%;\n  }\n}\n/*# sourceMappingURL=role-landing.css.map */", "\n\n#LoginDiv[_ngcontent-%COMP%] {\n  height: 100vh;\n}\n#LoginContainer[_ngcontent-%COMP%] {\n  display: flex;\n  position: relative;\n  left: 10%;\n  justify-content: center;\n  width: 50%;\n  height: 100%;\n  flex-direction: column;\n}\n#LoginPosterContainer[_ngcontent-%COMP%] {\n  position: fixed;\n  top: 0;\n  width: 50%;\n  height: 95vh;\n  display: flex;\n  background-repeat: no-repeat;\n  background-size: cover;\n  float: inline-end;\n  border-radius: 3%;\n  left: 48%;\n  margin: 1%;\n  padding: 0px 5%;\n}\n.fade-out[_ngcontent-%COMP%] {\n  position: absolute;\n  bottom: 0;\n  left: 0;\n  width: 100%;\n  height: 30%;\n  background:\n    linear-gradient(\n      to bottom,\n      rgba(255, 255, 255, 0) 0%,\n      rgba(255, 255, 255, 1) 100%);\n  pointer-events: none;\n}\n.quote[_ngcontent-%COMP%] {\n  position: relative;\n  width: 100%;\n  top: 85%;\n  left: 5%;\n}\n.quote-text[_ngcontent-%COMP%] {\n  width: 80%;\n  font-size: large;\n  color: #333;\n  margin-bottom: 10px;\n}\n.quote-author[_ngcontent-%COMP%] {\n  font-weight: 600;\n  color: #090350;\n}\n@media (min-width: 801px) and (max-width: 1228px) {\n  .quote[_ngcontent-%COMP%] {\n    top: 80%;\n  }\n}\n@media (min-width: 500px) and (max-width: 800.98px) {\n  .quote[_ngcontent-%COMP%] {\n    top: 70%;\n  }\n}\n/*# sourceMappingURL=auth-pages.css.map */"] });
 };
@@ -737,13 +730,13 @@ var RoleLanding = class _RoleLanding {
             <h2 class="text-2xl font-semibold text-gray-900" style="margin-bottom: 0px;font-weight: 700">Welcome, User!</h2>\r
             <p class="text-[#6F6C8F]" style="font-weight: 500;">Please choose your role to continue:</p>\r
         </div>\r
-        <button (click)="selectRole(Role.SuperAdmin)">\r
+        <button (click)="selectRole(adminRole)">\r
             <div class="group bg-[var(--NEUTRAL_BUTTON_BACKGROUND_COLOR)] text-[var(--NEUTRAL_BUTTON_TEXT_COLOR)] border rounded-xl  flex items-center gap-2  cursor-pointer hover:bg-[var(--ACTION_BUTTON_HOVER_COLOR)] transition" style="padding: 0px 3%;">\r
                 <div id="shield" class="bg-[var(--USER_ICON_BACKGROUND_COLOR)] bg-opacity-20 rounded-xl p-2 w-[22%] group-hover:bg-[var(--ADMIN_ICON_BACKGROUND_COLOR)]">\r
                     <img src="assets/images/GreyShield.svg" alt="Shield" class="shield-icon group-hover-shield"/>\r
                 </div>\r
                 <div class="text-left">\r
-                    <h4 class="font-bold text-lg group-hover:text-white" style="margin-top: 3%; font-size: 1.3rem ; margin-bottom: 0px;font-weight: 700;">Admin</h4>\r
+                    <h4 class="font-bold text-lg group-hover:text-white" style="margin-top: 3%; font-size: 1.3rem ; margin-bottom: 0px;font-weight: 700;">{{AdminCategory}}</h4>\r
                     <p class="text-sm group-hover:text-white" style="color: #A0A3BD; font-weight: 500;">Set leave policies, manage employees, and handle all leave approvals across the organization.</p>\r
                 </div>\r
             </div>\r

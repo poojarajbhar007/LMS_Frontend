@@ -6,13 +6,13 @@
             <h2 class="text-2xl font-semibold text-gray-900" style="margin-bottom: 0px;font-weight: 700">Welcome, User!</h2>
             <p class="text-[#6F6C8F]" style="font-weight: 500;">Please choose your role to continue:</p>
         </div>
-        <button (click)="selectRole(Role.SuperAdmin)">
+        <button (click)="selectRole(adminRole)">
             <div class="group bg-[var(--NEUTRAL_BUTTON_BACKGROUND_COLOR)] text-[var(--NEUTRAL_BUTTON_TEXT_COLOR)] border rounded-xl  flex items-center gap-2  cursor-pointer hover:bg-[var(--ACTION_BUTTON_HOVER_COLOR)] transition" style="padding: 0px 3%;">
                 <div id="shield" class="bg-[var(--USER_ICON_BACKGROUND_COLOR)] bg-opacity-20 rounded-xl p-2 w-[22%] group-hover:bg-[var(--ADMIN_ICON_BACKGROUND_COLOR)]">
                     <img src="assets/images/GreyShield.svg" alt="Shield" class="shield-icon group-hover-shield"/>
                 </div>
                 <div class="text-left">
-                    <h4 class="font-bold text-lg group-hover:text-white" style="margin-top: 3%; font-size: 1.3rem ; margin-bottom: 0px;font-weight: 700;">Admin</h4>
+                    <h4 class="font-bold text-lg group-hover:text-white" style="margin-top: 3%; font-size: 1.3rem ; margin-bottom: 0px;font-weight: 700;">{{AdminCategory}}</h4>
                     <p class="text-sm group-hover:text-white" style="color: #A0A3BD; font-weight: 500;">Set leave policies, manage employees, and handle all leave approvals across the organization.</p>
                 </div>
             </div>
