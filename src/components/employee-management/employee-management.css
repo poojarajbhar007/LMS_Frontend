@@ -199,170 +199,21 @@ th{
 .employee-management-buttons button {
   padding-right: 1.5rem ;
   padding-left: 1.5rem ;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-@media (max-width: 768px) {
-  .page-title {
-    font-size: 24px;
-  }
-  
-  .search-filter-section {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
-  }
-
-  .search-box {
-    width: 100%;
-  }
-  
-}
-
-@media (min-width: 1132px) and (max-width: 1340.98px) {
-  .filter-btn p{
-    font-size: small;
-  }
-  .search-filter-section{
-    margin-left: 0%;
-  }
-}
-
-@media (min-width: 996px) and (max-width: 1131.98px){
-  .search-filter-section{
-    margin-left: 0%;
-  }
-  .filter-btn p{
-    font-size: small;
-  }
-  .filter-btn{
-    width: 40%;
-  }
-}
-
-@media (min-width: 767px) and (max-width: 995.98px){
-  .search-filter-section{
-    margin-left: 0%;
-  }
-  .filter-btn p{
-    font-size: small;
-  }
-  .filter-btn{
-    width: 88%;
-    gap: 1%;
-    padding-left: 7%;
-  }
-}
-
-@media (min-width: 500px) and (max-width: 767.98px){
-  .search-icon{
-    left: 15%;
-	  font-size: x-small;
-    padding: 2%;
-  }
-  .search-input{
-    padding-left: 35%;
-    font-size: x-small;
-  }
-  .filter-btn{
-    padding: 12px 12px;
-    font-size: x-small;
-  }
-}
-
-@media (min-width: 500px) and (max-width: 849.98px){
-
-  .empList{
-    height: 65vh;
-  }
-    
-  .page-title{
-        font-size: larger;
-  }
-
-  .employee-management-buttons {
+@media screen and (max-width: 1019.98px) {
+  .grid-col1-1019{
     display: grid;
     grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
-    font-size: x-small;
-    width: 80%;
-    margin-left: 15%;
-  }
-
-  .employee-management-buttons button {
-    padding-left: 10% !important;
-    padding-right: 10% !important;
-  }
-  h2{
-    font-size: large;
-  }
-  p{
-    font-size: x-small;
-  }
-  .employee-management-icon{
-    font-size: small;
   }
 }
 
-@media (min-width: 850px) and (max-width: 1019.98px){
-  .empList{
-    height: 75vh;
-  }
-  .employee-management-buttons button {
-    padding-left: 7% !important;
-    padding-right: 7% !important;
-  }
-  .employee-management-buttons {
-      font-size: x-small;
-    }
-    h2{
-      font-size: larger;
-    }
-    p{
-      font-size: small;
-    }
-    .employee-management-icon{
-      font-size: small;
-      padding-right: 28% !important;
-    }
-}
-
-@media (min-width: 1020px) and (max-width: 1114.98px){
-  .empList{
-    height: 80vh;
-  }
-  .employee-management-buttons {
-    font-size: x-small;
-  }
-  h2{
-    font-size: larger;
-  }
-  p{
-    font-size: small;
-  }
-  .employee-management-icon{
-    font-size: small;
-    padding-right: 10%;
-  }
-}
-
-@media (min-width: 1115px) and (max-width: 1119.98px){
-  .employee-management-buttons {
-    font-size: x-small;
-  }
-  h2{
-    font-size: larger;
-  }
-  p{
-    font-size: small;
-  }
-  .employee-management-icon{
-    font-size: larger;
-    padding-right: 10%;
-  }
-}
-
-@media (min-width: 1120px) and (max-width: 1439.98px){
-   .employee-management-buttons {
-    font-size: small;
+@media screen and (min-width: 799.98px) {
+  .w-64{
+    min-width: none;
   }
 }
 

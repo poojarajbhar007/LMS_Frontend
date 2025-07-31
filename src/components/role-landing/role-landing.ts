@@ -10,7 +10,6 @@ import { CookieService } from 'ngx-cookie-service';
 import { roleRequest } from '../../shared/models/requestModels/roleRequest';
 import { roleSelectionResponse } from '../../shared/models/responseModels/roleSelectionResponse';
 import { LoggedInUser } from '../../shared/models/LoggedInUser';
-import { Authentication } from '../../shared/services/authentication/authentication';
 
 @Component({
   selector: 'app-role-landing',
@@ -24,6 +23,10 @@ export class RoleLanding implements OnInit {
   companyBanner :string ='';
   Role = Role;
   AdminCategory :string = 'Admin';
+  token: string | null = null;
+  user: string | null = null;
+  roles: string[] = [];
+
 
   constructor(
     private location: Location,
@@ -36,6 +39,26 @@ export class RoleLanding implements OnInit {
   ) { }
 
   async ngOnInit(): Promise<void> {
+
+    this.route.queryParamMap.subscribe(params => {
+      this.token = params.get('token');
+      this.user = params.get('user');
+      const rolesParam = params.get('roles');
+
+      if (rolesParam) {
+        try {
+          this.roles = JSON.parse(rolesParam);
+        } catch (e) {
+          console.error('Error parsing roles:', e);
+        }
+      }
+
+      console.log('Token:', this.token);
+      console.log('User:', this.user);
+      console.log('Roles:', this.roles);
+    });
+
+
     this.loginBanner = LOGIN_BANNER;
     this.companyBanner = COMPANY_BANNER;
     const token = this.route.snapshot.queryParamMap.get('session_token');

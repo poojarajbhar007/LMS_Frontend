@@ -46,40 +46,40 @@ var _forTrack0 = ($index, $item) => $item.title;
 var _forTrack1 = ($index, $item) => $item.date;
 var _forTrack2 = ($index, $item) => $item.name;
 var _forTrack3 = ($index, $item) => $item.email;
-function Home_For_17_img_4_Template(rf, ctx) {
+function Home_For_14_img_4_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275element(0, "img", 55);
+  }
+}
+function Home_For_14_img_5_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275element(0, "img", 56);
+  }
+}
+function Home_For_14_img_6_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275element(0, "img", 57);
   }
 }
-function Home_For_17_img_5_Template(rf, ctx) {
+function Home_For_14_img_7_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275element(0, "img", 58);
   }
 }
-function Home_For_17_img_6_Template(rf, ctx) {
+function Home_For_14_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275element(0, "img", 59);
-  }
-}
-function Home_For_17_img_7_Template(rf, ctx) {
-  if (rf & 1) {
-    \u0275\u0275element(0, "img", 60);
-  }
-}
-function Home_For_17_Template(rf, ctx) {
-  if (rf & 1) {
-    \u0275\u0275elementStart(0, "div", 11);
-    \u0275\u0275element(1, "div", 47);
-    \u0275\u0275elementStart(2, "div", 48)(3, "div", 49);
-    \u0275\u0275template(4, Home_For_17_img_4_Template, 1, 0, "img", 50)(5, Home_For_17_img_5_Template, 1, 0, "img", 51)(6, Home_For_17_img_6_Template, 1, 0, "img", 52)(7, Home_For_17_img_7_Template, 1, 0, "img", 53);
+    \u0275\u0275elementStart(0, "div", 9);
+    \u0275\u0275element(1, "div", 45);
+    \u0275\u0275elementStart(2, "div", 46)(3, "div", 47);
+    \u0275\u0275template(4, Home_For_14_img_4_Template, 1, 0, "img", 48)(5, Home_For_14_img_5_Template, 1, 0, "img", 49)(6, Home_For_14_img_6_Template, 1, 0, "img", 50)(7, Home_For_14_img_7_Template, 1, 0, "img", 51);
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(8, "div", 54);
+    \u0275\u0275elementStart(8, "div", 52);
     \u0275\u0275text(9);
     \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(10, "div", 55);
+    \u0275\u0275elementStart(10, "div", 53);
     \u0275\u0275text(11);
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(12, "div", 56);
+    \u0275\u0275elementStart(12, "div", 54);
     \u0275\u0275text(13);
     \u0275\u0275elementEnd()();
   }
@@ -101,11 +101,11 @@ function Home_For_17_Template(rf, ctx) {
     \u0275\u0275textInterpolate(metric_r1.change);
   }
 }
-function Home_For_53_Template(rf, ctx) {
+function Home_For_50_Template(rf, ctx) {
   if (rf & 1) {
     const _r2 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "button", 61);
-    \u0275\u0275listener("click", function Home_For_53_Template_button_click_0_listener() {
+    \u0275\u0275elementStart(0, "button", 59);
+    \u0275\u0275listener("click", function Home_For_50_Template_button_click_0_listener() {
       const day_r3 = \u0275\u0275restoreView(_r2).$implicit;
       const ctx_r3 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r3.selectDate(day_r3));
@@ -121,15 +121,15 @@ function Home_For_53_Template(rf, ctx) {
     \u0275\u0275textInterpolate1(" ", day_r3.date.getDate(), " ");
   }
 }
-function Home_For_59_Template(rf, ctx) {
+function Home_For_56_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "div", 29)(1, "div", 62);
-    \u0275\u0275element(2, "img", 63);
+    \u0275\u0275elementStart(0, "div", 27)(1, "div", 60);
+    \u0275\u0275element(2, "img", 61);
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(3, "div")(4, "div", 64);
+    \u0275\u0275elementStart(3, "div")(4, "div", 62);
     \u0275\u0275text(5);
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(6, "div", 65);
+    \u0275\u0275elementStart(6, "div", 63);
     \u0275\u0275text(7);
     \u0275\u0275elementEnd()()();
   }
@@ -141,18 +141,18 @@ function Home_For_59_Template(rf, ctx) {
     \u0275\u0275textInterpolate(event_r5.date);
   }
 }
-function Home_For_67_Template(rf, ctx) {
+function Home_For_64_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "div", 34)(1, "div", 66)(2, "div", 67)(3, "span", 68);
+    \u0275\u0275elementStart(0, "div", 32)(1, "div", 64)(2, "div", 65)(3, "span", 66);
     \u0275\u0275text(4, "OM");
     \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(5, "div")(6, "div", 69);
+    \u0275\u0275elementStart(5, "div")(6, "div", 67);
     \u0275\u0275text(7);
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(8, "div", 70);
+    \u0275\u0275elementStart(8, "div", 68);
     \u0275\u0275text(9);
     \u0275\u0275elementEnd()()();
-    \u0275\u0275elementStart(10, "div", 71);
+    \u0275\u0275elementStart(10, "div", 69);
     \u0275\u0275text(11);
     \u0275\u0275elementEnd()();
   }
@@ -280,135 +280,128 @@ var Home = class _Home {
   static \u0275fac = function Home_Factory(__ngFactoryType__) {
     return new (__ngFactoryType__ || _Home)();
   };
-  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _Home, selectors: [["app-home"]], decls: 100, vars: 2, consts: [[1, "flex-1", "px-10", "py-2", "overflow-auto"], [1, "flex", "justify-between", "items-center", 2, "margin-bottom", "1%"], [1, "text-3xl", "font-semibold", "mb-1", 2, "color", "#ff1916 !important"], [1, "text-[var(--PARA_TEXT_COLOR)]"], [1, "bg-[var(--ACTION_BUTTON_BACKGROUND_COLOR)]", "hover:bg-[var(--ACTION_BUTTON_HOVER_COLOR)]", "text-[var(--ACTION_BUTTON_TEXT_COLOR)]", "px-4", "py-2", "flex", "items-center", "transition-colors", "addEmp", 2, "border-radius", "7px", "margin-bottom", "2%", 3, "click"], [1, "fas", "fa-plus", "mr-2", "addIcon"], [1, "mainContent", "overflow-y-auto", 2, "max-height", "70vh", "scrollbar-width", "none", "-ms-overflow-style", "none", "padding-bottom", "2%"], [2, "margin-bottom", "2%"], [1, "text-gray-900", "flex", "items-center", 2, "margin-bottom", "3%", "font-size", "larger", "font-weight", "500"], ["src", "assets/images/trending_up.svg", "alt", "Key Metrics", 1, "pr-2", "w-10", "h-7", "inline-block", "align-middle"], [1, "grid", "grid-cols-1", "md:grid-cols-2", "lg:grid-cols-4", "grid-cols-3-1366", "grid-cols-2-1366", "gap-8"], [1, "relative", "bg-red-50", "rounded-2xl", "min-h-[140px]", "flex", "flex-col", "justify-between", "px-7", "py-6", 2, "background-color", "#FEECEC", "margin-bottom", "5%", "box-shadow", "3px 0.4rem 0.2rem 0px rgba(0, 0, 0, 0.075) !important"], [1, "mb-8"], [1, "text-lg", "font-semibold", "text-gray-900", "flex", "items-center", 2, "margin-bottom", "2%", "font-size", "larger", "font-weight", "500"], ["src", "assets/images/calendar_today.svg", "alt", "Overview", 1, "pr-2", "w-10", "h-7", "inline-block", "align-middle"], [1, "grid", "grid-cols-1", "lg:grid-cols-3", "Overview-grid-cols", "gap-6"], [1, "bg-white", "rounded-xl", "border", "p-4", "w-full"], [1, "font-bold", "text-2xl", "text-gray-900", "w-full", "mb-0"], [1, "text-base", "text-[#7B6F98]", "mb-4", "w-full"], [1, "w-full", "flex", "flex-col", "items-center"], [1, "flex", "items-center", "justify-between", "w-full", "mb-2"], [1, "text-2xl", "text-gray-400", "hover:text-gray-600", "px-2", 3, "click"], [1, "font-bold", "text-lg", "text-gray-900"], [1, "grid", "grid-cols-7", "text-center", "text-xs", "text-[#7B6F98]", "font-semibold", "mb-1", "w-full"], [1, "grid", "grid-cols-7", "text-center", "text-base", "text-gray-900", "gap-y-1", "w-full", "mb-4"], [1, "w-8", "h-8", "flex", "items-center", "justify-center", "mx-auto", "mb-1", "transition-colors", 3, "disabled", "ngClass"], [1, "w-full", "my-2", "border-t", "border-gray-200"], [1, "w-full", "mt-2"], [1, "font-bold", "text-lg", "text-gray-900", "mb-4"], [1, "flex", "items-center", "mb-4", "gap-3"], [1, "bg-white", "rounded-lg", "border", "p-6", "w-full", "h-[45vh]", "RecentJoiners"], [1, "font-semibold", "text-gray-900", "text-lg", 2, "margin-bottom", "-1% !important"], [1, "text-base", "text-gray-500", 2, "margin-bottom", "5%"], [1, ""], [1, "flex", "items-center", "justify-between"], [1, "bg-white", "rounded-2xl", "border", "p-6", "flex", "flex-col", "justify-between", "w-full", "h-[45vh]"], [1, "text-base", "text-[var(--PARA_TEXT_COLOR)]", 2, "margin-bottom", "4%"], [1, "flex", "flex-col", "flex-1"], [1, "flex", "items-center", "justify-between", "mb-1"], [1, "font-semibold", "text-gray-900"], [1, "text-gray-400", "font-semibold", 2, "font-weight", "400"], [1, "w-full", "h-2", "bg-gray-200", "rounded-full", 2, "margin-bottom", "4%"], [1, "h-2", "bg-blue-500", "rounded-full", 2, "width", "48%"], [1, "h-2", "bg-yellow-400", "rounded-full", 2, "width", "20%"], [1, "h-2", "bg-green-500", "rounded-full", 2, "width", "32%"], [1, "flex", "justify-end", "mt-4"], [1, "font-bold"], [1, "absolute", "top-0", "right-0", "w-12", "h-12", "bg-[#FCD9D9]", "rounded-bl-[80%]"], [1, "flex", "items-center", "justify-between", "mb-2"], [1, "bg-[#FFD1D1]", "rounded-lg", "p-2", "flex", "items-center", "justify-center"], ["src", "assets/images/totalEmp.svg", "alt", "Total Employees", "class", "w-7 h-7", 4, "ngIf"], ["src", "assets/images/leaveReq.svg", "alt", "Leave Requests", "class", "w-7 h-7", 4, "ngIf"], ["src", "assets/images/pending.svg", "alt", "Pending Approvals", "class", "w-7 h-7", 4, "ngIf"], ["src", "assets/images/approved.svg", "alt", "Approval Rate", "class", "w-7 h-7", 4, "ngIf"], [1, "text-2xl", "font-bold", "text-[#EF4444]", 2, "padding-right", "10%"], [1, "text-base", "font-semibold", "text-[#A96161]", "mb-0.5"], [1, "text-sm", "text-[var(--THEME_COLOR_RED)]", "font-medium"], ["src", "assets/images/totalEmp.svg", "alt", "Total Employees", 1, "w-7", "h-7"], ["src", "assets/images/leaveReq.svg", "alt", "Leave Requests", 1, "w-7", "h-7"], ["src", "assets/images/pending.svg", "alt", "Pending Approvals", 1, "w-7", "h-7"], ["src", "assets/images/approved.svg", "alt", "Approval Rate", 1, "w-7", "h-7"], [1, "w-8", "h-8", "flex", "items-center", "justify-center", "mx-auto", "mb-1", "transition-colors", 3, "click", "disabled", "ngClass"], [1, "bg-[#FFE6E6]", "rounded-lg", "p-2", "flex", "items-center", "justify-center", "mr-3"], ["src", "assets/images/gifts.svg", "alt", "Gift", 1, "w-6", "h-6"], [1, "font-bold", "text-black", "leading-tight"], [1, "text-sm", "text-[#7B6F98]"], [1, "flex", "items-center", "w-[50%]", "gap-2", "pb-4"], [1, "w-8", "h-8", "bg-gray-300", "rounded-full", "mr-3", "flex", "items-center", "justify-center"], [1, "text-xs", "font-medium", "text-gray-600"], [1, "text-sm", "font-medium", "text-gray-900"], [1, "text-xs", "text-gray-500"], [1, "text-xs", "text-gray-500", 2, "padding-bottom", "5%"]], template: function Home_Template(rf, ctx) {
+  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _Home, selectors: [["app-home"]], decls: 97, vars: 2, consts: [[1, "flex-1", "px-10", "py-2", "overflow-auto"], [1, "flex", "justify-between", "items-center", 2, "margin-bottom", "1%"], [1, "text-3xl", "font-semibold", "mb-1", 2, "color", "#ff1916 !important"], [1, "text-[var(--PARA_TEXT_COLOR)]"], [1, "mainContent", "overflow-y-auto", 2, "max-height", "70vh", "scrollbar-width", "none", "-ms-overflow-style", "none", "padding-bottom", "2%"], [2, "margin-bottom", "2%"], [1, "text-gray-900", "flex", "items-center", 2, "margin-bottom", "3%", "font-size", "larger", "font-weight", "500"], ["src", "assets/images/trending_up.svg", "alt", "Key Metrics", 1, "pr-2", "w-10", "h-7", "inline-block", "align-middle"], [1, "grid", "grid-cols-1", "md:grid-cols-2", "lg:grid-cols-4", "grid-cols-3-1366", "grid-cols-2-1366", "gap-8"], [1, "relative", "bg-red-50", "rounded-2xl", "min-h-[140px]", "flex", "flex-col", "justify-between", "px-7", "py-6", 2, "background-color", "#FEECEC", "margin-bottom", "5%", "box-shadow", "3px 0.4rem 0.2rem 0px rgba(0, 0, 0, 0.075) !important"], [1, "mb-8"], [1, "text-lg", "font-semibold", "text-gray-900", "flex", "items-center", 2, "margin-bottom", "2%", "font-size", "larger", "font-weight", "500"], ["src", "assets/images/calendar_today.svg", "alt", "Overview", 1, "pr-2", "w-10", "h-7", "inline-block", "align-middle"], [1, "grid", "grid-cols-1", "lg:grid-cols-3", "Overview-grid-cols", "gap-6"], [1, "bg-white", "rounded-xl", "border", "p-4", "w-full"], [1, "font-bold", "text-2xl", "text-gray-900", "w-full", "mb-0"], [1, "text-base", "text-[#7B6F98]", "mb-4", "w-full"], [1, "w-full", "flex", "flex-col", "items-center"], [1, "flex", "items-center", "justify-between", "w-full", "mb-2"], [1, "text-2xl", "text-gray-400", "hover:text-gray-600", "px-2", 3, "click"], [1, "font-bold", "text-lg", "text-gray-900"], [1, "grid", "grid-cols-7", "text-center", "text-xs", "text-[#7B6F98]", "font-semibold", "mb-1", "w-full"], [1, "grid", "grid-cols-7", "text-center", "text-base", "text-gray-900", "gap-y-1", "w-full", "mb-4"], [1, "w-8", "h-8", "flex", "items-center", "justify-center", "mx-auto", "mb-1", "transition-colors", 3, "disabled", "ngClass"], [1, "w-full", "my-2", "border-t", "border-gray-200"], [1, "w-full", "mt-2"], [1, "font-bold", "text-lg", "text-gray-900", "mb-4"], [1, "flex", "items-center", "mb-4", "gap-3"], [1, "bg-white", "rounded-lg", "border", "p-6", "w-full", "h-[45vh]", "RecentJoiners"], [1, "font-semibold", "text-gray-900", "text-lg", 2, "margin-bottom", "-1% !important"], [1, "text-base", "text-gray-500", 2, "margin-bottom", "5%"], [1, ""], [1, "flex", "items-center", "justify-between"], [1, "bg-white", "rounded-2xl", "border", "p-6", "flex", "flex-col", "justify-between", "w-full", "h-[45vh]"], [1, "text-base", "text-[var(--PARA_TEXT_COLOR)]", 2, "margin-bottom", "4%"], [1, "flex", "flex-col", "flex-1"], [1, "flex", "items-center", "justify-between", "mb-1"], [1, "font-semibold", "text-gray-900"], [1, "text-gray-400", "font-semibold", 2, "font-weight", "400"], [1, "w-full", "h-2", "bg-gray-200", "rounded-full", 2, "margin-bottom", "4%"], [1, "h-2", "bg-blue-500", "rounded-full", 2, "width", "48%"], [1, "h-2", "bg-yellow-400", "rounded-full", 2, "width", "20%"], [1, "h-2", "bg-green-500", "rounded-full", 2, "width", "32%"], [1, "flex", "justify-end", "mt-4"], [1, "font-bold"], [1, "absolute", "top-0", "right-0", "w-12", "h-12", "bg-[#FCD9D9]", "rounded-bl-[80%]"], [1, "flex", "items-center", "justify-between", "mb-2"], [1, "bg-[#FFD1D1]", "rounded-lg", "p-2", "flex", "items-center", "justify-center"], ["src", "assets/images/totalEmp.svg", "alt", "Total Employees", "class", "w-7 h-7", 4, "ngIf"], ["src", "assets/images/leaveReq.svg", "alt", "Leave Requests", "class", "w-7 h-7", 4, "ngIf"], ["src", "assets/images/pending.svg", "alt", "Pending Approvals", "class", "w-7 h-7", 4, "ngIf"], ["src", "assets/images/approved.svg", "alt", "Approval Rate", "class", "w-7 h-7", 4, "ngIf"], [1, "text-2xl", "font-bold", "text-[#EF4444]", 2, "padding-right", "10%"], [1, "text-base", "font-semibold", "text-[#A96161]", "mb-0.5"], [1, "text-sm", "text-[var(--THEME_COLOR_RED)]", "font-medium"], ["src", "assets/images/totalEmp.svg", "alt", "Total Employees", 1, "w-7", "h-7"], ["src", "assets/images/leaveReq.svg", "alt", "Leave Requests", 1, "w-7", "h-7"], ["src", "assets/images/pending.svg", "alt", "Pending Approvals", 1, "w-7", "h-7"], ["src", "assets/images/approved.svg", "alt", "Approval Rate", 1, "w-7", "h-7"], [1, "w-8", "h-8", "flex", "items-center", "justify-center", "mx-auto", "mb-1", "transition-colors", 3, "click", "disabled", "ngClass"], [1, "bg-[#FFE6E6]", "rounded-lg", "p-2", "flex", "items-center", "justify-center", "mr-3"], ["src", "assets/images/gifts.svg", "alt", "Gift", 1, "w-6", "h-6"], [1, "font-bold", "text-black", "leading-tight"], [1, "text-sm", "text-[#7B6F98]"], [1, "flex", "items-center", "w-[50%]", "gap-2", "pb-4"], [1, "w-8", "h-8", "bg-gray-300", "rounded-full", "mr-3", "flex", "items-center", "justify-center"], [1, "text-xs", "font-medium", "text-gray-600"], [1, "text-sm", "font-medium", "text-gray-900"], [1, "text-xs", "text-gray-500"], [1, "text-xs", "text-gray-500", 2, "padding-bottom", "5%"]], template: function Home_Template(rf, ctx) {
     if (rf & 1) {
       \u0275\u0275elementStart(0, "main", 0)(1, "div", 1)(2, "div")(3, "h2", 2);
       \u0275\u0275text(4);
       \u0275\u0275elementEnd();
       \u0275\u0275elementStart(5, "p", 3);
       \u0275\u0275text(6, "Here's what's happening with your team today.");
+      \u0275\u0275elementEnd()()();
+      \u0275\u0275elementStart(7, "div", 4)(8, "div", 5)(9, "p", 6);
+      \u0275\u0275element(10, "img", 7);
+      \u0275\u0275text(11, " Key Metrics ");
+      \u0275\u0275elementEnd();
+      \u0275\u0275elementStart(12, "div", 8);
+      \u0275\u0275repeaterCreate(13, Home_For_14_Template, 14, 7, "div", 9, _forTrack0);
       \u0275\u0275elementEnd()();
-      \u0275\u0275elementStart(7, "button", 4);
-      \u0275\u0275listener("click", function Home_Template_button_click_7_listener() {
-        return ctx.addNewEmployee();
-      });
-      \u0275\u0275element(8, "i", 5);
-      \u0275\u0275text(9, " Add New Employee ");
-      \u0275\u0275elementEnd()();
-      \u0275\u0275elementStart(10, "div", 6)(11, "div", 7)(12, "p", 8);
-      \u0275\u0275element(13, "img", 9);
-      \u0275\u0275text(14, " Key Metrics ");
+      \u0275\u0275elementStart(15, "div", 10)(16, "p", 11);
+      \u0275\u0275element(17, "img", 12);
+      \u0275\u0275text(18, " Overview Panels ");
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(15, "div", 10);
-      \u0275\u0275repeaterCreate(16, Home_For_17_Template, 14, 7, "div", 11, _forTrack0);
-      \u0275\u0275elementEnd()();
-      \u0275\u0275elementStart(18, "div", 12)(19, "p", 13);
-      \u0275\u0275element(20, "img", 14);
-      \u0275\u0275text(21, " Overview Panels ");
+      \u0275\u0275elementStart(19, "div", 13)(20, "div", 14)(21, "h4", 15);
+      \u0275\u0275text(22, "Events Calendar");
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(22, "div", 15)(23, "div", 16)(24, "h4", 17);
-      \u0275\u0275text(25, "Events Calendar");
+      \u0275\u0275elementStart(23, "p", 16);
+      \u0275\u0275text(24, "Birthdays & holidays at a glance");
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(26, "p", 18);
-      \u0275\u0275text(27, "Birthdays & holidays at a glance");
-      \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(28, "div", 19)(29, "div", 20)(30, "button", 21);
-      \u0275\u0275listener("click", function Home_Template_button_click_30_listener() {
+      \u0275\u0275elementStart(25, "div", 17)(26, "div", 18)(27, "button", 19);
+      \u0275\u0275listener("click", function Home_Template_button_click_27_listener() {
         return ctx.goToPrevMonth();
       });
-      \u0275\u0275text(31, "<");
+      \u0275\u0275text(28, "<");
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(32, "span", 22);
-      \u0275\u0275text(33);
+      \u0275\u0275elementStart(29, "span", 20);
+      \u0275\u0275text(30);
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(34, "button", 21);
-      \u0275\u0275listener("click", function Home_Template_button_click_34_listener() {
+      \u0275\u0275elementStart(31, "button", 19);
+      \u0275\u0275listener("click", function Home_Template_button_click_31_listener() {
         return ctx.goToNextMonth();
       });
-      \u0275\u0275text(35, ">");
+      \u0275\u0275text(32, ">");
       \u0275\u0275elementEnd()();
-      \u0275\u0275elementStart(36, "div", 23)(37, "div");
-      \u0275\u0275text(38, "S");
+      \u0275\u0275elementStart(33, "div", 21)(34, "div");
+      \u0275\u0275text(35, "S");
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(39, "div");
-      \u0275\u0275text(40, "M");
+      \u0275\u0275elementStart(36, "div");
+      \u0275\u0275text(37, "M");
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(41, "div");
-      \u0275\u0275text(42, "T");
+      \u0275\u0275elementStart(38, "div");
+      \u0275\u0275text(39, "T");
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(43, "div");
-      \u0275\u0275text(44, "W");
+      \u0275\u0275elementStart(40, "div");
+      \u0275\u0275text(41, "W");
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(45, "div");
-      \u0275\u0275text(46, "T");
+      \u0275\u0275elementStart(42, "div");
+      \u0275\u0275text(43, "T");
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(47, "div");
-      \u0275\u0275text(48, "F");
+      \u0275\u0275elementStart(44, "div");
+      \u0275\u0275text(45, "F");
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(49, "div");
-      \u0275\u0275text(50, "S");
+      \u0275\u0275elementStart(46, "div");
+      \u0275\u0275text(47, "S");
       \u0275\u0275elementEnd()();
-      \u0275\u0275elementStart(51, "div", 24);
-      \u0275\u0275repeaterCreate(52, Home_For_53_Template, 2, 7, "button", 25, _forTrack1);
+      \u0275\u0275elementStart(48, "div", 22);
+      \u0275\u0275repeaterCreate(49, Home_For_50_Template, 2, 7, "button", 23, _forTrack1);
       \u0275\u0275elementEnd();
-      \u0275\u0275element(54, "hr", 26);
-      \u0275\u0275elementStart(55, "div", 27)(56, "div", 28);
-      \u0275\u0275text(57, "Events in June");
+      \u0275\u0275element(51, "hr", 24);
+      \u0275\u0275elementStart(52, "div", 25)(53, "div", 26);
+      \u0275\u0275text(54, "Events in June");
       \u0275\u0275elementEnd();
-      \u0275\u0275repeaterCreate(58, Home_For_59_Template, 8, 2, "div", 29, _forTrack2);
+      \u0275\u0275repeaterCreate(55, Home_For_56_Template, 8, 2, "div", 27, _forTrack2);
       \u0275\u0275elementEnd()()();
-      \u0275\u0275elementStart(60, "div", 30)(61, "h4", 31);
-      \u0275\u0275text(62, "Recent Joiners");
+      \u0275\u0275elementStart(57, "div", 28)(58, "h4", 29);
+      \u0275\u0275text(59, "Recent Joiners");
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(63, "p", 32);
-      \u0275\u0275text(64, "New employees who joined recently");
+      \u0275\u0275elementStart(60, "p", 30);
+      \u0275\u0275text(61, "New employees who joined recently");
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(65, "div", 33);
-      \u0275\u0275repeaterCreate(66, Home_For_67_Template, 12, 3, "div", 34, _forTrack3);
+      \u0275\u0275elementStart(62, "div", 31);
+      \u0275\u0275repeaterCreate(63, Home_For_64_Template, 12, 3, "div", 32, _forTrack3);
       \u0275\u0275elementEnd()();
-      \u0275\u0275elementStart(68, "div", 35)(69, "h4", 31);
-      \u0275\u0275text(70, "Monthly Leave Summary");
+      \u0275\u0275elementStart(65, "div", 33)(66, "h4", 29);
+      \u0275\u0275text(67, "Monthly Leave Summary");
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(71, "p", 36);
-      \u0275\u0275text(72, "Overview for this month");
+      \u0275\u0275elementStart(68, "p", 34);
+      \u0275\u0275text(69, "Overview for this month");
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(73, "div", 37)(74, "div", 38)(75, "span", 39);
-      \u0275\u0275text(76, "Casual Leave");
+      \u0275\u0275elementStart(70, "div", 35)(71, "div", 36)(72, "span", 37);
+      \u0275\u0275text(73, "Casual Leave");
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(77, "span", 40);
-      \u0275\u0275text(78, "12 days");
+      \u0275\u0275elementStart(74, "span", 38);
+      \u0275\u0275text(75, "12 days");
       \u0275\u0275elementEnd()();
-      \u0275\u0275elementStart(79, "div", 41);
-      \u0275\u0275element(80, "div", 42);
+      \u0275\u0275elementStart(76, "div", 39);
+      \u0275\u0275element(77, "div", 40);
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(81, "div", 38)(82, "span", 39);
-      \u0275\u0275text(83, "Sick Leave");
+      \u0275\u0275elementStart(78, "div", 36)(79, "span", 37);
+      \u0275\u0275text(80, "Sick Leave");
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(84, "span", 40);
-      \u0275\u0275text(85, "5 days");
+      \u0275\u0275elementStart(81, "span", 38);
+      \u0275\u0275text(82, "5 days");
       \u0275\u0275elementEnd()();
-      \u0275\u0275elementStart(86, "div", 41);
-      \u0275\u0275element(87, "div", 43);
+      \u0275\u0275elementStart(83, "div", 39);
+      \u0275\u0275element(84, "div", 41);
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(88, "div", 38)(89, "span", 39);
-      \u0275\u0275text(90, "Earned Leave");
+      \u0275\u0275elementStart(85, "div", 36)(86, "span", 37);
+      \u0275\u0275text(87, "Earned Leave");
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(91, "span", 40);
-      \u0275\u0275text(92, "8 days");
+      \u0275\u0275elementStart(88, "span", 38);
+      \u0275\u0275text(89, "8 days");
       \u0275\u0275elementEnd()();
-      \u0275\u0275elementStart(93, "div", 41);
-      \u0275\u0275element(94, "div", 44);
+      \u0275\u0275elementStart(90, "div", 39);
+      \u0275\u0275element(91, "div", 42);
       \u0275\u0275elementEnd()();
-      \u0275\u0275elementStart(95, "div", 45)(96, "span", 39);
-      \u0275\u0275text(97, "Total Leave Days: ");
-      \u0275\u0275elementStart(98, "span", 46);
-      \u0275\u0275text(99, "25");
+      \u0275\u0275elementStart(92, "div", 43)(93, "span", 37);
+      \u0275\u0275text(94, "Total Leave Days: ");
+      \u0275\u0275elementStart(95, "span", 44);
+      \u0275\u0275text(96, "25");
       \u0275\u0275elementEnd()()()()()()()();
     }
     if (rf & 2) {
       \u0275\u0275advance(4);
       \u0275\u0275textInterpolate1("Welcome back, ", ctx.currentUser);
-      \u0275\u0275advance(12);
+      \u0275\u0275advance(9);
       \u0275\u0275repeater(ctx.keyMetrics);
       \u0275\u0275advance(17);
       \u0275\u0275textInterpolate(ctx.monthNames[ctx.currentMonth]);
@@ -446,14 +439,6 @@ var Home = class _Home {
           <h2 class="text-3xl font-semibold mb-1" style="color: #ff1916 !important;">Welcome back, {{ currentUser }}</h2>\r
           <p class="text-[var(--PARA_TEXT_COLOR)]">Here's what's happening with your team today.</p>\r
         </div>\r
-        <button (click)="addNewEmployee()" \r
-                class="bg-[var(--ACTION_BUTTON_BACKGROUND_COLOR)] hover:bg-[var(--ACTION_BUTTON_HOVER_COLOR)] \r
-                text-[var(--ACTION_BUTTON_TEXT_COLOR)] px-4 py-2 flex items-center transition-colors addEmp"\r
-                style="border-radius:7px ; margin-bottom: 2%;" \r
-                >\r
-          <i class="fas fa-plus mr-2 addIcon"></i>\r
-          Add New Employee\r
-        </button>\r
       </div>\r
       <div class="mainContent overflow-y-auto" style="max-height: 70vh; scrollbar-width: none; -ms-overflow-style: none; padding-bottom: 2%;">\r
         <div style="margin-bottom: 2%;">\r
@@ -596,4 +581,4 @@ var Home = class _Home {
 export {
   Home
 };
-//# sourceMappingURL=chunk-JOFDH43J.js.map
+//# sourceMappingURL=chunk-AZDGGLYE.js.map

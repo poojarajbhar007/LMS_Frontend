@@ -14,7 +14,7 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
       const isLoginRequest = req.url.includes('/auth/redirect/google');
       if([400,401].includes(err.status)){
         if (!isLoginRequest) {
-          toastr.error(err.error.errorMessage,"Error");
+          toastr.error(err.error,"Error");
           authService.logout();
         }
       }

@@ -4,14 +4,6 @@
           <h2 class="text-3xl font-semibold mb-1" style="color: #ff1916 !important;">Welcome back, {{ currentUser }}</h2>
           <p class="text-[var(--PARA_TEXT_COLOR)]">Here's what's happening with your team today.</p>
         </div>
-        <button (click)="addNewEmployee()" 
-                class="bg-[var(--ACTION_BUTTON_BACKGROUND_COLOR)] hover:bg-[var(--ACTION_BUTTON_HOVER_COLOR)] 
-                text-[var(--ACTION_BUTTON_TEXT_COLOR)] px-4 py-2 flex items-center transition-colors addEmp"
-                style="border-radius:7px ; margin-bottom: 2%;" 
-                >
-          <i class="fas fa-plus mr-2 addIcon"></i>
-          Add New Employee
-        </button>
       </div>
       <div class="mainContent overflow-y-auto" style="max-height: 70vh; scrollbar-width: none; -ms-overflow-style: none; padding-bottom: 2%;">
         <div style="margin-bottom: 2%;">
