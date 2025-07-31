@@ -590,8 +590,15 @@ var RoleLanding = class _RoleLanding {
   async ngOnInit() {
     this.route.queryParamMap.subscribe((params) => {
       const rolesParam = params.get("roles");
-      if (rolesParam?.length === 3) {
-        this.AdminCategory = "Super Admin";
+      if (rolesParam) {
+        try {
+          const rolesArray = JSON.parse(rolesParam);
+          if (Array.isArray(rolesArray) && rolesArray.length === 3) {
+            this.AdminCategory = "Super Admin";
+          }
+        } catch (err) {
+          console.error("Invalid roles format", err);
+        }
       }
     });
     this.loginBanner = LOGIN_BANNER;

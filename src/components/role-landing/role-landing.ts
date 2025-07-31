@@ -40,8 +40,16 @@ export class RoleLanding implements OnInit {
 
     this.route.queryParamMap.subscribe(params => {
       const rolesParam = params.get('roles');
-      if(rolesParam?.length === 3){
-        this.AdminCategory = 'Super Admin';
+      if (rolesParam) {
+        try {
+          const rolesArray = JSON.parse(rolesParam); 
+
+          if (Array.isArray(rolesArray) && rolesArray.length === 3) {
+            this.AdminCategory = 'Super Admin';
+          }
+        } catch (err) {
+          console.error("Invalid roles format", err);
+        }
       }
     });
     this.loginBanner = LOGIN_BANNER;
@@ -62,7 +70,7 @@ export class RoleLanding implements OnInit {
   get adminRole(): Role {
   return this.AdminCategory === 'Super Admin' ? Role.SuperAdmin : Role.Admin;
   }
-  
+
   async selectRole(role: Role): Promise<void> {
     const session_token = this.cookieService.get('session_token');
     
