@@ -576,7 +576,7 @@ var RoleLanding = class _RoleLanding {
   loginBanner = "";
   companyBanner = "";
   Role = Role;
-  AdminCategory = "Admin";
+  AdminCategory;
   roles = [];
   constructor(location, route, roleService, fetchResource, toastr, router, cookieService) {
     this.location = location;
@@ -595,6 +595,8 @@ var RoleLanding = class _RoleLanding {
           const rolesArray = JSON.parse(rolesParam);
           if (Array.isArray(rolesArray) && rolesArray.length === 3) {
             this.AdminCategory = "Super Admin";
+          } else {
+            this.AdminCategory = "Admin";
           }
         } catch (err) {
           console.error("Invalid roles format", err);

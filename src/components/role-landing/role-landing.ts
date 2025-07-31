@@ -22,7 +22,7 @@ export class RoleLanding implements OnInit {
   loginBanner :string = '';
   companyBanner :string ='';
   Role = Role;
-  AdminCategory :string = 'Admin';
+  AdminCategory :string | undefined;
   roles: string[] = [];
 
 
@@ -46,6 +46,9 @@ export class RoleLanding implements OnInit {
 
           if (Array.isArray(rolesArray) && rolesArray.length === 3) {
             this.AdminCategory = 'Super Admin';
+          }
+          else{
+            this.AdminCategory = 'Admin';
           }
         } catch (err) {
           console.error("Invalid roles format", err);
