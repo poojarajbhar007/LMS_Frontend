@@ -592,10 +592,16 @@ var RoleLanding = class _RoleLanding {
       const rolesParam = params.get("roles");
       if (rolesParam) {
         try {
-          const rolesArray = JSON.parse(rolesParam);
+          const rolesParam2 = params.get("roles");
+          const rolesArray = rolesParam2?.split(",") ?? [];
+          console.log("rolesParam:", rolesParam2);
+          console.log("rolesArray:", rolesArray);
+          console.log("rolesArray length:", rolesArray.length);
           if (Array.isArray(rolesArray) && rolesArray.length === 3) {
+            console.log("Setting as Super Admin");
             this.AdminCategory = "Super Admin";
           } else {
+            console.log("Setting as Admin");
             this.AdminCategory = "Admin";
           }
         } catch (err) {
