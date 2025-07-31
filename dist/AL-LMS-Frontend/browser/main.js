@@ -592,23 +592,19 @@ var RoleLanding = class _RoleLanding {
       const rolesParam = params.get("roles");
       if (rolesParam) {
         try {
-          const rolesParam2 = params.get("roles");
-          let rolesArray = [];
-          try {
-            if (rolesParam2) {
-              rolesArray = JSON.parse(rolesParam2);
-            }
-          } catch (err) {
-            console.error("Invalid roles format:", err);
-          }
+          const decoded = decodeURIComponent(rolesParam);
+          const rolesArray = JSON.parse(decoded);
           if (Array.isArray(rolesArray) && rolesArray.length === 3) {
             this.AdminCategory = "Super Admin";
           } else {
             this.AdminCategory = "Admin";
           }
         } catch (err) {
-          console.error("Invalid roles format", err);
+          console.error("Invalid roles format:", err);
+          this.AdminCategory = "Admin";
         }
+      } else {
+        this.AdminCategory = "Admin";
       }
     });
     this.loginBanner = LOGIN_BANNER;

@@ -40,17 +40,11 @@ export class RoleLanding implements OnInit {
 
     this.route.queryParamMap.subscribe(params => {
       const rolesParam = params.get('roles');
+
       if (rolesParam) {
         try {
-          const rolesParam = params.get('roles');
-          let rolesArray: string[] = [];
-          try {
-            if (rolesParam) {
-              rolesArray = JSON.parse(rolesParam);  
-            }
-          } catch (err) {
-            console.error('Invalid roles format:', err);
-          }
+          const decoded = decodeURIComponent(rolesParam);
+          const rolesArray: string[] = JSON.parse(decoded);
 
           if (Array.isArray(rolesArray) && rolesArray.length === 3) {
             this.AdminCategory = 'Super Admin';
@@ -58,8 +52,11 @@ export class RoleLanding implements OnInit {
             this.AdminCategory = 'Admin';
           }
         } catch (err) {
-          console.error("Invalid roles format", err);
+          console.error('Invalid roles format:', err);
+          this.AdminCategory = 'Admin'; 
         }
+      } else {
+        this.AdminCategory = 'Admin'; 
       }
     });
     this.loginBanner = LOGIN_BANNER;
