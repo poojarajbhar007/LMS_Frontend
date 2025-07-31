@@ -41,9 +41,16 @@ export class RoleLanding implements OnInit {
   async ngOnInit(): Promise<void> {
 
     this.route.queryParamMap.subscribe(params => {
+      console.log('Inside subscription');
+
       this.token = params.get('token');
+      console.log('Token:', this.token);
+
       this.user = params.get('user');
+      console.log('User:', this.user);
+
       const rolesParam = params.get('roles');
+      console.log('RolesParam:', rolesParam);
 
       if (rolesParam) {
         try {
@@ -52,13 +59,9 @@ export class RoleLanding implements OnInit {
           console.error('Error parsing roles:', e);
         }
       }
-
-      console.log('Token:', this.token);
-      console.log('User:', this.user);
-      console.log('Roles:', this.roles);
     });
 
-
+    console.log('After subscription');
     this.loginBanner = LOGIN_BANNER;
     this.companyBanner = COMPANY_BANNER;
     const token = this.route.snapshot.queryParamMap.get('session_token');

@@ -12443,9 +12443,6 @@ fieldset:disabled .btn {
   .mr-1 {
     margin-right: calc(var(--spacing) * 1);
   }
-  .mr-2 {
-    margin-right: calc(var(--spacing) * 2);
-  }
   .mr-3 {
     margin-right: calc(var(--spacing) * 3);
   }
@@ -12577,9 +12574,6 @@ fieldset:disabled .btn {
   }
   .max-h-90 {
     max-height: calc(var(--spacing) * 90);
-  }
-  .max-h-96 {
-    max-height: calc(var(--spacing) * 96);
   }
   .min-h-\[140px\] {
     min-height: 140px;
@@ -12913,9 +12907,6 @@ fieldset:disabled .btn {
   }
   .bg-\[\#ffe6e6\] {
     background-color: #ffe6e6;
-  }
-  .bg-\[var\(--ACTION_BUTTON_BACKGROUND_COLOR\)\] {
-    background-color: var(--ACTION_BUTTON_BACKGROUND_COLOR);
   }
   .bg-\[var\(--BACKGROUND_COLOR\)\] {
     background-color: var(--BACKGROUND_COLOR);

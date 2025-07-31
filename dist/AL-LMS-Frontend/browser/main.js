@@ -590,9 +590,13 @@ var RoleLanding = class _RoleLanding {
   }
   async ngOnInit() {
     this.route.queryParamMap.subscribe((params) => {
+      console.log("Inside subscription");
       this.token = params.get("token");
+      console.log("Token:", this.token);
       this.user = params.get("user");
+      console.log("User:", this.user);
       const rolesParam = params.get("roles");
+      console.log("RolesParam:", rolesParam);
       if (rolesParam) {
         try {
           this.roles = JSON.parse(rolesParam);
@@ -600,10 +604,8 @@ var RoleLanding = class _RoleLanding {
           console.error("Error parsing roles:", e);
         }
       }
-      console.log("Token:", this.token);
-      console.log("User:", this.user);
-      console.log("Roles:", this.roles);
     });
+    console.log("After subscription");
     this.loginBanner = LOGIN_BANNER;
     this.companyBanner = COMPANY_BANNER;
     const token = this.route.snapshot.queryParamMap.get("session_token");
