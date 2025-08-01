@@ -11,11 +11,19 @@ import { CommonModule } from '@angular/common';
   styleUrl: './admin-management.css'
 })
 export class AdminManagement {
+  // define variables
+selectedUserIds: number[] = []; 
 checked: boolean = false;
+ users = [
+  { id: 1, name: 'John Doe', email: 'john@email.com', isAdmin: false },
+  { id: 2, name: 'Jane Smith', email: 'jane@email.com', isAdmin: false },
+];
 selectedCount: number = 0;
   constructor(
       private toastr: ToastrService
     ) {}
+
+    // Methods 
 AssignAdmin() {
     
   }
@@ -27,26 +35,27 @@ AssignAdmin() {
       .toUpperCase()
       .substring(0, 2);
   }
-  users = [
-  { id: 1, name: 'John Doe', email: 'john@email.com', isAdmin: false },
-  { id: 2, name: 'Jane Smith', email: 'jane@email.com', isAdmin: false },
-];
+ 
 
 onToggle(user: any) {
   if (user.isAdmin) {
     this.selectedCount++;
     this.toastr.success(`${user.name} selected for admin role`);
-  } else {
+      if (!this.selectedUserIds.includes(user.id)) {
+      this.selectedUserIds.push(user.id);
+    }
+    } else {
     this.selectedCount--;
     this.toastr.info(`${user.name} deselected for admin role`);
+     this.selectedUserIds = this.selectedUserIds.filter(id => id !== user.id);
   }
 }
 
 saveChanges() {
   console.log('Saving:', this.users);
   this.toastr.success('Changes saved successfully!', 'Success', {
-    timeOut: 3000,
-    positionClass: 'toast-top-right',
+    timeOut: 4000,
+    positionClass: 'toast-bottom-right',
     progressBar: true,
     closeButton: true
   });
