@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "sources": ["src/employee-module/leave-module/history-leave/history-leave.css"],
-  "sourcesContent": [".container{\r\n    border-radius: 15px;\r\n}\r\n\r\n\r\n.bg-subtle{\r\n  background-color:   #EFF6FF;\r\n  color: #6F6C8F;\r\n  font-size: 14px;\r\n  font-weight: 300;\r\n}\r\n\r\n\r\n.status-approved {\r\n  background-color: #d4edda; /* light green */\r\n   color: #035B03;;\r\n}\r\n\r\n.status-rejected {\r\n  background-color: #f8d7da; /* light red */\r\n}\r\n\r\n.status-pending {\r\n  background-color: #fff3cd; /* light yellow */\r\n  color: #EAB308;\r\n\r\n}\r\n\r\n.status-cancelled {\r\n  background-color: #e2e3e5; /* light gray */\r\n}\r\n\r\n.status-default {\r\n  background-color: #f0f0f0; /* fallback */\r\n}\r\n"],
-  "mappings": ";AAAA,CAAA;AACI,iBAAA;AACJ;AAGA,CAAA;AACE,oBAAA;AACA,SAAA;AACA,aAAA;AACA,eAAA;AACF;AAGA,CAAA;AACE,oBAAA;AACC,SAAA;AACH;AAEA,CAAA;AACE,oBAAA;AACF;AAEA,CAAA;AACE,oBAAA;AACA,SAAA;AAEF;AAEA,CAAA;AACE,oBAAA;AACF;AAEA,CAAA;AACE,oBAAA;AACF;",
-  "names": []
-}
