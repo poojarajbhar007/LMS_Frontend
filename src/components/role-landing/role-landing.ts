@@ -24,6 +24,7 @@ export class RoleLanding implements OnInit {
   Role = Role;
   AdminCategory :string | undefined;
   roles: string[] = [];
+  token : string | null = null;
 
 
   constructor(
@@ -40,6 +41,7 @@ export class RoleLanding implements OnInit {
 
     this.route.queryParamMap.subscribe(params => {
       const rolesParam = params.get('roles');
+      this.token = this.route.snapshot.queryParamMap.get('session_token');
 
       if (rolesParam) {
         try {
@@ -61,13 +63,13 @@ export class RoleLanding implements OnInit {
     });
     this.loginBanner = LOGIN_BANNER;
     this.companyBanner = COMPANY_BANNER;
-    const token = this.route.snapshot.queryParamMap.get('session_token');
-    if (!token) {
+    
+    if (!this.token) {
       this.toastr.error('Session token not found');
       return Promise.reject('Session token not found');
     }
 
-    this.cookieService.set('session_token', token, { expires: 1 });
+    this.cookieService.set('session_token', this.token, { expires: 1 });
     this.location.replaceState(this.router.url.split('?')[0]); 
     this.toastr.success('Select role to continue', 'Success');
 
