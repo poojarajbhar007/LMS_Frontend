@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/employee-module/leave-module/apply-leave/apply-leave.css"],
+  "sourcesContent": [".form-label{\r\n    margin-bottom: 0.1rem;\r\n    margin-top: 1rem;\r\n}\r\n\r\n\r\n\r\n/* select {\r\n  appearance: none;\r\n  -webkit-appearance: none; \r\n  -moz-appearance: none;    \r\n  background: transparent;\r\n} */\r\n\r\n\r\n.border-dashed {\r\n  border-style: dashed !important;\r\n}\r\n\r\n\r\n.tilted-icon {\r\n  transform: rotate(-145deg);\r\n}\r\n\r\n\r\n.btn-danger{\r\n    background: #ff0000;\r\n}\r\n\r\n\r\n\r\n.zindex-dropdown {\r\n  z-index: 1000;\r\n  max-height: 200px;\r\n  overflow-y: auto;\r\n}\r\n\r\n\r\n.zindex-dropdown {\r\n  z-index: 1050;\r\n}\r\n\r\n\r\n.badgeCC{\r\n    padding: 7px;\r\n    border-radius: 1rem;\r\n    font-size: 1rem;\r\n    cursor: pointer;\r\n}"],
+  "mappings": ";AAAA,CAAA;AACI,iBAAA;AACA,cAAA;AACJ;AAYA,CAAA;AACE,gBAAA;AACF;AAGA,CAAA;AACE,aAAA,OAAA;AACF;AAGA,CAAA;AACI,cAAA;AACJ;AAIA,CAAA;AACE,WAAA;AACA,cAAA;AACA,cAAA;AACF;AAGA,CAPA;AAQE,WAAA;AACF;AAGA,CAAA;AACI,WAAA;AACA,iBAAA;AACA,aAAA;AACA,UAAA;AACJ;",
+  "names": []
+}

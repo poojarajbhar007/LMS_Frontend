@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/employee-module/upcomig-holidays/upcomig-holidays.css"],
+  "sourcesContent": [".card.holiday:hover {\r\n  background-color: #f8d7da !important; /* Light red background */\r\n  transition: background-color 0.3s ease;\r\n    cursor: pointer;\r\n\r\n}"],
+  "mappings": ";AAAA,CAAA,IAAA,CAAA,OAAA;AACE,oBAAA;AACA,cAAA,iBAAA,KAAA;AACE,UAAA;AAEJ;",
+  "names": []
+}
