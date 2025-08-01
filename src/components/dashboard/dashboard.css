@@ -72,8 +72,7 @@
 
 .sidebar-toggle-btn {
   position: absolute;
-  top: 5%;
-  left: 14%;
+  top: 23%;
   z-index: 200;
   background: transparent;
   border-radius: 50%;
@@ -82,6 +81,7 @@
   justify-content: center;
   cursor: pointer;
   transition: left 0.3s;
+  position: relative;
 }
 
 .w-64.collapsed ~ .sidebar-toggle-btn,
@@ -90,11 +90,11 @@
 }
 
 .sidebar-toggle-btn.collapsed {
-  left: 3% !important;
+  left: 3% ;
 }
 
 :host ::ng-deep .sidebar-toggle-btn.collapsed {
-  left: 3% !important;
+  left: 3%;
 }
 
 .w-64 {
@@ -104,7 +104,7 @@
 }
 
 .w-64.collapsed {
-  width: 5% !important;
+  width: 90px !important;
 }
 
 .w-64.collapsed .font-medium {
@@ -148,27 +148,24 @@ header.expanded {
   transition: width 0.3s, height 0.3s, margin 0.3s;
 }
 
-@media screen and (max-width: 1024px) and (min-height: 1366px) {
-  .sidebar-toggle-btn.collapsed {
-    left: 4% !important;
+@media (min-width: 500px) and (max-width: 719.98px){
+  
+  .sideNav{
+    width: 36% !important;
   }
-  .sidebar-toggle-btn{
-    top: 2.3%;
-    left: 20%;
+  .menu-text{
+    font-size: small;
   }
-  header button img{
-    height: 2vh !important;
+  .sideNavel-item{
+    padding-left: 7%;
+    padding-right: 1%;
   }
-  .icons-dashboard{
-    padding: 0px !important;
-  } 
-}
 
-@media screen and (min-width: 1366px) {
-  .sidebar-toggle-btn{
-    top: 3.5%;
+  .collapsed .sideNavel-item{
+    padding-left: 30%;
+    padding-right: 1%;
   }
-  .sidebar-toggle-btn.collapsed {
-    top: 3%;
+  .w-64.collapsed .sidebar-logo{
+    padding-left: 1.5rem !important;
   }
 }

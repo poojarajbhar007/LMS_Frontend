@@ -14,15 +14,14 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
       const isLoginRequest = req.url.includes('/auth/redirect/google');
       if([400,401].includes(err.status)){
         if (!isLoginRequest) {
-          toastr.error(err.error.errorMessage,"Error");
+          toastr.error(err.error,"Error");
           authService.logout();
         }
       }
       else if([500,501,503].includes(err.status)){
           router.navigateByUrl('Error');
       }
-      const error = err.error?.message || err.statusText;
-      return throwError(() => error);
+      return throwError(() => err);
     })
   );
 };

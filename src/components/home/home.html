@@ -4,13 +4,6 @@
           <h2 class="text-3xl font-semibold mb-1" style="color: #ff1916 !important;">Welcome back, {{ currentUser }}</h2>
           <p class="text-[var(--PARA_TEXT_COLOR)]">Here's what's happening with your team today.</p>
         </div>
-        <button (click)="addNewEmployee()" 
-                class="bg-[var(--ACTION_BUTTON_BACKGROUND_COLOR)] hover:bg-[var(--ACTION_BUTTON_HOVER_COLOR)] text-[var(--ACTION_BUTTON_TEXT_COLOR)] px-4 py-2 flex items-center transition-colors"
-                style="border-radius:7px ; margin-bottom: 2%;" 
-                >
-          <i class="fas fa-plus mr-2"></i>
-          Add New Employee
-        </button>
       </div>
       <div class="mainContent overflow-y-auto" style="max-height: 70vh; scrollbar-width: none; -ms-overflow-style: none; padding-bottom: 2%;">
         <div style="margin-bottom: 2%;">
@@ -18,7 +11,7 @@
               <img src="assets/images/trending_up.svg" alt="Key Metrics" class="pr-2 w-10 h-7 inline-block align-middle" />
               Key Metrics
            </p>
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 grid-cols-3-1366 gap-8">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 grid-cols-3-1366 grid-cols-2-1366 gap-8">
             @for (metric of keyMetrics; track metric.title) {
               <div class="relative bg-red-50 rounded-2xl min-h-[140px] flex flex-col justify-between px-7 py-6" style="background-color: #FEECEC; margin-bottom: 5%; box-shadow: 3px 0.4rem 0.2rem 0px rgba(0, 0, 0, 0.075) !important;;">
                 <div class="absolute top-0 right-0 w-12 h-12 bg-[#FCD9D9] rounded-bl-[80%]"></div>
@@ -42,7 +35,7 @@
             <img src="assets/images/calendar_today.svg" alt="Overview" class="pr-2 w-10 h-7 inline-block align-middle" />
             Overview Panels
           </p>
-          <div class="grid grid-cols-1 lg:grid-cols-3 grid-cols-2-1366 gap-6">
+          <div class="grid grid-cols-1 lg:grid-cols-3 Overview-grid-cols gap-6">
 
             <div class="bg-white rounded-xl border p-4 w-full">
               <h4 class="font-bold text-2xl text-gray-900  w-full mb-0">Events Calendar</h4>
@@ -88,7 +81,7 @@
               </div>
             </div>
   
-            <div class="bg-white rounded-lg border p-6 w-full h-[45vh]">
+            <div class="bg-white rounded-lg border p-6 w-full h-[45vh] RecentJoiners">
               <h4 class="font-semibold text-gray-900 text-lg" style="margin-bottom: -1% !important;">Recent Joiners</h4>
               <p class="text-base text-gray-500 " style="margin-bottom: 5%;">New employees who joined recently</p>
               

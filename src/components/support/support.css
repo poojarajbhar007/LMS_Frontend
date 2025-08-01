@@ -30,15 +30,15 @@
   color: #A0A3BD !important;
 }
 
-@media screen and (max-width: 1024px) and (min-height: 1366px) {
-    .formContainer{
-        height: 55vh;
-        padding-top: 30%;
-    }
+@media (min-width: 611px) and (max-width: 850px){
+   #LoginContainer{
+    width: 65% !important;
+    left: 5% !important;
+   }
 }
-@media screen and (min-width: 1366px) {
-  .formContainer{
-    height: 55vh;
-    padding-top: 10%;
-  }
+@media (max-width: 610.98px){
+    #LoginContainer{
+    width: 70% !important;
+    left: 5% !important;
+   }
 }

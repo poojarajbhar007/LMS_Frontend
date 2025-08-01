@@ -90,116 +90,11 @@
   border-color: #d1d5db;
 }
 
-.filter-btn i {
-  font-size: 13px;
-}
 
 .table-container {
   background-color: white;
   position: relative;
   left: -2%;
-}
-
-.employee-table {
-  width: 110%;
-  table-layout: fixed;
-  border-collapse: collapse;
-}
-
-.employee-table thead {
-  background-color: #fff;
-}
-
-.employee-table th {
-  padding: 16px 24px;
-  text-align: left;
-  font-size: 12px;
-  font-weight: 700;
-  color: #6b7280;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: #fff;
-}
-
-.employee-table tbody tr {
-  transition: background-color 0.15s ease;
-}
-
-.employee-table tbody tr:hover {
-  background-color: #f9fafb;
-}
-
-.employee-table tbody tr:last-child {
-  border-bottom: none;
-}
-
-.employee-table td {
-  padding: 20px 24px;
-  vertical-align: middle;
-  font-weight: 500;
-}
-
-.employee-info {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.avatar {
-  width: 40px;
-  height: 40px;
-  flex-shrink: 0;
-}
-
-.avatar-placeholder {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background-color: #e5e7eb;
-  border: 2px solid #f3f4f6;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 14px;
-  font-weight: 600;
-  color: #6b7280;
-}
-
-.employee-details {
-  flex: 1;
-}
-
-.employee-name {
-  font-size: 14px;
-  font-weight: 600;
-  color: #1f2937;
-  margin-bottom: 2px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.verified-icon {
-  color: #f59e0b;
-  font-size: 12px;
-}
-
-.employee-email {
-  font-size: 13px;
-  color: #6b7280;
-}
-
-.id-cell {
-  font-size: 14px;
-  font-weight: 500;
-  color: #374151;
-}
-
-.status-cell {
-  font-size: 14px;
 }
 
 .status-badge {
@@ -255,33 +150,6 @@
   font-size: 11px;
 }
 
-.col-employee {
-  width: 40%;
-}
-
-.col-id {
-  width: 14%;
-}
-
-.col-status {
-  width: 14%;
-}
-
-.col-role {
-  width: 14%;
-}
-
-.col-date {
-  width: 14%;
-}
-
-.col-action {
-  width: 14%;
-}
-.col-employee, .col-id, .col-status, .col-role, .col-date, .col-action {
-  width: 16.66%;
-}
-
 .employee-management-container {
   padding: 20px;
 }
@@ -299,48 +167,15 @@
 .search-box {
   width: 280px;
 }
-@media (max-width: 768px) {
-  .page-title {
-    font-size: 24px;
-  }
-  
-  .search-filter-section {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
-  }
-  
-  .search-box {
-    width: 100%;
-  }
-  
-  .table-container {
-    overflow-x: auto;
-  }
-  
-  .employee-table {
-    min-width: 700px;
-  }
-  
-  .employee-table th,
-  .employee-table td {
-    padding: 12px 16px;
-  }
-  
-  .employee-info {
-    gap: 8px;
-  }
-  
-  .avatar {
-    width: 32px;
-    height: 32px;
-  }
-}
 
-.employee-table-scroll {
-  max-height: 48vh;
-  overflow-y: auto;
-  width: 100%;
+table{
+  background-color: white;
+}
+tr{
+   font-family: 'Outfit', sans-serif;
+}
+th{
+  font-size: larger;
 }
 
 .employee-table thead {
@@ -361,56 +196,24 @@
   border: 1px solid #c3bebe;
 }
 
-@media screen and (max-width: 1024px) and (min-height: 1366px){
-  .employee-management-buttons{
-    margin-left: 0% !important;
-    padding-left: 0% !important;
-    padding-right: 0% !important;
-    height: 4.5vh;
-  }
+.employee-management-buttons button {
+  padding-right: 1.5rem ;
+  padding-left: 1.5rem ;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 
-  .employee-management-buttons button{
-    height: auto;
+@media screen and (max-width: 1019.98px) {
+  .grid-col1-1019{
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
   }
-  
-  table th, td{
-    padding-left: 0px !important;
-  } 
-  .employee-management-container {
-    padding: 20px;
-  }
-  
-  .header-section {
-    flex-direction: column;
-    gap: 20px;
-    align-items: stretch;
-  }
-  
-  .search-filter-section {
-    justify-content: flex-end;
-    margin-left: 0% ;
-  }
-  
-  .search-box {
-    width: 190px;
-  }
+}
 
-  .employee-management-icon{
-    display: none !important;
-  }
-
-  .view-btn{
-    width: 56%;
-    gap: 5px;
-    font-size: 11px;
-  }
-
-  .modal-content{
-    padding-bottom: 27%;
-  }
-
-  .modal-dialog{
-    width: 50%;
+@media screen and (min-width: 799.98px) {
+  .w-64{
+    min-width: none;
   }
 }
 

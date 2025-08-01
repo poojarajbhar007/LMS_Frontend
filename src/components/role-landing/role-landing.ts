@@ -10,7 +10,6 @@ import { CookieService } from 'ngx-cookie-service';
 import { roleRequest } from '../../shared/models/requestModels/roleRequest';
 import { roleSelectionResponse } from '../../shared/models/responseModels/roleSelectionResponse';
 import { LoggedInUser } from '../../shared/models/LoggedInUser';
-import { Authentication } from '../../shared/services/authentication/authentication';
 
 @Component({
   selector: 'app-role-landing',
@@ -23,6 +22,10 @@ export class RoleLanding implements OnInit {
   loginBanner :string = '';
   companyBanner :string ='';
   Role = Role;
+  AdminCategory :string | undefined;
+  roles: string[] = [];
+  token : string | null = null;
+
 
   constructor(
     private location: Location,
@@ -35,23 +38,51 @@ export class RoleLanding implements OnInit {
   ) { }
 
   async ngOnInit(): Promise<void> {
+
+    this.route.queryParamMap.subscribe(params => {
+      const rolesParam = params.get('roles');
+      this.token = this.route.snapshot.queryParamMap.get('session_token');
+
+      if (rolesParam) {
+        try {
+          const decoded = decodeURIComponent(rolesParam);
+          const rolesArray: string[] = JSON.parse(decoded);
+
+          if (Array.isArray(rolesArray) && rolesArray.length === 3) {
+            this.AdminCategory = 'Super Admin';
+          } else {
+            this.AdminCategory = 'Admin';
+          }
+        } catch (err) {
+          console.error('Invalid roles format:', err);
+          this.AdminCategory = 'Admin'; 
+        }
+      } else {
+        this.AdminCategory = 'Admin'; 
+      }
+    });
     this.loginBanner = LOGIN_BANNER;
     this.companyBanner = COMPANY_BANNER;
-    const token = this.route.snapshot.queryParamMap.get('session_token');
-    if (!token) {
+    
+    if (!this.token) {
       this.toastr.error('Session token not found');
       return Promise.reject('Session token not found');
     }
 
-    this.cookieService.set('session_token', token, { expires: 1 });
+    this.cookieService.set('session_token', this.token, { expires: 1 });
     this.location.replaceState(this.router.url.split('?')[0]); 
     this.toastr.success('Select role to continue', 'Success');
 
     return Promise.resolve();
   }
 
+  get adminRole(): Role {
+  return this.AdminCategory === 'Super Admin' ? Role.SuperAdmin : Role.Admin;
+  }
+
   async selectRole(role: Role): Promise<void> {
     const session_token = this.cookieService.get('session_token');
+    
     const request: roleRequest = {
       session_token: session_token,
       role: role
@@ -81,9 +112,10 @@ export class RoleLanding implements OnInit {
           created_at: result.user.created_at,
           updated_at: result.user.updated_at,
         };
+        localStorage.setItem("adminToken", loggedInUser.token);
         this.cookieService.set('loggedInUser', JSON.stringify(loggedInUser)); 
         this.toastr.success('Welcome ' + loggedInUser.name, 'Success');
-        if(role == Role.Admin ){
+        if(role == Role.SuperAdmin ){
             this.router.navigate(['/dashboard']);
         }
         if(role == Role.Employee){

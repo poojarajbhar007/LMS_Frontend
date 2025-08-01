@@ -1,6 +1,6 @@
 <div id="LoginDiv">
     <div id="LoginContainer">
-        <div class="formContainer flex flex-col relative h-[70vh] w-full  px-10 rounded-md ">
+        <div class="formContainer flex flex-col relative pb-4 w-full  px-10 rounded-md ">
             <div>
                 <h2 class="text-3xl font-bold text-[var(--TEXT_COLOR_BLACK)]  flex items-center " style="font-weight: 600;">
                     <i class="fa-solid fa-arrow-left text-xl pr-2 pt-1 cursor-pointer text-[var(--TEXT_COLOR_BLACK)]" (click)="redirectToLogin()"></i>Need Help?
@@ -18,9 +18,9 @@
                         class="placeholder-[var(--FOOTER_PARA_TEXT_COLOR)] w-full px-3 py-2 rounded-lg border border-[var(--BORDER_TOP_COLOR)] focus:ring-2 focus:ring-[var(--THEME_COLOR_RED)]"
                         />
                         <div [hidden]="name.valid || name.untouched" >
-                            <h5 class="text-[var(--ERROR_TEXT_COLOR)] text-sm" >
+                            <p class="text-[var(--ERROR_TEXT_COLOR)] text-xs" >
                                 Valid name is required
-                            </h5>
+                            </p>
                         </div>
                     </div>
                     <div class="formElement">
@@ -32,9 +32,9 @@
                         class="placeholder-[var(--FOOTER_PARA_TEXT_COLOR)] w-full px-3 py-2 rounded-lg border border-[var(--BORDER_TOP_COLOR)] focus:ring-2 focus:ring-[var(--THEME_COLOR_RED)]"
                         />
                         <div [hidden]="email.valid || email.untouched" >
-                            <h5 class="text-[var(--ERROR_TEXT_COLOR)] text-sm" >
+                            <p class="text-[var(--ERROR_TEXT_COLOR)] text-xs" >
                                 Valid email is required
-                            </h5>
+                            </p>
                         </div>
                     </div>
                     <div class="formElement">
@@ -46,9 +46,9 @@
                             class="placeholder-[var(--FOOTER_PARA_TEXT_COLOR)] w-full px-3 py-2 rounded-lg border border-[var(--BORDER_TOP_COLOR)] focus:ring-2 focus:ring-[var(--THEME_COLOR_RED)] resize-none"
                             ></textarea>
                         <div [hidden]="description.valid || description.untouched" >
-                            <h5 class="text-[var(--ERROR_TEXT_COLOR)] text-sm" >
+                            <p class="text-[var(--ERROR_TEXT_COLOR)] text-xs" >
                                 Description is required
-                            </h5>
+                            </p>
                         </div>
                     </div>
                     <button
