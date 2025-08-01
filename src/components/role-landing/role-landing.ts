@@ -61,7 +61,7 @@ export class RoleLanding implements OnInit {
     });
     this.loginBanner = LOGIN_BANNER;
     this.companyBanner = COMPANY_BANNER;
-    const token = this.route.snapshot.queryParamMap.get('token');
+    const token = this.route.snapshot.queryParamMap.get('session_token');
     if (!token) {
       this.toastr.error('Session token not found');
       return Promise.reject('Session token not found');

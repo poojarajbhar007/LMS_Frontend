@@ -4,7 +4,7 @@ import {
   ROLE_SELECTION,
   SUPPORT_URL,
   apiResponseHandler
-} from "./chunk-4XW4BSEH.js";
+} from "./chunk-CM2UNCDC.js";
 import {
   DefaultValueAccessor,
   FormControl,
@@ -609,7 +609,7 @@ var RoleLanding = class _RoleLanding {
     });
     this.loginBanner = LOGIN_BANNER;
     this.companyBanner = COMPANY_BANNER;
-    const token = this.route.snapshot.queryParamMap.get("token");
+    const token = this.route.snapshot.queryParamMap.get("session_token");
     if (!token) {
       this.toastr.error("Session token not found");
       return Promise.reject("Session token not found");
@@ -1043,13 +1043,13 @@ var routes = [
   { path: "choose-role", component: RoleLanding },
   {
     path: "dashboard",
-    loadComponent: () => import("./chunk-3Z4KND7N.js").then((m) => m.Dashboard),
+    loadComponent: () => import("./chunk-EVAYTXH3.js").then((m) => m.Dashboard),
     children: [
       { path: "", redirectTo: "/dashboard/home", pathMatch: "full" },
-      { path: "home", loadComponent: () => import("./chunk-AZDGGLYE.js").then((m) => m.Home) },
-      { path: "employee", loadComponent: () => import("./chunk-6O6X3KCO.js").then((m) => m.EmployeeManagement) },
-      { path: "save", loadComponent: () => import("./chunk-ZVDWYAN3.js").then((m) => m.AddEmployee) },
-      { path: "profile", loadComponent: () => import("./chunk-3XFE6MEF.js").then((m) => m.Profile) }
+      { path: "home", loadComponent: () => import("./chunk-F37PKH6L.js").then((m) => m.Home) },
+      { path: "employee", loadComponent: () => import("./chunk-F7FWFZUA.js").then((m) => m.EmployeeManagement) },
+      { path: "save", loadComponent: () => import("./chunk-3QKQ2I4Y.js").then((m) => m.AddEmployee) },
+      { path: "profile", loadComponent: () => import("./chunk-IH2MLV2A.js").then((m) => m.Profile) }
     ]
   },
   {

@@ -276,72 +276,72 @@ var Dashboard = class _Dashboard {
       FormsModule,
       MatIconModule,
       RouterOutlet
-    ], standalone: true, template: `<div class="flex h-screen bg-[var(--BACKGROUND_COLOR)]">
-
-  <div class="sideNav w-64 bg-[var(--THEME_COLOR_WHITE)] shadow-lg border-r border-[var(--BACKGROUND_COLOR)]" [ngClass]="{'collapsed': isSidebarCollapsed}">
-    <div class="p-6 border-[var(--BACKGROUND_COLOR)] flex gap-2">
-        <div class="flex items-center justify-center">
-          <img *ngIf="!isSidebarCollapsed" [src]="companyBanner" alt="Acelucid Logo" class="h-10 w-auto sidebar-logo">
-          <img *ngIf="isSidebarCollapsed" src="assets/AL.svg" alt="AL Logo" class="h-9 p-1 w-auto sidebar-logo">
-        </div>
-        <div>
-        <button mat-icon-button 
-      (click)="toggleSidebar()"
-        class="sidebar-toggle-btn"
-        [ngClass]="{ 'collapsed': isSidebarCollapsed }"
-        [attr.aria-label]="isSidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'"
-        style="border: 0px;"
-      >
-        <mat-icon>{{ isSidebarCollapsed ? 'chevron_right' : 'chevron_left' }}</mat-icon>
-      </button>
-      </div>
-    </div>
-
-    <nav style="margin-top: 25%;">
-      @for (item of menuItems; track item.name) {
-        <div (click)="selectMenuItem(item)"
-          class="relative flex items-center px-6 py-3 cursor-pointer transition-colors gap-1 sideNavel-item"
-          [ngClass]="{
-            'bg-[#ffe6e6] text-[var(--THEME_COLOR_RED)]': item.active,
-            'text-[var(--TEXT_COLOR_GRAY)] hover:bg-[var(--HOVER_COLOR)]': !item.active
-          }">
-
-          <div *ngIf="item.active"
-          class="absolute left-0 top-0 h-full w-1 bg-[var(--THEME_COLOR_RED)] rounded-r-3xl"></div>
-
-            <img 
-              [src]="'assets/images/adminDashboardIcons/' + item.icon + (item.active ? 'Active' : '') + '.svg'"
-              [alt]="item.name"
-              class="menu-icon mr-3 p-1 icons-dashboard"
-              style="width: 24px; height: 24px;" />
-
-            <span class="font-medium menu-text">{{ item.name }}</span>
-        </div>
-      }
-    </nav>
-  </div>
-
-  <div class="flex-1 flex flex-col" [ngClass]="{'expanded': isSidebarCollapsed}">
-    <header class="bg-white shadow-sm border-b border-gray-200 px-6 py-3" [ngClass]="{'expanded': isSidebarCollapsed}">
-      <div class="flex justify-end">
-        <div class="flex items-center space-x-6 pr-6">
-          <button (click)="viewNotifications()" class="text-gray-400 hover:text-gray-600 ">
-            <img src="assets/images/topBarNotification.svg" alt="Notifications" class="pr-4 h-[3vh]" />
-          </button>
-          <button (click)="viewProfile()" class="w-8 h-8 bg-gray-300 rounded-full hover:bg-gray-400 transition-colors relative" style="background: transparent">
-            <div class="avatar-placeholder">
-              {{ getInitials(currentUser) }}
-            </div>
-          </button>
-        </div>
-      </div>
-    </header>
-    <div *ngIf="showProfileDropdown" class="profile-dropdown-menu">
-      <button (click)="logoutAndCloseDropdown()" class="dropdown-item">Logout</button>
-    </div>
-    <router-outlet></router-outlet>
-  </div>
-</div>
+    ], standalone: true, template: `<div class="flex h-screen bg-[var(--BACKGROUND_COLOR)]">\r
+\r
+  <div class="sideNav w-64 bg-[var(--THEME_COLOR_WHITE)] shadow-lg border-r border-[var(--BACKGROUND_COLOR)]" [ngClass]="{'collapsed': isSidebarCollapsed}">\r
+    <div class="p-6 border-[var(--BACKGROUND_COLOR)] flex gap-2">\r
+        <div class="flex items-center justify-center">\r
+          <img *ngIf="!isSidebarCollapsed" [src]="companyBanner" alt="Acelucid Logo" class="h-10 w-auto sidebar-logo">\r
+          <img *ngIf="isSidebarCollapsed" src="assets/AL.svg" alt="AL Logo" class="h-9 p-1 w-auto sidebar-logo">\r
+        </div>\r
+        <div>\r
+        <button mat-icon-button \r
+      (click)="toggleSidebar()"\r
+        class="sidebar-toggle-btn"\r
+        [ngClass]="{ 'collapsed': isSidebarCollapsed }"\r
+        [attr.aria-label]="isSidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'"\r
+        style="border: 0px;"\r
+      >\r
+        <mat-icon>{{ isSidebarCollapsed ? 'chevron_right' : 'chevron_left' }}</mat-icon>\r
+      </button>\r
+      </div>\r
+    </div>\r
+\r
+    <nav style="margin-top: 25%;">\r
+      @for (item of menuItems; track item.name) {\r
+        <div (click)="selectMenuItem(item)"\r
+          class="relative flex items-center px-6 py-3 cursor-pointer transition-colors gap-1 sideNavel-item"\r
+          [ngClass]="{\r
+            'bg-[#ffe6e6] text-[var(--THEME_COLOR_RED)]': item.active,\r
+            'text-[var(--TEXT_COLOR_GRAY)] hover:bg-[var(--HOVER_COLOR)]': !item.active\r
+          }">\r
+\r
+          <div *ngIf="item.active"\r
+          class="absolute left-0 top-0 h-full w-1 bg-[var(--THEME_COLOR_RED)] rounded-r-3xl"></div>\r
+\r
+            <img \r
+              [src]="'assets/images/adminDashboardIcons/' + item.icon + (item.active ? 'Active' : '') + '.svg'"\r
+              [alt]="item.name"\r
+              class="menu-icon mr-3 p-1 icons-dashboard"\r
+              style="width: 24px; height: 24px;" />\r
+\r
+            <span class="font-medium menu-text">{{ item.name }}</span>\r
+        </div>\r
+      }\r
+    </nav>\r
+  </div>\r
+\r
+  <div class="flex-1 flex flex-col" [ngClass]="{'expanded': isSidebarCollapsed}">\r
+    <header class="bg-white shadow-sm border-b border-gray-200 px-6 py-3" [ngClass]="{'expanded': isSidebarCollapsed}">\r
+      <div class="flex justify-end">\r
+        <div class="flex items-center space-x-6 pr-6">\r
+          <button (click)="viewNotifications()" class="text-gray-400 hover:text-gray-600 ">\r
+            <img src="assets/images/topBarNotification.svg" alt="Notifications" class="pr-4 h-[3vh]" />\r
+          </button>\r
+          <button (click)="viewProfile()" class="w-8 h-8 bg-gray-300 rounded-full hover:bg-gray-400 transition-colors relative" style="background: transparent">\r
+            <div class="avatar-placeholder">\r
+              {{ getInitials(currentUser) }}\r
+            </div>\r
+          </button>\r
+        </div>\r
+      </div>\r
+    </header>\r
+    <div *ngIf="showProfileDropdown" class="profile-dropdown-menu">\r
+      <button (click)="logoutAndCloseDropdown()" class="dropdown-item">Logout</button>\r
+    </div>\r
+    <router-outlet></router-outlet>\r
+  </div>\r
+</div>\r
 `, styles: ['/* src/components/dashboard/dashboard.css */\n.dashboard-container {\n  font-family: "Inter", sans-serif;\n}\n.metric-card {\n  transition: transform 0.2s ease-in-out;\n}\n.metric-card:hover {\n  transform: translateY(-2px);\n}\n.sidebar-item {\n  transition: all 0.2s ease-in-out;\n}\n.sidebar-item:hover {\n  transform: translateX(4px);\n}\n#logo {\n  width: 70%;\n  height: 5vh;\n  background-repeat: no-repeat;\n  background-size: contain;\n  position: relative;\n}\n.avatar-placeholder {\n  width: 100%;\n  height: 100%;\n  border-radius: 50%;\n  background-color: #e5e7eb;\n  border: 2px solid #f3f4f6;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  font-size: 14px;\n  font-weight: 600;\n  color: #6b7280;\n}\n.profile-dropdown-menu {\n  position: absolute;\n  top: 56px;\n  right: 32px;\n  background: #fff;\n  border-radius: 8px;\n  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);\n  min-width: 120px;\n  z-index: 100;\n  padding: 8px 0;\n  display: flex;\n  flex-direction: column;\n}\n.dropdown-item {\n  padding: 10px 20px;\n  background: none;\n  border: none;\n  text-align: left;\n  width: 100%;\n  font-size: 1rem;\n  color: #b40606;\n  cursor: pointer;\n  transition: background 0.2s;\n}\n.dropdown-item:hover {\n  background: #f5f5f5;\n}\n.sidebar-toggle-btn {\n  position: absolute;\n  top: 23%;\n  z-index: 200;\n  background: transparent;\n  border-radius: 50%;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  cursor: pointer;\n  transition: left 0.3s;\n  position: relative;\n}\n.w-64.collapsed ~ .sidebar-toggle-btn,\n.sidebar-toggle-btn.collapsed {\n  left: 3%;\n}\n.sidebar-toggle-btn.collapsed {\n  left: 3%;\n}\n:host ::ng-deep .sidebar-toggle-btn.collapsed {\n  left: 3%;\n}\n.w-64 {\n  width: 256px;\n  min-width: 60px;\n  transition: width 0.3s;\n}\n.w-64.collapsed {\n  width: 90px !important;\n}\n.w-64.collapsed .font-medium {\n  display: none;\n}\n.w-64.collapsed .menu-icon {\n  margin-right: 0 !important;\n  display: flex;\n  justify-content: center;\n}\n.flex-1.expanded,\nheader.expanded {\n  transition: margin-left 0.3s, width 0.3s;\n}\n.w-64.collapsed .p-6 {\n  padding-left: 0.5rem !important;\n  padding-right: 0.5rem !important;\n}\n.sidebar-logo {\n  transition:\n    width 0.3s,\n    height 0.3s,\n    opacity 0.3s;\n}\n.menu-text {\n  transition:\n    opacity 0.3s,\n    width 0.3s,\n    margin 0.3s;\n  white-space: nowrap;\n  display: inline-block;\n  overflow: hidden;\n}\n.w-64.collapsed .menu-text {\n  opacity: 0;\n  width: 0;\n  margin: 0;\n}\n.menu-icon {\n  transition:\n    width 0.3s,\n    height 0.3s,\n    margin 0.3s;\n}\n@media (min-width: 500px) and (max-width: 719.98px) {\n  .sideNav {\n    width: 36% !important;\n  }\n  .menu-text {\n    font-size: small;\n  }\n  .sideNavel-item {\n    padding-left: 7%;\n    padding-right: 1%;\n  }\n  .collapsed .sideNavel-item {\n    padding-left: 30%;\n    padding-right: 1%;\n  }\n  .w-64.collapsed .sidebar-logo {\n    padding-left: 1.5rem !important;\n  }\n}\n/*# sourceMappingURL=dashboard.css.map */\n'] }]
   }], () => [{ type: ToastrService }, { type: Router }, { type: CookieService }], null);
 })();
@@ -351,4 +351,4 @@ var Dashboard = class _Dashboard {
 export {
   Dashboard
 };
-//# sourceMappingURL=chunk-3Z4KND7N.js.map
+//# sourceMappingURL=chunk-EVAYTXH3.js.map

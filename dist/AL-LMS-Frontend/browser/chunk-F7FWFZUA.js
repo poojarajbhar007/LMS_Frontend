@@ -1,6 +1,6 @@
 import {
   AddEmployee
-} from "./chunk-BFCET2KD.js";
+} from "./chunk-KLIWJ4YF.js";
 import {
   _DisposeViewRepeaterStrategy
 } from "./chunk-WLLNF3JM.js";
@@ -8,13 +8,13 @@ import "./chunk-N625XL6U.js";
 import "./chunk-QGMV6P27.js";
 import {
   Profile
-} from "./chunk-EZAQPHXP.js";
+} from "./chunk-DPZAIBOO.js";
 import {
   EmployeeManagement
-} from "./chunk-ABCD7ERS.js";
+} from "./chunk-5REUMFYM.js";
 import {
   FetchResource
-} from "./chunk-4XW4BSEH.js";
+} from "./chunk-CM2UNCDC.js";
 import {
   DefaultValueAccessor,
   FormsModule,
@@ -4012,128 +4012,128 @@ var EmployeeManagement2 = class _EmployeeManagement {
 (() => {
   (typeof ngDevMode === "undefined" || ngDevMode) && setClassMetadata(EmployeeManagement2, [{
     type: Component,
-    args: [{ selector: "app-employee-management", imports: [CommonModule, FormsModule, MatTableModule, AddEmployee, Profile], standalone: true, template: `<div class="employee-management-container px-10 py-2 ">
-
-  <div class="grid grid-cols-2 pb-2 grid-col1-1019">
-    <div>
-      <h2 class="text-3xl font-bold mb-0" style="color: #ff1916;">Employee Management</h2>
-      <p class="text-[#6b7280]">View, add, and manage your organization's employees.</p>
-    </div>
-    <div class="flex  gap-2 employee-management-buttons" style="margin-bottom: 2%; padding-top: 2%;">
-      <button class=" h-[6vh] border rounded bg-[#F5F5F5] flex items-center gap-2 text-gray-700 font-semibold" (click)="onEmailSettings()">
-        <i class="fas fa-upload employee-management-icon"></i> Email Settings
-      </button>
-      <button class=" h-[6vh] py-2 bg-red-600 text-white rounded  flex items-center gap-2 font-semibold" (click)="addNewEmployee()">
-        <i class="fas fa-plus-circle p-1 employee-management-icon"></i> Add New Employee
-      </button>
-      <button class=" h-[6vh] py-2 bg-[#F5F5F5] border rounded  flex items-center gap-2 text-gray-700 font-semibold" (click)="onBulkUpload()">
-        <i class="fas fa-upload employee-management-icon"></i> Bulk Upload
-      </button>
-    </div>
-  </div>
-
-  <div class="empList px-8 py-6 border-2 border-[#CDCDCD] h-[70vh] bg-white" style="border-radius: 20px; ">
-    <div class="header-section grid grid-cols-2">
-      <div class="title-section">
-        <h1 class="page-title">All Employees</h1>
-        <p class="text-[#6b7280]">A list of all employees in the system.</p>
-      </div>
-      
-      <div class="search-filter-section">
-        <div class="search-box">
-          <i class="fas fa-search search-icon"></i>
-          <input 
-            type="text" 
-            placeholder="Search employees..." 
-            [(ngModel)]="searchTerm"
-            (input)="onSearch()"
-            class="search-input">
-        </div>
-        <button class="filter-btn">
-          <img src="../../assets/images/filter_alt.svg" alt="Filter" class="inline w-4 h-4 mr-1 align-middle" />
-          <p class="font-bold" style="margin-bottom: 0px;">Filter</p>
-        </button>
-      </div>
-    </div>
-  
-    <div class="table-container">
-      <div class="relative overflow-auto max-h-90" style="background-color: white; scrollbar-width: none; -ms-overflow-style: none;">
-        <style>
-          .relative.overflow-auto::-webkit-scrollbar {
-            display: none;
-          }
-        </style>
-        <table mat-table [dataSource]="filteredEmployees()" class="w-full min-w-full" style="border-collapse: collapse;">
-          
-          <ng-container matColumnDef="employee">
-            <th mat-header-cell *matHeaderCellDef class="px-4 py-3 text-left font-semibold text-gray-700 bg-gray-50" style="border-bottom: none; min-width: 250px; position: sticky; top: 0; z-index: 10;">Employee</th>
-            <td mat-cell *matCellDef="let employee" class="px-4 py-3" style="border-bottom: none; min-width: 250px;">
-              <div class="flex items-center gap-2">
-                <div class="w-10 h-10 rounded-full bg-gray-300 flex items-center justify-center text-sm font-medium text-gray-700">
-                  {{ getInitials(employee.name) }}
-                </div>
-                <div class="flex-1 min-w-0">
-                  <div class="flex items-center space-x-2">
-                    <span class="font-medium text-gray-900 truncate">{{ employee.name }}</span>
-                    <i *ngIf="employee.email_verified_at" class="fas fa-check-circle text-green-500 text-sm"></i>
-                  </div>
-                  <div class="text-sm text-gray-500 truncate" [title]="employee.email">
-                    {{ employee.email | slice:0:20 }}{{ employee.email.length > 20 ? '...' : ''}}
-                  </div>
-                </div>
-              </div>
-            </td>
-          </ng-container>
-
-          <ng-container matColumnDef="employeeId">
-            <th mat-header-cell *matHeaderCellDef class="px-4 py-3 text-left font-semibold text-gray-700 bg-gray-50" style="border-bottom: none; min-width: 120px; position: sticky; top: 0; z-index: 10;">Employee ID</th>
-            <td mat-cell *matCellDef="let employee" class="px-4 py-3 text-gray-900" style="border-bottom: none; min-width: 120px;">{{ employee.employee_id }}</td>
-          </ng-container>
-
-          <ng-container matColumnDef="status">
-            <th mat-header-cell *matHeaderCellDef class="px-4 py-3 text-left font-semibold text-gray-700 bg-gray-50" style="border-bottom: none; min-width: 100px; position: sticky; top: 0; z-index: 10;">Status</th>
-            <td mat-cell *matCellDef="let employee" class="px-4 py-3" style="border-bottom: none; min-width: 100px;">
-              <span [class]="'px-2 py-1 rounded-full text-xs font-medium ' + 
-                (employee.status.toLowerCase() === 'active' ? 'status-active' : 
-                 employee.status.toLowerCase() === 'inactive' ? 'status-deactivated' : 
-                 'bg-gray-100 text-gray-800')">
-                {{ employee.status }}
-              </span>
-            </td>
-          </ng-container>
-
-          <ng-container matColumnDef="role">
-            <th mat-header-cell *matHeaderCellDef class="px-4 py-3 text-left font-semibold text-gray-700 bg-gray-50" style="border-bottom: none; min-width: 150px; position: sticky; top: 0; z-index: 10;">Role</th>
-            <td mat-cell *matCellDef="let employee" class="px-4 py-3 text-gray-900" style="border-bottom: none; min-width: 150px;">{{ employee.designation }}</td>
-          </ng-container>
-
-          <ng-container matColumnDef="joiningDate">
-            <th mat-header-cell *matHeaderCellDef class="px-4 py-3 text-left font-semibold text-gray-700 bg-gray-50" style="border-bottom: none; min-width: 120px; position: sticky; top: 0; z-index: 10;">Joining Date</th>
-            <td mat-cell *matCellDef="let employee" class="px-4 py-3 text-gray-900" style="border-bottom: none; min-width: 120px;">{{ formatDate(employee.joining_date) }}</td>
-          </ng-container>
-
-          <ng-container matColumnDef="action">
-            <th mat-header-cell *matHeaderCellDef class="px-4 py-3 text-left font-semibold text-gray-700 bg-gray-50" style="border-bottom: none; min-width: 100px; position: sticky; top: 0; z-index: 10;">Action</th>
-            <td mat-cell *matCellDef="let employee " class="px-4 py-3" style="border-bottom: none; min-width: 100px;">
-              <button (click)="viewEmployee(employee.employee_id)" 
-                      class="view-btn flex items-center px-3 py-1 text-sm ">
-                View
-                <img src="../../assets/images/eye.svg" alt="View" class="w-4 h-4 ml-1" />
-              </button>
-            </td>
-          </ng-container>
-
-          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
-        </table>
-      </div>
-    </div>
-  </div>
-
-
-  <app-add-employee *ngIf="showAddEmployeeModal" [open]="showAddEmployeeModal" [employeeData]="selectedEmployeeForEdit" [mode]="addEmployeeMode" (close)="closeAddEmployeeModal()" (employeeChanged)="handleEmployeeChanged()"></app-add-employee>
-  <app-profile *ngIf="showProfileModal" [open]="showProfileModal" [employeeData]="selectedEmployee()" (close)="closeProfileModal()" (editEmployee)="openEditEmployeeFromProfile($event)" (deleteEmployee)="handleEmployeeDeleted()"></app-profile>
-</div>
+    args: [{ selector: "app-employee-management", imports: [CommonModule, FormsModule, MatTableModule, AddEmployee, Profile], standalone: true, template: `<div class="employee-management-container px-10 py-2 ">\r
+\r
+  <div class="grid grid-cols-2 pb-2 grid-col1-1019">\r
+    <div>\r
+      <h2 class="text-3xl font-bold mb-0" style="color: #ff1916;">Employee Management</h2>\r
+      <p class="text-[#6b7280]">View, add, and manage your organization's employees.</p>\r
+    </div>\r
+    <div class="flex  gap-2 employee-management-buttons" style="margin-bottom: 2%; padding-top: 2%;">\r
+      <button class=" h-[6vh] border rounded bg-[#F5F5F5] flex items-center gap-2 text-gray-700 font-semibold" (click)="onEmailSettings()">\r
+        <i class="fas fa-upload employee-management-icon"></i> Email Settings\r
+      </button>\r
+      <button class=" h-[6vh] py-2 bg-red-600 text-white rounded  flex items-center gap-2 font-semibold" (click)="addNewEmployee()">\r
+        <i class="fas fa-plus-circle p-1 employee-management-icon"></i> Add New Employee\r
+      </button>\r
+      <button class=" h-[6vh] py-2 bg-[#F5F5F5] border rounded  flex items-center gap-2 text-gray-700 font-semibold" (click)="onBulkUpload()">\r
+        <i class="fas fa-upload employee-management-icon"></i> Bulk Upload\r
+      </button>\r
+    </div>\r
+  </div>\r
+\r
+  <div class="empList px-8 py-6 border-2 border-[#CDCDCD] h-[70vh] bg-white" style="border-radius: 20px; ">\r
+    <div class="header-section grid grid-cols-2">\r
+      <div class="title-section">\r
+        <h1 class="page-title">All Employees</h1>\r
+        <p class="text-[#6b7280]">A list of all employees in the system.</p>\r
+      </div>\r
+      \r
+      <div class="search-filter-section">\r
+        <div class="search-box">\r
+          <i class="fas fa-search search-icon"></i>\r
+          <input \r
+            type="text" \r
+            placeholder="Search employees..." \r
+            [(ngModel)]="searchTerm"\r
+            (input)="onSearch()"\r
+            class="search-input">\r
+        </div>\r
+        <button class="filter-btn">\r
+          <img src="../../assets/images/filter_alt.svg" alt="Filter" class="inline w-4 h-4 mr-1 align-middle" />\r
+          <p class="font-bold" style="margin-bottom: 0px;">Filter</p>\r
+        </button>\r
+      </div>\r
+    </div>\r
+  \r
+    <div class="table-container">\r
+      <div class="relative overflow-auto max-h-90" style="background-color: white; scrollbar-width: none; -ms-overflow-style: none;">\r
+        <style>\r
+          .relative.overflow-auto::-webkit-scrollbar {\r
+            display: none;\r
+          }\r
+        </style>\r
+        <table mat-table [dataSource]="filteredEmployees()" class="w-full min-w-full" style="border-collapse: collapse;">\r
+          \r
+          <ng-container matColumnDef="employee">\r
+            <th mat-header-cell *matHeaderCellDef class="px-4 py-3 text-left font-semibold text-gray-700 bg-gray-50" style="border-bottom: none; min-width: 250px; position: sticky; top: 0; z-index: 10;">Employee</th>\r
+            <td mat-cell *matCellDef="let employee" class="px-4 py-3" style="border-bottom: none; min-width: 250px;">\r
+              <div class="flex items-center gap-2">\r
+                <div class="w-10 h-10 rounded-full bg-gray-300 flex items-center justify-center text-sm font-medium text-gray-700">\r
+                  {{ getInitials(employee.name) }}\r
+                </div>\r
+                <div class="flex-1 min-w-0">\r
+                  <div class="flex items-center space-x-2">\r
+                    <span class="font-medium text-gray-900 truncate">{{ employee.name }}</span>\r
+                    <i *ngIf="employee.email_verified_at" class="fas fa-check-circle text-green-500 text-sm"></i>\r
+                  </div>\r
+                  <div class="text-sm text-gray-500 truncate" [title]="employee.email">\r
+                    {{ employee.email | slice:0:20 }}{{ employee.email.length > 20 ? '...' : ''}}\r
+                  </div>\r
+                </div>\r
+              </div>\r
+            </td>\r
+          </ng-container>\r
+\r
+          <ng-container matColumnDef="employeeId">\r
+            <th mat-header-cell *matHeaderCellDef class="px-4 py-3 text-left font-semibold text-gray-700 bg-gray-50" style="border-bottom: none; min-width: 120px; position: sticky; top: 0; z-index: 10;">Employee ID</th>\r
+            <td mat-cell *matCellDef="let employee" class="px-4 py-3 text-gray-900" style="border-bottom: none; min-width: 120px;">{{ employee.employee_id }}</td>\r
+          </ng-container>\r
+\r
+          <ng-container matColumnDef="status">\r
+            <th mat-header-cell *matHeaderCellDef class="px-4 py-3 text-left font-semibold text-gray-700 bg-gray-50" style="border-bottom: none; min-width: 100px; position: sticky; top: 0; z-index: 10;">Status</th>\r
+            <td mat-cell *matCellDef="let employee" class="px-4 py-3" style="border-bottom: none; min-width: 100px;">\r
+              <span [class]="'px-2 py-1 rounded-full text-xs font-medium ' + \r
+                (employee.status.toLowerCase() === 'active' ? 'status-active' : \r
+                 employee.status.toLowerCase() === 'inactive' ? 'status-deactivated' : \r
+                 'bg-gray-100 text-gray-800')">\r
+                {{ employee.status }}\r
+              </span>\r
+            </td>\r
+          </ng-container>\r
+\r
+          <ng-container matColumnDef="role">\r
+            <th mat-header-cell *matHeaderCellDef class="px-4 py-3 text-left font-semibold text-gray-700 bg-gray-50" style="border-bottom: none; min-width: 150px; position: sticky; top: 0; z-index: 10;">Role</th>\r
+            <td mat-cell *matCellDef="let employee" class="px-4 py-3 text-gray-900" style="border-bottom: none; min-width: 150px;">{{ employee.designation }}</td>\r
+          </ng-container>\r
+\r
+          <ng-container matColumnDef="joiningDate">\r
+            <th mat-header-cell *matHeaderCellDef class="px-4 py-3 text-left font-semibold text-gray-700 bg-gray-50" style="border-bottom: none; min-width: 120px; position: sticky; top: 0; z-index: 10;">Joining Date</th>\r
+            <td mat-cell *matCellDef="let employee" class="px-4 py-3 text-gray-900" style="border-bottom: none; min-width: 120px;">{{ formatDate(employee.joining_date) }}</td>\r
+          </ng-container>\r
+\r
+          <ng-container matColumnDef="action">\r
+            <th mat-header-cell *matHeaderCellDef class="px-4 py-3 text-left font-semibold text-gray-700 bg-gray-50" style="border-bottom: none; min-width: 100px; position: sticky; top: 0; z-index: 10;">Action</th>\r
+            <td mat-cell *matCellDef="let employee " class="px-4 py-3" style="border-bottom: none; min-width: 100px;">\r
+              <button (click)="viewEmployee(employee.employee_id)" \r
+                      class="view-btn flex items-center px-3 py-1 text-sm ">\r
+                View\r
+                <img src="../../assets/images/eye.svg" alt="View" class="w-4 h-4 ml-1" />\r
+              </button>\r
+            </td>\r
+          </ng-container>\r
+\r
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>\r
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>\r
+        </table>\r
+      </div>\r
+    </div>\r
+  </div>\r
+\r
+\r
+  <app-add-employee *ngIf="showAddEmployeeModal" [open]="showAddEmployeeModal" [employeeData]="selectedEmployeeForEdit" [mode]="addEmployeeMode" (close)="closeAddEmployeeModal()" (employeeChanged)="handleEmployeeChanged()"></app-add-employee>\r
+  <app-profile *ngIf="showProfileModal" [open]="showProfileModal" [employeeData]="selectedEmployee()" (close)="closeProfileModal()" (editEmployee)="openEditEmployeeFromProfile($event)" (deleteEmployee)="handleEmployeeDeleted()"></app-profile>\r
+</div>\r
 `, styles: ['/* src/components/employee-management/employee-management.css */\n.employee-management-container {\n  background-color: #fafafa;\n  min-height: 100vh;\n}\n.header-section {\n  margin-bottom: 0.5%;\n}\n.title-section {\n  flex: 1;\n}\n.page-title {\n  font-size: 32px;\n  font-weight: 600;\n  color: #1a1a1a;\n  margin: 0;\n  margin-bottom: 8px;\n  line-height: 1.2;\n}\n.page-description {\n  font-size: 16px;\n  color: #6b7280;\n  margin: 0;\n  font-weight: 400;\n}\n.search-filter-section {\n  margin-bottom: 5%;\n  margin-left: 20%;\n  display: flex;\n  align-items: center;\n  gap: 12px;\n}\n.search-box {\n  position: relative;\n  width: 320px;\n}\n.search-input {\n  width: 100%;\n  padding: 12px 16px 12px 45px;\n  border: 1px solid #e5e7eb;\n  border-radius: 8px;\n  font-size: 14px;\n  background-color: #F5F5F5;\n  transition: border-color 0.2s ease;\n  outline: none;\n}\n.search-input:focus {\n  border-color: #3b82f6;\n  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);\n}\n.search-input::placeholder {\n  color: #9ca3af;\n}\n.search-icon {\n  position: absolute;\n  left: 16px;\n  top: 50%;\n  transform: translateY(-50%);\n  color: #9ca3af;\n  font-size: 14px;\n}\n.filter-btn {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 12px 20px;\n  background-color: #F5F5F5;\n  border: 1px solid #e5e7eb;\n  border-radius: 8px;\n  font-size: 14px;\n  color: #374151;\n  cursor: pointer;\n  transition: all 0.2s ease;\n  font-weight: 500;\n}\n.filter-btn:hover {\n  background-color: #f9fafb;\n  border-color: #d1d5db;\n}\n.table-container {\n  background-color: white;\n  position: relative;\n  left: -2%;\n}\n.status-badge {\n  display: inline-flex;\n  align-items: center;\n  padding: 4px 12px;\n  border-radius: 20px;\n  font-size: 12px;\n  font-weight: 600;\n  text-transform: capitalize;\n}\n.status-active {\n  background-color: #008000;\n  color: white;\n}\n.status-deactivated {\n  background-color: #FF0000;\n  color: white;\n}\n.role-cell {\n  font-size: 14px;\n  color: #374151;\n  font-weight: 500;\n}\n.action-cell {\n  font-size: 14px;\n}\n.view-btn {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 6%;\n  background-color: #ef4444;\n  color: white;\n  border: none;\n  border-radius: 6px;\n  font-size: 12px;\n  font-weight: 600;\n  cursor: pointer;\n  transition: background-color 0.2s ease;\n}\n.view-btn:hover {\n  background-color: #dc2626;\n}\n.view-btn i {\n  font-size: 11px;\n}\n.employee-management-container {\n  padding: 20px;\n}\n.header-section {\n  flex-direction: column;\n  gap: 20px;\n  align-items: stretch;\n}\n.search-filter-section {\n  justify-content: flex-end;\n}\n.search-box {\n  width: 280px;\n}\ntable {\n  background-color: white;\n}\ntr {\n  font-family: "Outfit", sans-serif;\n}\nth {\n  font-size: larger;\n}\n.employee-table thead {\n  position: relative;\n  top: 0;\n  background: #fff;\n}\n.employee-table-scroll::-webkit-scrollbar {\n  width: 0px;\n  background: transparent;\n}\n.employee-table-scroll {\n  -ms-overflow-style: none;\n  scrollbar-width: none;\n}\n.p-4.border-2 {\n  border: 1px solid #c3bebe;\n}\n.employee-management-buttons button {\n  padding-right: 1.5rem;\n  padding-left: 1.5rem;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n@media screen and (max-width: 1019.98px) {\n  .grid-col1-1019 {\n    display: grid;\n    grid-template-columns: repeat(1, minmax(0, 1fr)) !important;\n  }\n}\n@media screen and (min-width: 799.98px) {\n  .w-64 {\n    min-width: none;\n  }\n}\n/*# sourceMappingURL=employee-management.css.map */\n', "/* angular:styles/component:css;b44338a44a2e613102b96f4174b84bf0c07cc9e6c7ed9fde18bdfd3dda2fc1bc;D:\\LMS\\AL-LMS-Frontend\\src\\components\\employee-management\\employee-management.html */\n.relative.overflow-auto::-webkit-scrollbar {\n  display: none;\n}\n/*# sourceMappingURL=employee-management.css.map */\n"] }]
   }], () => [{ type: ToastrService }, { type: FetchResource }, { type: EmployeeManagement }], { profileComponent: [{
     type: ViewChild,
@@ -4146,4 +4146,4 @@ var EmployeeManagement2 = class _EmployeeManagement {
 export {
   EmployeeManagement2 as EmployeeManagement
 };
-//# sourceMappingURL=chunk-6O6X3KCO.js.map
+//# sourceMappingURL=chunk-F7FWFZUA.js.map
