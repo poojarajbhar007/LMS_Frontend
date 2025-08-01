@@ -74,6 +74,26 @@ export const routes: Routes = [
     {
       path:'leave-balance',
       loadComponent:() => import('../employee-module/leave-module/leave-balance/leave-balance').then(m => m.LeaveBalance)  ,
+    },
+    {
+      path:'team-leave',
+      loadComponent:() => import('../employee-module/leave-module/team-on-leave/team-on-leave').then(m => m.TeamOnLeave),
+      children:[
+        {
+          path:'',
+          redirectTo:'pending',
+          pathMatch:'full'
+        },
+        {
+          path:'pending',
+          loadComponent:() =>import('../employee-module/leave-module/team-on-leave/team-leave-pending/team-leave-pending').then(m => m.TeamLeavePending)
+        },
+        {
+          path:'history',
+          loadComponent:() =>import('../employee-module/leave-module/team-on-leave/team-leave-history/team-leave-history').then(m => m.TeamLeaveHistory)
+        }
+      ]
+
     }
     ]
   },

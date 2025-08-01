@@ -8,3 +8,12 @@ export interface Leave {
   status: string;
   reason: string;
 }
+
+export interface LeaveStat {
+  leave_type_name: string;
+  leave_type_code: string;
+  remaining:string;
+  leave_type_id:number;
+  used: string;
+  total_allocated: string;
+}

@@ -1,0 +1,35 @@
+.container{
+    border-radius: 15px;
+}
+
+
+.bg-subtle{
+  background-color:   #EFF6FF;
+  color: #6F6C8F;
+  font-size: 14px;
+  font-weight: 300;
+}
+
+
+.status-approved {
+  background-color: #d4edda; /* light green */
+   color: #035B03;;
+}
+
+.status-rejected {
+  background-color: #f8d7da; /* light red */
+}
+
+.status-pending {
+  background-color: #fff3cd; /* light yellow */
+  color: #EAB308;
+
+}
+
+.status-cancelled {
+  background-color: #e2e3e5; /* light gray */
+}
+
+.status-default {
+  background-color: #f0f0f0; /* fallback */
+}
