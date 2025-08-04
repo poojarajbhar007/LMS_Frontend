@@ -5,5 +5,37 @@
 .container{
     /* background-color: aquamarine; */
     padding: 0;
+    max-width: -webkit-fill-available;
 }
 
+
+
+.bg-CL{
+  /* background-color: #f44336;  */
+  background-color:  #f4433620;
+  
+}
+
+.bg-WH {
+  background-color: #fbc02d20; /* Sick Leave */
+}
+
+.bg-EL {
+  background-color: #2196f320; /* Earned Leave */
+}
+
+.badge-CL{
+    background-color: #f44336;
+}
+
+.badge-WH{
+    background-color: #fbc02d;
+}
+
+.badge-CL{
+    background-color: #f44336;
+}
+
+.badge-EL{
+    background-color: #2196f3;
+}

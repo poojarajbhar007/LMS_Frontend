@@ -22,6 +22,9 @@ export const GET_EMPLOYEE = API_BASE_URL + "/employees/getEmployeeByEmployeeId";
 //URL for financials
 export const FINANCIALS_API = API_BASE_URL + "/financials";
 
+//url for  employe leave
+export const GET_EMPLOYEE_LEAVE = API_BASE_URL + "/leave/balance"
+
 /*
 //URL for employees
 export const EMPLOYEES_API = LOCAL_BACKEND_URL + "/employees";

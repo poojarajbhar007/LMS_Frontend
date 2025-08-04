@@ -2,21 +2,29 @@
 
 <div class="row">
 
-  <div class=" col-sm-4 col-md-4 mb-3" *ngFor="let card of leaveCards">
+  <div class=" col-sm-4 col-md-4 mb-3" *ngFor="let card of leaveData$ | async">
     
-    <div class="card p-3 shadow-sm border-0" [ngStyle]="{'background-color': card.color + '20'}">
+    <!-- <div class="card p-3 shadow-sm border-0" [ngStyle]="{'background-color': card.color + '20'}"> -->
+      <div class="card p-3 shadow-sm border-0" [ngClass]="'bg-' + card.leave_type_code">
+
       <div class="d-flex justify-content-between align-items-center">
-        <strong>{{ card.type }}</strong>
-        <span class="badge rounded-pill" [ngStyle]="{'background-color': card.color, color: '#fff'}">
-          {{ card.code }}
+        <strong>{{ card.leave_type_name }}</strong>
+        <span class="badge rounded-pill"  [ngClass]="'badge-'+card.leave_type_code" [ngStyle]="{ color: '#fff'}">
+          {{ card.leave_type_code }}
         </span>
       </div>
-      <h3 class="mt-2 mb-1 text-center">{{ card.count }}</h3>
-      <small class="text-muted text-center">/{{ card.total }} days</small>
+      <h3 class="mt-2 mb-1 text-center">
+        <!-- {{card.remaining}} days -->
+         {{card.remaining % 1 === 0 ? (card.remaining | number: '1.0-0'): (card.remaining | number: '1.1-2') }} days
+      </h3>
+      <small class="text-muted text-center">/
+        <!-- {{ card.total_allocated }} days -->
+      {{card.total_allocated % 1 === 0 ? (card.total_allocated | number: '1.0-0'):(card.total_allocated | number : '1.1-2')  }}
+      </small>
       <div class="progress mt-2" style="height: 5px;">
         <div class="progress-bar" role="progressbar"
-          [style.width.%]="(card.count/card.total)*100"
-          [style.backgroundColor]="card.color">
+          [style.width.%]="(+card.remaining/+card.total_allocated)*100"
+           [ngClass]="'badge-'+card.leave_type_code">
         </div>
       </div>
       <div class="d-flex justify-content-between mt-1 text-muted">
@@ -27,8 +35,3 @@
   </div>
       </div>
 </div>
-
-
-
-
-
