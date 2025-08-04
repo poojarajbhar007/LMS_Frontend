@@ -6820,6 +6820,7 @@ export {
   SelectControlValueAccessor,
   NgSelectOption,
   ɵNgSelectMultipleOption,
+  MaxLengthValidator,
   PatternValidator,
   FormBuilder,
   FormsModule,
@@ -6834,4 +6835,4 @@ export {
    * License: MIT
    *)
 */
-//# sourceMappingURL=chunk-XS34NFW5.js.map
+//# sourceMappingURL=chunk-V2S5YLLL.js.map

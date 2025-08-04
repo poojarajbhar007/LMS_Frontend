@@ -5,27 +5,27 @@
       <h2 class="text-3xl font-bold mb-0" style="color: #ff1916;">Employee Management</h2>
       <p class="text-[#6b7280]">View, add, and manage your organization's employees.</p>
     </div>
-    <div class="flex  gap-2 employee-management-buttons" style="margin-bottom: 2%; padding-top: 2%;">
+    <div class="flex gap-2 employee-management-buttons grid-col-1019" style="margin-bottom: 2%; padding-top: 2%;">
       <button class=" h-[6vh] border rounded bg-[#F5F5F5] flex items-center gap-2 text-gray-700 font-semibold" (click)="onEmailSettings()">
-        <i class="fas fa-upload employee-management-icon"></i> Email Settings
+        <div class="p-2 employee-management-icon"><i class="fas fa-upload "></i></div><div><p class="mb-0"> Email Settings</p></div>
       </button>
       <button class=" h-[6vh] py-2 bg-red-600 text-white rounded  flex items-center gap-2 font-semibold" (click)="addNewEmployee()">
-        <i class="fas fa-plus-circle p-1 employee-management-icon"></i> Add New Employee
+        <div class="p-2 employee-management-icon"><i class="fas fa-plus-circle pt-1 pr-1"></i></div><div><p class="mb-0"> Add New Employee</p></div>
       </button>
       <button class=" h-[6vh] py-2 bg-[#F5F5F5] border rounded  flex items-center gap-2 text-gray-700 font-semibold" (click)="onBulkUpload()">
-        <i class="fas fa-upload employee-management-icon"></i> Bulk Upload
+        <div class="p-2 employee-management-icon"><i class="fas fa-upload"></i></div><div><p class="mb-0"> Bulk Upload</p></div>
       </button>
     </div>
   </div>
 
   <div class="empList px-8 py-6 border-2 border-[#CDCDCD] h-[70vh] bg-white" style="border-radius: 20px; ">
-    <div class="header-section grid grid-cols-2">
+    <div class="header-section grid grid-cols-2 grid-col1-1019">
       <div class="title-section">
         <h1 class="page-title">All Employees</h1>
         <p class="text-[#6b7280]">A list of all employees in the system.</p>
       </div>
       
-      <div class="search-filter-section">
+      <div class="search-filter-section ">
         <div class="search-box">
           <i class="fas fa-search search-icon"></i>
           <input 
@@ -118,5 +118,5 @@
 
 
   <app-add-employee *ngIf="showAddEmployeeModal" [open]="showAddEmployeeModal" [employeeData]="selectedEmployeeForEdit" [mode]="addEmployeeMode" (close)="closeAddEmployeeModal()" (employeeChanged)="handleEmployeeChanged()"></app-add-employee>
-  <app-profile *ngIf="showProfileModal" [open]="showProfileModal" [employeeData]="selectedEmployee()" (close)="closeProfileModal()" (editEmployee)="openEditEmployeeFromProfile($event)" (deleteEmployee)="handleEmployeeDeleted()"></app-profile>
+  <app-profile *ngIf="showProfileModal" [open]="showProfileModal" [employeeData]="selectedEmployee()" (close)="closeProfileModal()" (editEmployee)="openEditEmployeeFromProfile($event)" (deleteEmployee)="handleEmployeeDeleted()" (employeeChanged)="handleEmployeeChanged()"></app-profile>
 </div>

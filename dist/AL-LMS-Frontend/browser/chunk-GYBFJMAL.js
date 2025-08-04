@@ -1,6 +1,6 @@
 import {
   MatSelectModule
-} from "./chunk-SM646XZ2.js";
+} from "./chunk-5WCE6DO6.js";
 import {
   MatDatepicker,
   MatDatepickerInput,
@@ -9,7 +9,7 @@ import {
   MatInput,
   MatInputModule,
   MatNativeDateModule
-} from "./chunk-RR5PZ37R.js";
+} from "./chunk-KIV2DGQP.js";
 import {
   MatFormField,
   MatFormFieldModule,
@@ -17,15 +17,16 @@ import {
 } from "./chunk-4JSXFKXL.js";
 import {
   EmployeeManagement
-} from "./chunk-HJAVSVF5.js";
+} from "./chunk-NFEFHRJI.js";
 import {
   FetchResource
-} from "./chunk-7XXLCGS7.js";
+} from "./chunk-3K47ZHXT.js";
 import {
   DefaultValueAccessor,
   FormBuilder,
   FormControlName,
   FormGroupDirective,
+  MaxLengthValidator,
   NgControlStatus,
   NgControlStatusGroup,
   NgSelectOption,
@@ -35,7 +36,7 @@ import {
   Validators,
   ɵNgNoValidate,
   ɵNgSelectMultipleOption
-} from "./chunk-XS34NFW5.js";
+} from "./chunk-V2S5YLLL.js";
 import {
   Router
 } from "./chunk-V4A5LRGJ.js";
@@ -517,28 +518,37 @@ function AddEmployee_div_26_ng_container_10_p_1_span_1_Template(rf, ctx) {
     \u0275\u0275elementEnd();
   }
 }
+function AddEmployee_div_26_ng_container_10_p_1_span_2_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "span");
+    \u0275\u0275text(1, "Aadhaar number must be exactly 12 digits");
+    \u0275\u0275elementEnd();
+  }
+}
 function AddEmployee_div_26_ng_container_10_p_1_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275elementStart(0, "p", 69);
-    \u0275\u0275template(1, AddEmployee_div_26_ng_container_10_p_1_span_1_Template, 2, 0, "span", 22);
+    \u0275\u0275template(1, AddEmployee_div_26_ng_container_10_p_1_span_1_Template, 2, 0, "span", 22)(2, AddEmployee_div_26_ng_container_10_p_1_span_2_Template, 2, 0, "span", 22);
     \u0275\u0275elementEnd();
   }
   if (rf & 2) {
-    const aadhaarCtrl_r15 = \u0275\u0275nextContext().ngIf;
+    const aadhaarCtrl_r16 = \u0275\u0275nextContext().ngIf;
     \u0275\u0275advance();
-    \u0275\u0275property("ngIf", aadhaarCtrl_r15.errors["required"]);
+    \u0275\u0275property("ngIf", aadhaarCtrl_r16.errors["required"]);
+    \u0275\u0275advance();
+    \u0275\u0275property("ngIf", aadhaarCtrl_r16.errors["invalidAadhaar"]);
   }
 }
 function AddEmployee_div_26_ng_container_10_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275elementContainerStart(0);
-    \u0275\u0275template(1, AddEmployee_div_26_ng_container_10_p_1_Template, 2, 1, "p", 68);
+    \u0275\u0275template(1, AddEmployee_div_26_ng_container_10_p_1_Template, 3, 2, "p", 68);
     \u0275\u0275elementContainerEnd();
   }
   if (rf & 2) {
-    const aadhaarCtrl_r15 = ctx.ngIf;
+    const aadhaarCtrl_r16 = ctx.ngIf;
     \u0275\u0275advance();
-    \u0275\u0275property("ngIf", (aadhaarCtrl_r15.touched || aadhaarCtrl_r15.dirty) && aadhaarCtrl_r15.errors);
+    \u0275\u0275property("ngIf", (aadhaarCtrl_r16.touched || aadhaarCtrl_r16.dirty) && aadhaarCtrl_r16.errors);
   }
 }
 function AddEmployee_div_26_ng_container_17_p_1_span_1_Template(rf, ctx) {
@@ -548,28 +558,37 @@ function AddEmployee_div_26_ng_container_17_p_1_span_1_Template(rf, ctx) {
     \u0275\u0275elementEnd();
   }
 }
+function AddEmployee_div_26_ng_container_17_p_1_span_2_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "span");
+    \u0275\u0275text(1, "PAN number must be in format: ABCDE1234F (5 letters + 4 digits + 1 letter)");
+    \u0275\u0275elementEnd();
+  }
+}
 function AddEmployee_div_26_ng_container_17_p_1_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275elementStart(0, "p", 69);
-    \u0275\u0275template(1, AddEmployee_div_26_ng_container_17_p_1_span_1_Template, 2, 0, "span", 22);
+    \u0275\u0275template(1, AddEmployee_div_26_ng_container_17_p_1_span_1_Template, 2, 0, "span", 22)(2, AddEmployee_div_26_ng_container_17_p_1_span_2_Template, 2, 0, "span", 22);
     \u0275\u0275elementEnd();
   }
   if (rf & 2) {
-    const panCtrl_r16 = \u0275\u0275nextContext().ngIf;
+    const panCtrl_r17 = \u0275\u0275nextContext().ngIf;
     \u0275\u0275advance();
-    \u0275\u0275property("ngIf", panCtrl_r16.errors["required"]);
+    \u0275\u0275property("ngIf", panCtrl_r17.errors["required"]);
+    \u0275\u0275advance();
+    \u0275\u0275property("ngIf", panCtrl_r17.errors["invalidPan"]);
   }
 }
 function AddEmployee_div_26_ng_container_17_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275elementContainerStart(0);
-    \u0275\u0275template(1, AddEmployee_div_26_ng_container_17_p_1_Template, 2, 1, "p", 68);
+    \u0275\u0275template(1, AddEmployee_div_26_ng_container_17_p_1_Template, 3, 2, "p", 68);
     \u0275\u0275elementContainerEnd();
   }
   if (rf & 2) {
-    const panCtrl_r16 = ctx.ngIf;
+    const panCtrl_r17 = ctx.ngIf;
     \u0275\u0275advance();
-    \u0275\u0275property("ngIf", (panCtrl_r16.touched || panCtrl_r16.dirty) && panCtrl_r16.errors);
+    \u0275\u0275property("ngIf", (panCtrl_r17.touched || panCtrl_r17.dirty) && panCtrl_r17.errors);
   }
 }
 function AddEmployee_div_26_ng_container_28_p_1_span_1_Template(rf, ctx) {
@@ -586,9 +605,9 @@ function AddEmployee_div_26_ng_container_28_p_1_Template(rf, ctx) {
     \u0275\u0275elementEnd();
   }
   if (rf & 2) {
-    const accountHolderCtrl_r17 = \u0275\u0275nextContext().ngIf;
+    const accountHolderCtrl_r18 = \u0275\u0275nextContext().ngIf;
     \u0275\u0275advance();
-    \u0275\u0275property("ngIf", accountHolderCtrl_r17.errors["required"]);
+    \u0275\u0275property("ngIf", accountHolderCtrl_r18.errors["required"]);
   }
 }
 function AddEmployee_div_26_ng_container_28_Template(rf, ctx) {
@@ -598,9 +617,9 @@ function AddEmployee_div_26_ng_container_28_Template(rf, ctx) {
     \u0275\u0275elementContainerEnd();
   }
   if (rf & 2) {
-    const accountHolderCtrl_r17 = ctx.ngIf;
+    const accountHolderCtrl_r18 = ctx.ngIf;
     \u0275\u0275advance();
-    \u0275\u0275property("ngIf", (accountHolderCtrl_r17.touched || accountHolderCtrl_r17.dirty) && accountHolderCtrl_r17.errors);
+    \u0275\u0275property("ngIf", (accountHolderCtrl_r18.touched || accountHolderCtrl_r18.dirty) && accountHolderCtrl_r18.errors);
   }
 }
 function AddEmployee_div_26_ng_container_35_p_1_span_1_Template(rf, ctx) {
@@ -617,9 +636,9 @@ function AddEmployee_div_26_ng_container_35_p_1_Template(rf, ctx) {
     \u0275\u0275elementEnd();
   }
   if (rf & 2) {
-    const bankNameCtrl_r18 = \u0275\u0275nextContext().ngIf;
+    const bankNameCtrl_r19 = \u0275\u0275nextContext().ngIf;
     \u0275\u0275advance();
-    \u0275\u0275property("ngIf", bankNameCtrl_r18.errors["required"]);
+    \u0275\u0275property("ngIf", bankNameCtrl_r19.errors["required"]);
   }
 }
 function AddEmployee_div_26_ng_container_35_Template(rf, ctx) {
@@ -629,9 +648,9 @@ function AddEmployee_div_26_ng_container_35_Template(rf, ctx) {
     \u0275\u0275elementContainerEnd();
   }
   if (rf & 2) {
-    const bankNameCtrl_r18 = ctx.ngIf;
+    const bankNameCtrl_r19 = ctx.ngIf;
     \u0275\u0275advance();
-    \u0275\u0275property("ngIf", (bankNameCtrl_r18.touched || bankNameCtrl_r18.dirty) && bankNameCtrl_r18.errors);
+    \u0275\u0275property("ngIf", (bankNameCtrl_r19.touched || bankNameCtrl_r19.dirty) && bankNameCtrl_r19.errors);
   }
 }
 function AddEmployee_div_26_ng_container_42_p_1_span_1_Template(rf, ctx) {
@@ -641,28 +660,37 @@ function AddEmployee_div_26_ng_container_42_p_1_span_1_Template(rf, ctx) {
     \u0275\u0275elementEnd();
   }
 }
+function AddEmployee_div_26_ng_container_42_p_1_span_2_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "span");
+    \u0275\u0275text(1, "Account number must contain only digits (maximum 18 digits)");
+    \u0275\u0275elementEnd();
+  }
+}
 function AddEmployee_div_26_ng_container_42_p_1_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275elementStart(0, "p", 69);
-    \u0275\u0275template(1, AddEmployee_div_26_ng_container_42_p_1_span_1_Template, 2, 0, "span", 22);
+    \u0275\u0275template(1, AddEmployee_div_26_ng_container_42_p_1_span_1_Template, 2, 0, "span", 22)(2, AddEmployee_div_26_ng_container_42_p_1_span_2_Template, 2, 0, "span", 22);
     \u0275\u0275elementEnd();
   }
   if (rf & 2) {
-    const accountNumberCtrl_r19 = \u0275\u0275nextContext().ngIf;
+    const accountNumberCtrl_r20 = \u0275\u0275nextContext().ngIf;
     \u0275\u0275advance();
-    \u0275\u0275property("ngIf", accountNumberCtrl_r19.errors["required"]);
+    \u0275\u0275property("ngIf", accountNumberCtrl_r20.errors["required"]);
+    \u0275\u0275advance();
+    \u0275\u0275property("ngIf", accountNumberCtrl_r20.errors["invalidAccountNumber"]);
   }
 }
 function AddEmployee_div_26_ng_container_42_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275elementContainerStart(0);
-    \u0275\u0275template(1, AddEmployee_div_26_ng_container_42_p_1_Template, 2, 1, "p", 68);
+    \u0275\u0275template(1, AddEmployee_div_26_ng_container_42_p_1_Template, 3, 2, "p", 68);
     \u0275\u0275elementContainerEnd();
   }
   if (rf & 2) {
-    const accountNumberCtrl_r19 = ctx.ngIf;
+    const accountNumberCtrl_r20 = ctx.ngIf;
     \u0275\u0275advance();
-    \u0275\u0275property("ngIf", (accountNumberCtrl_r19.touched || accountNumberCtrl_r19.dirty) && accountNumberCtrl_r19.errors);
+    \u0275\u0275property("ngIf", (accountNumberCtrl_r20.touched || accountNumberCtrl_r20.dirty) && accountNumberCtrl_r20.errors);
   }
 }
 function AddEmployee_div_26_ng_container_49_p_1_span_1_Template(rf, ctx) {
@@ -672,32 +700,42 @@ function AddEmployee_div_26_ng_container_49_p_1_span_1_Template(rf, ctx) {
     \u0275\u0275elementEnd();
   }
 }
+function AddEmployee_div_26_ng_container_49_p_1_span_2_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "span");
+    \u0275\u0275text(1, "IFSC code must be in format: AAAA0BBBBBB (4 letters + 0 + 6 alphanumeric)");
+    \u0275\u0275elementEnd();
+  }
+}
 function AddEmployee_div_26_ng_container_49_p_1_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275elementStart(0, "p", 69);
-    \u0275\u0275template(1, AddEmployee_div_26_ng_container_49_p_1_span_1_Template, 2, 0, "span", 22);
+    \u0275\u0275template(1, AddEmployee_div_26_ng_container_49_p_1_span_1_Template, 2, 0, "span", 22)(2, AddEmployee_div_26_ng_container_49_p_1_span_2_Template, 2, 0, "span", 22);
     \u0275\u0275elementEnd();
   }
   if (rf & 2) {
-    const ifscCtrl_r20 = \u0275\u0275nextContext().ngIf;
+    const ifscCtrl_r21 = \u0275\u0275nextContext().ngIf;
     \u0275\u0275advance();
-    \u0275\u0275property("ngIf", ifscCtrl_r20.errors["required"]);
+    \u0275\u0275property("ngIf", ifscCtrl_r21.errors["required"]);
+    \u0275\u0275advance();
+    \u0275\u0275property("ngIf", ifscCtrl_r21.errors["invalidIfsc"]);
   }
 }
 function AddEmployee_div_26_ng_container_49_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275elementContainerStart(0);
-    \u0275\u0275template(1, AddEmployee_div_26_ng_container_49_p_1_Template, 2, 1, "p", 68);
+    \u0275\u0275template(1, AddEmployee_div_26_ng_container_49_p_1_Template, 3, 2, "p", 68);
     \u0275\u0275elementContainerEnd();
   }
   if (rf & 2) {
-    const ifscCtrl_r20 = ctx.ngIf;
+    const ifscCtrl_r21 = ctx.ngIf;
     \u0275\u0275advance();
-    \u0275\u0275property("ngIf", (ifscCtrl_r20.touched || ifscCtrl_r20.dirty) && ifscCtrl_r20.errors);
+    \u0275\u0275property("ngIf", (ifscCtrl_r21.touched || ifscCtrl_r21.dirty) && ifscCtrl_r21.errors);
   }
 }
 function AddEmployee_div_26_Template(rf, ctx) {
   if (rf & 1) {
+    const _r15 = \u0275\u0275getCurrentView();
     \u0275\u0275elementStart(0, "div")(1, "div", 72)(2, "h5", 73);
     \u0275\u0275text(3, "Financial & Compliance Information (Optional)");
     \u0275\u0275elementEnd()();
@@ -711,8 +749,13 @@ function AddEmployee_div_26_Template(rf, ctx) {
     \u0275\u0275elementStart(11, "div", 37)(12, "div", 74)(13, "label");
     \u0275\u0275text(14, "PAN Number");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(15, "div");
-    \u0275\u0275element(16, "input", 76);
+    \u0275\u0275elementStart(15, "div")(16, "input", 76);
+    \u0275\u0275listener("keypress", function AddEmployee_div_26_Template_input_keypress_16_listener($event) {
+      \u0275\u0275restoreView(_r15);
+      const ctx_r9 = \u0275\u0275nextContext();
+      return \u0275\u0275resetView(ctx_r9.allowPanInput($event));
+    });
+    \u0275\u0275elementEnd();
     \u0275\u0275template(17, AddEmployee_div_26_ng_container_17_Template, 2, 1, "ng-container", 22);
     \u0275\u0275elementEnd()()();
     \u0275\u0275elementStart(18, "div", 77)(19, "h5", 73);
@@ -735,15 +778,25 @@ function AddEmployee_div_26_Template(rf, ctx) {
     \u0275\u0275elementStart(36, "div", 37)(37, "div", 74)(38, "label");
     \u0275\u0275text(39, "Account Number");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(40, "div");
-    \u0275\u0275element(41, "input", 81);
+    \u0275\u0275elementStart(40, "div")(41, "input", 81);
+    \u0275\u0275listener("keypress", function AddEmployee_div_26_Template_input_keypress_41_listener($event) {
+      \u0275\u0275restoreView(_r15);
+      const ctx_r9 = \u0275\u0275nextContext();
+      return \u0275\u0275resetView(ctx_r9.allowAccountNumberInput($event));
+    });
+    \u0275\u0275elementEnd();
     \u0275\u0275template(42, AddEmployee_div_26_ng_container_42_Template, 2, 1, "ng-container", 22);
     \u0275\u0275elementEnd()()();
     \u0275\u0275elementStart(43, "div", 37)(44, "div", 74)(45, "label");
     \u0275\u0275text(46, "IFSC Code");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(47, "div");
-    \u0275\u0275element(48, "input", 82);
+    \u0275\u0275elementStart(47, "div")(48, "input", 82);
+    \u0275\u0275listener("keypress", function AddEmployee_div_26_Template_input_keypress_48_listener($event) {
+      \u0275\u0275restoreView(_r15);
+      const ctx_r9 = \u0275\u0275nextContext();
+      return \u0275\u0275resetView(ctx_r9.allowIfscInput($event));
+    });
+    \u0275\u0275elementEnd();
     \u0275\u0275template(49, AddEmployee_div_26_ng_container_49_Template, 2, 1, "ng-container", 22);
     \u0275\u0275elementEnd()()()()();
   }
@@ -777,10 +830,10 @@ function AddEmployee_div_26_Template(rf, ctx) {
 }
 function AddEmployee_button_29_Template(rf, ctx) {
   if (rf & 1) {
-    const _r21 = \u0275\u0275getCurrentView();
+    const _r22 = \u0275\u0275getCurrentView();
     \u0275\u0275elementStart(0, "button", 83);
     \u0275\u0275listener("click", function AddEmployee_button_29_Template_button_click_0_listener() {
-      \u0275\u0275restoreView(_r21);
+      \u0275\u0275restoreView(_r22);
       const ctx_r9 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r9.prevStep());
     });
@@ -797,10 +850,10 @@ function AddEmployee_button_33_Template(rf, ctx) {
 }
 function AddEmployee_button_34_Template(rf, ctx) {
   if (rf & 1) {
-    const _r22 = \u0275\u0275getCurrentView();
+    const _r23 = \u0275\u0275getCurrentView();
     \u0275\u0275elementStart(0, "button", 85);
     \u0275\u0275listener("click", function AddEmployee_button_34_Template_button_click_0_listener() {
-      \u0275\u0275restoreView(_r22);
+      \u0275\u0275restoreView(_r23);
       const ctx_r9 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r9.nextStep());
     });
@@ -824,6 +877,7 @@ var AddEmployee = class _AddEmployee {
   employeeForm;
   user_id = 0;
   loading = false;
+  empData = null;
   constructor(router, fb, fetchResource, employeeService, cdr, toastr) {
     this.router = router;
     this.fb = fb;
@@ -850,12 +904,12 @@ var AddEmployee = class _AddEmployee {
       address: [""],
       work_location: [""],
       assigning_manager: [""],
-      aadhaar: ["", Validators.required],
-      pan: ["", Validators.required],
+      aadhaar: ["", [Validators.required, this.aadhaarValidator]],
+      pan: ["", [Validators.required, this.panValidator]],
       accountHolder: ["", Validators.required],
       bankName: ["", Validators.required],
-      accountNumber: ["", Validators.required],
-      ifsc: ["", Validators.required],
+      accountNumber: ["", [Validators.required, this.accountNumberValidator]],
+      ifsc: ["", [Validators.required, this.ifscValidator]],
       created_at: [""],
       updated_at: [""]
     });
@@ -878,6 +932,34 @@ var AddEmployee = class _AddEmployee {
     const value = control.value;
     if (value && !/^[0-9]{10}$/.test(value)) {
       return { invalidPhoneNumber: true };
+    }
+    return null;
+  }
+  aadhaarValidator(control) {
+    const value = control.value;
+    if (value && !/^[0-9]{12}$/.test(value)) {
+      return { invalidAadhaar: true };
+    }
+    return null;
+  }
+  panValidator(control) {
+    const value = control.value;
+    if (value && !/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/.test(value)) {
+      return { invalidPan: true };
+    }
+    return null;
+  }
+  accountNumberValidator(control) {
+    const value = control.value;
+    if (value && !/^[0-9]{1,18}$/.test(value)) {
+      return { invalidAccountNumber: true };
+    }
+    return null;
+  }
+  ifscValidator(control) {
+    const value = control.value;
+    if (value && !/^[A-Z]{4}0[A-Z0-9]{6}$/.test(value)) {
+      return { invalidIfsc: true };
     }
     return null;
   }
@@ -1031,12 +1113,12 @@ var AddEmployee = class _AddEmployee {
           this.employeeChanged.emit();
           this.close.emit();
         } else {
-          this.toastr.error("Failed to save financial details", "Error");
+          this.toastr.error(this.fetchResource.error()?.message, "Error");
         }
         this.loading = false;
         this.cdr.detectChanges();
       }).catch((error) => {
-        this.toastr.error(error?.message || "Failed to save financial details", "Error");
+        this.toastr.error(this.fetchResource.error()?.message || "Failed to save financial details", "Error");
         this.loading = false;
         this.cdr.detectChanges();
       });
@@ -1066,21 +1148,39 @@ var AddEmployee = class _AddEmployee {
         account_number: this.employeeForm.value.accountNumber,
         ifsc_code: this.employeeForm.value.ifsc
       };
-      this.fetchResource.fetch(this.employeeService.updateFinancials(dataToSend)).then((result) => {
-        if (result) {
-          this.toastr.success("Financial details updated successfully", "Success");
-          this.employeeChanged.emit();
-          this.close.emit();
-        } else {
-          this.toastr.error("Failed to update financial details", "Error");
-        }
-        this.loading = false;
-        this.cdr.detectChanges();
-      }).catch((error) => {
-        this.toastr.error(error?.message || "Failed to update financial details", "Error");
-        this.loading = false;
-        this.cdr.detectChanges();
-      });
+      if (this.employeeData.data === null || this.employeeData.data === void 0) {
+        this.fetchResource.fetch(this.employeeService.addFinancials(dataToSend)).then((result) => {
+          if (result) {
+            this.toastr.success("Financial details saved successfully", "Success");
+            this.employeeChanged.emit();
+            this.close.emit();
+          } else {
+            this.toastr.error(this.fetchResource.error()?.message, "Error");
+          }
+          this.loading = false;
+          this.cdr.detectChanges();
+        }).catch((error) => {
+          this.toastr.error(this.fetchResource.error()?.message || "Failed to save financial details", "Error");
+          this.loading = false;
+          this.cdr.detectChanges();
+        });
+      } else {
+        this.fetchResource.fetch(this.employeeService.updateFinancials(dataToSend)).then((result) => {
+          if (result) {
+            this.toastr.success("Financial details updated successfully", "Success");
+            this.employeeChanged.emit();
+            this.close.emit();
+          } else {
+            this.toastr.error(this.fetchResource.error()?.message, "Error");
+          }
+          this.loading = false;
+          this.cdr.detectChanges();
+        }).catch((error) => {
+          this.toastr.error(this.fetchResource.error()?.message || "Failed to update financial details", "Error");
+          this.loading = false;
+          this.cdr.detectChanges();
+        });
+      }
     } else {
       this.close.emit();
     }
@@ -1091,10 +1191,96 @@ var AddEmployee = class _AddEmployee {
       event.preventDefault();
     }
   }
+  allowPanInput(event) {
+    const input = event.target;
+    const value = input.value;
+    const position = input.selectionStart || 0;
+    const charCode = event.charCode;
+    if (event.keyCode === 8 || event.keyCode === 46 || event.keyCode === 37 || event.keyCode === 39) {
+      return;
+    }
+    if (position >= 0 && position <= 4) {
+      if ((charCode < 65 || charCode > 90) && (charCode < 97 || charCode > 122)) {
+        event.preventDefault();
+      } else if (charCode >= 97 && charCode <= 122) {
+        event.preventDefault();
+        const upperChar = String.fromCharCode(charCode - 32);
+        const newValue = value.slice(0, position) + upperChar + value.slice(position);
+        input.value = newValue;
+        input.setSelectionRange(position + 1, position + 1);
+      }
+    } else if (position >= 5 && position <= 8) {
+      if (charCode < 48 || charCode > 57) {
+        event.preventDefault();
+      }
+    } else if (position === 9) {
+      if ((charCode < 65 || charCode > 90) && (charCode < 97 || charCode > 122)) {
+        event.preventDefault();
+      } else if (charCode >= 97 && charCode <= 122) {
+        event.preventDefault();
+        const upperChar = String.fromCharCode(charCode - 32);
+        const newValue = value.slice(0, position) + upperChar + value.slice(position);
+        input.value = newValue;
+        input.setSelectionRange(position + 1, position + 1);
+      }
+    } else if (position >= 10) {
+      event.preventDefault();
+    }
+  }
+  allowAccountNumberInput(event) {
+    const input = event.target;
+    const value = input.value;
+    const charCode = event.charCode;
+    if (event.keyCode === 8 || event.keyCode === 46 || event.keyCode === 37 || event.keyCode === 39) {
+      return;
+    }
+    if (charCode < 48 || charCode > 57) {
+      event.preventDefault();
+    }
+    if (value.length >= 18) {
+      event.preventDefault();
+    }
+  }
+  allowIfscInput(event) {
+    const input = event.target;
+    const value = input.value;
+    const position = input.selectionStart || 0;
+    const charCode = event.charCode;
+    if (event.keyCode === 8 || event.keyCode === 46 || event.keyCode === 37 || event.keyCode === 39) {
+      return;
+    }
+    if (position >= 0 && position <= 3) {
+      if ((charCode < 65 || charCode > 90) && (charCode < 97 || charCode > 122)) {
+        event.preventDefault();
+      } else if (charCode >= 97 && charCode <= 122) {
+        event.preventDefault();
+        const upperChar = String.fromCharCode(charCode - 32);
+        const newValue = value.slice(0, position) + upperChar + value.slice(position);
+        input.value = newValue;
+        input.setSelectionRange(position + 1, position + 1);
+      }
+    } else if (position === 4) {
+      if (charCode !== 48) {
+        event.preventDefault();
+      }
+    } else if (position >= 5 && position <= 10) {
+      if ((charCode < 48 || charCode > 57) && (charCode < 65 || charCode > 90) && (charCode < 97 || charCode > 122)) {
+        event.preventDefault();
+      } else if (charCode >= 97 && charCode <= 122) {
+        event.preventDefault();
+        const upperChar = String.fromCharCode(charCode - 32);
+        const newValue = value.slice(0, position) + upperChar + value.slice(position);
+        input.value = newValue;
+        input.setSelectionRange(position + 1, position + 1);
+      }
+    } else if (position >= 11) {
+      event.preventDefault();
+    }
+  }
   static \u0275fac = function AddEmployee_Factory(__ngFactoryType__) {
     return new (__ngFactoryType__ || _AddEmployee)(\u0275\u0275directiveInject(Router), \u0275\u0275directiveInject(FormBuilder), \u0275\u0275directiveInject(FetchResource), \u0275\u0275directiveInject(EmployeeManagement), \u0275\u0275directiveInject(ChangeDetectorRef), \u0275\u0275directiveInject(ToastrService));
   };
-  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _AddEmployee, selectors: [["app-add-employee"]], inputs: { open: "open", employeeData: "employeeData", mode: "mode" }, outputs: { close: "close", employeeChanged: "employeeChanged" }, features: [\u0275\u0275NgOnChangesFeature], decls: 35, vars: 22, consts: [["picker1", ""], ["picker2", ""], ["nameInvalid", ""], ["emailFormat", ""], ["emailDomain", ""], ["phoneInvalid", ""], [1, "modal-overlay"], [1, "modal-dialog"], [1, "modal-header"], [1, "modal-title", 2, "height", "10vh"], [1, "text-[#6F6C8F]", 2, "height", "10vh"], ["type", "button", 1, "close-btn", 3, "click"], [1, "stepper-wrapper"], [1, "stepper"], [1, "step-circle"], [1, "step-line-container"], [1, "step-line-left"], [1, "step-line-right"], [1, "step-labels"], [1, "modal-content"], [1, "overflow-y-auto", "AddEmpForm", 3, "ngSubmit", "formGroup"], ["style", "margin-right: 5%;", 4, "ngIf"], [4, "ngIf"], [1, "modal-footer"], [1, "footer-left"], ["type", "button", "style", "background-color: #f3f4f6; color: #333; padding: 8px 16px; border-radius: 6px; border: none; font-weight: 600; transition: background 0.2s; margin-right: 8px;", 3, "click", 4, "ngIf"], [1, "footer-right"], ["type", "button", "onmouseover", "this.style.backgroundColor='#b91c1c'", "onmouseout", "this.style.backgroundColor='#ef4444'", 2, "background-color", "#ef4444", "color", "#fff", "padding", "8px 16px", "border-radius", "6px", "border", "none", "font-weight", "600", "transition", "background 0.2s", "margin-right", "8px", 3, "click"], ["type", "submit", "style", "background-color: #22c55e; color: #fff; padding: 8px 16px; border-radius: 6px; border: none; font-weight: 600; transition: background 0.2s;", "onmouseover", "this.style.backgroundColor='#16a34a'", "onmouseout", "this.style.backgroundColor='#22c55e'", 4, "ngIf"], ["type", "button", "style", "background-color: #22c55e; color: #fff; padding: 8px 16px; border-radius: 6px; border: none; font-weight: 600; transition: background 0.2s; margin-right: 8px;", "onmouseover", "this.style.backgroundColor='#16a34a'", "onmouseout", "this.style.backgroundColor='#22c55e'", 3, "click", 4, "ngIf"], [2, "margin-right", "5%"], [1, "profile-upload-row"], [1, "profile-upload"], [1, "profile-img-placeholder", "h-[20vh]", "relative"], ["src", "assets/images/GroupAddEmp.svg", "alt", "Add Employee", 1, "profile-svg", 2, "width", "60%", "height", "75%", "display", "block", "margin", "2% auto"], [1, "profile-upload-label"], ["type", "file", 2, "display", "none"], [1, "form-row"], [1, "form-group"], [1, "label-name", "font-medium"], ["formControlName", "name", 3, "placeholder"], ["formControlName", "email", 3, "placeholder"], ["formControlName", "department", 3, "placeholder"], ["formControlName", "designation", 3, "placeholder"], [1, "form-group", 2, "width", "48%", "height", "12vh"], ["appearance", "outline", 2, "width", "100%"], ["type", "text", "matInput", "", "formControlName", "joining_date", "placeholder", "dd-mm-yyyy", "readonly", "", 3, "matDatepicker"], ["matSuffix", "", 3, "for"], [1, "form-group", "flex", "flex-col", 2, "width", "48%", "height", "12vh"], ["formControlName", "type", 2, "padding-top", "3%", "padding-bottom", "3%", 3, "ngClass"], ["value", "", "disabled", "", "hidden", ""], [1, "form-group", "flex", "flex-col", 2, "width", "100%", "height", "12vh"], ["formControlName", "assigning_manager", 2, "padding-top", "2%", "padding-bottom", "2%", 3, "ngClass"], ["value", "", "disabled", "", "selected", "", "hidden", ""], [1, "section-label", "py-3"], [1, "form-row", 2, "margin-bottom", "2%"], [1, "form-group", 2, "width", "48%"], ["type", "text", "inputmode", "numeric", "pattern", "[0-9]*", "formControlName", "phone_number", 3, "keypress", "placeholder"], [1, "form-group", "flex", "flex-col", "dob", 2, "width", "48%", "height", "12vh"], ["type", "text", "matInput", "", "formControlName", "dob", "placeholder", "dd-mm-yyyy", "readonly", "", 3, "matDatepicker"], [1, "form-group", "flex", "flex-col", 2, "width", "48%"], ["formControlName", "gender", 2, "padding-top", "3%", "padding-bottom", "3%", 3, "ngClass"], ["formControlName", "bloodgroup", 2, "padding-top", "3%", "padding-bottom", "3%", 3, "ngClass"], [1, "form-row", "textArea"], [1, "form-group", "flex", "flex-col", "w-[100%]", 2, "height", "20vh", "gap", "7%"], ["formControlName", "address", 2, "padding", "8px 12px", "height", "20vh", "border", "1px solid #ddd", "border-radius", "4px", "font-size", "1rem", 3, "placeholder"], [1, "form-group", "flex", "flex-col", 2, "width", "100%"], ["formControlName", "work_location", 3, "placeholder"], ["class", "text-red-500 text-sm", "style", "margin-top: 0px; margin-bottom: 0%;", 4, "ngIf"], [1, "text-red-500", "text-sm", 2, "margin-top", "0px", "margin-bottom", "0%"], [4, "ngIf", "ngIfElse"], ["class", "text-red-500 text-sm ", "style", "margin-top: 0px; margin-bottom: 0%;", 4, "ngIf"], [1, "section-label", "pt-4"], [1, ""], [1, "form-group", "w-full", "font-semibold", 2, "height", "11vh"], ["formControlName", "aadhaar", 3, "placeholder"], ["formControlName", "pan", 3, "placeholder"], [1, "section-label", "py-2"], [1, "bank-details-box", 2, "border", "1px solid #ddd", "border-radius", "6px", "padding", "16px", "margin-bottom", "16px"], ["formControlName", "accountHolder", 3, "placeholder"], ["formControlName", "bankName", 3, "placeholder"], ["formControlName", "accountNumber", 3, "placeholder"], ["formControlName", "ifsc", 3, "placeholder"], ["type", "button", 2, "background-color", "#f3f4f6", "color", "#333", "padding", "8px 16px", "border-radius", "6px", "border", "none", "font-weight", "600", "transition", "background 0.2s", "margin-right", "8px", 3, "click"], ["type", "submit", "onmouseover", "this.style.backgroundColor='#16a34a'", "onmouseout", "this.style.backgroundColor='#22c55e'", 2, "background-color", "#22c55e", "color", "#fff", "padding", "8px 16px", "border-radius", "6px", "border", "none", "font-weight", "600", "transition", "background 0.2s"], ["type", "button", "onmouseover", "this.style.backgroundColor='#16a34a'", "onmouseout", "this.style.backgroundColor='#22c55e'", 2, "background-color", "#22c55e", "color", "#fff", "padding", "8px 16px", "border-radius", "6px", "border", "none", "font-weight", "600", "transition", "background 0.2s", "margin-right", "8px", 3, "click"]], template: function AddEmployee_Template(rf, ctx) {
+  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _AddEmployee, selectors: [["app-add-employee"]], inputs: { open: "open", employeeData: "employeeData", mode: "mode" }, outputs: { close: "close", employeeChanged: "employeeChanged" }, features: [\u0275\u0275NgOnChangesFeature], decls: 35, vars: 22, consts: [["picker1", ""], ["picker2", ""], ["nameInvalid", ""], ["emailFormat", ""], ["emailDomain", ""], ["phoneInvalid", ""], [1, "modal-overlay"], [1, "modal-dialog"], [1, "modal-header"], [1, "modal-title", 2, "height", "10vh"], [1, "text-[#6F6C8F]", 2, "height", "10vh"], ["type", "button", 1, "close-btn", 3, "click"], [1, "stepper-wrapper"], [1, "stepper"], [1, "step-circle"], [1, "step-line-container"], [1, "step-line-left"], [1, "step-line-right"], [1, "step-labels"], [1, "modal-content"], [1, "overflow-y-auto", "AddEmpForm", 3, "ngSubmit", "formGroup"], ["style", "margin-right: 5%;", 4, "ngIf"], [4, "ngIf"], [1, "modal-footer"], [1, "footer-left"], ["type", "button", "style", "background-color: #f3f4f6; color: #333; padding: 8px 16px; border-radius: 6px; border: none; font-weight: 600; transition: background 0.2s; margin-right: 8px;", 3, "click", 4, "ngIf"], [1, "footer-right"], ["type", "button", "onmouseover", "this.style.backgroundColor='#b91c1c'", "onmouseout", "this.style.backgroundColor='#ef4444'", 2, "background-color", "#ef4444", "color", "#fff", "padding", "8px 16px", "border-radius", "6px", "border", "none", "font-weight", "600", "transition", "background 0.2s", "margin-right", "8px", 3, "click"], ["type", "submit", "style", "background-color: #22c55e; color: #fff; padding: 8px 16px; border-radius: 6px; border: none; font-weight: 600; transition: background 0.2s;", "onmouseover", "this.style.backgroundColor='#16a34a'", "onmouseout", "this.style.backgroundColor='#22c55e'", 4, "ngIf"], ["type", "button", "style", "background-color: #22c55e; color: #fff; padding: 8px 16px; border-radius: 6px; border: none; font-weight: 600; transition: background 0.2s; margin-right: 8px;", "onmouseover", "this.style.backgroundColor='#16a34a'", "onmouseout", "this.style.backgroundColor='#22c55e'", 3, "click", 4, "ngIf"], [2, "margin-right", "5%"], [1, "profile-upload-row"], [1, "profile-upload"], [1, "profile-img-placeholder", "h-[20vh]", "relative"], ["src", "assets/images/GroupAddEmp.svg", "alt", "Add Employee", 1, "profile-svg", 2, "width", "60%", "height", "75%", "display", "block", "margin", "2% auto"], [1, "profile-upload-label"], ["type", "file", 2, "display", "none"], [1, "form-row"], [1, "form-group"], [1, "label-name", "font-medium"], ["formControlName", "name", 3, "placeholder"], ["formControlName", "email", 3, "placeholder"], ["formControlName", "department", 3, "placeholder"], ["formControlName", "designation", 3, "placeholder"], [1, "form-group", 2, "width", "48%", "height", "12vh"], ["appearance", "outline", 2, "width", "100%"], ["type", "text", "matInput", "", "formControlName", "joining_date", "placeholder", "dd-mm-yyyy", "readonly", "", 3, "matDatepicker"], ["matSuffix", "", 3, "for"], [1, "form-group", "flex", "flex-col", 2, "width", "48%", "height", "12vh"], ["formControlName", "type", 2, "padding-top", "3%", "padding-bottom", "3%", 3, "ngClass"], ["value", "", "disabled", "", "hidden", ""], [1, "form-group", "flex", "flex-col", 2, "width", "100%", "height", "12vh"], ["formControlName", "assigning_manager", 2, "padding-top", "2%", "padding-bottom", "2%", 3, "ngClass"], ["value", "", "disabled", "", "selected", "", "hidden", ""], [1, "section-label", "py-3"], [1, "form-row", 2, "margin-bottom", "2%"], [1, "form-group", 2, "width", "48%"], ["type", "text", "inputmode", "numeric", "pattern", "[0-9]*", "formControlName", "phone_number", 3, "keypress", "placeholder"], [1, "form-group", "flex", "flex-col", "dob", 2, "width", "48%", "height", "12vh"], ["type", "text", "matInput", "", "formControlName", "dob", "placeholder", "dd-mm-yyyy", "readonly", "", 3, "matDatepicker"], [1, "form-group", "flex", "flex-col", 2, "width", "48%"], ["formControlName", "gender", 2, "padding-top", "3%", "padding-bottom", "3%", 3, "ngClass"], ["formControlName", "bloodgroup", 2, "padding-top", "3%", "padding-bottom", "3%", 3, "ngClass"], [1, "form-row", "textArea"], [1, "form-group", "flex", "flex-col", "w-[100%]", 2, "height", "20vh", "gap", "7%"], ["formControlName", "address", 2, "padding", "8px 12px", "height", "20vh", "border", "1px solid #ddd", "border-radius", "4px", "font-size", "1rem", 3, "placeholder"], [1, "form-group", "flex", "flex-col", 2, "width", "100%"], ["formControlName", "work_location", 3, "placeholder"], ["class", "text-red-500 text-sm", "style", "margin-top: 0px; margin-bottom: 0%;", 4, "ngIf"], [1, "text-red-500", "text-sm", 2, "margin-top", "0px", "margin-bottom", "0%"], [4, "ngIf", "ngIfElse"], ["class", "text-red-500 text-sm ", "style", "margin-top: 0px; margin-bottom: 0%;", 4, "ngIf"], [1, "section-label", "pt-4"], [1, ""], [1, "form-group", "w-full", "font-semibold", 2, "height", "11vh"], ["formControlName", "aadhaar", 3, "placeholder"], ["formControlName", "pan", "maxlength", "10", 2, "text-transform", "uppercase", 3, "keypress", "placeholder"], [1, "section-label", "py-2"], [1, "bank-details-box", 2, "border", "1px solid #ddd", "border-radius", "6px", "padding", "16px", "margin-bottom", "16px"], ["formControlName", "accountHolder", 3, "placeholder"], ["formControlName", "bankName", 3, "placeholder"], ["formControlName", "accountNumber", "maxlength", "18", "inputmode", "numeric", "pattern", "[0-9]*", 3, "keypress", "placeholder"], ["formControlName", "ifsc", "maxlength", "11", 2, "text-transform", "uppercase", 3, "keypress", "placeholder"], ["type", "button", 2, "background-color", "#f3f4f6", "color", "#333", "padding", "8px 16px", "border-radius", "6px", "border", "none", "font-weight", "600", "transition", "background 0.2s", "margin-right", "8px", 3, "click"], ["type", "submit", "onmouseover", "this.style.backgroundColor='#16a34a'", "onmouseout", "this.style.backgroundColor='#22c55e'", 2, "background-color", "#22c55e", "color", "#fff", "padding", "8px 16px", "border-radius", "6px", "border", "none", "font-weight", "600", "transition", "background 0.2s"], ["type", "button", "onmouseover", "this.style.backgroundColor='#16a34a'", "onmouseout", "this.style.backgroundColor='#22c55e'", 2, "background-color", "#22c55e", "color", "#fff", "padding", "8px 16px", "border-radius", "6px", "border", "none", "font-weight", "600", "transition", "background 0.2s", "margin-right", "8px", 3, "click"]], template: function AddEmployee_Template(rf, ctx) {
     if (rf & 1) {
       \u0275\u0275elementStart(0, "div", 6)(1, "div", 7)(2, "div", 8)(3, "span", 9);
       \u0275\u0275text(4);
@@ -1170,7 +1356,7 @@ var AddEmployee = class _AddEmployee {
       \u0275\u0275advance();
       \u0275\u0275property("ngIf", ctx.step < 2);
     }
-  }, dependencies: [CommonModule, NgClass, NgIf, ReactiveFormsModule, \u0275NgNoValidate, NgSelectOption, \u0275NgSelectMultipleOption, DefaultValueAccessor, SelectControlValueAccessor, NgControlStatus, NgControlStatusGroup, PatternValidator, FormGroupDirective, FormControlName, MatDatepickerModule, MatDatepicker, MatDatepickerInput, MatDatepickerToggle, MatFormFieldModule, MatFormField, MatSuffix, MatInputModule, MatInput, MatNativeDateModule, MatSelectModule], styles: [`
+  }, dependencies: [CommonModule, NgClass, NgIf, ReactiveFormsModule, \u0275NgNoValidate, NgSelectOption, \u0275NgSelectMultipleOption, DefaultValueAccessor, SelectControlValueAccessor, NgControlStatus, NgControlStatusGroup, MaxLengthValidator, PatternValidator, FormGroupDirective, FormControlName, MatDatepickerModule, MatDatepicker, MatDatepickerInput, MatDatepickerToggle, MatFormFieldModule, MatFormField, MatSuffix, MatInputModule, MatInput, MatNativeDateModule, MatSelectModule], styles: [`
 
 .modal-overlay[_ngcontent-%COMP%] {
   position: fixed;
@@ -1479,6 +1665,25 @@ select.placeholder[_ngcontent-%COMP%] {
   border-color: #bababa;
   opacity: 1;
 }
+@media (max-height: 650px) {
+  .stepper[_ngcontent-%COMP%]   .step-circle[_ngcontent-%COMP%] {
+    width: 35px;
+    height: 30px;
+  }
+  .modal-header[_ngcontent-%COMP%]   span[_ngcontent-%COMP%] {
+    font-size: large;
+    height: 13vh !important;
+  }
+  .modal-header[_ngcontent-%COMP%]   p[_ngcontent-%COMP%] {
+    font-size: small;
+  }
+  .close-btn[_ngcontent-%COMP%] {
+    font-size: larger;
+  }
+  .step-labels[_ngcontent-%COMP%]   span[_ngcontent-%COMP%] {
+    font-size: small;
+  }
+}
 /*# sourceMappingURL=add-employee.css.map */`] });
 };
 (() => {
@@ -1706,6 +1911,7 @@ select.placeholder[_ngcontent-%COMP%] {
                 <ng-container *ngIf="employeeForm.get('aadhaar') as aadhaarCtrl">\r
                   <p *ngIf="(aadhaarCtrl.touched || aadhaarCtrl.dirty) && aadhaarCtrl.errors" class="text-red-500 text-sm" style="margin-top: 0px; margin-bottom: 0%;">\r
                     <span *ngIf="aadhaarCtrl.errors['required']">Aadhaar number is required</span>\r
+                    <span *ngIf="aadhaarCtrl.errors['invalidAadhaar']">Aadhaar number must be exactly 12 digits</span>\r
                   </p>\r
                 </ng-container>\r
               </div>\r
@@ -1714,14 +1920,21 @@ select.placeholder[_ngcontent-%COMP%] {
           <div class="form-row">\r
             <div class="form-group w-full font-semibold" style="height: 11vh;">\r
               <label>PAN Number</label>\r
-              <div>\r
-                <input formControlName="pan" [placeholder]="mode === 'add' ? 'e.g. ABCDE1234F' : ''" />\r
-                <ng-container *ngIf="employeeForm.get('pan') as panCtrl">\r
-                  <p *ngIf="(panCtrl.touched || panCtrl.dirty) && panCtrl.errors" class="text-red-500 text-sm" style="margin-top: 0px; margin-bottom: 0%;">\r
-                    <span *ngIf="panCtrl.errors['required']">PAN number is required</span>\r
-                  </p>\r
-                </ng-container>\r
-              </div>\r
+                             <div>\r
+                 <input \r
+                   formControlName="pan" \r
+                   [placeholder]="mode === 'add' ? 'e.g. ABCDE1234F' : ''" \r
+                   (keypress)="allowPanInput($event)"\r
+                   maxlength="10"\r
+                   style="text-transform: uppercase;"\r
+                 />\r
+                 <ng-container *ngIf="employeeForm.get('pan') as panCtrl">\r
+                   <p *ngIf="(panCtrl.touched || panCtrl.dirty) && panCtrl.errors" class="text-red-500 text-sm" style="margin-top: 0px; margin-bottom: 0%;">\r
+                     <span *ngIf="panCtrl.errors['required']">PAN number is required</span>\r
+                     <span *ngIf="panCtrl.errors['invalidPan']">PAN number must be in format: ABCDE1234F (5 letters + 4 digits + 1 letter)</span>\r
+                   </p>\r
+                 </ng-container>\r
+               </div>\r
             </div>\r
           </div>\r
           <div class="section-label py-2"><h5 class="">Bank Details</h5></div>\r
@@ -1755,27 +1968,42 @@ select.placeholder[_ngcontent-%COMP%] {
             <div class="form-row">\r
               <div class="form-group w-full font-semibold" style="height: 11vh;">\r
                 <label>Account Number</label>\r
-                <div>\r
-                  <input formControlName="accountNumber" [placeholder]="mode === 'add' ? 'e.g. 1234567890' : ''" />\r
-                  <ng-container *ngIf="employeeForm.get('accountNumber') as accountNumberCtrl">\r
-                    <p *ngIf="(accountNumberCtrl.touched || accountNumberCtrl.dirty) && accountNumberCtrl.errors" class="text-red-500 text-sm" style="margin-top: 0px; margin-bottom: 0%;">\r
-                      <span *ngIf="accountNumberCtrl.errors['required']">Account number is required</span>\r
-                    </p>\r
-                  </ng-container>\r
-                </div>\r
+                               <div>\r
+                 <input \r
+                   formControlName="accountNumber" \r
+                   [placeholder]="mode === 'add' ? 'e.g. 1234567890' : ''" \r
+                   (keypress)="allowAccountNumberInput($event)"\r
+                   maxlength="18"\r
+                   inputmode="numeric"\r
+                   pattern="[0-9]*"\r
+                 />\r
+                 <ng-container *ngIf="employeeForm.get('accountNumber') as accountNumberCtrl">\r
+                   <p *ngIf="(accountNumberCtrl.touched || accountNumberCtrl.dirty) && accountNumberCtrl.errors" class="text-red-500 text-sm" style="margin-top: 0px; margin-bottom: 0%;">\r
+                     <span *ngIf="accountNumberCtrl.errors['required']">Account number is required</span>\r
+                     <span *ngIf="accountNumberCtrl.errors['invalidAccountNumber']">Account number must contain only digits (maximum 18 digits)</span>\r
+                   </p>\r
+                 </ng-container>\r
+               </div>\r
               </div>\r
             </div>\r
             <div class="form-row">\r
               <div class="form-group w-full font-semibold" style="height: 11vh;">\r
                 <label>IFSC Code</label>\r
-                <div>\r
-                  <input formControlName="ifsc" [placeholder]="mode === 'add' ? 'e.g. HDFC0001234' : ''" />\r
-                  <ng-container *ngIf="employeeForm.get('ifsc') as ifscCtrl">\r
-                    <p *ngIf="(ifscCtrl.touched || ifscCtrl.dirty) && ifscCtrl.errors" class="text-red-500 text-sm" style="margin-top: 0px; margin-bottom: 0%;">\r
-                      <span *ngIf="ifscCtrl.errors['required']">IFSC code is required</span>\r
-                    </p>\r
-                  </ng-container>\r
-                </div>\r
+                               <div>\r
+                 <input \r
+                   formControlName="ifsc" \r
+                   [placeholder]="mode === 'add' ? 'e.g. HDFC0001234' : ''" \r
+                   (keypress)="allowIfscInput($event)"\r
+                   maxlength="11"\r
+                   style="text-transform: uppercase;"\r
+                 />\r
+                 <ng-container *ngIf="employeeForm.get('ifsc') as ifscCtrl">\r
+                   <p *ngIf="(ifscCtrl.touched || ifscCtrl.dirty) && ifscCtrl.errors" class="text-red-500 text-sm" style="margin-top: 0px; margin-bottom: 0%;">\r
+                     <span *ngIf="ifscCtrl.errors['required']">IFSC code is required</span>\r
+                     <span *ngIf="ifscCtrl.errors['invalidIfsc']">IFSC code must be in format: AAAA0BBBBBB (4 letters + 0 + 6 alphanumeric)</span>\r
+                   </p>\r
+                 </ng-container>\r
+               </div>\r
               </div>\r
             </div>\r
           </div>\r
@@ -2102,6 +2330,25 @@ select.placeholder {
   border-color: #bababa;
   opacity: 1;
 }
+@media (max-height: 650px) {
+  .stepper .step-circle {
+    width: 35px;
+    height: 30px;
+  }
+  .modal-header span {
+    font-size: large;
+    height: 13vh !important;
+  }
+  .modal-header p {
+    font-size: small;
+  }
+  .close-btn {
+    font-size: larger;
+  }
+  .step-labels span {
+    font-size: small;
+  }
+}
 /*# sourceMappingURL=add-employee.css.map */
 `] }]
   }], () => [{ type: Router }, { type: FormBuilder }, { type: FetchResource }, { type: EmployeeManagement }, { type: ChangeDetectorRef }, { type: ToastrService }], { open: [{
@@ -2123,4 +2370,4 @@ select.placeholder {
 export {
   AddEmployee
 };
-//# sourceMappingURL=chunk-X4QKVFR5.js.map
+//# sourceMappingURL=chunk-GYBFJMAL.js.map

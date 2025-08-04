@@ -309,4 +309,22 @@ select.placeholder {
   opacity: 1;
 }
 
-
+@media (max-height: 650px) {
+  .stepper .step-circle{
+    width: 35px;
+    height: 30px;
+  }
+  .modal-header span{
+    font-size: large;
+    height: 13vh !important;
+  }
+  .modal-header p{
+    font-size: small;
+  }
+  .close-btn{
+    font-size: larger;
+  }
+  .step-labels span{
+    font-size: small;
+  }
+}

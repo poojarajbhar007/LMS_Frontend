@@ -75,6 +75,9 @@ var FetchResource = class _FetchResource {
       } else if (err?.error?.errorMessage) {
         message = err.error.errorMessage;
       }
+      if (message && (message.includes("http") || message.includes("https"))) {
+        message = "Something went wrong. Please try again later.";
+      }
       this._error.set({ message, status });
       this._data.set(null);
       return null;
@@ -103,4 +106,4 @@ export {
   apiResponseHandler,
   FetchResource
 };
-//# sourceMappingURL=chunk-7XXLCGS7.js.map
+//# sourceMappingURL=chunk-3K47ZHXT.js.map

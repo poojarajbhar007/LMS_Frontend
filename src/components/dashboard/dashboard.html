@@ -2,7 +2,7 @@
 
   <div class="sideNav w-64 bg-[var(--THEME_COLOR_WHITE)] shadow-lg border-r border-[var(--BACKGROUND_COLOR)]" [ngClass]="{'collapsed': isSidebarCollapsed}">
     <div class="p-6 border-[var(--BACKGROUND_COLOR)] flex gap-2">
-        <div class="flex items-center justify-center">
+        <div class="flex items-center justify-center" [ngClass]="{'companySideBanner': isSidebarCollapsed}">
           <img *ngIf="!isSidebarCollapsed" [src]="companyBanner" alt="Acelucid Logo" class="h-10 w-auto sidebar-logo">
           <img *ngIf="isSidebarCollapsed" src="assets/AL.svg" alt="AL Logo" class="h-9 p-1 w-auto sidebar-logo">
         </div>

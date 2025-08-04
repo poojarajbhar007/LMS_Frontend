@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, OnInit, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnInit, OnChanges, SimpleChanges, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup } from '@angular/forms';
 import { EmployeeManagement } from '../../../shared/services/core-services/employee-management';
@@ -18,11 +18,19 @@ export class Profile implements OnInit, OnChanges {
   @Output() close = new EventEmitter<void>();
   @Output() editEmployee = new EventEmitter<any>();
   @Output() deleteEmployee = new EventEmitter<void>();
+  @Output() employeeChanged = new EventEmitter<void>();
   showDeleteConfirm = false;
   user: any = null;
   profileForm: FormGroup;
+  financials: any = null;
+  IsPersonalInfoCompleted: boolean = false;
+  IsFinancialsCompleted: boolean = false;
 
-  constructor(private fb: FormBuilder, private employeeService: EmployeeManagement, private toastr: ToastrService, private fetchResource: FetchResource) {
+  constructor(private fb: FormBuilder, 
+    private cdr: ChangeDetectorRef,
+    private employeeService: EmployeeManagement, 
+    private toastr: ToastrService, 
+    private fetchResource: FetchResource) {
     this.profileForm = this.fb.group({
       id: [''],
       name: [''],
@@ -54,24 +62,97 @@ export class Profile implements OnInit, OnChanges {
   }
 
   ngOnChanges(changes: SimpleChanges) {
-    if (changes['employeeData'] && changes['employeeData'].currentValue) {
-      const data = { ...changes['employeeData'].currentValue };
-      ['email_verified_at', 'joining_date', 'dob', 'created_at', 'updated_at'].forEach(field => {
-        if (data[field]) {
-          data[field] = data[field].slice(0, 10);
-        }
-      });
-      this.profileForm.patchValue(data);
-    }
+  if (changes['employeeData']?.currentValue) {
+      this.handleEmployeeData();
   }
+}
+
+private async handleEmployeeData() {
+  const data = { ...this.employeeData };
+
+  ['email_verified_at', 'joining_date', 'dob', 'created_at', 'updated_at'].forEach(field => {
+    if (data[field]) {
+      data[field] = data[field].slice(0, 10);
+    }
+  });
+
+  this.profileForm.patchValue(data);
+
+  if (
+    data.phone_number &&
+    data.dob &&
+    data.bloodgroup &&
+    data.address &&
+    data.work_location &&
+    data.gender
+  ) {
+    this.IsPersonalInfoCompleted = true;
+  }
+
+  this.cdr.detectChanges();
+    try {
+      const financialsResponse = await this.fetchResource.fetch<any>(
+        this.employeeService.getFinancials(this.employeeData?.id || '')
+      );
+
+      if (financialsResponse && financialsResponse.data) {
+        this.financials = financialsResponse.data;
+
+        if (
+          this.financials.aadhaar_number !== null &&
+          this.financials.pan_number !== null &&
+          this.financials.account_holder_name !== null &&
+          this.financials.bank_name !== null &&
+          this.financials.account_number !== null &&
+          this.financials.ifsc_code !== null
+        ) {
+          this.IsFinancialsCompleted = true;
+        } else {
+          this.IsFinancialsCompleted = false;
+        }
+
+        this.cdr.detectChanges();
+      }
+    } catch (err) {
+      console.error('Failed to fetch financials', err);
+    }
+}
+
 
   onClose() {
     this.close.emit();
   }
 
-  toggleStatus() {
+ async toggleStatus() {
     const current = this.profileForm.value.status;
-    this.profileForm.patchValue({ status: current === 'Active' ? 'Inactive' : 'Active' });
+    try{
+      let status: number;
+      if (this.profileForm.value.status === 'active') {
+        status = 0;
+      }
+      else if (this.profileForm.value.status === 'inactive') {
+        status = 1;
+      } else {
+        throw new Error('Invalid employee status value');
+      }
+      
+      const result = await this.fetchResource.fetch<any>(
+        this.employeeService.updateEmployeeStatus(this.profileForm.value.id, status)
+      );
+      if (result && result.data) {
+        this.toastr.success(`Employee status updated to ${this.profileForm.value.status}`, 'Success');
+        this.cdr.detectChanges();
+        this.employeeChanged.emit();
+        this.close.emit();
+      }
+      else {
+        this.toastr.error('Failed to update employee status', 'Error');
+      }
+    }
+    catch (error: any) {
+      this.toastr.error(this.fetchResource.error()?.message  || 'Failed to update employee status', 'Error');
+      this.profileForm.patchValue({ status: current });
+    }
   }
 
   async openEditEmployee() {

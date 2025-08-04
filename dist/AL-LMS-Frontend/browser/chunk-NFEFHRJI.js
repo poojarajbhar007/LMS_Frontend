@@ -1,11 +1,12 @@
 import {
   apiResponseHandler
-} from "./chunk-7XXLCGS7.js";
+} from "./chunk-3K47ZHXT.js";
 import {
   EMPLOYEES_API,
   FINANCIALS_API,
-  GET_EMPLOYEE
-} from "./chunk-XWZTNQMT.js";
+  GET_EMPLOYEE,
+  UPDATE_EMPLOYEE_STATUS
+} from "./chunk-LCN3JXVG.js";
 import {
   HttpClient
 } from "./chunk-6EJMR62C.js";
@@ -33,6 +34,10 @@ var EmployeeManagement = class _EmployeeManagement {
   updateEmployeePersonalDetails(employee_id, data) {
     const url = `${EMPLOYEES_API}/${employee_id}`;
     return this.http.put(url, data).pipe(apiResponseHandler());
+  }
+  updateEmployeeStatus(employee_id, status) {
+    const url = `${UPDATE_EMPLOYEE_STATUS}/${employee_id}/status/${status}`;
+    return this.http.put(url, {}).pipe(apiResponseHandler());
   }
   addEmployee(data) {
     const url = EMPLOYEES_API;
@@ -75,4 +80,4 @@ var EmployeeManagement = class _EmployeeManagement {
 export {
   EmployeeManagement
 };
-//# sourceMappingURL=chunk-HJAVSVF5.js.map
+//# sourceMappingURL=chunk-NFEFHRJI.js.map

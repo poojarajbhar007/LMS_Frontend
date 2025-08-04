@@ -1,27 +1,27 @@
 import {
   AddEmployee
-} from "./chunk-X4QKVFR5.js";
+} from "./chunk-GYBFJMAL.js";
 import {
   _DisposeViewRepeaterStrategy
-} from "./chunk-SM646XZ2.js";
-import "./chunk-RR5PZ37R.js";
+} from "./chunk-5WCE6DO6.js";
+import "./chunk-KIV2DGQP.js";
 import "./chunk-4JSXFKXL.js";
 import {
   Profile
-} from "./chunk-3DUJRT2V.js";
+} from "./chunk-ZNTGJFOE.js";
 import {
   EmployeeManagement
-} from "./chunk-HJAVSVF5.js";
+} from "./chunk-NFEFHRJI.js";
 import {
   FetchResource
-} from "./chunk-7XXLCGS7.js";
-import "./chunk-XWZTNQMT.js";
+} from "./chunk-3K47ZHXT.js";
+import "./chunk-LCN3JXVG.js";
 import {
   DefaultValueAccessor,
   FormsModule,
   NgControlStatus,
   NgModel
-} from "./chunk-XS34NFW5.js";
+} from "./chunk-V2S5YLLL.js";
 import "./chunk-V4A5LRGJ.js";
 import {
   ScrollingModule,
@@ -3599,29 +3599,29 @@ var MatTableModule = class _MatTableModule {
 })();
 
 // src/components/employee-management/employee-management.ts
-function EmployeeManagement_th_36_Template(rf, ctx) {
+function EmployeeManagement_th_45_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "th", 42);
+    \u0275\u0275elementStart(0, "th", 44);
     \u0275\u0275text(1, "Employee");
     \u0275\u0275elementEnd();
   }
 }
-function EmployeeManagement_td_37_i_8_Template(rf, ctx) {
+function EmployeeManagement_td_46_i_8_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275element(0, "i", 51);
+    \u0275\u0275element(0, "i", 53);
   }
 }
-function EmployeeManagement_td_37_Template(rf, ctx) {
+function EmployeeManagement_td_46_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "td", 43)(1, "div", 44)(2, "div", 45);
+    \u0275\u0275elementStart(0, "td", 45)(1, "div", 46)(2, "div", 47);
     \u0275\u0275text(3);
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(4, "div", 46)(5, "div", 47)(6, "span", 48);
+    \u0275\u0275elementStart(4, "div", 48)(5, "div", 49)(6, "span", 50);
     \u0275\u0275text(7);
     \u0275\u0275elementEnd();
-    \u0275\u0275template(8, EmployeeManagement_td_37_i_8_Template, 1, 0, "i", 49);
+    \u0275\u0275template(8, EmployeeManagement_td_46_i_8_Template, 1, 0, "i", 51);
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(9, "div", 50);
+    \u0275\u0275elementStart(9, "div", 52);
     \u0275\u0275text(10);
     \u0275\u0275pipe(11, "slice");
     \u0275\u0275elementEnd()()()();
@@ -3641,16 +3641,16 @@ function EmployeeManagement_td_37_Template(rf, ctx) {
     \u0275\u0275textInterpolate2(" ", \u0275\u0275pipeBind3(11, 6, employee_r1.email, 0, 20), "", employee_r1.email.length > 20 ? "..." : "", " ");
   }
 }
-function EmployeeManagement_th_39_Template(rf, ctx) {
+function EmployeeManagement_th_48_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "th", 52);
+    \u0275\u0275elementStart(0, "th", 54);
     \u0275\u0275text(1, "Employee ID");
     \u0275\u0275elementEnd();
   }
 }
-function EmployeeManagement_td_40_Template(rf, ctx) {
+function EmployeeManagement_td_49_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "td", 53);
+    \u0275\u0275elementStart(0, "td", 55);
     \u0275\u0275text(1);
     \u0275\u0275elementEnd();
   }
@@ -3660,16 +3660,16 @@ function EmployeeManagement_td_40_Template(rf, ctx) {
     \u0275\u0275textInterpolate(employee_r3.employee_id);
   }
 }
-function EmployeeManagement_th_42_Template(rf, ctx) {
+function EmployeeManagement_th_51_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "th", 54);
+    \u0275\u0275elementStart(0, "th", 56);
     \u0275\u0275text(1, "Status");
     \u0275\u0275elementEnd();
   }
 }
-function EmployeeManagement_td_43_Template(rf, ctx) {
+function EmployeeManagement_td_52_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "td", 55)(1, "span");
+    \u0275\u0275elementStart(0, "td", 57)(1, "span");
     \u0275\u0275text(2);
     \u0275\u0275elementEnd()();
   }
@@ -3681,16 +3681,16 @@ function EmployeeManagement_td_43_Template(rf, ctx) {
     \u0275\u0275textInterpolate1(" ", employee_r4.status, " ");
   }
 }
-function EmployeeManagement_th_45_Template(rf, ctx) {
+function EmployeeManagement_th_54_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "th", 56);
+    \u0275\u0275elementStart(0, "th", 58);
     \u0275\u0275text(1, "Role");
     \u0275\u0275elementEnd();
   }
 }
-function EmployeeManagement_td_46_Template(rf, ctx) {
+function EmployeeManagement_td_55_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "td", 57);
+    \u0275\u0275elementStart(0, "td", 59);
     \u0275\u0275text(1);
     \u0275\u0275elementEnd();
   }
@@ -3700,16 +3700,16 @@ function EmployeeManagement_td_46_Template(rf, ctx) {
     \u0275\u0275textInterpolate(employee_r5.designation);
   }
 }
-function EmployeeManagement_th_48_Template(rf, ctx) {
+function EmployeeManagement_th_57_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "th", 52);
+    \u0275\u0275elementStart(0, "th", 54);
     \u0275\u0275text(1, "Joining Date");
     \u0275\u0275elementEnd();
   }
 }
-function EmployeeManagement_td_49_Template(rf, ctx) {
+function EmployeeManagement_td_58_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "td", 53);
+    \u0275\u0275elementStart(0, "td", 55);
     \u0275\u0275text(1);
     \u0275\u0275elementEnd();
   }
@@ -3720,46 +3720,46 @@ function EmployeeManagement_td_49_Template(rf, ctx) {
     \u0275\u0275textInterpolate(ctx_r1.formatDate(employee_r6.joining_date));
   }
 }
-function EmployeeManagement_th_51_Template(rf, ctx) {
+function EmployeeManagement_th_60_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "th", 54);
+    \u0275\u0275elementStart(0, "th", 56);
     \u0275\u0275text(1, "Action");
     \u0275\u0275elementEnd();
   }
 }
-function EmployeeManagement_td_52_Template(rf, ctx) {
+function EmployeeManagement_td_61_Template(rf, ctx) {
   if (rf & 1) {
     const _r7 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "td", 55)(1, "button", 58);
-    \u0275\u0275listener("click", function EmployeeManagement_td_52_Template_button_click_1_listener() {
+    \u0275\u0275elementStart(0, "td", 57)(1, "button", 60);
+    \u0275\u0275listener("click", function EmployeeManagement_td_61_Template_button_click_1_listener() {
       const employee_r8 = \u0275\u0275restoreView(_r7).$implicit;
       const ctx_r1 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r1.viewEmployee(employee_r8.employee_id));
     });
     \u0275\u0275text(2, " View ");
-    \u0275\u0275element(3, "img", 59);
+    \u0275\u0275element(3, "img", 61);
     \u0275\u0275elementEnd()();
   }
 }
-function EmployeeManagement_tr_53_Template(rf, ctx) {
+function EmployeeManagement_tr_62_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275element(0, "tr", 60);
+    \u0275\u0275element(0, "tr", 62);
   }
 }
-function EmployeeManagement_tr_54_Template(rf, ctx) {
+function EmployeeManagement_tr_63_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275element(0, "tr", 61);
+    \u0275\u0275element(0, "tr", 63);
   }
 }
-function EmployeeManagement_app_add_employee_55_Template(rf, ctx) {
+function EmployeeManagement_app_add_employee_64_Template(rf, ctx) {
   if (rf & 1) {
     const _r9 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "app-add-employee", 62);
-    \u0275\u0275listener("close", function EmployeeManagement_app_add_employee_55_Template_app_add_employee_close_0_listener() {
+    \u0275\u0275elementStart(0, "app-add-employee", 64);
+    \u0275\u0275listener("close", function EmployeeManagement_app_add_employee_64_Template_app_add_employee_close_0_listener() {
       \u0275\u0275restoreView(_r9);
       const ctx_r1 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r1.closeAddEmployeeModal());
-    })("employeeChanged", function EmployeeManagement_app_add_employee_55_Template_app_add_employee_employeeChanged_0_listener() {
+    })("employeeChanged", function EmployeeManagement_app_add_employee_64_Template_app_add_employee_employeeChanged_0_listener() {
       \u0275\u0275restoreView(_r9);
       const ctx_r1 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r1.handleEmployeeChanged());
@@ -3771,22 +3771,26 @@ function EmployeeManagement_app_add_employee_55_Template(rf, ctx) {
     \u0275\u0275property("open", ctx_r1.showAddEmployeeModal)("employeeData", ctx_r1.selectedEmployeeForEdit)("mode", ctx_r1.addEmployeeMode);
   }
 }
-function EmployeeManagement_app_profile_56_Template(rf, ctx) {
+function EmployeeManagement_app_profile_65_Template(rf, ctx) {
   if (rf & 1) {
     const _r10 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "app-profile", 63);
-    \u0275\u0275listener("close", function EmployeeManagement_app_profile_56_Template_app_profile_close_0_listener() {
+    \u0275\u0275elementStart(0, "app-profile", 65);
+    \u0275\u0275listener("close", function EmployeeManagement_app_profile_65_Template_app_profile_close_0_listener() {
       \u0275\u0275restoreView(_r10);
       const ctx_r1 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r1.closeProfileModal());
-    })("editEmployee", function EmployeeManagement_app_profile_56_Template_app_profile_editEmployee_0_listener($event) {
+    })("editEmployee", function EmployeeManagement_app_profile_65_Template_app_profile_editEmployee_0_listener($event) {
       \u0275\u0275restoreView(_r10);
       const ctx_r1 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r1.openEditEmployeeFromProfile($event));
-    })("deleteEmployee", function EmployeeManagement_app_profile_56_Template_app_profile_deleteEmployee_0_listener() {
+    })("deleteEmployee", function EmployeeManagement_app_profile_65_Template_app_profile_deleteEmployee_0_listener() {
       \u0275\u0275restoreView(_r10);
       const ctx_r1 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r1.handleEmployeeDeleted());
+    })("employeeChanged", function EmployeeManagement_app_profile_65_Template_app_profile_employeeChanged_0_listener() {
+      \u0275\u0275restoreView(_r10);
+      const ctx_r1 = \u0275\u0275nextContext();
+      return \u0275\u0275resetView(ctx_r1.handleEmployeeChanged());
     });
     \u0275\u0275elementEnd();
   }
@@ -3919,7 +3923,7 @@ var EmployeeManagement2 = class _EmployeeManagement {
       let _t;
       \u0275\u0275queryRefresh(_t = \u0275\u0275loadQuery()) && (ctx.profileComponent = _t.first);
     }
-  }, decls: 57, vars: 6, consts: [[1, "employee-management-container", "px-10", "py-2"], [1, "grid", "grid-cols-2", "pb-2", "grid-col1-1019"], [1, "text-3xl", "font-bold", "mb-0", 2, "color", "#ff1916"], [1, "text-[#6b7280]"], [1, "flex", "gap-2", "employee-management-buttons", 2, "margin-bottom", "2%", "padding-top", "2%"], [1, "h-[6vh]", "border", "rounded", "bg-[#F5F5F5]", "flex", "items-center", "gap-2", "text-gray-700", "font-semibold", 3, "click"], [1, "fas", "fa-upload", "employee-management-icon"], [1, "h-[6vh]", "py-2", "bg-red-600", "text-white", "rounded", "flex", "items-center", "gap-2", "font-semibold", 3, "click"], [1, "fas", "fa-plus-circle", "p-1", "employee-management-icon"], [1, "h-[6vh]", "py-2", "bg-[#F5F5F5]", "border", "rounded", "flex", "items-center", "gap-2", "text-gray-700", "font-semibold", 3, "click"], [1, "empList", "px-8", "py-6", "border-2", "border-[#CDCDCD]", "h-[70vh]", "bg-white", 2, "border-radius", "20px"], [1, "header-section", "grid", "grid-cols-2"], [1, "title-section"], [1, "page-title"], [1, "search-filter-section"], [1, "search-box"], [1, "fas", "fa-search", "search-icon"], ["type", "text", "placeholder", "Search employees...", 1, "search-input", 3, "ngModelChange", "input", "ngModel"], [1, "filter-btn"], ["src", "../../assets/images/filter_alt.svg", "alt", "Filter", 1, "inline", "w-4", "h-4", "mr-1", "align-middle"], [1, "font-bold", 2, "margin-bottom", "0px"], [1, "table-container"], [1, "relative", "overflow-auto", "max-h-90", 2, "background-color", "white", "scrollbar-width", "none", "-ms-overflow-style", "none"], ["mat-table", "", 1, "w-full", "min-w-full", 2, "border-collapse", "collapse", 3, "dataSource"], ["matColumnDef", "employee"], ["mat-header-cell", "", "class", "px-4 py-3 text-left font-semibold text-gray-700 bg-gray-50", "style", "border-bottom: none; min-width: 250px; position: sticky; top: 0; z-index: 10;", 4, "matHeaderCellDef"], ["mat-cell", "", "class", "px-4 py-3", "style", "border-bottom: none; min-width: 250px;", 4, "matCellDef"], ["matColumnDef", "employeeId"], ["mat-header-cell", "", "class", "px-4 py-3 text-left font-semibold text-gray-700 bg-gray-50", "style", "border-bottom: none; min-width: 120px; position: sticky; top: 0; z-index: 10;", 4, "matHeaderCellDef"], ["mat-cell", "", "class", "px-4 py-3 text-gray-900", "style", "border-bottom: none; min-width: 120px;", 4, "matCellDef"], ["matColumnDef", "status"], ["mat-header-cell", "", "class", "px-4 py-3 text-left font-semibold text-gray-700 bg-gray-50", "style", "border-bottom: none; min-width: 100px; position: sticky; top: 0; z-index: 10;", 4, "matHeaderCellDef"], ["mat-cell", "", "class", "px-4 py-3", "style", "border-bottom: none; min-width: 100px;", 4, "matCellDef"], ["matColumnDef", "role"], ["mat-header-cell", "", "class", "px-4 py-3 text-left font-semibold text-gray-700 bg-gray-50", "style", "border-bottom: none; min-width: 150px; position: sticky; top: 0; z-index: 10;", 4, "matHeaderCellDef"], ["mat-cell", "", "class", "px-4 py-3 text-gray-900", "style", "border-bottom: none; min-width: 150px;", 4, "matCellDef"], ["matColumnDef", "joiningDate"], ["matColumnDef", "action"], ["mat-header-row", "", 4, "matHeaderRowDef"], ["mat-row", "", 4, "matRowDef", "matRowDefColumns"], [3, "open", "employeeData", "mode", "close", "employeeChanged", 4, "ngIf"], [3, "open", "employeeData", "close", "editEmployee", "deleteEmployee", 4, "ngIf"], ["mat-header-cell", "", 1, "px-4", "py-3", "text-left", "font-semibold", "text-gray-700", "bg-gray-50", 2, "border-bottom", "none", "min-width", "250px", "position", "sticky", "top", "0", "z-index", "10"], ["mat-cell", "", 1, "px-4", "py-3", 2, "border-bottom", "none", "min-width", "250px"], [1, "flex", "items-center", "gap-2"], [1, "w-10", "h-10", "rounded-full", "bg-gray-300", "flex", "items-center", "justify-center", "text-sm", "font-medium", "text-gray-700"], [1, "flex-1", "min-w-0"], [1, "flex", "items-center", "space-x-2"], [1, "font-medium", "text-gray-900", "truncate"], ["class", "fas fa-check-circle text-green-500 text-sm", 4, "ngIf"], [1, "text-sm", "text-gray-500", "truncate", 3, "title"], [1, "fas", "fa-check-circle", "text-green-500", "text-sm"], ["mat-header-cell", "", 1, "px-4", "py-3", "text-left", "font-semibold", "text-gray-700", "bg-gray-50", 2, "border-bottom", "none", "min-width", "120px", "position", "sticky", "top", "0", "z-index", "10"], ["mat-cell", "", 1, "px-4", "py-3", "text-gray-900", 2, "border-bottom", "none", "min-width", "120px"], ["mat-header-cell", "", 1, "px-4", "py-3", "text-left", "font-semibold", "text-gray-700", "bg-gray-50", 2, "border-bottom", "none", "min-width", "100px", "position", "sticky", "top", "0", "z-index", "10"], ["mat-cell", "", 1, "px-4", "py-3", 2, "border-bottom", "none", "min-width", "100px"], ["mat-header-cell", "", 1, "px-4", "py-3", "text-left", "font-semibold", "text-gray-700", "bg-gray-50", 2, "border-bottom", "none", "min-width", "150px", "position", "sticky", "top", "0", "z-index", "10"], ["mat-cell", "", 1, "px-4", "py-3", "text-gray-900", 2, "border-bottom", "none", "min-width", "150px"], [1, "view-btn", "flex", "items-center", "px-3", "py-1", "text-sm", 3, "click"], ["src", "../../assets/images/eye.svg", "alt", "View", 1, "w-4", "h-4", "ml-1"], ["mat-header-row", ""], ["mat-row", ""], [3, "close", "employeeChanged", "open", "employeeData", "mode"], [3, "close", "editEmployee", "deleteEmployee", "open", "employeeData"]], template: function EmployeeManagement_Template(rf, ctx) {
+  }, decls: 66, vars: 6, consts: [[1, "employee-management-container", "px-10", "py-2"], [1, "grid", "grid-cols-2", "pb-2", "grid-col1-1019"], [1, "text-3xl", "font-bold", "mb-0", 2, "color", "#ff1916"], [1, "text-[#6b7280]"], [1, "flex", "gap-2", "employee-management-buttons", "grid-col-1019", 2, "margin-bottom", "2%", "padding-top", "2%"], [1, "h-[6vh]", "border", "rounded", "bg-[#F5F5F5]", "flex", "items-center", "gap-2", "text-gray-700", "font-semibold", 3, "click"], [1, "p-2", "employee-management-icon"], [1, "fas", "fa-upload"], [1, "mb-0"], [1, "h-[6vh]", "py-2", "bg-red-600", "text-white", "rounded", "flex", "items-center", "gap-2", "font-semibold", 3, "click"], [1, "fas", "fa-plus-circle", "pt-1", "pr-1"], [1, "h-[6vh]", "py-2", "bg-[#F5F5F5]", "border", "rounded", "flex", "items-center", "gap-2", "text-gray-700", "font-semibold", 3, "click"], [1, "empList", "px-8", "py-6", "border-2", "border-[#CDCDCD]", "h-[70vh]", "bg-white", 2, "border-radius", "20px"], [1, "header-section", "grid", "grid-cols-2", "grid-col1-1019"], [1, "title-section"], [1, "page-title"], [1, "search-filter-section"], [1, "search-box"], [1, "fas", "fa-search", "search-icon"], ["type", "text", "placeholder", "Search employees...", 1, "search-input", 3, "ngModelChange", "input", "ngModel"], [1, "filter-btn"], ["src", "../../assets/images/filter_alt.svg", "alt", "Filter", 1, "inline", "w-4", "h-4", "mr-1", "align-middle"], [1, "font-bold", 2, "margin-bottom", "0px"], [1, "table-container"], [1, "relative", "overflow-auto", "max-h-90", 2, "background-color", "white", "scrollbar-width", "none", "-ms-overflow-style", "none"], ["mat-table", "", 1, "w-full", "min-w-full", 2, "border-collapse", "collapse", 3, "dataSource"], ["matColumnDef", "employee"], ["mat-header-cell", "", "class", "px-4 py-3 text-left font-semibold text-gray-700 bg-gray-50", "style", "border-bottom: none; min-width: 250px; position: sticky; top: 0; z-index: 10;", 4, "matHeaderCellDef"], ["mat-cell", "", "class", "px-4 py-3", "style", "border-bottom: none; min-width: 250px;", 4, "matCellDef"], ["matColumnDef", "employeeId"], ["mat-header-cell", "", "class", "px-4 py-3 text-left font-semibold text-gray-700 bg-gray-50", "style", "border-bottom: none; min-width: 120px; position: sticky; top: 0; z-index: 10;", 4, "matHeaderCellDef"], ["mat-cell", "", "class", "px-4 py-3 text-gray-900", "style", "border-bottom: none; min-width: 120px;", 4, "matCellDef"], ["matColumnDef", "status"], ["mat-header-cell", "", "class", "px-4 py-3 text-left font-semibold text-gray-700 bg-gray-50", "style", "border-bottom: none; min-width: 100px; position: sticky; top: 0; z-index: 10;", 4, "matHeaderCellDef"], ["mat-cell", "", "class", "px-4 py-3", "style", "border-bottom: none; min-width: 100px;", 4, "matCellDef"], ["matColumnDef", "role"], ["mat-header-cell", "", "class", "px-4 py-3 text-left font-semibold text-gray-700 bg-gray-50", "style", "border-bottom: none; min-width: 150px; position: sticky; top: 0; z-index: 10;", 4, "matHeaderCellDef"], ["mat-cell", "", "class", "px-4 py-3 text-gray-900", "style", "border-bottom: none; min-width: 150px;", 4, "matCellDef"], ["matColumnDef", "joiningDate"], ["matColumnDef", "action"], ["mat-header-row", "", 4, "matHeaderRowDef"], ["mat-row", "", 4, "matRowDef", "matRowDefColumns"], [3, "open", "employeeData", "mode", "close", "employeeChanged", 4, "ngIf"], [3, "open", "employeeData", "close", "editEmployee", "deleteEmployee", "employeeChanged", 4, "ngIf"], ["mat-header-cell", "", 1, "px-4", "py-3", "text-left", "font-semibold", "text-gray-700", "bg-gray-50", 2, "border-bottom", "none", "min-width", "250px", "position", "sticky", "top", "0", "z-index", "10"], ["mat-cell", "", 1, "px-4", "py-3", 2, "border-bottom", "none", "min-width", "250px"], [1, "flex", "items-center", "gap-2"], [1, "w-10", "h-10", "rounded-full", "bg-gray-300", "flex", "items-center", "justify-center", "text-sm", "font-medium", "text-gray-700"], [1, "flex-1", "min-w-0"], [1, "flex", "items-center", "space-x-2"], [1, "font-medium", "text-gray-900", "truncate"], ["class", "fas fa-check-circle text-green-500 text-sm", 4, "ngIf"], [1, "text-sm", "text-gray-500", "truncate", 3, "title"], [1, "fas", "fa-check-circle", "text-green-500", "text-sm"], ["mat-header-cell", "", 1, "px-4", "py-3", "text-left", "font-semibold", "text-gray-700", "bg-gray-50", 2, "border-bottom", "none", "min-width", "120px", "position", "sticky", "top", "0", "z-index", "10"], ["mat-cell", "", 1, "px-4", "py-3", "text-gray-900", 2, "border-bottom", "none", "min-width", "120px"], ["mat-header-cell", "", 1, "px-4", "py-3", "text-left", "font-semibold", "text-gray-700", "bg-gray-50", 2, "border-bottom", "none", "min-width", "100px", "position", "sticky", "top", "0", "z-index", "10"], ["mat-cell", "", 1, "px-4", "py-3", 2, "border-bottom", "none", "min-width", "100px"], ["mat-header-cell", "", 1, "px-4", "py-3", "text-left", "font-semibold", "text-gray-700", "bg-gray-50", 2, "border-bottom", "none", "min-width", "150px", "position", "sticky", "top", "0", "z-index", "10"], ["mat-cell", "", 1, "px-4", "py-3", "text-gray-900", 2, "border-bottom", "none", "min-width", "150px"], [1, "view-btn", "flex", "items-center", "px-3", "py-1", "text-sm", 3, "click"], ["src", "../../assets/images/eye.svg", "alt", "View", 1, "w-4", "h-4", "ml-1"], ["mat-header-row", ""], ["mat-row", ""], [3, "close", "employeeChanged", "open", "employeeData", "mode"], [3, "close", "editEmployee", "deleteEmployee", "employeeChanged", "open", "employeeData"]], template: function EmployeeManagement_Template(rf, ctx) {
     if (rf & 1) {
       \u0275\u0275elementStart(0, "div", 0)(1, "div", 1)(2, "div")(3, "h2", 2);
       \u0275\u0275text(4, "Employee Management");
@@ -3931,71 +3935,80 @@ var EmployeeManagement2 = class _EmployeeManagement {
       \u0275\u0275listener("click", function EmployeeManagement_Template_button_click_8_listener() {
         return ctx.onEmailSettings();
       });
-      \u0275\u0275element(9, "i", 6);
-      \u0275\u0275text(10, " Email Settings ");
+      \u0275\u0275elementStart(9, "div", 6);
+      \u0275\u0275element(10, "i", 7);
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(11, "button", 7);
-      \u0275\u0275listener("click", function EmployeeManagement_Template_button_click_11_listener() {
-        return ctx.addNewEmployee();
-      });
-      \u0275\u0275element(12, "i", 8);
-      \u0275\u0275text(13, " Add New Employee ");
-      \u0275\u0275elementEnd();
+      \u0275\u0275elementStart(11, "div")(12, "p", 8);
+      \u0275\u0275text(13, " Email Settings");
+      \u0275\u0275elementEnd()()();
       \u0275\u0275elementStart(14, "button", 9);
       \u0275\u0275listener("click", function EmployeeManagement_Template_button_click_14_listener() {
+        return ctx.addNewEmployee();
+      });
+      \u0275\u0275elementStart(15, "div", 6);
+      \u0275\u0275element(16, "i", 10);
+      \u0275\u0275elementEnd();
+      \u0275\u0275elementStart(17, "div")(18, "p", 8);
+      \u0275\u0275text(19, " Add New Employee");
+      \u0275\u0275elementEnd()()();
+      \u0275\u0275elementStart(20, "button", 11);
+      \u0275\u0275listener("click", function EmployeeManagement_Template_button_click_20_listener() {
         return ctx.onBulkUpload();
       });
-      \u0275\u0275element(15, "i", 6);
-      \u0275\u0275text(16, " Bulk Upload ");
-      \u0275\u0275elementEnd()()();
-      \u0275\u0275elementStart(17, "div", 10)(18, "div", 11)(19, "div", 12)(20, "h1", 13);
-      \u0275\u0275text(21, "All Employees");
+      \u0275\u0275elementStart(21, "div", 6);
+      \u0275\u0275element(22, "i", 7);
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(22, "p", 3);
-      \u0275\u0275text(23, "A list of all employees in the system.");
+      \u0275\u0275elementStart(23, "div")(24, "p", 8);
+      \u0275\u0275text(25, " Bulk Upload");
+      \u0275\u0275elementEnd()()()()();
+      \u0275\u0275elementStart(26, "div", 12)(27, "div", 13)(28, "div", 14)(29, "h1", 15);
+      \u0275\u0275text(30, "All Employees");
+      \u0275\u0275elementEnd();
+      \u0275\u0275elementStart(31, "p", 3);
+      \u0275\u0275text(32, "A list of all employees in the system.");
       \u0275\u0275elementEnd()();
-      \u0275\u0275elementStart(24, "div", 14)(25, "div", 15);
-      \u0275\u0275element(26, "i", 16);
-      \u0275\u0275elementStart(27, "input", 17);
-      \u0275\u0275twoWayListener("ngModelChange", function EmployeeManagement_Template_input_ngModelChange_27_listener($event) {
+      \u0275\u0275elementStart(33, "div", 16)(34, "div", 17);
+      \u0275\u0275element(35, "i", 18);
+      \u0275\u0275elementStart(36, "input", 19);
+      \u0275\u0275twoWayListener("ngModelChange", function EmployeeManagement_Template_input_ngModelChange_36_listener($event) {
         \u0275\u0275twoWayBindingSet(ctx.searchTerm, $event) || (ctx.searchTerm = $event);
         return $event;
       });
-      \u0275\u0275listener("input", function EmployeeManagement_Template_input_input_27_listener() {
+      \u0275\u0275listener("input", function EmployeeManagement_Template_input_input_36_listener() {
         return ctx.onSearch();
       });
       \u0275\u0275elementEnd()();
-      \u0275\u0275elementStart(28, "button", 18);
-      \u0275\u0275element(29, "img", 19);
-      \u0275\u0275elementStart(30, "p", 20);
-      \u0275\u0275text(31, "Filter");
+      \u0275\u0275elementStart(37, "button", 20);
+      \u0275\u0275element(38, "img", 21);
+      \u0275\u0275elementStart(39, "p", 22);
+      \u0275\u0275text(40, "Filter");
       \u0275\u0275elementEnd()()()();
-      \u0275\u0275elementStart(32, "div", 21)(33, "div", 22)(34, "table", 23);
-      \u0275\u0275elementContainerStart(35, 24);
-      \u0275\u0275template(36, EmployeeManagement_th_36_Template, 2, 0, "th", 25)(37, EmployeeManagement_td_37_Template, 12, 10, "td", 26);
+      \u0275\u0275elementStart(41, "div", 23)(42, "div", 24)(43, "table", 25);
+      \u0275\u0275elementContainerStart(44, 26);
+      \u0275\u0275template(45, EmployeeManagement_th_45_Template, 2, 0, "th", 27)(46, EmployeeManagement_td_46_Template, 12, 10, "td", 28);
       \u0275\u0275elementContainerEnd();
-      \u0275\u0275elementContainerStart(38, 27);
-      \u0275\u0275template(39, EmployeeManagement_th_39_Template, 2, 0, "th", 28)(40, EmployeeManagement_td_40_Template, 2, 1, "td", 29);
+      \u0275\u0275elementContainerStart(47, 29);
+      \u0275\u0275template(48, EmployeeManagement_th_48_Template, 2, 0, "th", 30)(49, EmployeeManagement_td_49_Template, 2, 1, "td", 31);
       \u0275\u0275elementContainerEnd();
-      \u0275\u0275elementContainerStart(41, 30);
-      \u0275\u0275template(42, EmployeeManagement_th_42_Template, 2, 0, "th", 31)(43, EmployeeManagement_td_43_Template, 3, 3, "td", 32);
+      \u0275\u0275elementContainerStart(50, 32);
+      \u0275\u0275template(51, EmployeeManagement_th_51_Template, 2, 0, "th", 33)(52, EmployeeManagement_td_52_Template, 3, 3, "td", 34);
       \u0275\u0275elementContainerEnd();
-      \u0275\u0275elementContainerStart(44, 33);
-      \u0275\u0275template(45, EmployeeManagement_th_45_Template, 2, 0, "th", 34)(46, EmployeeManagement_td_46_Template, 2, 1, "td", 35);
+      \u0275\u0275elementContainerStart(53, 35);
+      \u0275\u0275template(54, EmployeeManagement_th_54_Template, 2, 0, "th", 36)(55, EmployeeManagement_td_55_Template, 2, 1, "td", 37);
       \u0275\u0275elementContainerEnd();
-      \u0275\u0275elementContainerStart(47, 36);
-      \u0275\u0275template(48, EmployeeManagement_th_48_Template, 2, 0, "th", 28)(49, EmployeeManagement_td_49_Template, 2, 1, "td", 29);
+      \u0275\u0275elementContainerStart(56, 38);
+      \u0275\u0275template(57, EmployeeManagement_th_57_Template, 2, 0, "th", 30)(58, EmployeeManagement_td_58_Template, 2, 1, "td", 31);
       \u0275\u0275elementContainerEnd();
-      \u0275\u0275elementContainerStart(50, 37);
-      \u0275\u0275template(51, EmployeeManagement_th_51_Template, 2, 0, "th", 31)(52, EmployeeManagement_td_52_Template, 4, 0, "td", 32);
+      \u0275\u0275elementContainerStart(59, 39);
+      \u0275\u0275template(60, EmployeeManagement_th_60_Template, 2, 0, "th", 33)(61, EmployeeManagement_td_61_Template, 4, 0, "td", 34);
       \u0275\u0275elementContainerEnd();
-      \u0275\u0275template(53, EmployeeManagement_tr_53_Template, 1, 0, "tr", 38)(54, EmployeeManagement_tr_54_Template, 1, 0, "tr", 39);
+      \u0275\u0275template(62, EmployeeManagement_tr_62_Template, 1, 0, "tr", 40)(63, EmployeeManagement_tr_63_Template, 1, 0, "tr", 41);
       \u0275\u0275elementEnd()()()();
-      \u0275\u0275template(55, EmployeeManagement_app_add_employee_55_Template, 1, 3, "app-add-employee", 40)(56, EmployeeManagement_app_profile_56_Template, 1, 2, "app-profile", 41);
+      \u0275\u0275template(64, EmployeeManagement_app_add_employee_64_Template, 1, 3, "app-add-employee", 42)(65, EmployeeManagement_app_profile_65_Template, 1, 2, "app-profile", 43);
       \u0275\u0275elementEnd();
     }
     if (rf & 2) {
-      \u0275\u0275advance(27);
+      \u0275\u0275advance(36);
       \u0275\u0275twoWayProperty("ngModel", ctx.searchTerm);
       \u0275\u0275advance(7);
       \u0275\u0275property("dataSource", ctx.filteredEmployees());
@@ -4008,7 +4021,7 @@ var EmployeeManagement2 = class _EmployeeManagement {
       \u0275\u0275advance();
       \u0275\u0275property("ngIf", ctx.showProfileModal);
     }
-  }, dependencies: [CommonModule, NgIf, SlicePipe, FormsModule, DefaultValueAccessor, NgControlStatus, NgModel, MatTableModule, MatTable, MatHeaderCellDef, MatHeaderRowDef, MatColumnDef, MatCellDef, MatRowDef, MatHeaderCell, MatCell, MatHeaderRow, MatRow, AddEmployee, Profile], styles: ['\n\n.employee-management-container[_ngcontent-%COMP%] {\n  background-color: #fafafa;\n  min-height: 100vh;\n}\n.header-section[_ngcontent-%COMP%] {\n  margin-bottom: 0.5%;\n}\n.title-section[_ngcontent-%COMP%] {\n  flex: 1;\n}\n.page-title[_ngcontent-%COMP%] {\n  font-size: 32px;\n  font-weight: 600;\n  color: #1a1a1a;\n  margin: 0;\n  margin-bottom: 8px;\n  line-height: 1.2;\n}\n.page-description[_ngcontent-%COMP%] {\n  font-size: 16px;\n  color: #6b7280;\n  margin: 0;\n  font-weight: 400;\n}\n.search-filter-section[_ngcontent-%COMP%] {\n  margin-bottom: 5%;\n  margin-left: 20%;\n  display: flex;\n  align-items: center;\n  gap: 12px;\n}\n.search-box[_ngcontent-%COMP%] {\n  position: relative;\n  width: 320px;\n}\n.search-input[_ngcontent-%COMP%] {\n  width: 100%;\n  padding: 12px 16px 12px 45px;\n  border: 1px solid #e5e7eb;\n  border-radius: 8px;\n  font-size: 14px;\n  background-color: #F5F5F5;\n  transition: border-color 0.2s ease;\n  outline: none;\n}\n.search-input[_ngcontent-%COMP%]:focus {\n  border-color: #3b82f6;\n  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);\n}\n.search-input[_ngcontent-%COMP%]::placeholder {\n  color: #9ca3af;\n}\n.search-icon[_ngcontent-%COMP%] {\n  position: absolute;\n  left: 16px;\n  top: 50%;\n  transform: translateY(-50%);\n  color: #9ca3af;\n  font-size: 14px;\n}\n.filter-btn[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 12px 20px;\n  background-color: #F5F5F5;\n  border: 1px solid #e5e7eb;\n  border-radius: 8px;\n  font-size: 14px;\n  color: #374151;\n  cursor: pointer;\n  transition: all 0.2s ease;\n  font-weight: 500;\n}\n.filter-btn[_ngcontent-%COMP%]:hover {\n  background-color: #f9fafb;\n  border-color: #d1d5db;\n}\n.table-container[_ngcontent-%COMP%] {\n  background-color: white;\n  position: relative;\n  left: -2%;\n}\n.status-badge[_ngcontent-%COMP%] {\n  display: inline-flex;\n  align-items: center;\n  padding: 4px 12px;\n  border-radius: 20px;\n  font-size: 12px;\n  font-weight: 600;\n  text-transform: capitalize;\n}\n.status-active[_ngcontent-%COMP%] {\n  background-color: #008000;\n  color: white;\n}\n.status-deactivated[_ngcontent-%COMP%] {\n  background-color: #FF0000;\n  color: white;\n}\n.role-cell[_ngcontent-%COMP%] {\n  font-size: 14px;\n  color: #374151;\n  font-weight: 500;\n}\n.action-cell[_ngcontent-%COMP%] {\n  font-size: 14px;\n}\n.view-btn[_ngcontent-%COMP%] {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 6%;\n  background-color: #ef4444;\n  color: white;\n  border: none;\n  border-radius: 6px;\n  font-size: 12px;\n  font-weight: 600;\n  cursor: pointer;\n  transition: background-color 0.2s ease;\n}\n.view-btn[_ngcontent-%COMP%]:hover {\n  background-color: #dc2626;\n}\n.view-btn[_ngcontent-%COMP%]   i[_ngcontent-%COMP%] {\n  font-size: 11px;\n}\n.employee-management-container[_ngcontent-%COMP%] {\n  padding: 20px;\n}\n.header-section[_ngcontent-%COMP%] {\n  flex-direction: column;\n  gap: 20px;\n  align-items: stretch;\n}\n.search-filter-section[_ngcontent-%COMP%] {\n  justify-content: flex-end;\n}\n.search-box[_ngcontent-%COMP%] {\n  width: 280px;\n}\ntable[_ngcontent-%COMP%] {\n  background-color: white;\n}\ntr[_ngcontent-%COMP%] {\n  font-family: "Outfit", sans-serif;\n}\nth[_ngcontent-%COMP%] {\n  font-size: larger;\n}\n.employee-table[_ngcontent-%COMP%]   thead[_ngcontent-%COMP%] {\n  position: relative;\n  top: 0;\n  background: #fff;\n}\n.employee-table-scroll[_ngcontent-%COMP%]::-webkit-scrollbar {\n  width: 0px;\n  background: transparent;\n}\n.employee-table-scroll[_ngcontent-%COMP%] {\n  -ms-overflow-style: none;\n  scrollbar-width: none;\n}\n.p-4.border-2[_ngcontent-%COMP%] {\n  border: 1px solid #c3bebe;\n}\n.employee-management-buttons[_ngcontent-%COMP%]   button[_ngcontent-%COMP%] {\n  padding-right: 1.5rem;\n  padding-left: 1.5rem;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n@media screen and (max-width: 1019.98px) {\n  .grid-col1-1019[_ngcontent-%COMP%] {\n    display: grid;\n    grid-template-columns: repeat(1, minmax(0, 1fr)) !important;\n  }\n}\n@media screen and (min-width: 799.98px) {\n  .w-64[_ngcontent-%COMP%] {\n    min-width: none;\n  }\n}\n/*# sourceMappingURL=employee-management.css.map */', "\n\n.relative.overflow-auto[_ngcontent-%COMP%]::-webkit-scrollbar {\n  display: none;\n}\n/*# sourceMappingURL=employee-management.css.map */"] });
+  }, dependencies: [CommonModule, NgIf, SlicePipe, FormsModule, DefaultValueAccessor, NgControlStatus, NgModel, MatTableModule, MatTable, MatHeaderCellDef, MatHeaderRowDef, MatColumnDef, MatCellDef, MatRowDef, MatHeaderCell, MatCell, MatHeaderRow, MatRow, AddEmployee, Profile], styles: ['\n\n.employee-management-container[_ngcontent-%COMP%] {\n  background-color: #fafafa;\n  min-height: 100vh;\n}\n.header-section[_ngcontent-%COMP%] {\n  margin-bottom: 0.5%;\n}\n.title-section[_ngcontent-%COMP%] {\n  flex: 1;\n}\n.page-title[_ngcontent-%COMP%] {\n  font-size: 32px;\n  font-weight: 600;\n  color: #1a1a1a;\n  margin: 0;\n  margin-bottom: 8px;\n  line-height: 1.2;\n}\n.page-description[_ngcontent-%COMP%] {\n  font-size: 16px;\n  color: #6b7280;\n  margin: 0;\n  font-weight: 400;\n}\n.search-filter-section[_ngcontent-%COMP%] {\n  margin-bottom: 5%;\n  display: flex;\n  align-items: center;\n  gap: 12px;\n}\n.search-box[_ngcontent-%COMP%] {\n  position: relative;\n  width: 320px;\n}\n.search-input[_ngcontent-%COMP%] {\n  width: 100%;\n  padding: 12px 16px 12px 45px;\n  border: 1px solid #e5e7eb;\n  border-radius: 8px;\n  font-size: 14px;\n  background-color: #F5F5F5;\n  transition: border-color 0.2s ease;\n  outline: none;\n}\n.search-input[_ngcontent-%COMP%]:focus {\n  border-color: #3b82f6;\n  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);\n}\n.search-input[_ngcontent-%COMP%]::placeholder {\n  color: #9ca3af;\n}\n.search-icon[_ngcontent-%COMP%] {\n  position: absolute;\n  left: 16px;\n  top: 50%;\n  transform: translateY(-50%);\n  color: #9ca3af;\n  font-size: 14px;\n}\n.filter-btn[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 12px 20px;\n  background-color: #F5F5F5;\n  border: 1px solid #e5e7eb;\n  border-radius: 8px;\n  font-size: 14px;\n  color: #374151;\n  cursor: pointer;\n  transition: all 0.2s ease;\n  font-weight: 500;\n}\n.filter-btn[_ngcontent-%COMP%]:hover {\n  background-color: #f9fafb;\n  border-color: #d1d5db;\n}\n.table-container[_ngcontent-%COMP%] {\n  background-color: white;\n  position: relative;\n}\n.status-badge[_ngcontent-%COMP%] {\n  display: inline-flex;\n  align-items: center;\n  padding: 4px 12px;\n  border-radius: 20px;\n  font-size: 12px;\n  font-weight: 600;\n  text-transform: capitalize;\n}\n.status-active[_ngcontent-%COMP%] {\n  background-color: #008000;\n  color: white;\n}\n.status-deactivated[_ngcontent-%COMP%] {\n  background-color: #FF0000;\n  color: white;\n}\n.role-cell[_ngcontent-%COMP%] {\n  font-size: 14px;\n  color: #374151;\n  font-weight: 500;\n}\n.action-cell[_ngcontent-%COMP%] {\n  font-size: 14px;\n}\n.view-btn[_ngcontent-%COMP%] {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 6%;\n  background-color: #ef4444;\n  color: white;\n  border: none;\n  border-radius: 6px;\n  font-size: 12px;\n  font-weight: 600;\n  cursor: pointer;\n  transition: background-color 0.2s ease;\n}\n.view-btn[_ngcontent-%COMP%]:hover {\n  background-color: #dc2626;\n}\n.view-btn[_ngcontent-%COMP%]   i[_ngcontent-%COMP%] {\n  font-size: 11px;\n}\n.employee-management-container[_ngcontent-%COMP%] {\n  padding: 20px;\n}\n.header-section[_ngcontent-%COMP%] {\n  flex-direction: column;\n  gap: 20px;\n  align-items: stretch;\n}\n.search-filter-section[_ngcontent-%COMP%] {\n  justify-content: flex-end;\n}\n.search-box[_ngcontent-%COMP%] {\n  width: 280px;\n}\ntable[_ngcontent-%COMP%] {\n  background-color: white;\n}\ntr[_ngcontent-%COMP%] {\n  font-family: "Outfit", sans-serif;\n}\nth[_ngcontent-%COMP%] {\n  font-size: larger;\n}\n.employee-table[_ngcontent-%COMP%]   thead[_ngcontent-%COMP%] {\n  position: relative;\n  top: 0;\n  background: #fff;\n}\n.employee-table-scroll[_ngcontent-%COMP%]::-webkit-scrollbar {\n  width: 0px;\n  background: transparent;\n}\n.employee-table-scroll[_ngcontent-%COMP%] {\n  -ms-overflow-style: none;\n  scrollbar-width: none;\n}\n.p-4.border-2[_ngcontent-%COMP%] {\n  border: 1px solid #c3bebe;\n}\n.employee-management-buttons[_ngcontent-%COMP%]   button[_ngcontent-%COMP%] {\n  padding-right: 1rem;\n  padding-left: 1rem;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n@media (min-width: 1160px) and (max-width: 1440.98px) {\n  .employee-management-container[_ngcontent-%COMP%]   p[_ngcontent-%COMP%] {\n    font-size: small;\n  }\n  .employee-management-icon[_ngcontent-%COMP%] {\n    display: none;\n  }\n}\n@media screen and (max-width: 1159.98px) {\n  .grid-col1-1019[_ngcontent-%COMP%] {\n    display: grid;\n    grid-template-columns: repeat(1, minmax(0, 1fr)) !important;\n  }\n  .employee-management-container[_ngcontent-%COMP%]   p[_ngcontent-%COMP%] {\n    font-size: small;\n  }\n  .employee-management-icon[_ngcontent-%COMP%] {\n    display: none;\n  }\n  .search-filter-section[_ngcontent-%COMP%] {\n    justify-content: flex-start;\n    margin-left: 0%;\n  }\n  .header-section[_ngcontent-%COMP%] {\n    gap: 0px;\n  }\n}\n@media (min-width: 500px) and (max-width: 849.98px) {\n  .employee-management-buttons[_ngcontent-%COMP%]   button[_ngcontent-%COMP%] {\n    width: calc(850px *0.2);\n  }\n  .grid-col-1019[_ngcontent-%COMP%] {\n    display: grid;\n    grid-template-columns: repeat(1, minmax(0, 1fr)) !important;\n  }\n  .employee-management-icon[_ngcontent-%COMP%] {\n    display: none;\n  }\n  .search-box[_ngcontent-%COMP%]   i[_ngcontent-%COMP%] {\n    display: none;\n  }\n  .filter-btn[_ngcontent-%COMP%]   img[_ngcontent-%COMP%] {\n    display: none;\n  }\n  .filter-btn[_ngcontent-%COMP%]   p[_ngcontent-%COMP%] {\n    padding-right: 40px;\n  }\n  .search-input[_ngcontent-%COMP%] {\n    padding-left: 10%;\n  }\n}\n@media (max-height : 500px) {\n  .employee-management-buttons[_ngcontent-%COMP%]   button[_ngcontent-%COMP%] {\n    padding-bottom: 3% !important;\n    padding-top: 3% !important;\n  }\n}\n/*# sourceMappingURL=employee-management.css.map */', "\n\n.relative.overflow-auto[_ngcontent-%COMP%]::-webkit-scrollbar {\n  display: none;\n}\n/*# sourceMappingURL=employee-management.css.map */"] });
 };
 (() => {
   (typeof ngDevMode === "undefined" || ngDevMode) && setClassMetadata(EmployeeManagement2, [{
@@ -4020,27 +4033,27 @@ var EmployeeManagement2 = class _EmployeeManagement {
       <h2 class="text-3xl font-bold mb-0" style="color: #ff1916;">Employee Management</h2>\r
       <p class="text-[#6b7280]">View, add, and manage your organization's employees.</p>\r
     </div>\r
-    <div class="flex  gap-2 employee-management-buttons" style="margin-bottom: 2%; padding-top: 2%;">\r
+    <div class="flex gap-2 employee-management-buttons grid-col-1019" style="margin-bottom: 2%; padding-top: 2%;">\r
       <button class=" h-[6vh] border rounded bg-[#F5F5F5] flex items-center gap-2 text-gray-700 font-semibold" (click)="onEmailSettings()">\r
-        <i class="fas fa-upload employee-management-icon"></i> Email Settings\r
+        <div class="p-2 employee-management-icon"><i class="fas fa-upload "></i></div><div><p class="mb-0"> Email Settings</p></div>\r
       </button>\r
       <button class=" h-[6vh] py-2 bg-red-600 text-white rounded  flex items-center gap-2 font-semibold" (click)="addNewEmployee()">\r
-        <i class="fas fa-plus-circle p-1 employee-management-icon"></i> Add New Employee\r
+        <div class="p-2 employee-management-icon"><i class="fas fa-plus-circle pt-1 pr-1"></i></div><div><p class="mb-0"> Add New Employee</p></div>\r
       </button>\r
       <button class=" h-[6vh] py-2 bg-[#F5F5F5] border rounded  flex items-center gap-2 text-gray-700 font-semibold" (click)="onBulkUpload()">\r
-        <i class="fas fa-upload employee-management-icon"></i> Bulk Upload\r
+        <div class="p-2 employee-management-icon"><i class="fas fa-upload"></i></div><div><p class="mb-0"> Bulk Upload</p></div>\r
       </button>\r
     </div>\r
   </div>\r
 \r
   <div class="empList px-8 py-6 border-2 border-[#CDCDCD] h-[70vh] bg-white" style="border-radius: 20px; ">\r
-    <div class="header-section grid grid-cols-2">\r
+    <div class="header-section grid grid-cols-2 grid-col1-1019">\r
       <div class="title-section">\r
         <h1 class="page-title">All Employees</h1>\r
         <p class="text-[#6b7280]">A list of all employees in the system.</p>\r
       </div>\r
       \r
-      <div class="search-filter-section">\r
+      <div class="search-filter-section ">\r
         <div class="search-box">\r
           <i class="fas fa-search search-icon"></i>\r
           <input \r
@@ -4133,9 +4146,9 @@ var EmployeeManagement2 = class _EmployeeManagement {
 \r
 \r
   <app-add-employee *ngIf="showAddEmployeeModal" [open]="showAddEmployeeModal" [employeeData]="selectedEmployeeForEdit" [mode]="addEmployeeMode" (close)="closeAddEmployeeModal()" (employeeChanged)="handleEmployeeChanged()"></app-add-employee>\r
-  <app-profile *ngIf="showProfileModal" [open]="showProfileModal" [employeeData]="selectedEmployee()" (close)="closeProfileModal()" (editEmployee)="openEditEmployeeFromProfile($event)" (deleteEmployee)="handleEmployeeDeleted()"></app-profile>\r
+  <app-profile *ngIf="showProfileModal" [open]="showProfileModal" [employeeData]="selectedEmployee()" (close)="closeProfileModal()" (editEmployee)="openEditEmployeeFromProfile($event)" (deleteEmployee)="handleEmployeeDeleted()" (employeeChanged)="handleEmployeeChanged()"></app-profile>\r
 </div>\r
-`, styles: ['/* src/components/employee-management/employee-management.css */\n.employee-management-container {\n  background-color: #fafafa;\n  min-height: 100vh;\n}\n.header-section {\n  margin-bottom: 0.5%;\n}\n.title-section {\n  flex: 1;\n}\n.page-title {\n  font-size: 32px;\n  font-weight: 600;\n  color: #1a1a1a;\n  margin: 0;\n  margin-bottom: 8px;\n  line-height: 1.2;\n}\n.page-description {\n  font-size: 16px;\n  color: #6b7280;\n  margin: 0;\n  font-weight: 400;\n}\n.search-filter-section {\n  margin-bottom: 5%;\n  margin-left: 20%;\n  display: flex;\n  align-items: center;\n  gap: 12px;\n}\n.search-box {\n  position: relative;\n  width: 320px;\n}\n.search-input {\n  width: 100%;\n  padding: 12px 16px 12px 45px;\n  border: 1px solid #e5e7eb;\n  border-radius: 8px;\n  font-size: 14px;\n  background-color: #F5F5F5;\n  transition: border-color 0.2s ease;\n  outline: none;\n}\n.search-input:focus {\n  border-color: #3b82f6;\n  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);\n}\n.search-input::placeholder {\n  color: #9ca3af;\n}\n.search-icon {\n  position: absolute;\n  left: 16px;\n  top: 50%;\n  transform: translateY(-50%);\n  color: #9ca3af;\n  font-size: 14px;\n}\n.filter-btn {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 12px 20px;\n  background-color: #F5F5F5;\n  border: 1px solid #e5e7eb;\n  border-radius: 8px;\n  font-size: 14px;\n  color: #374151;\n  cursor: pointer;\n  transition: all 0.2s ease;\n  font-weight: 500;\n}\n.filter-btn:hover {\n  background-color: #f9fafb;\n  border-color: #d1d5db;\n}\n.table-container {\n  background-color: white;\n  position: relative;\n  left: -2%;\n}\n.status-badge {\n  display: inline-flex;\n  align-items: center;\n  padding: 4px 12px;\n  border-radius: 20px;\n  font-size: 12px;\n  font-weight: 600;\n  text-transform: capitalize;\n}\n.status-active {\n  background-color: #008000;\n  color: white;\n}\n.status-deactivated {\n  background-color: #FF0000;\n  color: white;\n}\n.role-cell {\n  font-size: 14px;\n  color: #374151;\n  font-weight: 500;\n}\n.action-cell {\n  font-size: 14px;\n}\n.view-btn {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 6%;\n  background-color: #ef4444;\n  color: white;\n  border: none;\n  border-radius: 6px;\n  font-size: 12px;\n  font-weight: 600;\n  cursor: pointer;\n  transition: background-color 0.2s ease;\n}\n.view-btn:hover {\n  background-color: #dc2626;\n}\n.view-btn i {\n  font-size: 11px;\n}\n.employee-management-container {\n  padding: 20px;\n}\n.header-section {\n  flex-direction: column;\n  gap: 20px;\n  align-items: stretch;\n}\n.search-filter-section {\n  justify-content: flex-end;\n}\n.search-box {\n  width: 280px;\n}\ntable {\n  background-color: white;\n}\ntr {\n  font-family: "Outfit", sans-serif;\n}\nth {\n  font-size: larger;\n}\n.employee-table thead {\n  position: relative;\n  top: 0;\n  background: #fff;\n}\n.employee-table-scroll::-webkit-scrollbar {\n  width: 0px;\n  background: transparent;\n}\n.employee-table-scroll {\n  -ms-overflow-style: none;\n  scrollbar-width: none;\n}\n.p-4.border-2 {\n  border: 1px solid #c3bebe;\n}\n.employee-management-buttons button {\n  padding-right: 1.5rem;\n  padding-left: 1.5rem;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n@media screen and (max-width: 1019.98px) {\n  .grid-col1-1019 {\n    display: grid;\n    grid-template-columns: repeat(1, minmax(0, 1fr)) !important;\n  }\n}\n@media screen and (min-width: 799.98px) {\n  .w-64 {\n    min-width: none;\n  }\n}\n/*# sourceMappingURL=employee-management.css.map */\n', "/* angular:styles/component:css;b44338a44a2e613102b96f4174b84bf0c07cc9e6c7ed9fde18bdfd3dda2fc1bc;D:\\LMS\\AL-LMS-Frontend\\src\\components\\employee-management\\employee-management.html */\n.relative.overflow-auto::-webkit-scrollbar {\n  display: none;\n}\n/*# sourceMappingURL=employee-management.css.map */\n"] }]
+`, styles: ['/* src/components/employee-management/employee-management.css */\n.employee-management-container {\n  background-color: #fafafa;\n  min-height: 100vh;\n}\n.header-section {\n  margin-bottom: 0.5%;\n}\n.title-section {\n  flex: 1;\n}\n.page-title {\n  font-size: 32px;\n  font-weight: 600;\n  color: #1a1a1a;\n  margin: 0;\n  margin-bottom: 8px;\n  line-height: 1.2;\n}\n.page-description {\n  font-size: 16px;\n  color: #6b7280;\n  margin: 0;\n  font-weight: 400;\n}\n.search-filter-section {\n  margin-bottom: 5%;\n  display: flex;\n  align-items: center;\n  gap: 12px;\n}\n.search-box {\n  position: relative;\n  width: 320px;\n}\n.search-input {\n  width: 100%;\n  padding: 12px 16px 12px 45px;\n  border: 1px solid #e5e7eb;\n  border-radius: 8px;\n  font-size: 14px;\n  background-color: #F5F5F5;\n  transition: border-color 0.2s ease;\n  outline: none;\n}\n.search-input:focus {\n  border-color: #3b82f6;\n  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);\n}\n.search-input::placeholder {\n  color: #9ca3af;\n}\n.search-icon {\n  position: absolute;\n  left: 16px;\n  top: 50%;\n  transform: translateY(-50%);\n  color: #9ca3af;\n  font-size: 14px;\n}\n.filter-btn {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 12px 20px;\n  background-color: #F5F5F5;\n  border: 1px solid #e5e7eb;\n  border-radius: 8px;\n  font-size: 14px;\n  color: #374151;\n  cursor: pointer;\n  transition: all 0.2s ease;\n  font-weight: 500;\n}\n.filter-btn:hover {\n  background-color: #f9fafb;\n  border-color: #d1d5db;\n}\n.table-container {\n  background-color: white;\n  position: relative;\n}\n.status-badge {\n  display: inline-flex;\n  align-items: center;\n  padding: 4px 12px;\n  border-radius: 20px;\n  font-size: 12px;\n  font-weight: 600;\n  text-transform: capitalize;\n}\n.status-active {\n  background-color: #008000;\n  color: white;\n}\n.status-deactivated {\n  background-color: #FF0000;\n  color: white;\n}\n.role-cell {\n  font-size: 14px;\n  color: #374151;\n  font-weight: 500;\n}\n.action-cell {\n  font-size: 14px;\n}\n.view-btn {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 6%;\n  background-color: #ef4444;\n  color: white;\n  border: none;\n  border-radius: 6px;\n  font-size: 12px;\n  font-weight: 600;\n  cursor: pointer;\n  transition: background-color 0.2s ease;\n}\n.view-btn:hover {\n  background-color: #dc2626;\n}\n.view-btn i {\n  font-size: 11px;\n}\n.employee-management-container {\n  padding: 20px;\n}\n.header-section {\n  flex-direction: column;\n  gap: 20px;\n  align-items: stretch;\n}\n.search-filter-section {\n  justify-content: flex-end;\n}\n.search-box {\n  width: 280px;\n}\ntable {\n  background-color: white;\n}\ntr {\n  font-family: "Outfit", sans-serif;\n}\nth {\n  font-size: larger;\n}\n.employee-table thead {\n  position: relative;\n  top: 0;\n  background: #fff;\n}\n.employee-table-scroll::-webkit-scrollbar {\n  width: 0px;\n  background: transparent;\n}\n.employee-table-scroll {\n  -ms-overflow-style: none;\n  scrollbar-width: none;\n}\n.p-4.border-2 {\n  border: 1px solid #c3bebe;\n}\n.employee-management-buttons button {\n  padding-right: 1rem;\n  padding-left: 1rem;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n@media (min-width: 1160px) and (max-width: 1440.98px) {\n  .employee-management-container p {\n    font-size: small;\n  }\n  .employee-management-icon {\n    display: none;\n  }\n}\n@media screen and (max-width: 1159.98px) {\n  .grid-col1-1019 {\n    display: grid;\n    grid-template-columns: repeat(1, minmax(0, 1fr)) !important;\n  }\n  .employee-management-container p {\n    font-size: small;\n  }\n  .employee-management-icon {\n    display: none;\n  }\n  .search-filter-section {\n    justify-content: flex-start;\n    margin-left: 0%;\n  }\n  .header-section {\n    gap: 0px;\n  }\n}\n@media (min-width: 500px) and (max-width: 849.98px) {\n  .employee-management-buttons button {\n    width: calc(850px *0.2);\n  }\n  .grid-col-1019 {\n    display: grid;\n    grid-template-columns: repeat(1, minmax(0, 1fr)) !important;\n  }\n  .employee-management-icon {\n    display: none;\n  }\n  .search-box i {\n    display: none;\n  }\n  .filter-btn img {\n    display: none;\n  }\n  .filter-btn p {\n    padding-right: 40px;\n  }\n  .search-input {\n    padding-left: 10%;\n  }\n}\n@media (max-height : 500px) {\n  .employee-management-buttons button {\n    padding-bottom: 3% !important;\n    padding-top: 3% !important;\n  }\n}\n/*# sourceMappingURL=employee-management.css.map */\n', "/* angular:styles/component:css;b44338a44a2e613102b96f4174b84bf0c07cc9e6c7ed9fde18bdfd3dda2fc1bc;D:\\LMS\\AL-LMS-Frontend\\src\\components\\employee-management\\employee-management.html */\n.relative.overflow-auto::-webkit-scrollbar {\n  display: none;\n}\n/*# sourceMappingURL=employee-management.css.map */\n"] }]
   }], () => [{ type: ToastrService }, { type: FetchResource }, { type: EmployeeManagement }], { profileComponent: [{
     type: ViewChild,
     args: [Profile]
@@ -4147,4 +4160,4 @@ var EmployeeManagement2 = class _EmployeeManagement {
 export {
   EmployeeManagement2 as EmployeeManagement
 };
-//# sourceMappingURL=chunk-3PIDRZHA.js.map
+//# sourceMappingURL=chunk-24VUBU5O.js.map

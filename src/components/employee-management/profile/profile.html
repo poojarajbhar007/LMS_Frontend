@@ -49,23 +49,94 @@
           </div>
           <div class="profile-section">
             <div class="profile-section-title">Personal Information</div>
-            <div class="profile-warning-box">
+            @if(!IsPersonalInfoCompleted){
+              <div class="profile-warning-box">
               <i class="fas fa-exclamation-circle profile-warning-icon"></i>
               <div class="profile-warning-content">
                 <span class="profile-warning-title">Incomplete Information</span>
                 <div class="profile-warning-desc">Some personal details are missing. Click 'Edit' to update the profile.</div>
               </div>
             </div>
+            }
+            @else{
+              <div class="personalInfo flex gap-1" style="margin-bottom: 2%;">
+                <div class="column-1 w-1/2">
+                  <div>
+                    <div><label class="label-name font-medium">Phone Number</label></div>
+                    <div><p>{{profileForm.value.phone_number}}</p></div>
+                  </div>
+                  <div>
+                    <div><label class="label-name font-medium">Date of Birth</label></div>
+                    <div><p>{{profileForm.value.dob}}</p></div>
+                  </div>
+                  <div>
+                    <div><label class="label-name font-medium">Gender</label></div>
+                    <div><p>{{profileForm.value.gender}}</p></div>
+                  </div>
+                </div>
+
+                <div class="column-2 w-1/2">
+                  <div >
+                    <div><label class="label-name font-medium">Blood Group</label></div>
+                    <div><p>{{profileForm.value.bloodgroup}}</p></div>
+                  </div>
+                  <div >
+                    <div><label class="label-name font-medium">Address</label></div>
+                    <div><p>{{profileForm.value.address}}</p></div>
+                  </div>
+                  <div>
+                    <div><label class="label-name font-medium">Work Location</label></div>
+                    <div><p>{{profileForm.value.work_location}}</p></div>
+                  </div>
+                </div>
+              </div>
+            }
           </div>
           <div class="profile-section">
             <div class="profile-section-title">Financial & Compliance</div>
-            <div class="profile-warning-box">
+            @if(!IsFinancialsCompleted){
+              <div class="profile-warning-box">
               <i class="fas fa-exclamation-circle profile-warning-icon"></i>
               <div class="profile-warning-content">
                 <span class="profile-warning-title">Information Missing</span>
                 <div class="profile-warning-desc">Some Financial details are missing. Click 'Edit' to update the profile.</div>
               </div>
             </div>
+            }
+            @else{
+              <div class="personalInfo flex gap-1" style="margin-bottom: 2%;">
+                <div class="column-1 w-1/2">
+                  <div>
+                    <div><label class="label-name font-medium">Aadhar Number</label></div>
+                    <div><p>{{financials.aadhaar_number}}</p></div>
+                  </div>
+                  <div>
+                    <div><label class="label-name font-medium">Account Holder Name</label></div>
+                    <div><p>{{financials.account_holder_name}}</p></div>
+                  </div>
+                  <div>
+                    <div><label class="label-name font-medium">Bank Name</label></div>
+                    <div><p>{{financials.bank_name}}</p></div>
+                  </div>
+                </div>
+
+                <div class="column-2 w-1/2">
+                  <div >
+                    <div><label class="label-name font-medium">PAN Number</label></div>
+                    <div><p>{{financials.pan_number}}</p></div>
+                  </div>
+                  <div >
+                    <div><label class="label-name font-medium">Account Number</label></div>
+                    <div><p>{{financials.account_number}}</p></div>
+                  </div>
+                  <div>
+                    <div><label class="label-name font-medium">IFSC Code</label></div>
+                    <div><p>{{financials.ifsc_code}}</p></div>
+                  </div>
+                </div>
+              </div>
+            }
+            
           </div>
           <div class="profile-footer flex justify-end gap-4 pb-4">
             <button class="px-6 py-2 border border-gray-300 rounded bg-white text-black font-semibold hover:bg-gray-100 transition" (click)="$event.stopPropagation(); openEditEmployee()">Edit</button>

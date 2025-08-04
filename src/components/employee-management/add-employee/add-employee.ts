@@ -29,6 +29,7 @@ export class AddEmployee implements OnInit, OnChanges {
   employeeForm: FormGroup;
   user_id:  number = 0;
   loading: boolean = false;
+  empData: any = null;
 
   constructor(
     private router: Router,
@@ -57,12 +58,12 @@ export class AddEmployee implements OnInit, OnChanges {
       address: [''],
       work_location: [''],
       assigning_manager: [''],
-      aadhaar: ['', Validators.required],
-      pan: ['', Validators.required],
+      aadhaar: ['', [Validators.required, this.aadhaarValidator]],
+      pan: ['', [Validators.required, this.panValidator]],
       accountHolder: ['', Validators.required],
       bankName: ['', Validators.required],
-      accountNumber: ['', Validators.required],
-      ifsc: ['', Validators.required],
+      accountNumber: ['', [Validators.required, this.accountNumberValidator]],
+      ifsc: ['', [Validators.required, this.ifscValidator]],
       created_at: [''],
       updated_at: ['']
     });
@@ -88,6 +89,38 @@ export class AddEmployee implements OnInit, OnChanges {
     const value = control.value;
     if (value && (!/^[0-9]{10}$/.test(value))) {
       return { invalidPhoneNumber: true };
+    }
+    return null;
+  }
+
+  aadhaarValidator(control: AbstractControl): ValidationErrors | null {
+    const value = control.value;
+    if (value && (!/^[0-9]{12}$/.test(value))) {
+      return { invalidAadhaar: true };
+    }
+    return null;
+  }
+
+  panValidator(control: AbstractControl): ValidationErrors | null {
+    const value = control.value;
+    if (value && (!/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/.test(value))) {
+      return { invalidPan: true };
+    }
+    return null;
+  }
+
+  accountNumberValidator(control: AbstractControl): ValidationErrors | null {
+    const value = control.value;
+    if (value && (!/^[0-9]{1,18}$/.test(value))) {
+      return { invalidAccountNumber: true };
+    }
+    return null;
+  }
+
+  ifscValidator(control: AbstractControl): ValidationErrors | null {
+    const value = control.value;
+    if (value && (!/^[A-Z]{4}0[A-Z0-9]{6}$/.test(value))) {
+      return { invalidIfsc: true };
     }
     return null;
   }
@@ -268,12 +301,12 @@ export class AddEmployee implements OnInit, OnChanges {
           this.employeeChanged.emit();
           this.close.emit();
         } else {
-          this.toastr.error('Failed to save financial details', 'Error');
+          this.toastr.error(this.fetchResource.error()?.message , 'Error');
         }
         this.loading = false;
         this.cdr.detectChanges();
       }).catch(error => {
-        this.toastr.error(error?.message || 'Failed to save financial details', 'Error');
+        this.toastr.error(this.fetchResource.error()?.message  || 'Failed to save financial details', 'Error');
         this.loading = false;
         this.cdr.detectChanges();
       });
@@ -310,23 +343,44 @@ export class AddEmployee implements OnInit, OnChanges {
         account_number: this.employeeForm.value.accountNumber,
         ifsc_code: this.employeeForm.value.ifsc
       };
-      this.fetchResource.fetch<any>(
+      if(this.employeeData.data === null || this.employeeData.data === undefined){ 
+          this.fetchResource.fetch<any>(
+              this.employeeService.addFinancials(dataToSend)
+              ).then(result => {
+              if (result) {
+                this.toastr.success('Financial details saved successfully', 'Success');
+                this.employeeChanged.emit();
+                this.close.emit();
+              } else {
+                this.toastr.error(this.fetchResource.error()?.message , 'Error');
+              }
+              this.loading = false;
+              this.cdr.detectChanges();
+            }).catch(error => {
+              this.toastr.error(this.fetchResource.error()?.message  || 'Failed to save financial details', 'Error');
+              this.loading = false;
+              this.cdr.detectChanges();
+            });
+      }
+      else{
+        this.fetchResource.fetch<any>(
         this.employeeService.updateFinancials(dataToSend)
       ).then(result => {
         if (result) {
           this.toastr.success('Financial details updated successfully', 'Success');
           this.employeeChanged.emit();
           this.close.emit();
-        } else {
-          this.toastr.error('Failed to update financial details', 'Error');
-        }
-        this.loading = false;
-        this.cdr.detectChanges();
-      }).catch(error => {
-        this.toastr.error(error?.message || 'Failed to update financial details', 'Error');
-        this.loading = false;
-        this.cdr.detectChanges();
-      });
+          } else {
+            this.toastr.error(this.fetchResource.error()?.message , 'Error');
+          }
+          this.loading = false;
+          this.cdr.detectChanges();
+        }).catch(error => {
+          this.toastr.error(this.fetchResource.error()?.message  || 'Failed to update financial details', 'Error');
+          this.loading = false;
+          this.cdr.detectChanges();
+        });
+      }
     } else {
       this.close.emit();
     }
@@ -336,6 +390,121 @@ export class AddEmployee implements OnInit, OnChanges {
   allowOnlyNumbers(event: KeyboardEvent) {
     const charCode = event.charCode;
     if (charCode < 48 || charCode > 57) {
+      event.preventDefault();
+    }
+  }
+
+  allowPanInput(event: KeyboardEvent) {
+    const input = event.target as HTMLInputElement;
+    const value = input.value;
+    const position = input.selectionStart || 0;
+    const charCode = event.charCode;
+    
+    // Allow backspace, delete, arrow keys, etc.
+    if (event.keyCode === 8 || event.keyCode === 46 || event.keyCode === 37 || event.keyCode === 39) {
+      return;
+    }
+    
+    // Position 1-5: Only alphabets (A-Z or a-z, will be converted to uppercase)
+    if (position >= 0 && position <= 4) {
+      if ((charCode < 65 || charCode > 90) && (charCode < 97 || charCode > 122)) { // Not A-Z and not a-z
+        event.preventDefault();
+      } else if (charCode >= 97 && charCode <= 122) { // a-z, convert to uppercase
+        event.preventDefault();
+        const upperChar = String.fromCharCode(charCode - 32); // Convert to uppercase
+        const newValue = value.slice(0, position) + upperChar + value.slice(position);
+        input.value = newValue;
+        input.setSelectionRange(position + 1, position + 1);
+      }
+    }
+    // Position 6-9: Only digits (0-9)
+    else if (position >= 5 && position <= 8) {
+      if (charCode < 48 || charCode > 57) { // 0-9 ASCII codes
+        event.preventDefault();
+      }
+    }
+    // Position 10: Only alphabet (A-Z or a-z, will be converted to uppercase)
+    else if (position === 9) {
+      if ((charCode < 65 || charCode > 90) && (charCode < 97 || charCode > 122)) { // Not A-Z and not a-z
+        event.preventDefault();
+      } else if (charCode >= 97 && charCode <= 122) { // a-z, convert to uppercase
+        event.preventDefault();
+        const upperChar = String.fromCharCode(charCode - 32); // Convert to uppercase
+        const newValue = value.slice(0, position) + upperChar + value.slice(position);
+        input.value = newValue;
+        input.setSelectionRange(position + 1, position + 1);
+      }
+    }
+    // Beyond position 10: Prevent input
+    else if (position >= 10) {
+      event.preventDefault();
+    }
+  }
+
+  allowAccountNumberInput(event: KeyboardEvent) {
+    const input = event.target as HTMLInputElement;
+    const value = input.value;
+    const charCode = event.charCode;
+    
+    // Allow backspace, delete, arrow keys, etc.
+    if (event.keyCode === 8 || event.keyCode === 46 || event.keyCode === 37 || event.keyCode === 39) {
+      return;
+    }
+    
+    // Only allow digits (0-9)
+    if (charCode < 48 || charCode > 57) {
+      event.preventDefault();
+    }
+    
+    // Check if adding this character would exceed 18 digits
+    if (value.length >= 18) {
+      event.preventDefault();
+    }
+  }
+
+  allowIfscInput(event: KeyboardEvent) {
+    const input = event.target as HTMLInputElement;
+    const value = input.value;
+    const position = input.selectionStart || 0;
+    const charCode = event.charCode;
+    
+    // Allow backspace, delete, arrow keys, etc.
+    if (event.keyCode === 8 || event.keyCode === 46 || event.keyCode === 37 || event.keyCode === 39) {
+      return;
+    }
+    
+    // Position 1-4: Only alphabets (A-Z or a-z, will be converted to uppercase)
+    if (position >= 0 && position <= 3) {
+      if ((charCode < 65 || charCode > 90) && (charCode < 97 || charCode > 122)) { // Not A-Z and not a-z
+        event.preventDefault();
+      } else if (charCode >= 97 && charCode <= 122) { // a-z, convert to uppercase
+        event.preventDefault();
+        const upperChar = String.fromCharCode(charCode - 32); // Convert to uppercase
+        const newValue = value.slice(0, position) + upperChar + value.slice(position);
+        input.value = newValue;
+        input.setSelectionRange(position + 1, position + 1);
+      }
+    }
+    // Position 5: Only digit 0
+    else if (position === 4) {
+      if (charCode !== 48) { // 0 ASCII code
+        event.preventDefault();
+      }
+    }
+    // Position 6-11: Alphanumeric (A-Z, a-z, 0-9, will convert a-z to A-Z)
+    else if (position >= 5 && position <= 10) {
+      if ((charCode < 48 || charCode > 57) && (charCode < 65 || charCode > 90) && (charCode < 97 || charCode > 122)) { // Not 0-9, not A-Z, and not a-z
+        event.preventDefault();
+      } else if (charCode >= 97 && charCode <= 122) { // a-z, convert to uppercase
+        event.preventDefault();
+        const upperChar = String.fromCharCode(charCode - 32); // Convert to uppercase
+        const newValue = value.slice(0, position) + upperChar + value.slice(position);
+        input.value = newValue;
+        input.setSelectionRange(position + 1, position + 1);
+      }
+    }
+    // Beyond position 11: Prevent input
+    else if (position >= 11) {
       event.preventDefault();
     }
   }

@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "sources": ["src/shared/constants/urls.ts"],
-  "sourcesContent": ["//Local backend URL for development\r\nexport const LOCAL_BACKEND_URL = 'http://localhost:8000/api';\r\n\r\n//Base url for api \r\nexport const API_BASE_URL = 'https://lms.acelucid.com/api';\r\n\r\n//URL for user login through google auth\r\nexport const LOGIN_URL = API_BASE_URL + \"/auth/redirect/google\";\r\n\r\n//URL for support form submission\r\nexport const SUPPORT_URL = API_BASE_URL + \"/user-reports\";\r\n\r\n//URL for role selection\r\nexport const ROLE_SELECTION = API_BASE_URL + \"/auth/select-role\";\r\n\r\n//URL for employees\r\nexport const EMPLOYEES_API = API_BASE_URL + \"/employees\";\r\n\r\n//URL for get employee by employee id\r\nexport const GET_EMPLOYEE = API_BASE_URL + \"/employees/getEmployeeByEmployeeId\";\r\n\r\n//URL for financials\r\nexport const FINANCIALS_API = API_BASE_URL + \"/financials\";\r\n\r\n//url for  employe leave\r\nexport const GET_EMPLOYEE_LEAVE = API_BASE_URL + \"/leave/balance\"\r\n\r\n/*\r\n//URL for employees\r\nexport const EMPLOYEES_API = LOCAL_BACKEND_URL + \"/employees\";\r\n\r\n//URL for get employee by employee id\r\nexport const GET_EMPLOYEE = LOCAL_BACKEND_URL + \"/employees/getEmployeeByEmployeeId\";\r\n\r\n//URL for financials\r\nexport const FINANCIALS_API = LOCAL_BACKEND_URL + \"/financials\";*/"],
-  "mappings": ";AAIO,IAAM,eAAe;AAGrB,IAAM,YAAY,eAAe;AAGjC,IAAM,cAAc,eAAe;AAGnC,IAAM,iBAAiB,eAAe;AAGtC,IAAM,gBAAgB,eAAe;AAGrC,IAAM,eAAe,eAAe;AAGpC,IAAM,iBAAiB,eAAe;AAGtC,IAAM,qBAAqB,eAAe;",
-  "names": []
-}

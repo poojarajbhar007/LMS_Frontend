@@ -220,6 +220,7 @@
                 <ng-container *ngIf="employeeForm.get('aadhaar') as aadhaarCtrl">
                   <p *ngIf="(aadhaarCtrl.touched || aadhaarCtrl.dirty) && aadhaarCtrl.errors" class="text-red-500 text-sm" style="margin-top: 0px; margin-bottom: 0%;">
                     <span *ngIf="aadhaarCtrl.errors['required']">Aadhaar number is required</span>
+                    <span *ngIf="aadhaarCtrl.errors['invalidAadhaar']">Aadhaar number must be exactly 12 digits</span>
                   </p>
                 </ng-container>
               </div>
@@ -228,14 +229,21 @@
           <div class="form-row">
             <div class="form-group w-full font-semibold" style="height: 11vh;">
               <label>PAN Number</label>
-              <div>
-                <input formControlName="pan" [placeholder]="mode === 'add' ? 'e.g. ABCDE1234F' : ''" />
-                <ng-container *ngIf="employeeForm.get('pan') as panCtrl">
-                  <p *ngIf="(panCtrl.touched || panCtrl.dirty) && panCtrl.errors" class="text-red-500 text-sm" style="margin-top: 0px; margin-bottom: 0%;">
-                    <span *ngIf="panCtrl.errors['required']">PAN number is required</span>
-                  </p>
-                </ng-container>
-              </div>
+                             <div>
+                 <input 
+                   formControlName="pan" 
+                   [placeholder]="mode === 'add' ? 'e.g. ABCDE1234F' : ''" 
+                   (keypress)="allowPanInput($event)"
+                   maxlength="10"
+                   style="text-transform: uppercase;"
+                 />
+                 <ng-container *ngIf="employeeForm.get('pan') as panCtrl">
+                   <p *ngIf="(panCtrl.touched || panCtrl.dirty) && panCtrl.errors" class="text-red-500 text-sm" style="margin-top: 0px; margin-bottom: 0%;">
+                     <span *ngIf="panCtrl.errors['required']">PAN number is required</span>
+                     <span *ngIf="panCtrl.errors['invalidPan']">PAN number must be in format: ABCDE1234F (5 letters + 4 digits + 1 letter)</span>
+                   </p>
+                 </ng-container>
+               </div>
             </div>
           </div>
           <div class="section-label py-2"><h5 class="">Bank Details</h5></div>
@@ -269,27 +277,42 @@
             <div class="form-row">
               <div class="form-group w-full font-semibold" style="height: 11vh;">
                 <label>Account Number</label>
-                <div>
-                  <input formControlName="accountNumber" [placeholder]="mode === 'add' ? 'e.g. 1234567890' : ''" />
-                  <ng-container *ngIf="employeeForm.get('accountNumber') as accountNumberCtrl">
-                    <p *ngIf="(accountNumberCtrl.touched || accountNumberCtrl.dirty) && accountNumberCtrl.errors" class="text-red-500 text-sm" style="margin-top: 0px; margin-bottom: 0%;">
-                      <span *ngIf="accountNumberCtrl.errors['required']">Account number is required</span>
-                    </p>
-                  </ng-container>
-                </div>
+                               <div>
+                 <input 
+                   formControlName="accountNumber" 
+                   [placeholder]="mode === 'add' ? 'e.g. 1234567890' : ''" 
+                   (keypress)="allowAccountNumberInput($event)"
+                   maxlength="18"
+                   inputmode="numeric"
+                   pattern="[0-9]*"
+                 />
+                 <ng-container *ngIf="employeeForm.get('accountNumber') as accountNumberCtrl">
+                   <p *ngIf="(accountNumberCtrl.touched || accountNumberCtrl.dirty) && accountNumberCtrl.errors" class="text-red-500 text-sm" style="margin-top: 0px; margin-bottom: 0%;">
+                     <span *ngIf="accountNumberCtrl.errors['required']">Account number is required</span>
+                     <span *ngIf="accountNumberCtrl.errors['invalidAccountNumber']">Account number must contain only digits (maximum 18 digits)</span>
+                   </p>
+                 </ng-container>
+               </div>
               </div>
             </div>
             <div class="form-row">
               <div class="form-group w-full font-semibold" style="height: 11vh;">
                 <label>IFSC Code</label>
-                <div>
-                  <input formControlName="ifsc" [placeholder]="mode === 'add' ? 'e.g. HDFC0001234' : ''" />
-                  <ng-container *ngIf="employeeForm.get('ifsc') as ifscCtrl">
-                    <p *ngIf="(ifscCtrl.touched || ifscCtrl.dirty) && ifscCtrl.errors" class="text-red-500 text-sm" style="margin-top: 0px; margin-bottom: 0%;">
-                      <span *ngIf="ifscCtrl.errors['required']">IFSC code is required</span>
-                    </p>
-                  </ng-container>
-                </div>
+                               <div>
+                 <input 
+                   formControlName="ifsc" 
+                   [placeholder]="mode === 'add' ? 'e.g. HDFC0001234' : ''" 
+                   (keypress)="allowIfscInput($event)"
+                   maxlength="11"
+                   style="text-transform: uppercase;"
+                 />
+                 <ng-container *ngIf="employeeForm.get('ifsc') as ifscCtrl">
+                   <p *ngIf="(ifscCtrl.touched || ifscCtrl.dirty) && ifscCtrl.errors" class="text-red-500 text-sm" style="margin-top: 0px; margin-bottom: 0%;">
+                     <span *ngIf="ifscCtrl.errors['required']">IFSC code is required</span>
+                     <span *ngIf="ifscCtrl.errors['invalidIfsc']">IFSC code must be in format: AAAA0BBBBBB (4 letters + 0 + 6 alphanumeric)</span>
+                   </p>
+                 </ng-container>
+               </div>
               </div>
             </div>
           </div>

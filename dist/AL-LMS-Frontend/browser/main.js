@@ -1,12 +1,12 @@
 import {
   FetchResource,
   apiResponseHandler
-} from "./chunk-7XXLCGS7.js";
+} from "./chunk-3K47ZHXT.js";
 import {
   LOGIN_URL,
   ROLE_SELECTION,
   SUPPORT_URL
-} from "./chunk-XWZTNQMT.js";
+} from "./chunk-LCN3JXVG.js";
 import {
   DefaultValueAccessor,
   FormControl,
@@ -18,7 +18,7 @@ import {
   ReactiveFormsModule,
   Validators,
   ɵNgNoValidate
-} from "./chunk-XS34NFW5.js";
+} from "./chunk-V2S5YLLL.js";
 import {
   COMPANY_BANNER,
   LOGIN_BANNER
@@ -1046,13 +1046,13 @@ var routes = [
   { path: "choose-role", component: RoleLanding },
   {
     path: "dashboard",
-    loadComponent: () => import("./chunk-3BCWLO3B.js").then((m) => m.Dashboard),
+    loadComponent: () => import("./chunk-SNM26U3Y.js").then((m) => m.Dashboard),
     children: [
       { path: "", redirectTo: "/dashboard/home", pathMatch: "full" },
-      { path: "home", loadComponent: () => import("./chunk-FCJX4GZK.js").then((m) => m.Home) },
-      { path: "employee", loadComponent: () => import("./chunk-3PIDRZHA.js").then((m) => m.EmployeeManagement) },
-      { path: "save", loadComponent: () => import("./chunk-5GXVBCMV.js").then((m) => m.AddEmployee) },
-      { path: "profile", loadComponent: () => import("./chunk-YKKLHN62.js").then((m) => m.Profile) }
+      { path: "home", loadComponent: () => import("./chunk-SZDCEM7V.js").then((m) => m.Home) },
+      { path: "employee", loadComponent: () => import("./chunk-24VUBU5O.js").then((m) => m.EmployeeManagement) },
+      { path: "save", loadComponent: () => import("./chunk-5DBKQJXZ.js").then((m) => m.AddEmployee) },
+      { path: "profile", loadComponent: () => import("./chunk-6OHZ75LE.js").then((m) => m.Profile) }
     ]
   },
   {
@@ -1060,7 +1060,7 @@ var routes = [
     loadComponent: () => import("./chunk-XJVLUR3P.js").then((m) => m.EmployeeDashboard),
     children: [
       { path: "", redirectTo: "/employee-dashboard/home", pathMatch: "full" },
-      { path: "home", loadComponent: () => import("./chunk-MSN3WEEB.js").then((m) => m.EmployeeHome) },
+      { path: "home", loadComponent: () => import("./chunk-52J2MXSB.js").then((m) => m.EmployeeHome) },
       {
         path: "leave",
         loadComponent: () => import("./chunk-72AO5JQQ.js").then((m) => m.LeaveTabs),
@@ -1072,7 +1072,7 @@ var routes = [
           },
           {
             path: "apply",
-            loadComponent: () => import("./chunk-AJSZJLDN.js").then((m) => m.ApplyLeave)
+            loadComponent: () => import("./chunk-X5K623SN.js").then((m) => m.ApplyLeave)
           },
           {
             path: "pending",

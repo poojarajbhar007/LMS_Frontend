@@ -27,7 +27,7 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  padding-top: 5%;
+  padding-top: 1%;
   padding-left: 4%;
   padding-right: 4%;
 }
@@ -48,7 +48,7 @@
   font-size:2.2vh;
   font-weight: 400;
   color: var(--TEXT_COLOR_GRAY);
-  margin-bottom: 5%;
+  margin-bottom: 3%;
   padding: 0 4%;
 }
 .profile-main {
@@ -340,6 +340,13 @@
   align-items: center;
   justify-content: center;
 }
+
+.personalInfo{
+  label{
+    color: var(--TEXT_COLOR_GRAY);
+  }
+}
+
 
 @media (min-width: 500px) and (max-width: 767.98px){
     .profile-modal-dialog{
