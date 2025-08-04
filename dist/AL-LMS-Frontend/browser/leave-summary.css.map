@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "sources": ["src/employee-module/leave-summary/leave-summary.css"],
-  "sourcesContent": [".card{\r\n    width: auto;\r\n}\r\n\r\n.container{\r\n    /* background-color: aquamarine; */\r\n    padding: 0;\r\n    max-width: -webkit-fill-available;\r\n}\r\n\r\n\r\n\r\n.bg-CL{\r\n  /* background-color: #f44336;  */\r\n  background-color:  #f4433620;\r\n  \r\n}\r\n\r\n.bg-WH {\r\n  background-color: #fbc02d20; /* Sick Leave */\r\n}\r\n\r\n.bg-EL {\r\n  background-color: #2196f320; /* Earned Leave */\r\n}\r\n\r\n.badge-CL{\r\n    background-color: #f44336;\r\n}\r\n\r\n.badge-WH{\r\n    background-color: #fbc02d;\r\n}\r\n\r\n.badge-CL{\r\n    background-color: #f44336;\r\n}\r\n\r\n.badge-EL{\r\n    background-color: #2196f3;\r\n}"],
-  "mappings": ";AAAA,CAAA;AACI,SAAA;AACJ;AAEA,CAAA;AAEI,WAAA;AACA,aAAA;AACJ;AAIA,CAAA;AAEE,oBAAA;AAEF;AAEA,CAAA;AACE,oBAAA;AACF;AAEA,CAAA;AACE,oBAAA;AACF;AAEA,CAAA;AACI,oBAAA;AACJ;AAEA,CAAA;AACI,oBAAA;AACJ;AAEA,CARA;AASI,oBAAA;AACJ;AAEA,CAAA;AACI,oBAAA;AACJ;",
-  "names": []
-}

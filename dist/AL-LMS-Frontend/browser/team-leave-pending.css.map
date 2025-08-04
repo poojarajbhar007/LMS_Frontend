@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "sources": ["src/employee-module/leave-module/team-on-leave/team-leave-pending/team-leave-pending.css"],
-  "sourcesContent": [".container{\r\n    border-radius: 15px;\r\n\r\n}\r\n\r\n.card {\r\n  border-radius: 1rem !important;\r\n}\r\n\r\n.badge {\r\n  font-size: 0.8rem;\r\n}\r\n\r\n.status{\r\n    background-color: #fff2C9;\r\n    color: #CA8B06;\r\n}\r\n\r\n\r\n\r\n.bgR{\r\n    background-color: #ff0000;\r\n    color: white;\r\n}\r\n\r\n.bg-subtle{\r\n  background-color:   #EFF6FF;\r\n  color: #6F6C8F;\r\n  font-size: 14px;\r\n  font-weight: 300;\r\n}"],
-  "mappings": ";AAAA,CAAA;AACI,iBAAA;AAEJ;AAEA,CAAA;AACE,iBAAA;AACF;AAEA,CAAA;AACE,aAAA;AACF;AAEA,CAAA;AACI,oBAAA;AACA,SAAA;AACJ;AAIA,CAAA;AACI,oBAAA;AACA,SAAA;AACJ;AAEA,CAAA;AACE,oBAAA;AACA,SAAA;AACA,aAAA;AACA,eAAA;AACF;",
-  "names": []
-}
