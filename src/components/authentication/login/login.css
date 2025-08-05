@@ -14,7 +14,6 @@
 .description {
     font-size: medium;
     color: #6F6C8F;
-    margin-bottom: 30px;
     font-weight: 400;
     width: 55%;
 }
@@ -24,6 +23,8 @@
 }
 
 .help-text {
+    width: 50%;
+    text-align: center;
     font-weight: 500;
     font-size: 90%;
     color: #757575;
@@ -37,10 +38,9 @@
 .note {
     font-size: medium;
     color: #BCBCBC;
-    margin-top: 5%;
     border-top: 2px solid var(--BORDER_TOP_COLOR);
-    padding-top: 5%;
-    width: 100%;
+    padding-top: 3%;
+    width: 50%;
     text-align: center;
 }
 
@@ -53,7 +53,6 @@
     justify-content: center;
     align-items: center;
     border-radius: 10px;
-    padding: 6% 0%;
     cursor: pointer;
     background-color: #F6F6F6;
 }
@@ -129,15 +128,9 @@
         width: 38%;
         height: 6vh;
     }
-    .login-button{
-        height: 4vh;
-    }
     .welcome{
         margin-top: 1%;
         font-size: x-large;
-    }
-    #helpContainer{
-        height: 23vh;
     }
     .description{
         font-size: small;
@@ -152,9 +145,6 @@
         width: 38%;
         height: 6vh;
     }
-    .login-button{
-        height: 5vh;
-    }
     .welcome{
         margin-top: 1%;
         font-size: x-large;
@@ -162,12 +152,8 @@
     .description{
         font-size: small;
     }
-   #helpContainer{
-        height: 23vh;
-    }
     .help-text{
         font-size: 80%;
-        text-align: center;
     }
 }
 
@@ -179,10 +165,6 @@
         width: 38%;
         height: 6vh;
     }
-    .login-button{
-        height: 5vh;
-        font-size: 70%;
-    }
     .welcome{
         font-size: large;
         width: 80%;
@@ -190,14 +172,13 @@
     .description{
         font-size: x-small;
     }
-    #helpContainer{
-        height: 25vh;
-    }
     .help-text{
         font-size: 80%;
-        text-align: center;
     }
     .note{
+        font-size: small;
+    }
+    .login-button{
         font-size: small;
     }
     #AccessDeniedBlock{
@@ -208,14 +189,3 @@
     }
 }
 
-@media (min-height: 300px) and (max-height: 599.98px){
-    #login-button{
-        margin-bottom: 15%;
-    }
-}
-
-@media (min-height: 30px) and (max-height: 299.98px){
-    #login-button{
-        margin-bottom: 30%;
-    }
-}

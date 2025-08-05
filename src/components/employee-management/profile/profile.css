@@ -347,6 +347,12 @@
   }
 }
 
+.personalInfo {
+  margin-bottom: 2%;
+  padding: 3%;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
 
 @media (min-width: 500px) and (max-width: 767.98px){
     .profile-modal-dialog{
@@ -359,7 +365,7 @@
     .profile-warning-content{
       font-size: small;
     }
-    .profile-job-info-box{
+    .profile-job-info-box, .personalInfo{
       font-size: small;
     }
     .profile-main{
@@ -378,7 +384,7 @@
     .profile-warning-content{
       font-size: small;
     }
-    .profile-job-info-box{
+    .profile-job-info-box, .personalInfo{
       font-size: small;
     }
     .profile-main{

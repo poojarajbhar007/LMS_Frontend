@@ -396,7 +396,6 @@ export class AddEmployee implements OnInit, OnChanges {
 
   allowPanInput(event: KeyboardEvent) {
     const input = event.target as HTMLInputElement;
-    const value = input.value;
     const position = input.selectionStart || 0;
     const charCode = event.charCode;
     
@@ -405,16 +404,10 @@ export class AddEmployee implements OnInit, OnChanges {
       return;
     }
     
-    // Position 1-5: Only alphabets (A-Z or a-z, will be converted to uppercase)
+    // Position 1-5: Only alphabets (A-Z or a-z)
     if (position >= 0 && position <= 4) {
       if ((charCode < 65 || charCode > 90) && (charCode < 97 || charCode > 122)) { // Not A-Z and not a-z
         event.preventDefault();
-      } else if (charCode >= 97 && charCode <= 122) { // a-z, convert to uppercase
-        event.preventDefault();
-        const upperChar = String.fromCharCode(charCode - 32); // Convert to uppercase
-        const newValue = value.slice(0, position) + upperChar + value.slice(position);
-        input.value = newValue;
-        input.setSelectionRange(position + 1, position + 1);
       }
     }
     // Position 6-9: Only digits (0-9)
@@ -423,16 +416,10 @@ export class AddEmployee implements OnInit, OnChanges {
         event.preventDefault();
       }
     }
-    // Position 10: Only alphabet (A-Z or a-z, will be converted to uppercase)
+    // Position 10: Only alphabet (A-Z or a-z)
     else if (position === 9) {
       if ((charCode < 65 || charCode > 90) && (charCode < 97 || charCode > 122)) { // Not A-Z and not a-z
         event.preventDefault();
-      } else if (charCode >= 97 && charCode <= 122) { // a-z, convert to uppercase
-        event.preventDefault();
-        const upperChar = String.fromCharCode(charCode - 32); // Convert to uppercase
-        const newValue = value.slice(0, position) + upperChar + value.slice(position);
-        input.value = newValue;
-        input.setSelectionRange(position + 1, position + 1);
       }
     }
     // Beyond position 10: Prevent input
@@ -464,7 +451,6 @@ export class AddEmployee implements OnInit, OnChanges {
 
   allowIfscInput(event: KeyboardEvent) {
     const input = event.target as HTMLInputElement;
-    const value = input.value;
     const position = input.selectionStart || 0;
     const charCode = event.charCode;
     
@@ -473,16 +459,10 @@ export class AddEmployee implements OnInit, OnChanges {
       return;
     }
     
-    // Position 1-4: Only alphabets (A-Z or a-z, will be converted to uppercase)
+    // Position 1-4: Only alphabets (A-Z or a-z)
     if (position >= 0 && position <= 3) {
       if ((charCode < 65 || charCode > 90) && (charCode < 97 || charCode > 122)) { // Not A-Z and not a-z
         event.preventDefault();
-      } else if (charCode >= 97 && charCode <= 122) { // a-z, convert to uppercase
-        event.preventDefault();
-        const upperChar = String.fromCharCode(charCode - 32); // Convert to uppercase
-        const newValue = value.slice(0, position) + upperChar + value.slice(position);
-        input.value = newValue;
-        input.setSelectionRange(position + 1, position + 1);
       }
     }
     // Position 5: Only digit 0
@@ -491,21 +471,49 @@ export class AddEmployee implements OnInit, OnChanges {
         event.preventDefault();
       }
     }
-    // Position 6-11: Alphanumeric (A-Z, a-z, 0-9, will convert a-z to A-Z)
+    // Position 6-11: Alphanumeric (A-Z, a-z, 0-9)
     else if (position >= 5 && position <= 10) {
       if ((charCode < 48 || charCode > 57) && (charCode < 65 || charCode > 90) && (charCode < 97 || charCode > 122)) { // Not 0-9, not A-Z, and not a-z
         event.preventDefault();
-      } else if (charCode >= 97 && charCode <= 122) { // a-z, convert to uppercase
-        event.preventDefault();
-        const upperChar = String.fromCharCode(charCode - 32); // Convert to uppercase
-        const newValue = value.slice(0, position) + upperChar + value.slice(position);
-        input.value = newValue;
-        input.setSelectionRange(position + 1, position + 1);
       }
     }
     // Beyond position 11: Prevent input
     else if (position >= 11) {
       event.preventDefault();
+    }
+  }
+
+  onPanInput(event: Event) {
+    const input = event.target as HTMLInputElement;
+    const panControl = this.employeeForm.get('pan');
+    if (panControl) {
+      const upperValue = input.value.toUpperCase();
+      panControl.setValue(upperValue);
+      panControl.markAsTouched();
+      panControl.updateValueAndValidity();
+      
+      // Force change detection
+      setTimeout(() => {
+        panControl.updateValueAndValidity();
+        this.cdr.detectChanges();
+      }, 0);
+    }
+  }
+
+  onIfscInput(event: Event) {
+    const input = event.target as HTMLInputElement;
+    const ifscControl = this.employeeForm.get('ifsc');
+    if (ifscControl) {
+      const upperValue = input.value.toUpperCase();
+      ifscControl.setValue(upperValue);
+      ifscControl.markAsTouched();
+      ifscControl.updateValueAndValidity();
+      
+      // Force change detection
+      setTimeout(() => {
+        ifscControl.updateValueAndValidity();
+        this.cdr.detectChanges();
+      }, 0);
     }
   }
 }

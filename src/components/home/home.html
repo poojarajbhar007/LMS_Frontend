@@ -85,7 +85,7 @@
               <h4 class="font-semibold text-gray-900 text-lg" style="margin-bottom: -1% !important;">Recent Joiners</h4>
               <p class="text-base text-gray-500 " style="margin-bottom: 5%;">New employees who joined recently</p>
               
-              <div class="">
+              <div class="max-h-55 overflow-y-auto scrollbar-hidden">
                 @for (joiner of recentJoiners; track joiner.email) {
                   <div class="flex items-center justify-between">
                     <div class="flex items-center w-[50%] gap-2 pb-4">
@@ -106,26 +106,26 @@
             <div class="bg-white rounded-2xl border p-6 flex flex-col justify-between w-full h-[45vh]">
               <h4 class="font-semibold text-gray-900 text-lg" style="margin-bottom: -1% !important;">Monthly Leave Summary</h4>
               <p class="text-base text-[var(--PARA_TEXT_COLOR)]" style="margin-bottom: 4%;">Overview for this month</p>
-              <div class="flex flex-col flex-1">
+              <div class="flex flex-col flex-1 leaves-summary">
                 <div class="flex items-center justify-between mb-1">
                   <span class="font-semibold text-gray-900">Casual Leave</span>
                   <span class="text-gray-400 font-semibold" style="font-weight: 400;">12 days</span>
                 </div>
-                <div class="w-full h-2 bg-gray-200 rounded-full" style="margin-bottom: 4%;">
+                <div class="w-full h-2 bg-gray-200 rounded-full bar" style="margin-bottom: 4%;">
                   <div class="h-2 bg-blue-500 rounded-full" style="width: 48%"></div>
                 </div>
                 <div class="flex items-center justify-between mb-1">
                   <span class="font-semibold text-gray-900">Sick Leave</span>
                   <span class="text-gray-400 font-semibold" style="font-weight: 400;">5 days</span>
                 </div>
-                <div class="w-full h-2 bg-gray-200 rounded-full" style="margin-bottom: 4%;">
+                <div class="w-full h-2 bg-gray-200 rounded-full bar" style="margin-bottom: 4%;">
                   <div class="h-2 bg-yellow-400 rounded-full" style="width: 20%"></div>
                 </div>
                 <div class="flex items-center justify-between mb-1">
                   <span class="font-semibold text-gray-900">Earned Leave</span>
                   <span class="text-gray-400 font-semibold" style="font-weight: 400;">8 days</span>
                 </div>
-                <div class="w-full h-2 bg-gray-200 rounded-full" style="margin-bottom: 4%;">
+                <div class="w-full h-2 bg-gray-200 rounded-full bar" style="margin-bottom: 4%;">
                   <div class="h-2 bg-green-500 rounded-full" style="width: 32%"></div>
                 </div>
               </div>
