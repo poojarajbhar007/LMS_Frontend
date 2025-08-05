@@ -17,3 +17,13 @@ export interface LeaveStat {
   used: string;
   total_allocated: string;
 }
+
+
+export interface Holiday {
+  id: number;
+  name: string;
+  date: string; // Use `Date` if you plan to parse it into Date object
+  holiday_type: string; // You can also use a union type like: 'national_days' | 'festival'
+  created_at: string;
+  updated_at: string;
+}

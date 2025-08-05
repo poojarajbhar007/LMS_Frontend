@@ -2,7 +2,27 @@
   <h2 class=" r-color" style="font-weight: 600;">Leave Balance</h2>
   <p class="text-muted">View your current leave entitlements and usage</p>
 
-  <div class="row ">
+  <app-leave-summary></app-leave-summary>
+
+  <!-- Notes -->
+  <div class="card shadow-sm mt-5 p-4">
+    <div class="d-flex align-items-center mb-3">
+      <i class="bi bi-info-circle-fill text-danger me-2"></i>
+      <strong class="fw-bold">Important Notes</strong>
+    </div>
+
+    <ul class="notes-list ps-3 m-0">
+      <li *ngFor="let note of importantNotes">{{ note }}</li>
+    </ul>
+  </div>
+
+</div>
+
+
+
+<!-- // Alternate Design -->
+
+ <!-- <div class="row ">
     <div class="col-12 col-sm-6 col-md-4 d-flex justify-content-center p-2" *ngFor="let leave of leaveStats">
       <div class="card p-3  shadow-sm w-100" [style.border-radius.px]="20" [style.background-color]="leave.background">
 
@@ -33,16 +53,5 @@
         </div>
       </div>
     </div>
-  </div>
+  </div> -->
 
-  <!-- Notes -->
-  <div class="card shadow-sm mt-5 p-4">
-    <div class="d-flex align-items-center mb-3">
-      <i class="bi bi-info-circle-fill text-danger me-2"></i>
-      <strong class="fw-bold">Important Notes</strong>
-    </div>
-
-    <ul class="notes-list ps-3 m-0">
-      <li *ngFor="let note of importantNotes">{{ note }}</li>
-    </ul>
-  </div>

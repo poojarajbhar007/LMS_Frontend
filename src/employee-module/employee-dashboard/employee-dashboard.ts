@@ -9,6 +9,7 @@ import { ToastrService } from 'ngx-toastr';
 import { CookieService } from 'ngx-cookie-service';
 import { COMPANY_BANNER } from '../../shared/constants/imagePath';
 import { MatMenuModule } from '@angular/material/menu';
+import { EmployeeModuleService } from '../../shared/services/core-services/employee-module-service';
 
 
 
@@ -38,6 +39,7 @@ export class EmployeeDashboard {
     private toastr: ToastrService,
     public router: Router,
     private cookieService: CookieService,
+    private _leaveService:EmployeeModuleService
   ) { }
 
   ngOnInit(): void {
@@ -48,6 +50,8 @@ export class EmployeeDashboard {
     } else {
       this.currentUser = 'Employee';
     }
+    this._leaveService.fetchEmployeeLeave()
+    this._leaveService.fetchCompanyHolidays()
   }
 
 
