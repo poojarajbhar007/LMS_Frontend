@@ -441,7 +441,8 @@ var Login = class _Login {
       const error = params["error"];
       const message = params["message"];
       if (error && message) {
-        this.isRegistered.set(false);
+        this.toastr.error("You are not currently registered in the Leave Management System", "Access Denied");
+        this.router.navigate(["/login"]);
       } else {
         this.isRegistered.set(true);
       }
