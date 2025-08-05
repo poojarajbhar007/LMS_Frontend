@@ -1,9 +1,10 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
+import { LeaveSummary } from "../../leave-summary/leave-summary";
 
 @Component({
   selector: 'app-leave-balance',
-  imports: [CommonModule],
+  imports: [CommonModule, LeaveSummary],
   templateUrl: './leave-balance.html',
   styleUrl: './leave-balance.css'
 })
@@ -70,5 +71,8 @@ getRemainingPercent(leave: any): string {
   const percent = (remaining / leave.total) * 100;
   return `${percent}, 100`;
 }
+
+
+//code need to remove later as this code is part of alternate design which need to remove later
 
 }

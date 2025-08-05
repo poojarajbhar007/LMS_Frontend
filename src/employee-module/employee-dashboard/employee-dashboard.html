@@ -1,7 +1,7 @@
 <mat-sidenav-container class="sidenav-container">
   <mat-sidenav [mode]="'side'" [opened]="true" class="sidenav" [class.collapsed]="collapsed">
     <!-- Logo & Toggle Button -->
-    <div class="logo d-flex align-items-center justify-content-between p-3 ">
+    <div  class="logo d-flex align-items-center justify-content-between p-3 ">
       <!-- <img src="/assets/Acelucid-Logo.svg" [style.width.px]="collapsed ? 40 : 80" /> -->
 
       <img [src]="collapsed ? '/assets/Al.icon.svg' : '/assets/Acelucid-Logo.svg'"
@@ -13,8 +13,8 @@
 
 
     <!-- Navigation Links -->
-    <div class="nav p-2">
-      <a class="nav-link d-flex align-items-center" routerLink="/employee-dashboard/home" routerLinkActive="active"
+    <div class="nav">
+      <a  [ngClass]="{'custom-nav': !collapsed }"   class="nav-link  d-flex align-items-center" routerLink="/employee-dashboard/home" routerLinkActive="active"
         [routerLinkActiveOptions]="{ exact: true }">
         <i class="bi bi-grid-fill me-2"></i>
         <span *ngIf="!collapsed">Dashboard</span>
@@ -72,9 +72,9 @@
         <button>
         <i class="bi bi-bell me-2"></i>
         </button>
-        <div class="user-circle bg-secondary text-white rounded-circle d-flex justify-content-center align-items-center">
+        <div class="user-circle  logoutbtn fw-bold rounded-circle d-flex justify-content-center align-items-center">
           <button [matMenuTriggerFor]="profileMenu"
-            class="w-2 h-8 bg-gray-300 rounded-full hover:bg-gray-400 transition-colors relative"
+            class="logoutbtn  rounded-full hover:bg-gray-400  relative"
             style="background: transparent">
             <div class="avatar-placeholder">
               {{ getInitials(currentUser) }}

@@ -29,9 +29,7 @@ export class EmployeeHome {
     private _leaveService:EmployeeModuleService,
     private cd: ChangeDetectorRef,
 
-    ) { 
-          this._leaveService.getleave()  
-    }
+    ) {}
 
   ngOnInit(): void {
         const user = this.cookieService.get('loggedInUser');
