@@ -3,11 +3,6 @@ import {
   apiResponseHandler
 } from "./chunk-3K47ZHXT.js";
 import {
-  LOGIN_URL,
-  ROLE_SELECTION,
-  SUPPORT_URL
-} from "./chunk-LCN3JXVG.js";
-import {
   DefaultValueAccessor,
   FormControl,
   FormControlDirective,
@@ -31,18 +26,25 @@ import {
   Router,
   RouterOutlet,
   provideRouter
-} from "./chunk-V4A5LRGJ.js";
+} from "./chunk-MZWXCUPA.js";
+import {
+  LOGIN_URL,
+  ROLE_SELECTION,
+  SUPPORT_URL
+} from "./chunk-WMMAMGFC.js";
 import {
   ToastrService,
   provideToastr
-} from "./chunk-6ZD6XKCP.js";
+} from "./chunk-YZKQBCFX.js";
 import {
   DomRendererFactory2,
+  bootstrapApplication
+} from "./chunk-R3EPSYKJ.js";
+import {
   HttpClient,
-  bootstrapApplication,
   provideHttpClient,
   withInterceptors
-} from "./chunk-6EJMR62C.js";
+} from "./chunk-NTXSY4GD.js";
 import "./chunk-NIQOFRBQ.js";
 import {
   CommonModule,
@@ -357,47 +359,49 @@ var _c0 = (a0) => ({ "background-image": a0 });
 function Login_Conditional_2_Template(rf, ctx) {
   if (rf & 1) {
     const _r1 = \u0275\u0275getCurrentView();
-    \u0275\u0275element(0, "div", 8);
-    \u0275\u0275elementStart(1, "div", 9);
-    \u0275\u0275text(2, "Welcome to Leave Manager");
+    \u0275\u0275elementStart(0, "div", 2);
+    \u0275\u0275element(1, "div", 9);
+    \u0275\u0275elementStart(2, "div", 10);
+    \u0275\u0275text(3, "Welcome to Leave Manager");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(3, "div", 10);
-    \u0275\u0275text(4, "Apply for and approve leaves securely with Acelucid\u2019s official HR portal");
+    \u0275\u0275elementStart(4, "div", 11);
+    \u0275\u0275text(5, "Apply for and approve leaves securely with Acelucid\u2019s official HR portal");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(5, "button", 11);
-    \u0275\u0275listener("click", function Login_Conditional_2_Template_button_click_5_listener() {
+    \u0275\u0275elementStart(6, "div")(7, "button", 12);
+    \u0275\u0275listener("click", function Login_Conditional_2_Template_button_click_7_listener() {
       \u0275\u0275restoreView(_r1);
       const ctx_r1 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r1.login());
     });
-    \u0275\u0275elementStart(6, "div", 12);
-    \u0275\u0275element(7, "img", 13);
-    \u0275\u0275elementStart(8, "p");
-    \u0275\u0275text(9, "Log in with Google");
-    \u0275\u0275elementEnd()()();
-    \u0275\u0275elementStart(10, "div", 14)(11, "div", 15);
-    \u0275\u0275text(12, "Having trouble signing in? ");
-    \u0275\u0275elementStart(13, "span", 16);
-    \u0275\u0275listener("click", function Login_Conditional_2_Template_span_click_13_listener() {
+    \u0275\u0275elementStart(8, "div", 13);
+    \u0275\u0275element(9, "img", 14);
+    \u0275\u0275elementStart(10, "p");
+    \u0275\u0275text(11, "Log in with Google");
+    \u0275\u0275elementEnd()()()();
+    \u0275\u0275elementStart(12, "div", 15);
+    \u0275\u0275text(13, "Having trouble signing in? ");
+    \u0275\u0275elementStart(14, "span", 16);
+    \u0275\u0275listener("click", function Login_Conditional_2_Template_span_click_14_listener() {
       \u0275\u0275restoreView(_r1);
       const ctx_r1 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r1.redirectToSupport());
     });
-    \u0275\u0275text(14, "Contact your admin");
+    \u0275\u0275text(15, "Contact your admin");
     \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(15, "div", 17)(16, "p");
-    \u0275\u0275text(17, "For Acelucid Technologies employees and admin only");
+    \u0275\u0275elementStart(16, "div", 17)(17, "p");
+    \u0275\u0275text(18, "For Acelucid Technologies employees and admin only");
     \u0275\u0275elementEnd()()();
   }
   if (rf & 2) {
     const ctx_r1 = \u0275\u0275nextContext();
+    \u0275\u0275advance();
     \u0275\u0275property("ngStyle", \u0275\u0275pureFunction1(1, _c0, "url(" + ctx_r1.companyBanner + ")"));
   }
 }
 function Login_Conditional_3_Template(rf, ctx) {
   if (rf & 1) {
     const _r3 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "div", 2)(1, "div", 18);
+    \u0275\u0275elementStart(0, "div", 3)(1, "div", 18);
     \u0275\u0275element(2, "img", 19);
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(3, "h2", 20);
@@ -460,17 +464,17 @@ var Login = class _Login {
   static \u0275fac = function Login_Factory(__ngFactoryType__) {
     return new (__ngFactoryType__ || _Login)(\u0275\u0275directiveInject(FetchResource), \u0275\u0275directiveInject(Router), \u0275\u0275directiveInject(ToastrService), \u0275\u0275directiveInject(ActivatedRoute));
   };
-  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _Login, selectors: [["app-login"]], decls: 11, vars: 4, consts: [["id", "LoginDiv"], ["id", "LoginContainer"], ["id", "AccessDeniedBlock"], ["id", "LoginPosterContainer", 3, "ngStyle"], [1, "fade-out"], [1, "quote"], [1, "quote-text"], [1, "quote-author"], ["id", "logo", 3, "ngStyle"], [1, "welcome"], [1, "description"], ["id", "login-button", 2, "width", "52%", 3, "click"], [1, "login-button"], ["src", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg", "alt", "Google", 1, "google-icon"], ["id", "helpContainer"], [1, "help-text"], [1, "contact-admin", "cursor-pointer", 3, "click"], [1, "note"], ["id", "access-denied-icon", 2, "padding", "4%", "background-color", "#FEE2E2", "border-radius", "53%", "width", "15%"], ["src", "assets/images/accessDenied.svg", "alt", "Access Denied", 2, "width", "100%", "height", "3vh", "position", "relative"], [1, "text-xl", "font-bold", "text-[var(--TEXT_COLOR_BLACK)]", 2, "margin-top", "5%", "margin-bottom", "2% !important"], [1, "text-[var(--TEXT_COLOR_GRAY)]", "text-sm", 2, "text-align", "center", "width", "65%"], [1, "login-button", "text-[var(--ACTION_BUTTON_TEXT_COLOR)]", 2, "background-color", "var(--ACTION_BUTTON_BACKGROUND_COLOR)", "width", "75%", "border-radius", "15px", "box-shadow", "0px 3px 1px 0px var(--BOX_SHADOW_COLOR)"], [3, "click"]], template: function Login_Template(rf, ctx) {
+  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _Login, selectors: [["app-login"]], decls: 11, vars: 4, consts: [["id", "LoginDiv"], ["id", "LoginContainer"], [1, "flex", "flex-col", "gap-3"], ["id", "AccessDeniedBlock"], ["id", "LoginPosterContainer", 3, "ngStyle"], [1, "fade-out"], [1, "quote"], [1, "quote-text"], [1, "quote-author"], ["id", "logo", 3, "ngStyle"], [1, "welcome"], [1, "description"], ["id", "login-button", 2, "width", "50%", 3, "click"], [1, "login-button"], ["src", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg", "alt", "Google", 1, "google-icon"], [1, "help-text"], [1, "contact-admin", "cursor-pointer", 3, "click"], [1, "note"], ["id", "access-denied-icon", 2, "padding", "4%", "background-color", "#FEE2E2", "border-radius", "53%", "width", "15%"], ["src", "assets/images/accessDenied.svg", "alt", "Access Denied", 2, "width", "100%", "height", "3vh", "position", "relative"], [1, "text-xl", "font-bold", "text-[var(--TEXT_COLOR_BLACK)]", 2, "margin-top", "5%", "margin-bottom", "2% !important"], [1, "text-[var(--TEXT_COLOR_GRAY)]", "text-sm", 2, "text-align", "center", "width", "65%"], [1, "login-button", "text-[var(--ACTION_BUTTON_TEXT_COLOR)]", 2, "background-color", "var(--ACTION_BUTTON_BACKGROUND_COLOR)", "width", "75%", "border-radius", "15px", "box-shadow", "0px 3px 1px 0px var(--BOX_SHADOW_COLOR)"], [3, "click"]], template: function Login_Template(rf, ctx) {
     if (rf & 1) {
       \u0275\u0275elementStart(0, "div", 0)(1, "div", 1);
-      \u0275\u0275conditionalCreate(2, Login_Conditional_2_Template, 18, 3)(3, Login_Conditional_3_Template, 10, 0, "div", 2);
+      \u0275\u0275conditionalCreate(2, Login_Conditional_2_Template, 19, 3, "div", 2)(3, Login_Conditional_3_Template, 10, 0, "div", 3);
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(4, "div", 3);
-      \u0275\u0275element(5, "div", 4);
-      \u0275\u0275elementStart(6, "div", 5)(7, "div", 6);
+      \u0275\u0275elementStart(4, "div", 4);
+      \u0275\u0275element(5, "div", 5);
+      \u0275\u0275elementStart(6, "div", 6)(7, "div", 7);
       \u0275\u0275text(8, "\u201CDon\u2019t aim for success if you want it; just do what you love and believe in, and it will come naturally.\u201D");
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(9, "div", 7);
+      \u0275\u0275elementStart(9, "div", 8);
       \u0275\u0275text(10, "\u2014 David Frost");
       \u0275\u0275elementEnd()()()();
     }
@@ -480,7 +484,7 @@ var Login = class _Login {
       \u0275\u0275advance(2);
       \u0275\u0275property("ngStyle", \u0275\u0275pureFunction1(2, _c0, "url(" + ctx.loginBanner + ")"));
     }
-  }, dependencies: [CommonModule, NgStyle], styles: ['\n\n#logo[_ngcontent-%COMP%] {\n  width: 25%;\n  height: 10vh;\n  background-repeat: no-repeat;\n  background-size: contain;\n  position: relative;\n}\n.welcome[_ngcontent-%COMP%] {\n  font-size: xx-large;\n  font-weight: 700;\n}\n.description[_ngcontent-%COMP%] {\n  font-size: medium;\n  color: #6F6C8F;\n  margin-bottom: 30px;\n  font-weight: 400;\n  width: 55%;\n}\n.google-icon[_ngcontent-%COMP%] {\n  height: 3vh;\n}\n.help-text[_ngcontent-%COMP%] {\n  font-weight: 500;\n  font-size: 90%;\n  color: #757575;\n}\n.contact-admin[_ngcontent-%COMP%] {\n  color: var(--THEME_COLOR_RED);\n  text-decoration: none;\n}\n.note[_ngcontent-%COMP%] {\n  font-size: medium;\n  color: #BCBCBC;\n  margin-top: 5%;\n  border-top: 2px solid var(--BORDER_TOP_COLOR);\n  padding-top: 5%;\n  width: 100%;\n  text-align: center;\n}\n.login-button[_ngcontent-%COMP%] {\n  border: solid 1px #BDBDBD;\n  width: 100%;\n  height: 6vh;\n  display: flex;\n  gap: 2%;\n  justify-content: center;\n  align-items: center;\n  border-radius: 10px;\n  padding: 6% 0%;\n  cursor: pointer;\n  background-color: #F6F6F6;\n}\n.login-button[_ngcontent-%COMP%]   p[_ngcontent-%COMP%] {\n  font-size: 95%;\n  font-weight: 500;\n  margin-bottom: 0%;\n}\n#helpContainer[_ngcontent-%COMP%] {\n  position: relative;\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  align-items: center;\n  width: 50%;\n  height: 20vh;\n}\n#AccessDeniedBlock[_ngcontent-%COMP%] {\n  margin: 0px 20%;\n  border-radius: 10px;\n  box-shadow: 0px 5px 10px var(--BOX_SHADOW_COLOR);\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  padding: 3% 1%;\n  position: relative;\n  right: 19%;\n}\n.custom-error-popup[_ngcontent-%COMP%] {\n  position: fixed;\n  top: 20px;\n  left: 50%;\n  transform: translateX(-50%);\n  background-color: #ffe5b4;\n  color: #d32f2f;\n  border: 1px solid #d32f2f;\n  padding: 16px 24px;\n  border-radius: 8px;\n  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);\n  z-index: 9999;\n  max-width: 90%;\n  text-align: center;\n  font-family: "Segoe UI", sans-serif;\n}\n.custom-error-popup[_ngcontent-%COMP%]   .error-content[_ngcontent-%COMP%]   strong[_ngcontent-%COMP%] {\n  font-size: 1.1rem;\n  margin-bottom: 6px;\n  display: block;\n}\n.custom-error-popup[_ngcontent-%COMP%]   .close-btn[_ngcontent-%COMP%] {\n  background: none;\n  border: none;\n  color: #d32f2f;\n  font-size: 20px;\n  cursor: pointer;\n  position: absolute;\n  top: 8px;\n  right: 16px;\n}\n.custom-error-popup[_ngcontent-%COMP%]   .close-btn[_ngcontent-%COMP%]:hover {\n  color: #b71c1c;\n}\n@media (min-width: 992px) and (max-width: 1399.98px) {\n  #logo[_ngcontent-%COMP%] {\n    width: 38%;\n    height: 6vh;\n  }\n  .login-button[_ngcontent-%COMP%] {\n    height: 4vh;\n  }\n  .welcome[_ngcontent-%COMP%] {\n    margin-top: 1%;\n    font-size: x-large;\n  }\n  #helpContainer[_ngcontent-%COMP%] {\n    height: 23vh;\n  }\n  .description[_ngcontent-%COMP%] {\n    font-size: small;\n  }\n}\n@media (min-width: 768px) and (max-width: 991.98px) {\n  #LoginContainer[_ngcontent-%COMP%] {\n    left: 8% !important;\n  }\n  #logo[_ngcontent-%COMP%] {\n    width: 38%;\n    height: 6vh;\n  }\n  .login-button[_ngcontent-%COMP%] {\n    height: 5vh;\n  }\n  .welcome[_ngcontent-%COMP%] {\n    margin-top: 1%;\n    font-size: x-large;\n  }\n  .description[_ngcontent-%COMP%] {\n    font-size: small;\n  }\n  #helpContainer[_ngcontent-%COMP%] {\n    height: 23vh;\n  }\n  .help-text[_ngcontent-%COMP%] {\n    font-size: 80%;\n    text-align: center;\n  }\n}\n@media (min-width: 500px) and (max-width: 767.98px) {\n  #LoginContainer[_ngcontent-%COMP%] {\n    left: 8% !important;\n  }\n  #logo[_ngcontent-%COMP%] {\n    width: 38%;\n    height: 6vh;\n  }\n  .login-button[_ngcontent-%COMP%] {\n    height: 5vh;\n    font-size: 70%;\n  }\n  .welcome[_ngcontent-%COMP%] {\n    font-size: large;\n    width: 80%;\n  }\n  .description[_ngcontent-%COMP%] {\n    font-size: x-small;\n  }\n  #helpContainer[_ngcontent-%COMP%] {\n    height: 25vh;\n  }\n  .help-text[_ngcontent-%COMP%] {\n    font-size: 80%;\n    text-align: center;\n  }\n  .note[_ngcontent-%COMP%] {\n    font-size: small;\n  }\n  #AccessDeniedBlock[_ngcontent-%COMP%] {\n    width: 70%;\n  }\n  #AccessDeniedBlock[_ngcontent-%COMP%]   p[_ngcontent-%COMP%] {\n    width: 100% !important;\n  }\n}\n@media (min-height: 300px) and (max-height: 599.98px) {\n  #login-button[_ngcontent-%COMP%] {\n    margin-bottom: 15%;\n  }\n}\n@media (min-height: 30px) and (max-height: 299.98px) {\n  #login-button[_ngcontent-%COMP%] {\n    margin-bottom: 30%;\n  }\n}\n/*# sourceMappingURL=login.css.map */', "\n\n#LoginDiv[_ngcontent-%COMP%] {\n  height: 100vh;\n}\n#LoginContainer[_ngcontent-%COMP%] {\n  display: flex;\n  position: relative;\n  left: 10%;\n  justify-content: center;\n  width: 50%;\n  height: 100%;\n  flex-direction: column;\n}\n#LoginPosterContainer[_ngcontent-%COMP%] {\n  position: fixed;\n  top: 0;\n  width: 50%;\n  height: 95vh;\n  display: flex;\n  background-repeat: no-repeat;\n  background-size: cover;\n  float: inline-end;\n  border-radius: 3%;\n  left: 48%;\n  margin: 1%;\n  padding: 0px 5%;\n}\n.fade-out[_ngcontent-%COMP%] {\n  position: absolute;\n  bottom: 0;\n  left: 0;\n  width: 100%;\n  height: 30%;\n  background:\n    linear-gradient(\n      to bottom,\n      rgba(255, 255, 255, 0) 0%,\n      rgba(255, 255, 255, 1) 100%);\n  pointer-events: none;\n}\n.quote[_ngcontent-%COMP%] {\n  position: relative;\n  width: 100%;\n  top: 85%;\n  left: 5%;\n}\n.quote-text[_ngcontent-%COMP%] {\n  width: 80%;\n  font-size: large;\n  color: #333;\n  margin-bottom: 10px;\n}\n.quote-author[_ngcontent-%COMP%] {\n  font-weight: 600;\n  color: #090350;\n}\n@media (min-width: 801px) and (max-width: 1228px) {\n  .quote[_ngcontent-%COMP%] {\n    top: 80%;\n  }\n}\n@media (min-width: 500px) and (max-width: 800.98px) {\n  .quote[_ngcontent-%COMP%] {\n    top: 70%;\n  }\n}\n/*# sourceMappingURL=auth-pages.css.map */"] });
+  }, dependencies: [CommonModule, NgStyle], styles: ['\n\n#logo[_ngcontent-%COMP%] {\n  width: 25%;\n  height: 10vh;\n  background-repeat: no-repeat;\n  background-size: contain;\n  position: relative;\n}\n.welcome[_ngcontent-%COMP%] {\n  font-size: xx-large;\n  font-weight: 700;\n}\n.description[_ngcontent-%COMP%] {\n  font-size: medium;\n  color: #6F6C8F;\n  font-weight: 400;\n  width: 55%;\n}\n.google-icon[_ngcontent-%COMP%] {\n  height: 3vh;\n}\n.help-text[_ngcontent-%COMP%] {\n  width: 50%;\n  text-align: center;\n  font-weight: 500;\n  font-size: 90%;\n  color: #757575;\n}\n.contact-admin[_ngcontent-%COMP%] {\n  color: var(--THEME_COLOR_RED);\n  text-decoration: none;\n}\n.note[_ngcontent-%COMP%] {\n  font-size: medium;\n  color: #BCBCBC;\n  border-top: 2px solid var(--BORDER_TOP_COLOR);\n  padding-top: 3%;\n  width: 50%;\n  text-align: center;\n}\n.login-button[_ngcontent-%COMP%] {\n  border: solid 1px #BDBDBD;\n  width: 100%;\n  height: 6vh;\n  display: flex;\n  gap: 2%;\n  justify-content: center;\n  align-items: center;\n  border-radius: 10px;\n  cursor: pointer;\n  background-color: #F6F6F6;\n}\n.login-button[_ngcontent-%COMP%]   p[_ngcontent-%COMP%] {\n  font-size: 95%;\n  font-weight: 500;\n  margin-bottom: 0%;\n}\n#helpContainer[_ngcontent-%COMP%] {\n  position: relative;\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  align-items: center;\n  width: 50%;\n  height: 20vh;\n}\n#AccessDeniedBlock[_ngcontent-%COMP%] {\n  margin: 0px 20%;\n  border-radius: 10px;\n  box-shadow: 0px 5px 10px var(--BOX_SHADOW_COLOR);\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  padding: 3% 1%;\n  position: relative;\n  right: 19%;\n}\n.custom-error-popup[_ngcontent-%COMP%] {\n  position: fixed;\n  top: 20px;\n  left: 50%;\n  transform: translateX(-50%);\n  background-color: #ffe5b4;\n  color: #d32f2f;\n  border: 1px solid #d32f2f;\n  padding: 16px 24px;\n  border-radius: 8px;\n  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);\n  z-index: 9999;\n  max-width: 90%;\n  text-align: center;\n  font-family: "Segoe UI", sans-serif;\n}\n.custom-error-popup[_ngcontent-%COMP%]   .error-content[_ngcontent-%COMP%]   strong[_ngcontent-%COMP%] {\n  font-size: 1.1rem;\n  margin-bottom: 6px;\n  display: block;\n}\n.custom-error-popup[_ngcontent-%COMP%]   .close-btn[_ngcontent-%COMP%] {\n  background: none;\n  border: none;\n  color: #d32f2f;\n  font-size: 20px;\n  cursor: pointer;\n  position: absolute;\n  top: 8px;\n  right: 16px;\n}\n.custom-error-popup[_ngcontent-%COMP%]   .close-btn[_ngcontent-%COMP%]:hover {\n  color: #b71c1c;\n}\n@media (min-width: 992px) and (max-width: 1399.98px) {\n  #logo[_ngcontent-%COMP%] {\n    width: 38%;\n    height: 6vh;\n  }\n  .welcome[_ngcontent-%COMP%] {\n    margin-top: 1%;\n    font-size: x-large;\n  }\n  .description[_ngcontent-%COMP%] {\n    font-size: small;\n  }\n}\n@media (min-width: 768px) and (max-width: 991.98px) {\n  #LoginContainer[_ngcontent-%COMP%] {\n    left: 8% !important;\n  }\n  #logo[_ngcontent-%COMP%] {\n    width: 38%;\n    height: 6vh;\n  }\n  .welcome[_ngcontent-%COMP%] {\n    margin-top: 1%;\n    font-size: x-large;\n  }\n  .description[_ngcontent-%COMP%] {\n    font-size: small;\n  }\n  .help-text[_ngcontent-%COMP%] {\n    font-size: 80%;\n  }\n}\n@media (min-width: 500px) and (max-width: 767.98px) {\n  #LoginContainer[_ngcontent-%COMP%] {\n    left: 8% !important;\n  }\n  #logo[_ngcontent-%COMP%] {\n    width: 38%;\n    height: 6vh;\n  }\n  .welcome[_ngcontent-%COMP%] {\n    font-size: large;\n    width: 80%;\n  }\n  .description[_ngcontent-%COMP%] {\n    font-size: x-small;\n  }\n  .help-text[_ngcontent-%COMP%] {\n    font-size: 80%;\n  }\n  .note[_ngcontent-%COMP%] {\n    font-size: small;\n  }\n  .login-button[_ngcontent-%COMP%] {\n    font-size: small;\n  }\n  #AccessDeniedBlock[_ngcontent-%COMP%] {\n    width: 70%;\n  }\n  #AccessDeniedBlock[_ngcontent-%COMP%]   p[_ngcontent-%COMP%] {\n    width: 100% !important;\n  }\n}\n/*# sourceMappingURL=login.css.map */', "\n\n#LoginDiv[_ngcontent-%COMP%] {\n  height: 100vh;\n}\n#LoginContainer[_ngcontent-%COMP%] {\n  display: flex;\n  position: relative;\n  left: 10%;\n  justify-content: center;\n  width: 50%;\n  height: 100%;\n  flex-direction: column;\n}\n#LoginPosterContainer[_ngcontent-%COMP%] {\n  position: fixed;\n  top: 0;\n  width: 50%;\n  height: 95vh;\n  display: flex;\n  background-repeat: no-repeat;\n  background-size: cover;\n  float: inline-end;\n  border-radius: 3%;\n  left: 48%;\n  margin: 1%;\n  padding: 0px 5%;\n}\n.fade-out[_ngcontent-%COMP%] {\n  position: absolute;\n  bottom: 0;\n  left: 0;\n  width: 100%;\n  height: 30%;\n  background:\n    linear-gradient(\n      to bottom,\n      rgba(255, 255, 255, 0) 0%,\n      rgba(255, 255, 255, 1) 100%);\n  pointer-events: none;\n}\n.quote[_ngcontent-%COMP%] {\n  position: relative;\n  width: 100%;\n  top: 85%;\n  left: 5%;\n}\n.quote-text[_ngcontent-%COMP%] {\n  width: 80%;\n  font-size: large;\n  color: #333;\n  margin-bottom: 10px;\n}\n.quote-author[_ngcontent-%COMP%] {\n  font-weight: 600;\n  color: #090350;\n}\n@media (min-width: 801px) and (max-width: 1228px) {\n  .quote[_ngcontent-%COMP%] {\n    top: 80%;\n  }\n}\n@media (min-width: 500px) and (max-width: 800.98px) {\n  .quote[_ngcontent-%COMP%] {\n    top: 70%;\n  }\n}\n/*# sourceMappingURL=auth-pages.css.map */"] });
 };
 (() => {
   (typeof ngDevMode === "undefined" || ngDevMode) && setClassMetadata(Login, [{
@@ -488,17 +492,19 @@ var Login = class _Login {
     args: [{ selector: "app-login", imports: [CommonModule], standalone: true, template: `<div id="LoginDiv">\r
     <div id="LoginContainer">\r
         @if (isRegistered()) {\r
-            <div id="logo" [ngStyle]="{ 'background-image': 'url(' + companyBanner + ')' }">\r
-            </div>\r
-            <div class="welcome">Welcome to Leave Manager</div>\r
-            <div class="description">Apply for and approve leaves securely with Acelucid\u2019s official HR portal</div>\r
-            <button (click)="login()" style="width: 52%;" id="login-button">\r
-                <div class="login-button">\r
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg" alt="Google" class="google-icon" />\r
-                    <p>Log in with Google</p>\r
+            <div class="flex flex-col gap-3">\r
+                <div id="logo" [ngStyle]="{ 'background-image': 'url(' + companyBanner + ')' }">\r
                 </div>\r
-            </button>\r
-            <div id="helpContainer">\r
+                <div class="welcome">Welcome to Leave Manager</div>\r
+                <div class="description">Apply for and approve leaves securely with Acelucid\u2019s official HR portal</div>\r
+                <div>\r
+                    <button (click)="login()" style="width: 50%;" id="login-button">\r
+                        <div class="login-button">\r
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg" alt="Google" class="google-icon" />\r
+                            <p>Log in with Google</p>\r
+                        </div>\r
+                    </button>\r
+                </div>\r
                 <div class="help-text">Having trouble signing in? <span class="contact-admin cursor-pointer" (click)="redirectToSupport()">Contact your admin</span></div>\r
                 <div class="note"><p>For Acelucid Technologies employees and admin only</p></div>\r
             </div>\r
@@ -526,7 +532,7 @@ var Login = class _Login {
     </div>\r
 \r
     </div>\r
-</div>`, styles: ['/* src/components/authentication/login/login.css */\n#logo {\n  width: 25%;\n  height: 10vh;\n  background-repeat: no-repeat;\n  background-size: contain;\n  position: relative;\n}\n.welcome {\n  font-size: xx-large;\n  font-weight: 700;\n}\n.description {\n  font-size: medium;\n  color: #6F6C8F;\n  margin-bottom: 30px;\n  font-weight: 400;\n  width: 55%;\n}\n.google-icon {\n  height: 3vh;\n}\n.help-text {\n  font-weight: 500;\n  font-size: 90%;\n  color: #757575;\n}\n.contact-admin {\n  color: var(--THEME_COLOR_RED);\n  text-decoration: none;\n}\n.note {\n  font-size: medium;\n  color: #BCBCBC;\n  margin-top: 5%;\n  border-top: 2px solid var(--BORDER_TOP_COLOR);\n  padding-top: 5%;\n  width: 100%;\n  text-align: center;\n}\n.login-button {\n  border: solid 1px #BDBDBD;\n  width: 100%;\n  height: 6vh;\n  display: flex;\n  gap: 2%;\n  justify-content: center;\n  align-items: center;\n  border-radius: 10px;\n  padding: 6% 0%;\n  cursor: pointer;\n  background-color: #F6F6F6;\n}\n.login-button p {\n  font-size: 95%;\n  font-weight: 500;\n  margin-bottom: 0%;\n}\n#helpContainer {\n  position: relative;\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  align-items: center;\n  width: 50%;\n  height: 20vh;\n}\n#AccessDeniedBlock {\n  margin: 0px 20%;\n  border-radius: 10px;\n  box-shadow: 0px 5px 10px var(--BOX_SHADOW_COLOR);\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  padding: 3% 1%;\n  position: relative;\n  right: 19%;\n}\n.custom-error-popup {\n  position: fixed;\n  top: 20px;\n  left: 50%;\n  transform: translateX(-50%);\n  background-color: #ffe5b4;\n  color: #d32f2f;\n  border: 1px solid #d32f2f;\n  padding: 16px 24px;\n  border-radius: 8px;\n  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);\n  z-index: 9999;\n  max-width: 90%;\n  text-align: center;\n  font-family: "Segoe UI", sans-serif;\n}\n.custom-error-popup .error-content strong {\n  font-size: 1.1rem;\n  margin-bottom: 6px;\n  display: block;\n}\n.custom-error-popup .close-btn {\n  background: none;\n  border: none;\n  color: #d32f2f;\n  font-size: 20px;\n  cursor: pointer;\n  position: absolute;\n  top: 8px;\n  right: 16px;\n}\n.custom-error-popup .close-btn:hover {\n  color: #b71c1c;\n}\n@media (min-width: 992px) and (max-width: 1399.98px) {\n  #logo {\n    width: 38%;\n    height: 6vh;\n  }\n  .login-button {\n    height: 4vh;\n  }\n  .welcome {\n    margin-top: 1%;\n    font-size: x-large;\n  }\n  #helpContainer {\n    height: 23vh;\n  }\n  .description {\n    font-size: small;\n  }\n}\n@media (min-width: 768px) and (max-width: 991.98px) {\n  #LoginContainer {\n    left: 8% !important;\n  }\n  #logo {\n    width: 38%;\n    height: 6vh;\n  }\n  .login-button {\n    height: 5vh;\n  }\n  .welcome {\n    margin-top: 1%;\n    font-size: x-large;\n  }\n  .description {\n    font-size: small;\n  }\n  #helpContainer {\n    height: 23vh;\n  }\n  .help-text {\n    font-size: 80%;\n    text-align: center;\n  }\n}\n@media (min-width: 500px) and (max-width: 767.98px) {\n  #LoginContainer {\n    left: 8% !important;\n  }\n  #logo {\n    width: 38%;\n    height: 6vh;\n  }\n  .login-button {\n    height: 5vh;\n    font-size: 70%;\n  }\n  .welcome {\n    font-size: large;\n    width: 80%;\n  }\n  .description {\n    font-size: x-small;\n  }\n  #helpContainer {\n    height: 25vh;\n  }\n  .help-text {\n    font-size: 80%;\n    text-align: center;\n  }\n  .note {\n    font-size: small;\n  }\n  #AccessDeniedBlock {\n    width: 70%;\n  }\n  #AccessDeniedBlock p {\n    width: 100% !important;\n  }\n}\n@media (min-height: 300px) and (max-height: 599.98px) {\n  #login-button {\n    margin-bottom: 15%;\n  }\n}\n@media (min-height: 30px) and (max-height: 299.98px) {\n  #login-button {\n    margin-bottom: 30%;\n  }\n}\n/*# sourceMappingURL=login.css.map */\n', "/* src/assets/css/auth-pages.css */\n#LoginDiv {\n  height: 100vh;\n}\n#LoginContainer {\n  display: flex;\n  position: relative;\n  left: 10%;\n  justify-content: center;\n  width: 50%;\n  height: 100%;\n  flex-direction: column;\n}\n#LoginPosterContainer {\n  position: fixed;\n  top: 0;\n  width: 50%;\n  height: 95vh;\n  display: flex;\n  background-repeat: no-repeat;\n  background-size: cover;\n  float: inline-end;\n  border-radius: 3%;\n  left: 48%;\n  margin: 1%;\n  padding: 0px 5%;\n}\n.fade-out {\n  position: absolute;\n  bottom: 0;\n  left: 0;\n  width: 100%;\n  height: 30%;\n  background:\n    linear-gradient(\n      to bottom,\n      rgba(255, 255, 255, 0) 0%,\n      rgba(255, 255, 255, 1) 100%);\n  pointer-events: none;\n}\n.quote {\n  position: relative;\n  width: 100%;\n  top: 85%;\n  left: 5%;\n}\n.quote-text {\n  width: 80%;\n  font-size: large;\n  color: #333;\n  margin-bottom: 10px;\n}\n.quote-author {\n  font-weight: 600;\n  color: #090350;\n}\n@media (min-width: 801px) and (max-width: 1228px) {\n  .quote {\n    top: 80%;\n  }\n}\n@media (min-width: 500px) and (max-width: 800.98px) {\n  .quote {\n    top: 70%;\n  }\n}\n/*# sourceMappingURL=auth-pages.css.map */\n"] }]
+</div>`, styles: ['/* src/components/authentication/login/login.css */\n#logo {\n  width: 25%;\n  height: 10vh;\n  background-repeat: no-repeat;\n  background-size: contain;\n  position: relative;\n}\n.welcome {\n  font-size: xx-large;\n  font-weight: 700;\n}\n.description {\n  font-size: medium;\n  color: #6F6C8F;\n  font-weight: 400;\n  width: 55%;\n}\n.google-icon {\n  height: 3vh;\n}\n.help-text {\n  width: 50%;\n  text-align: center;\n  font-weight: 500;\n  font-size: 90%;\n  color: #757575;\n}\n.contact-admin {\n  color: var(--THEME_COLOR_RED);\n  text-decoration: none;\n}\n.note {\n  font-size: medium;\n  color: #BCBCBC;\n  border-top: 2px solid var(--BORDER_TOP_COLOR);\n  padding-top: 3%;\n  width: 50%;\n  text-align: center;\n}\n.login-button {\n  border: solid 1px #BDBDBD;\n  width: 100%;\n  height: 6vh;\n  display: flex;\n  gap: 2%;\n  justify-content: center;\n  align-items: center;\n  border-radius: 10px;\n  cursor: pointer;\n  background-color: #F6F6F6;\n}\n.login-button p {\n  font-size: 95%;\n  font-weight: 500;\n  margin-bottom: 0%;\n}\n#helpContainer {\n  position: relative;\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  align-items: center;\n  width: 50%;\n  height: 20vh;\n}\n#AccessDeniedBlock {\n  margin: 0px 20%;\n  border-radius: 10px;\n  box-shadow: 0px 5px 10px var(--BOX_SHADOW_COLOR);\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  padding: 3% 1%;\n  position: relative;\n  right: 19%;\n}\n.custom-error-popup {\n  position: fixed;\n  top: 20px;\n  left: 50%;\n  transform: translateX(-50%);\n  background-color: #ffe5b4;\n  color: #d32f2f;\n  border: 1px solid #d32f2f;\n  padding: 16px 24px;\n  border-radius: 8px;\n  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);\n  z-index: 9999;\n  max-width: 90%;\n  text-align: center;\n  font-family: "Segoe UI", sans-serif;\n}\n.custom-error-popup .error-content strong {\n  font-size: 1.1rem;\n  margin-bottom: 6px;\n  display: block;\n}\n.custom-error-popup .close-btn {\n  background: none;\n  border: none;\n  color: #d32f2f;\n  font-size: 20px;\n  cursor: pointer;\n  position: absolute;\n  top: 8px;\n  right: 16px;\n}\n.custom-error-popup .close-btn:hover {\n  color: #b71c1c;\n}\n@media (min-width: 992px) and (max-width: 1399.98px) {\n  #logo {\n    width: 38%;\n    height: 6vh;\n  }\n  .welcome {\n    margin-top: 1%;\n    font-size: x-large;\n  }\n  .description {\n    font-size: small;\n  }\n}\n@media (min-width: 768px) and (max-width: 991.98px) {\n  #LoginContainer {\n    left: 8% !important;\n  }\n  #logo {\n    width: 38%;\n    height: 6vh;\n  }\n  .welcome {\n    margin-top: 1%;\n    font-size: x-large;\n  }\n  .description {\n    font-size: small;\n  }\n  .help-text {\n    font-size: 80%;\n  }\n}\n@media (min-width: 500px) and (max-width: 767.98px) {\n  #LoginContainer {\n    left: 8% !important;\n  }\n  #logo {\n    width: 38%;\n    height: 6vh;\n  }\n  .welcome {\n    font-size: large;\n    width: 80%;\n  }\n  .description {\n    font-size: x-small;\n  }\n  .help-text {\n    font-size: 80%;\n  }\n  .note {\n    font-size: small;\n  }\n  .login-button {\n    font-size: small;\n  }\n  #AccessDeniedBlock {\n    width: 70%;\n  }\n  #AccessDeniedBlock p {\n    width: 100% !important;\n  }\n}\n/*# sourceMappingURL=login.css.map */\n', "/* src/assets/css/auth-pages.css */\n#LoginDiv {\n  height: 100vh;\n}\n#LoginContainer {\n  display: flex;\n  position: relative;\n  left: 10%;\n  justify-content: center;\n  width: 50%;\n  height: 100%;\n  flex-direction: column;\n}\n#LoginPosterContainer {\n  position: fixed;\n  top: 0;\n  width: 50%;\n  height: 95vh;\n  display: flex;\n  background-repeat: no-repeat;\n  background-size: cover;\n  float: inline-end;\n  border-radius: 3%;\n  left: 48%;\n  margin: 1%;\n  padding: 0px 5%;\n}\n.fade-out {\n  position: absolute;\n  bottom: 0;\n  left: 0;\n  width: 100%;\n  height: 30%;\n  background:\n    linear-gradient(\n      to bottom,\n      rgba(255, 255, 255, 0) 0%,\n      rgba(255, 255, 255, 1) 100%);\n  pointer-events: none;\n}\n.quote {\n  position: relative;\n  width: 100%;\n  top: 85%;\n  left: 5%;\n}\n.quote-text {\n  width: 80%;\n  font-size: large;\n  color: #333;\n  margin-bottom: 10px;\n}\n.quote-author {\n  font-weight: 600;\n  color: #090350;\n}\n@media (min-width: 801px) and (max-width: 1228px) {\n  .quote {\n    top: 80%;\n  }\n}\n@media (min-width: 500px) and (max-width: 800.98px) {\n  .quote {\n    top: 70%;\n  }\n}\n/*# sourceMappingURL=auth-pages.css.map */\n"] }]
   }], () => [{ type: FetchResource }, { type: Router }, { type: ToastrService }, { type: ActivatedRoute }], null);
 })();
 (() => {
@@ -598,6 +604,7 @@ var RoleLanding = class _RoleLanding {
         try {
           const decoded = decodeURIComponent(rolesParam);
           const rolesArray = JSON.parse(decoded);
+          localStorage.setItem("roles", JSON.stringify(rolesArray));
           if (Array.isArray(rolesArray) && rolesArray.length === 3) {
             this.AdminCategory = "Super Admin";
           } else {
@@ -607,8 +614,21 @@ var RoleLanding = class _RoleLanding {
           console.error("Invalid roles format:", err);
           this.AdminCategory = "Admin";
         }
+      } else if (localStorage.getItem("roles")) {
+        const rolesArray = JSON.parse(localStorage.getItem("roles") || "[]");
+        this.roles = rolesArray;
+        if (rolesArray.length === 3) {
+          this.AdminCategory = "Super Admin";
+        } else {
+          this.AdminCategory = "Admin";
+        }
       } else {
         this.AdminCategory = "Admin";
+      }
+      if (!this.token) {
+        if (this.cookieService.check("session_token")) {
+          this.token = this.cookieService.get("session_token");
+        }
       }
     });
     this.loginBanner = LOGIN_BANNER;
@@ -1046,24 +1066,24 @@ var routes = [
   { path: "choose-role", component: RoleLanding },
   {
     path: "dashboard",
-    loadComponent: () => import("./chunk-SNM26U3Y.js").then((m) => m.Dashboard),
+    loadComponent: () => import("./chunk-BW66GE4V.js").then((m) => m.Dashboard),
     children: [
       { path: "", redirectTo: "/dashboard/home", pathMatch: "full" },
-      { path: "home", loadComponent: () => import("./chunk-SZDCEM7V.js").then((m) => m.Home) },
-      { path: "employee", loadComponent: () => import("./chunk-24VUBU5O.js").then((m) => m.EmployeeManagement) },
-      { path: "save", loadComponent: () => import("./chunk-5DBKQJXZ.js").then((m) => m.AddEmployee) },
-      { path: "profile", loadComponent: () => import("./chunk-6OHZ75LE.js").then((m) => m.Profile) }
+      { path: "home", loadComponent: () => import("./chunk-PV27IF5U.js").then((m) => m.Home) },
+      { path: "employee", loadComponent: () => import("./chunk-B32PTA6N.js").then((m) => m.EmployeeManagement) },
+      { path: "save", loadComponent: () => import("./chunk-O6CFLK3C.js").then((m) => m.AddEmployee) },
+      { path: "profile", loadComponent: () => import("./chunk-MDVBEZJS.js").then((m) => m.Profile) }
     ]
   },
   {
     path: "employee-dashboard",
-    loadComponent: () => import("./chunk-XJVLUR3P.js").then((m) => m.EmployeeDashboard),
+    loadComponent: () => import("./chunk-XSUQKQRA.js").then((m) => m.EmployeeDashboard),
     children: [
       { path: "", redirectTo: "/employee-dashboard/home", pathMatch: "full" },
-      { path: "home", loadComponent: () => import("./chunk-52J2MXSB.js").then((m) => m.EmployeeHome) },
+      { path: "home", loadComponent: () => import("./chunk-ZHGLIVUA.js").then((m) => m.EmployeeHome) },
       {
         path: "leave",
-        loadComponent: () => import("./chunk-72AO5JQQ.js").then((m) => m.LeaveTabs),
+        loadComponent: () => import("./chunk-CV76VR74.js").then((m) => m.LeaveTabs),
         children: [
           {
             path: "",
@@ -1072,33 +1092,33 @@ var routes = [
           },
           {
             path: "apply",
-            loadComponent: () => import("./chunk-X5K623SN.js").then((m) => m.ApplyLeave)
+            loadComponent: () => import("./chunk-RABQBXN3.js").then((m) => m.ApplyLeave)
           },
           {
             path: "pending",
-            loadComponent: () => import("./chunk-FZ64MYME.js").then((m) => m.PendingLeave)
+            loadComponent: () => import("./chunk-6EJN6Q2B.js").then((m) => m.PendingLeave)
           },
           {
             path: "pending/:id",
-            loadComponent: () => import("./chunk-S5J5NP6N.js").then((m) => m.PendingLeaveDetail)
+            loadComponent: () => import("./chunk-M36F4I6K.js").then((m) => m.PendingLeaveDetail)
           },
           {
             path: "history",
-            loadComponent: () => import("./chunk-7AQL7HBB.js").then((m) => m.HistoryLeave)
+            loadComponent: () => import("./chunk-BS5UYRZW.js").then((m) => m.HistoryLeave)
           },
           {
             path: "history/:id",
-            loadComponent: () => import("./chunk-EE347S4I.js").then((m) => m.HistoryLeaveDetail)
+            loadComponent: () => import("./chunk-SEPPN3VN.js").then((m) => m.HistoryLeaveDetail)
           }
         ]
       },
       {
         path: "leave-balance",
-        loadComponent: () => import("./chunk-KJZMDJRY.js").then((m) => m.LeaveBalance)
+        loadComponent: () => import("./chunk-C7UIWDOA.js").then((m) => m.LeaveBalance)
       },
       {
         path: "team-leave",
-        loadComponent: () => import("./chunk-D6ONTOAU.js").then((m) => m.TeamOnLeave),
+        loadComponent: () => import("./chunk-NX6OHARA.js").then((m) => m.TeamOnLeave),
         children: [
           {
             path: "",
@@ -1107,11 +1127,11 @@ var routes = [
           },
           {
             path: "pending",
-            loadComponent: () => import("./chunk-4QPVU3HJ.js").then((m) => m.TeamLeavePending)
+            loadComponent: () => import("./chunk-7WUMXH7R.js").then((m) => m.TeamLeavePending)
           },
           {
             path: "history",
-            loadComponent: () => import("./chunk-7HYE2KQS.js").then((m) => m.TeamLeaveHistory)
+            loadComponent: () => import("./chunk-MCY3BQCZ.js").then((m) => m.TeamLeaveHistory)
           }
         ]
       }

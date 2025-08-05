@@ -11998,6 +11998,9 @@ fieldset:disabled .btn {
   .h-screen {
     height: 100vh;
   }
+  .max-h-55 {
+    max-height: calc(var(--spacing) * 55);
+  }
   .max-h-90 {
     max-height: calc(var(--spacing) * 90);
   }
@@ -12009,9 +12012,6 @@ fieldset:disabled .btn {
   }
   .w-1\/2 {
     width: calc(1/2 * 100%);
-  }
-  .w-2 {
-    width: calc(var(--spacing) * 2);
   }
   .w-4 {
     width: calc(var(--spacing) * 4);
@@ -12514,9 +12514,6 @@ fieldset:disabled .btn {
   }
   .text-yellow-400 {
     color: var(--color-yellow-400);
-  }
-  .uppercase {
-    text-transform: uppercase;
   }
   .placeholder-\[var\(--FOOTER_PARA_TEXT_COLOR\)\]::placeholder {
     color: var(--FOOTER_PARA_TEXT_COLOR);
