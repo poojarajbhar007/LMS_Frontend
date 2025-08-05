@@ -2,7 +2,7 @@
 
 <div class="row">
 
-  <div class=" col-sm-4 col-md-4 mb-3" *ngFor="let card of leaveData$ | async">
+  <div class=" col-sm-6 col-md-6 col-lg-4  mb-3" *ngFor="let card of leaveData$ | async">
     
     <!-- <div class="card p-3 shadow-sm border-0" [ngStyle]="{'background-color': card.color + '20'}"> -->
       <div class="card p-3 shadow-sm border-0" [ngClass]="'bg-' + card.leave_type_code">

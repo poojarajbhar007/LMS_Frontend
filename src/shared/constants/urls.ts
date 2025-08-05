@@ -25,6 +25,9 @@ export const FINANCIALS_API = API_BASE_URL + "/financials";
 //url for  employe leave
 export const GET_EMPLOYEE_LEAVE = API_BASE_URL + "/leave/balance"
 
+//url for Holidays calender
+export const GET_COMPANY_HOLIDAYS = API_BASE_URL + "/company-holidays"
+
 /*
 //URL for employees
 export const EMPLOYEES_API = LOCAL_BACKEND_URL + "/employees";

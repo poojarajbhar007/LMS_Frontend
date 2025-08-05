@@ -14,7 +14,7 @@
   font-size: 0.95rem;
   color: #333;
   padding: 0.75rem 1rem;
-  border-radius: 0.375rem;
+  /* border-radius: 0.375rem; */
   margin-bottom: 2px;
 
 
@@ -33,13 +33,12 @@
   /* color: #dc3545; */
   color: #ff0000;
   font-weight: 500;
+  /* border-left: 6px solid red; */
 }
 
 .user-circle {
-  width: 25px;
-  height: 25px;
   /* font-weight: bold; */
-  font-size: 12px;
+  /* font-size: 12px; */
   margin-right: 1rem;
 }
 
@@ -82,4 +81,40 @@ mat-icon {
 
 .small{
   font-size: 13px;
+}
+
+
+.logoutbtn{
+  background-color: #d9d9d9;
+  background: #d9d9d9;
+ height: 45px;
+ width: 45px;
+ font-size: 14px;
+ padding: 0;
+}
+
+
+.custom-nav {
+  position: relative;
+  color: black;
+  background-color: transparent;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.custom-nav.active {
+  background-color: #ffe5e5;
+  color: red;
+}
+
+.custom-nav.active  ::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0; 
+  width: 3px;
+  background-color: red;
+  border-top-right-radius: 20px;
+  border-bottom-right-radius: 20px;
 }
