@@ -4,6 +4,7 @@ import { Login } from '../components/authentication/login/login';
 import { RoleLanding } from '../components/role-landing/role-landing';
 import { Support } from '../components/support/support';
 import { LeaveTypes } from '../components/leave-management/leave-types/leave-types';
+import { LeavePolicyConfig } from '../components/leave-management/leave-policy-config/leave-policy-config';
 
 export const routes: Routes = [
   { path: 'login', component: Login },
@@ -150,6 +151,7 @@ export const routes: Routes = [
   },
   { path: 'support', component: Support },
   { path: 'leave-type', component: LeaveTypes },
+  {path: 'leave-policy-config', component: LeavePolicyConfig},
   { path: '', redirectTo: '/login', pathMatch: 'full' },
   { path: 'Error', component: Error },
   { path: '**', component: Error },

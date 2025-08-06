@@ -1,7 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, OnInit,signal } from '@angular/core';
 import { ToastrService } from 'ngx-toastr';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { FetchResource } from '../../shared/services/generic/fetch-resource';
+import { AdminManagement as AdminService } from '../../shared/services/core-services/admin-management';
+import { UserResponse } from '../../shared/models/responseModels/UserResponse';
+import { Role } from '../../shared/constants/role';
+
 
 @Component({
   selector: 'app-admin-management',
@@ -10,22 +15,71 @@ import { CommonModule } from '@angular/common';
   templateUrl: './admin-management.html',
   styleUrl: './admin-management.css'
 })
-export class AdminManagement {
+export class AdminManagement implements OnInit {
   // define variables
 selectedUserIds: number[] = []; 
 checked: boolean = false;
- users = [
-  { id: 1, name: 'John Doe', email: 'john@email.com', isAdmin: false },
-  { id: 2, name: 'Jane Smith', email: 'jane@email.com', isAdmin: false },
-];
+adminUsers = signal<UserResponse[]>([]);
+Employees = signal<UserResponse[]>([]);
 selectedCount: number = 0;
   constructor(
-      private toastr: ToastrService
+      private toastr: ToastrService,
+      private AdminService: AdminService,
+       private fetchResource: FetchResource
     ) {}
 
     // Methods 
-AssignAdmin() {
-    
+
+    async ngOnInit(): Promise<void> {
+    const users = await this.loadUsers('admin');
+    this.adminUsers.set(users);
+  }
+   async loadUsers(role: string): Promise<UserResponse[]> {
+  try {
+    const result = await this.fetchResource.fetch<{ users: UserResponse[] }>(
+      this.AdminService.getUserByRole(role)
+    );
+
+    if (result !== null && result !== undefined) {
+      const users = (result.users || []).map(user => ({
+        ...user,
+        isAdmin: user.role.toLowerCase() === 'admin'
+      }));
+
+      if (users.length === 0) {
+        this.toastr.warning('No users found with the specified role', 'Warning', {
+          timeOut: 3000,
+          positionClass: 'toast-bottom-right',
+          progressBar: true,
+          closeButton: true
+        });
+      } else {
+        this.toastr.success('Users loaded successfully', 'Success', {
+          timeOut: 3000,
+          positionClass: 'toast-bottom-right',
+          progressBar: true,
+          closeButton: true
+        });
+      }
+
+      return users; // return the list
+    } else {
+      const error = this.fetchResource.error();
+      if (error && typeof error === 'object' && error.message) {
+        this.toastr.error(error.message, 'Error');
+      }
+      return []; // return empty list on failure
+    }
+  } catch (error) {
+    this.toastr.error('Failed to load employees', 'Error');
+    return []; // return empty list on error
+  }
+}
+
+
+async AssignAdmin() {
+    const users = await this.loadUsers(Role.Employee);
+    this.Employees.set(users);
   }
   getInitials(name: string): string {
     return name
@@ -52,15 +106,7 @@ onToggle(user: any) {
 }
 
 saveChanges() {
-  console.log('Saving:', this.users);
-  this.toastr.success('Changes saved successfully!', 'Success', {
-    timeOut: 4000,
-    positionClass: 'toast-bottom-right',
-    progressBar: true,
-    closeButton: true
-  });
-  this.selectedCount = 0; // Reset selected count after saving
-  // Loop over users and send changes to API
+  
 }
  
 }

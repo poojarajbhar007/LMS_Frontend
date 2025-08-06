@@ -2,7 +2,9 @@
 export const LOCAL_BACKEND_URL = 'http://localhost:8000/api';
 
 //Base url for api 
-export const API_BASE_URL = 'https://lms.acelucid.com/api';
+//export const API_BASE_URL = 'https://lms.acelucid.com/api';
+
+export const API_BASE_URL = 'http://localhost:8000/api';
 
 //URL for user login through google auth
 export const LOGIN_URL = API_BASE_URL + "/auth/redirect/google";
@@ -23,7 +25,10 @@ export const GET_EMPLOYEE = API_BASE_URL + "/employees/getEmployeeByEmployeeId";
 export const FINANCIALS_API = API_BASE_URL + "/financials";
 
 //url for  employe leave
-export const GET_EMPLOYEE_LEAVE = API_BASE_URL + "/leave/balance"
+export const GET_EMPLOYEE_LEAVE = API_BASE_URL + "/leave/balance";
+
+//URL for admin management
+export const Get_USERS_BY_ROLE = API_BASE_URL + "/super-admin/employees?role=";
 
 /*
 //URL for employees

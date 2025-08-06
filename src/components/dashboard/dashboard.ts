@@ -79,7 +79,7 @@ export class Dashboard implements OnInit {
     else {
       if (item.name === 'Employee Management') {
         this.router.navigate(['/dashboard/employee']).then(success => {
-          if (success) {
+          if (!success) {
           } else {
             if(this.getActiveMenuItemName() !== 'Employee Management') {
               this.toastr.error('Failed to load Employee Management', 'Navigation Error');
@@ -91,7 +91,9 @@ export class Dashboard implements OnInit {
         this.router.navigate(['/dashboard/admin']).then(success => {
           if (success) {
           } else {
+                if(this.getActiveMenuItemName() !== 'Admin Management') {
             this.toastr.error('Failed to load Admin Management', 'Navigation Error');
+                }
           }
         });
       }
@@ -99,39 +101,9 @@ export class Dashboard implements OnInit {
         this.router.navigate(['/dashboard/leave']).then(success => {
           if (success) {
           } else {
-            this.toastr.error('Failed to load Admin Management', 'Navigation Error');
-          }
-        });
-      }
-      if (item.name === 'Admin Management') {
-        this.router.navigate(['/dashboard/admin']).then(success => {
-          if (success) {
-          } else {
-            this.toastr.error('Failed to load Admin Management', 'Navigation Error');
-          }
-        });
-      }
-        if (item.name === 'Leave Management') {
-        this.router.navigate(['/dashboard/leave']).then(success => {
-          if (success) {
-          } else {
-            this.toastr.error('Failed to load Admin Management', 'Navigation Error');
-          }
-        });
-      }
-      if (item.name === 'Admin Management') {
-        this.router.navigate(['/dashboard/admin']).then(success => {
-          if (success) {
-          } else {
-            this.toastr.error('Failed to load Admin Management', 'Navigation Error');
-          }
-        });
-      }
-        if (item.name === 'Leave Management') {
-        this.router.navigate(['/dashboard/leave']).then(success => {
-          if (success) {
-          } else {
-            this.toastr.error('Failed to load Admin Management', 'Navigation Error');
+             if(this.getActiveMenuItemName() !== 'Leave Management') {
+            this.toastr.error('Failed to load Leave Management', 'Navigation Error');
+             }
           }
         });
       }

@@ -44,7 +44,7 @@
       </div>
     </div>
     <!-- Admin Table -->
-    <div class="table-responsive">
+    <div class="table-responsive scrollable-content overflow-auto max-h-[55vh]">
       <table class="table rounded">
         <thead>
           <tr>
@@ -55,32 +55,40 @@
           </tr>
         </thead>
         <tbody>
-          <!-- Sample Data Row -->
-          <tr class="align-middle">
+          <!-- Show users if any -->
+          <tr *ngFor="let user of adminUsers()" class="align-middle">
             <td class="d-flex align-items-center gap-2">
               <button class="w-8 h-8 bg-light rounded-circle transition-colors relative" aria-label="View profile">
-                <div class="avatar-placeholder">{{ getInitials("User") }}</div>
+                <div class="avatar-placeholder">{{ getInitials(user.name) }}</div>
               </button>
               <div>
-                John Doe
+                {{ user.name }}
                 <div style="font-size: smaller; color: gray">
-                  john&#64;email.com
+                  {{ user.email }}
                 </div>
               </div>
             </td>
             <td>Active</td>
             <td>
-              <span class="badge rounded-pill border border-danger text-danger px-3 py-1 me-2">Admin</span>
-              <span class="badge rounded-pill border border-danger text-danger px-3 py-1">Employee</span>
+              <span *ngIf="user.isAdmin"
+                class="badge rounded-pill border border-danger text-danger px-3 py-1 me-2">{{ user.role }}</span>
             </td>
             <td>
-              <button style=" background-color: #ef4444;" class="btn btn-sm text-white" data-bs-toggle="tooltip"
-                data-bs-placement="bottom" title="Remove admin privileges from this user">
+              <button *ngIf="user.isAdmin" style="background-color: #ef4444;" class="btn btn-sm text-white"
+                data-bs-toggle="tooltip" data-bs-placement="bottom" title="Remove admin privileges from this user"
+               >
                 Revoke
               </button>
             </td>
           </tr>
+
+          <!-- Show message if users is empty -->
+          <tr *ngIf="this.adminUsers().length === 0">
+            <td colspan="4" class="text-center text-muted">No admin exists</td>
+          </tr>
         </tbody>
+
+
       </table>
     </div>
   </div>
@@ -88,7 +96,7 @@
 
 <!-- Assign Admin Modal -->
 <div class="modal fade" id="AssignAdminModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+  <div class="modal-dialog modal-dialog-centered modal-content-scrollable">
     <div class="modal-content position-relative">
       <div class="modal-body">
         <button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal"></button>
@@ -109,7 +117,9 @@
             <input type="text" class="form-control border-start-0"
               placeholder="Search by name, email, or department...." />
           </div>
-          <div *ngFor="let user of users" class="mt-3 border p-2 rounded d-flex align-items-center gap-2">
+          <div class="scrollable-content max-h-[60vh] overflow-auto">
+            <!-- List of employees -->
+          <div *ngFor="let user of Employees()" class="mt-3 border p-2 rounded d-flex align-items-center gap-2">
             <button class="btn p-0 rounded-circle" style="
                 width: 32px;
                 height: 32px;
@@ -131,6 +141,7 @@
               </div>
               <div class="toggle-switch-handle position-absolute bg-white rounded-circle shadow"></div>
             </label>
+          </div>
           </div>
         </form>
         <!-- label of selected Users -->
