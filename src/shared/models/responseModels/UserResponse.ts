@@ -1,5 +1,5 @@
 export interface UserResponse {
-  id: number | null;
+  id: number;
   name: string;
   email: string;
   department: string ;

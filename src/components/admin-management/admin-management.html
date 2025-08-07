@@ -12,7 +12,7 @@
     </div>
     <div class="mb-3 d-flex gap-2">
       <button class="px-2 py-2 border rounded bg-light d-flex align-items-center gap-2 text-dark fw-bold fs-6"
-        (click)="AssignAdmin()" data-bs-toggle="modal" data-bs-target="#AssignAdminModal">
+        (click)="displayNonAdminUsers()" data-bs-toggle="modal" data-bs-target="#AssignAdminModal">
         <img src="../../assets/images/adminDashboardIcons/person_add.svg" alt="" />Assign Admin
       </button>
     </div>
@@ -70,25 +70,23 @@
             </td>
             <td>Active</td>
             <td>
-              <span *ngIf="user.isAdmin"
-                class="badge rounded-pill border border-danger text-danger px-3 py-1 me-2">{{ user.role }}</span>
+              <span *ngIf="user.isAdmin" class="badge rounded-pill border border-danger text-danger px-3 py-1 me-2">{{
+                user.role }}</span>
             </td>
             <td>
-              <button *ngIf="user.isAdmin" style="background-color: #ef4444;" class="btn btn-sm text-white"
-                data-bs-toggle="tooltip" data-bs-placement="bottom" title="Remove admin privileges from this user"
-               >
+              
+              <button *ngIf="user.isAdmin" style="background-color: #ef4444;" class="btn btn-sm text-white "
+                title="Remove admin privileges from this user"
+                (click)="revokeAdmin(user.id)">
                 Revoke
               </button>
             </td>
           </tr>
-
           <!-- Show message if users is empty -->
-          <tr *ngIf="this.adminUsers().length === 0">
+          <!-- <tr *ngIf="this.adminUsers().length === 0">
             <td colspan="4" class="text-center text-muted">No admin exists</td>
-          </tr>
+          </tr> -->
         </tbody>
-
-
       </table>
     </div>
   </div>
@@ -119,29 +117,29 @@
           </div>
           <div class="scrollable-content max-h-[60vh] overflow-auto">
             <!-- List of employees -->
-          <div *ngFor="let user of Employees()" class="mt-3 border p-2 rounded d-flex align-items-center gap-2">
-            <button class="btn p-0 rounded-circle" style="
+            <div *ngFor="let user of Employees()" class="mt-3 border p-2 rounded d-flex align-items-center gap-2">
+              <button class="btn p-0 rounded-circle" style="
                 width: 32px;
                 height: 32px;
                 background-color: rgb(237, 237, 237);
               " aria-label="View profile">
-              <div class="avatar-placeholder">{{ getInitials(user.name) }}</div>
-            </button>
+                <div class="avatar-placeholder">{{ getInitials(user.name) }}</div>
+              </button>
 
-            <div>
-              {{ user.name }}
-              <div style="font-size: smaller; color: gray">{{user.email}}</div>
-            </div>
-
-            <!-- custom toggle -->
-            <label class="toggle-switch d-inline-block position-relative ms-auto">
-              <input type="checkbox" class="d-none" [(ngModel)]="user.isAdmin" (change)="onToggle(user)"
-                [ngModelOptions]="{standalone: true}" />
-              <div class="toggle-switch-background position-absolute top-0 start-0 w-100 h-100 rounded-pill shadow-sm">
+              <div>
+                {{ user.name }}
+                <div style="font-size: smaller; color: gray">{{user.email}}</div>
               </div>
-              <div class="toggle-switch-handle position-absolute bg-white rounded-circle shadow"></div>
-            </label>
-          </div>
+
+              <!-- custom toggle -->
+              <label class="toggle-switch d-inline-block position-relative ms-auto">
+                <input type="checkbox" class="d-none" [(ngModel)]="user.isAdmin" (change)="onToggle(user)"
+                  [ngModelOptions]="{standalone: true}" />
+                <div class="toggle-switch-background position-absolute top-0 start-0 w-100 h-100 rounded-pill">
+                </div>
+                <div class="toggle-switch-handle position-absolute bg-white rounded-circle shadow"></div>
+              </label>
+            </div>
           </div>
         </form>
         <!-- label of selected Users -->
@@ -154,7 +152,7 @@
           <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
             Cancel
           </button>
-          <button type="button" class="btn btn-danger" (click)="saveChanges()">
+          <button type="button" class="btn btn-danger" (click)="assignAdmin()">
             Assign Admin
           </button>
         </div>
