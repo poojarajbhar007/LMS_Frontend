@@ -25,6 +25,7 @@ export class RoleLanding implements OnInit {
   AdminCategory :string | undefined;
   roles: string[] = [];
   token : string | null = null;
+  firstName: string = 'User';
 
 
   constructor(
@@ -40,6 +41,9 @@ export class RoleLanding implements OnInit {
   async ngOnInit(): Promise<void> {
     this.route.queryParamMap.subscribe(params => {
       const rolesParam = params.get('roles');
+      const userParam = params.get('user');
+      this.firstName = userParam ? userParam.split(' ')[0] : 'User';
+      localStorage.setItem('roleFirstName', JSON.stringify(this.firstName));
       this.token = this.route.snapshot.queryParamMap.get('session_token');
       if (rolesParam) {
         try {
@@ -71,6 +75,9 @@ export class RoleLanding implements OnInit {
         if(this.cookieService.check('session_token')){
           this.token = this.cookieService.get('session_token');
       }}
+      if(localStorage.getItem('firstName') && this.firstName === 'User') {
+        this.firstName = JSON.parse(localStorage.getItem('firstName') || '{}');
+      }
     });
 
     this.loginBanner = LOGIN_BANNER;
