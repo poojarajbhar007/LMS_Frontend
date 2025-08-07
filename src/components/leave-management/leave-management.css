@@ -1,0 +1,6 @@
+.nav-link:focus-visible {
+  outline: 2px solid #0d6efd; /* visible blue outline only when keyboard focused */
+  outline-offset: 2px;
+  text-decoration: none;
+  transform: none !important;
+}

@@ -23,7 +23,16 @@ export const GET_EMPLOYEE = API_BASE_URL + "/employees/getEmployeeByEmployeeId";
 export const FINANCIALS_API = API_BASE_URL + "/financials";
 
 //url for  employe leave
-export const GET_EMPLOYEE_LEAVE = API_BASE_URL + "/leave/balance"
+export const GET_EMPLOYEE_LEAVE = API_BASE_URL + "/leave/balance";
+
+//URL for admin management to get users by role
+export const Get_USERS_BY_ROLE = API_BASE_URL + "/super-admin/employees?role=";
+
+//URL for assigning admin roles
+export const ASSIGN_ADMIN = API_BASE_URL + "/super-admin/assign-admin-roles";
+
+//URL for removing admin role
+export const REMOVE_ADMIN = API_BASE_URL + "/super-admin/remove-admin-role/";
 
 //url for Holidays calender
 export const GET_COMPANY_HOLIDAYS = API_BASE_URL + "/company-holidays"

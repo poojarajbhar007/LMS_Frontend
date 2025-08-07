@@ -87,6 +87,26 @@ export class Dashboard implements OnInit {
           }
         });
       }
+      if (item.name === 'Admin Management') {
+        this.router.navigate(['/dashboard/admin']).then(success => {
+          if (success) {
+          } else {
+                if(this.getActiveMenuItemName() !== 'Admin Management') {
+            this.toastr.error('Failed to load Admin Management', 'Navigation Error');
+                }
+          }
+        });
+      }
+        if (item.name === 'Leave Management') {
+        this.router.navigate(['/dashboard/leave']).then(success => {
+          if (success) {
+          } else {
+             if(this.getActiveMenuItemName() !== 'Leave Management') {
+            this.toastr.error('Failed to load Leave Management', 'Navigation Error');
+             }
+          }
+        });
+      }
     }
   }
 
