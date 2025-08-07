@@ -79,7 +79,7 @@ export class Dashboard implements OnInit {
     else {
       if (item.name === 'Employee Management') {
         this.router.navigate(['/dashboard/employee']).then(success => {
-          if (!success) {
+          if (success) {
           } else {
             if(this.getActiveMenuItemName() !== 'Employee Management') {
               this.toastr.error('Failed to load Employee Management', 'Navigation Error');
