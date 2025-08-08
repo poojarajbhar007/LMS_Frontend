@@ -5,6 +5,8 @@ import { MatNativeDateModule } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { CookieService } from 'ngx-cookie-service';
+import { LoggedInUser } from '../../shared/models/LoggedInUser';
 @Component({
   selector: 'app-home',
   imports: [
@@ -19,10 +21,10 @@ import { MatInputModule } from '@angular/material/input';
   styleUrl: './home.css'
 })
 export class Home {
-  // Calendar state
   currentMonth = new Date().getMonth();
   currentYear = new Date().getFullYear();
   selectedDate = new Date();
+  currentUser = 'Admin';
   daysInMonth: Array<{date: Date, isCurrentMonth: boolean}> = [];
 
   monthNames = [
@@ -31,7 +33,13 @@ export class Home {
   ];
   yearRange = Array.from({length: 31}, (_, i) => 2000 + i);
 
+  constructor(private cookieService: CookieService) {}
   ngOnInit() {
+    const loggedInUserCookie = this.cookieService.get('loggedInUser');
+    if (loggedInUserCookie) {
+      const user: LoggedInUser = JSON.parse(loggedInUserCookie);
+      this.currentUser = user.name;
+    }
     this.generateCalendar();
   }
 
@@ -40,20 +48,17 @@ export class Home {
   
     const firstDayOfMonth = new Date(this.currentYear, this.currentMonth, 1);
     const lastDayOfMonth = new Date(this.currentYear, this.currentMonth + 1, 0);
-    const firstDayOfWeek = firstDayOfMonth.getDay(); // 0 = Sunday, 6 = Saturday
-  
-    // Previous month's trailing days
+    const firstDayOfWeek = firstDayOfMonth.getDay(); 
+   
     for (let i = firstDayOfWeek - 1; i >= 0; i--) {
       const prevDate = new Date(this.currentYear, this.currentMonth, -i);
       this.daysInMonth.push({ date: prevDate, isCurrentMonth: false });
     }
-  
-    // Current month's days
+
     for (let i = 1; i <= lastDayOfMonth.getDate(); i++) {
       this.daysInMonth.push({ date: new Date(this.currentYear, this.currentMonth, i), isCurrentMonth: true });
     }
   
-    // Fill next month's leading days
     const totalCells = Math.ceil(this.daysInMonth.length / 7) * 7;
     const nextMonthStart = new Date(this.currentYear, this.currentMonth + 1, 1); // ⬅️ This is key
     for (let i = 0; this.daysInMonth.length < totalCells; i++) {
@@ -62,8 +67,6 @@ export class Home {
     }
   }
   
-  
-
   goToPrevMonth() {
     if (this.currentMonth === 0) {
       this.currentMonth = 11;
@@ -93,7 +96,7 @@ export class Home {
   minDate = new Date(2020, 0, 1);
   maxDate = new Date(2030, 11, 31);
   currentDate = new Date();
-  currentUser = 'Admin';
+  
 
   keyMetrics = [
     { icon: 'fa-users', title: 'Total Employees', value: '124', change: '+12% from last month', color: 'bg-red-50' },

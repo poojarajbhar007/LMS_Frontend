@@ -5,6 +5,14 @@
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
+.scrollbar-hidden {
+  scrollbar-width: none; 
+  -ms-overflow-style: none; 
+}
+
+.scrollbar-hidden::-webkit-scrollbar {
+  display: none; 
+}
 
 @media screen and (max-width: 1024px)  {
   .grid-cols-3-1366 {
@@ -56,5 +64,17 @@
   }
   p{
     font-size: small;
+  }
+}
+
+@media (max-height: 600px) {
+  .leaves-summary span{
+    font-size: smaller;
+  }
+  h4{
+    font-size: large;
+  }
+  .bar{
+    height: calc(var(--spacing) * 1);
   }
 }

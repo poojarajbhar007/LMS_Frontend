@@ -19,6 +19,9 @@ export const EMPLOYEES_API = API_BASE_URL + "/employees";
 //URL for get employee by employee id
 export const GET_EMPLOYEE = API_BASE_URL + "/employees/getEmployeeByEmployeeId";
 
+//URL for updating status of employee by employee id
+export const UPDATE_EMPLOYEE_STATUS = API_BASE_URL + "/employees/updateEmployeeStatus";
+
 //URL for financials
 export const FINANCIALS_API = API_BASE_URL + "/financials";
 
@@ -44,5 +47,9 @@ export const EMPLOYEES_API = LOCAL_BACKEND_URL + "/employees";
 //URL for get employee by employee id
 export const GET_EMPLOYEE = LOCAL_BACKEND_URL + "/employees/getEmployeeByEmployeeId";
 
+//URL for updating status of employee by employee id
+export const UPDATE_EMPLOYEE_STATUS = LOCAL_BACKEND_URL + "/employees/updateEmployeeStatus";
+
 //URL for financials
-export const FINANCIALS_API = LOCAL_BACKEND_URL + "/financials";*/
+export const FINANCIALS_API = LOCAL_BACKEND_URL + "/financials";
+*/

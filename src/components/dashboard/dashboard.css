@@ -97,9 +97,12 @@
   left: 3%;
 }
 
+.companySideBanner {
+  margin-left: 20%;
+}
+
 .w-64 {
   width: 256px;
-  min-width: 60px;
   transition: width 0.3s;
 }
 
@@ -164,8 +167,5 @@ header.expanded {
   .collapsed .sideNavel-item{
     padding-left: 30%;
     padding-right: 1%;
-  }
-  .w-64.collapsed .sidebar-logo{
-    padding-left: 1.5rem !important;
   }
 }

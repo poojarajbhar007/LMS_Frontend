@@ -1,17 +1,19 @@
 <div id="LoginDiv">
     <div id="LoginContainer">
         @if (isRegistered()) {
-            <div id="logo" [ngStyle]="{ 'background-image': 'url(' + companyBanner + ')' }">
-            </div>
-            <div class="welcome">Welcome to Leave Manager</div>
-            <div class="description">Apply for and approve leaves securely with Acelucid’s official HR portal</div>
-            <button (click)="login()" style="width: 52%;" id="login-button">
-                <div class="login-button">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg" alt="Google" class="google-icon" />
-                    <p>Log in with Google</p>
+            <div class="flex flex-col gap-3">
+                <div id="logo" [ngStyle]="{ 'background-image': 'url(' + companyBanner + ')' }">
                 </div>
-            </button>
-            <div id="helpContainer">
+                <div class="welcome">Welcome to Leave Manager</div>
+                <div class="description">Apply for and approve leaves securely with Acelucid’s official HR portal</div>
+                <div>
+                    <button (click)="login()" style="width: 50%;" id="login-button">
+                        <div class="login-button">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg" alt="Google" class="google-icon" />
+                            <p>Log in with Google</p>
+                        </div>
+                    </button>
+                </div>
                 <div class="help-text">Having trouble signing in? <span class="contact-admin cursor-pointer" (click)="redirectToSupport()">Contact your admin</span></div>
                 <div class="note"><p>For Acelucid Technologies employees and admin only</p></div>
             </div>
