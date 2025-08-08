@@ -10,31 +10,25 @@
     </p>
   </div>
 
-  <nav class="nav mb-3 rounded p-2" style="background-color:#f1f5f9; display:inline-flex;">
-    <a href="#" class="nav-link rounded px-4 py-2 w-45 text-center " (click)="selectedPage = 'leaveType'; $event.preventDefault()"
+<nav class="nav mb-3 rounded p-2 bg-slate-100 w-[90vw]">
+    <a href="#" class="nav-link rounded px-4 py-2  text-center " (click)="selectedPage = 'leaveType'; $event.preventDefault()"
       [class.fw-semibold]="selectedPage === 'leaveType'" [class.text-dark]="selectedPage === 'leaveType'"
       [class.bg-white]="selectedPage === 'leaveType'" [class.text-secondary]="selectedPage !== 'leaveType'"
       [class.text-secondary]="selectedPage !== 'leaveType'">
       Leave Types
     </a>
 
-    <a href="#" class="nav-link rounded px-4 py-2 w-45 text-center"
+    <a href="#" class="nav-link rounded px-4 py-2  text-center"
       (click)="selectedPage = 'leavePolicy'; $event.preventDefault()"
       [class.fw-semibold]="selectedPage === 'leavePolicy'" [class.text-dark]="selectedPage === 'leavePolicy'"
       [class.bg-white]="selectedPage === 'leavePolicy'" [class.text-secondary]="selectedPage !== 'leavePolicy'"
       [class.text-secondary]="selectedPage !== 'leavePolicy'">
-      Leave Policy
+      Leave Policy & Config
     </a>
 
-    <a href="#" class="nav-link rounded px-4 py-2 w-45 text-center"
-      (click)="selectedPage = 'leaveSettings'; $event.preventDefault()"
-      [class.fw-semibold]="selectedPage === 'leaveSettings'" [class.text-dark]="selectedPage === 'leaveSettings'"
-      [class.bg-white]="selectedPage === 'leaveSettings'" [class.text-secondary]="selectedPage !== 'leaveSettings'"
-      [class.text-secondary]="selectedPage !== 'leaveSettings'">
-      Leave Settings
-    </a>
+   
 
-    <a href="#" class="nav-link rounded px-4 py-2 w-45 text-center"
+    <a href="#" class="nav-link rounded px-4 py-2  text-center"
       (click)="selectedPage = 'leaveHistory'; $event.preventDefault()"
       [class.fw-semibold]="selectedPage === 'leaveHistory'" [class.text-dark]="selectedPage === 'leaveHistory'"
       [class.bg-white]="selectedPage === 'leaveHistory'" [class.text-secondary]="selectedPage !== 'leaveHistory'"
@@ -45,7 +39,7 @@
 
 
 
-  <div class="row">
+  <div class="row scrollable-content overflow-auto max-h-[60vh]">
     <div class="col-lg-12 col-md-12 p-0 m-0">
       <ng-container *ngIf="selectedPage === 'leaveType'">
         <app-leave-types></app-leave-types>

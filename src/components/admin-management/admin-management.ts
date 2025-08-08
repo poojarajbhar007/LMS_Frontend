@@ -1,9 +1,9 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, computed } from '@angular/core';
 import { ToastrService } from 'ngx-toastr';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { FetchResource } from '../../shared/services/generic/fetch-resource';
-import { AdminManagement as AdminService } from '../../shared/services/core-services/admin-management';
+import { AdminManagement as AdminService } from '../../shared/services/core-services/admin-management-service';
 import { UserResponse } from '../../shared/models/responseModels/UserResponse';
 import { Role } from '../../shared/constants/role';
 
@@ -19,6 +19,8 @@ export class AdminManagement implements OnInit {
   // define variables
   selectedUserIds: number[] = [];
   checked: boolean = false;
+  adminSearchTerm = signal('');
+  empolyeeSearchTerm = signal('');
   adminUsers = signal<UserResponse[]>([]);
   Employees = signal<UserResponse[]>([]);
   selectedCount: number = 0;
@@ -29,7 +31,7 @@ export class AdminManagement implements OnInit {
   ) { }
 
   // Methods 
-  async ngOnInit(): Promise<void> {
+ ngOnInit(): void {
     this.displayAdminUsers();
   }
   // Method to load users based on role
@@ -58,6 +60,28 @@ export class AdminManagement implements OnInit {
       return []; // return empty list on error
     }
   }
+
+  // Computed property to filter admin users based on search term
+  filteredAdminUsers = computed(() => {
+    const query = this.adminSearchTerm().trim().toLowerCase();
+    if (!query) return this.adminUsers();
+
+    return this.adminUsers().filter(user =>
+      user.name.toLowerCase().includes(query) ||
+      user.email.toLowerCase().includes(query) 
+    );
+  });
+
+  // Computed property to filter employees based on search term
+  filteredEmployees = computed(() => {
+    const query = this.empolyeeSearchTerm().trim().toLowerCase();
+    if (!query) return this.Employees();
+    return this.Employees().filter(employee =>
+      employee.name.toLowerCase().includes(query) ||
+      employee.email.toLowerCase().includes(query) ||
+      employee.department.toLowerCase().includes(query)
+    );
+  });
 
   // Method to display admin users
   async displayAdminUsers() {

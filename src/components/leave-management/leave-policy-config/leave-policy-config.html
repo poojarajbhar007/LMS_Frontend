@@ -1,57 +1,63 @@
-<div class="flex flex-col lg:flex-row gap-4 scrollable-content ">
-    <!-- First column -->
-   <div class="flex-1 max-h-[60vh] overflow-y-auto rounded-lg">
+<div class="row g-4">
+  <!-- First column -->
+  <div class="col-12 col-lg-6">
+    <div class="border rounded bg-white overflow-auto max-h-[60vh]">
 
-  <!-- Sticky Header -->
-  <div class="flex items-center gap-4  bg-white rounded-t-lg p-4 ">
-    <img src="assets/images/calendar_today.svg" alt="Calendar Icon" class="w-8 h-8" />
-    <div>
-      <div class="text-xl font-bold">Leave Application Policies</div>
-      <div class="text-gray-500 text-base">Set rules for leave application timing and approval workflows.</div>
-    </div>
-  </div>
+      <!-- Sticky Header -->
+      <div class="d-flex align-items-center gap-3 bg-white p-3 sticky-top">
+        <img src="assets/images/calendar_today.svg" alt="Calendar Icon" style="width: 2rem; height: 2rem;" />
+        <div>
+          <div class="fw-bold fs-5">Leave Application Policies</div>
+          <div class="text-muted">Set rules for leave application timing and approval workflows.</div>
+        </div>
+      </div>
 
-  <!-- Leave Policy Items -->
-  <div class="bg-white flex items-center justify-between gap-4 p-4">
-    <div>
-      <div class="font-semibold text-base">Leave Approval Workflow</div>
-      <div class="text-gray-500 text-sm">Configure single-level or multi-level approval workflows.</div>
-    </div>
-    <button class="border rounded px-4 py-2 font-medium  hover:bg-blue-50">Manage</button>
-  </div>
-  <div class="bg-white flex items-center justify-between gap-4 p-4">
-    <div>
-      <div class="font-semibold text-base">Sandwich Leave Policy</div>
-      <div class="text-gray-500 text-sm">Set rules for leave near weekends/holidays.</div>
-    </div>
-    <button class="border rounded px-4 py-2 font-medium  hover:bg-blue-50">Manage</button>
-  </div>
-  <div class="bg-white flex items-center justify-between gap-4 p-4">
-    <div>
-      <div class="font-semibold text-base">Compensatory Off (Comp-Off)</div>
-      <div class="text-gray-500 text-sm">Set rules for comp-off generation and utilization periods.</div>
-    </div>
-    <button class="border rounded px-4 py-2 font-medium  hover:bg-blue-50">Manage</button>
-  </div>
-  <div class="bg-white flex items-center justify-between gap-4 p-4">
-    <div>
-      <div class="font-semibold text-base">Half-Day Leave Policy</div>
-      <div class="text-gray-500 text-sm">Configure half-day leave options for CL/SL types.</div>
-    </div>
-    <button class="border rounded px-4 py-2 font-medium  hover:bg-blue-50">Manage</button>
-  </div>
-  <div class="bg-white flex items-center justify-between gap-4 p-4 rounded-b-lg">
-    <div>
-      <div class="font-semibold text-base">Advance Notice Requirements</div>
-      <div class="text-gray-500 text-sm">Set minimum notice periods by leave type.</div>
-    </div>
-    <button class="border rounded px-4 py-2 font-medium  hover:bg-blue-50">Manage</button>
-  </div>
-</div>
-
-    <!-- Second column -->
-    <div class="flex-1">
-        <!-- Add your content for the second column here -->
+      <!-- Leave Policy Items -->
+      <div *ngFor="let policy of leavePolicies()"
+        class="bg-gray-50 d-flex border rounded justify-content-between align-items-start gap-3 mx-3  p-3 mb-2 ">
+        <div>
+          <div class="fw-semibold">{{ policy.policy_name }}</div>
+          <div class="text-muted small">
+            Min Notice Days: {{ policy.config.min_notice_days }}<br />
+          </div>
+        </div>
+        <button class="btn btn-outline-secondary text-dark rounded px-3 py-1">Manage</button>
+      </div>
 
     </div>
+  </div>
+
+  <!-- Second column -->
+  <div class="col-12 col-lg-6">
+    <div class="border rounded bg-white overflow-auto max-h-[60vh]">
+      <!-- Sticky Header -->
+      <div class="d-flex align-items-center gap-3 bg-white p-3 sticky-top">
+        <img src="assets/images/calendar_today.svg" alt="Calendar Icon" style="width: 2rem; height: 2rem;" />
+        <div>
+          <div class="fw-bold fs-5">Leave Year Settings</div>
+          <div class="text-muted">Configure fiscal year and year-end processing.</div>
+        </div>
+      </div>
+
+      <!-- Leave Year Items -->
+      <div class="bg-gray-50 d-flex border rounded justify-content-between align-items-start gap-3 mx-3 p-3 mb-2">
+        <div>
+          <div class="fw-semibold">Set Fiscal Year Start</div>
+          <div class="text-muted small">
+            Set the start month for the leave year (e.g.,April).<br />
+          </div>
+        </div>
+        <button class="btn btn-outline-secondary text-dark rounded px-3 py-1">Manage</button>
+      </div>
+      <div class="bg-gray-50 d-flex border rounded justify-content-between align-items-start gap-3 mx-3 p-3 mb-2">
+        <div>
+          <div class="fw-semibold">Define Working Days</div>
+          <div class="text-muted small">
+            Set the standard work week (e.g., Mon-Fri).<br />
+          </div>
+        </div>
+        <button class="btn btn-outline-secondary text-dark rounded px-3 py-1">Manage</button>
+      </div>
+    </div>
+  </div>
 </div>
