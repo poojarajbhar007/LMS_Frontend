@@ -1,37 +1,39 @@
 import {
-  FetchResource,
-  apiResponseHandler
-} from "./chunk-3K47ZHXT.js";
-import {
-  DefaultValueAccessor,
-  FormControl,
-  FormControlDirective,
-  FormGroup,
-  FormGroupDirective,
-  NgControlStatus,
-  NgControlStatusGroup,
-  ReactiveFormsModule,
-  Validators,
-  ɵNgNoValidate
-} from "./chunk-V2S5YLLL.js";
+  LeavePolicyConfig,
+  LeaveTypes
+} from "./chunk-XNXA3EID.js";
+import "./chunk-6IPS3YWG.js";
 import {
   COMPANY_BANNER,
   LOGIN_BANNER
 } from "./chunk-INDIXEVP.js";
+import "./chunk-7Q7OMA4L.js";
 import {
   CookieService
 } from "./chunk-3CYZYI2Z.js";
+import "./chunk-XG54EVU5.js";
 import {
   ActivatedRoute,
   Router,
   RouterOutlet,
   provideRouter
 } from "./chunk-MZWXCUPA.js";
+import "./chunk-36RF2Y5F.js";
+import "./chunk-UN2J7ZDC.js";
+import "./chunk-7BJ4YD7U.js";
+import "./chunk-KFU36WNR.js";
+import {
+  Role
+} from "./chunk-WIQJWY42.js";
+import {
+  FetchResource,
+  apiResponseHandler
+} from "./chunk-3K47ZHXT.js";
 import {
   LOGIN_URL,
   ROLE_SELECTION,
   SUPPORT_URL
-} from "./chunk-WMMAMGFC.js";
+} from "./chunk-JZXJ4XA6.js";
 import {
   ToastrService,
   provideToastr
@@ -46,6 +48,18 @@ import {
   withInterceptors
 } from "./chunk-NTXSY4GD.js";
 import "./chunk-NIQOFRBQ.js";
+import {
+  DefaultValueAccessor,
+  FormControl,
+  FormControlDirective,
+  FormGroup,
+  FormGroupDirective,
+  NgControlStatus,
+  NgControlStatusGroup,
+  ReactiveFormsModule,
+  Validators,
+  ɵNgNoValidate
+} from "./chunk-VPLOUCWB.js";
 import {
   CommonModule,
   Location,
@@ -540,14 +554,6 @@ var Login = class _Login {
   (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(Login, { className: "Login", filePath: "src/components/authentication/login/login.ts", lineNumber: 17 });
 })();
 
-// src/shared/constants/role.ts
-var Role;
-(function(Role2) {
-  Role2["Admin"] = "admin";
-  Role2["Employee"] = "employee";
-  Role2["SuperAdmin"] = "super-admin";
-})(Role || (Role = {}));
-
 // src/shared/services/core-services/role.ts
 var RoleService = class _RoleService {
   http;
@@ -588,6 +594,7 @@ var RoleLanding = class _RoleLanding {
   AdminCategory;
   roles = [];
   token = null;
+  firstName = "User";
   constructor(location, route, roleService, fetchResource, toastr, router, cookieService) {
     this.location = location;
     this.route = route;
@@ -600,6 +607,9 @@ var RoleLanding = class _RoleLanding {
   async ngOnInit() {
     this.route.queryParamMap.subscribe((params) => {
       const rolesParam = params.get("roles");
+      const userParam = params.get("user");
+      this.firstName = userParam ? userParam.split(" ")[0] : "User";
+      localStorage.setItem("roleFirstName", JSON.stringify(this.firstName));
       this.token = this.route.snapshot.queryParamMap.get("session_token");
       if (rolesParam) {
         try {
@@ -630,6 +640,9 @@ var RoleLanding = class _RoleLanding {
         if (this.cookieService.check("session_token")) {
           this.token = this.cookieService.get("session_token");
         }
+      }
+      if (localStorage.getItem("firstName") && this.firstName === "User") {
+        this.firstName = JSON.parse(localStorage.getItem("firstName") || "{}");
       }
     });
     this.loginBanner = LOGIN_BANNER;
@@ -710,7 +723,7 @@ var RoleLanding = class _RoleLanding {
       \u0275\u0275elementEnd()();
       \u0275\u0275elementStart(8, "button", 5);
       \u0275\u0275listener("click", function RoleLanding_Template_button_click_8_listener() {
-        return ctx.selectRole(ctx.adminRole);
+        return ctx.selectRole(ctx.Role.SuperAdmin);
       });
       \u0275\u0275elementStart(9, "div", 6)(10, "div", 7);
       \u0275\u0275element(11, "img", 8);
@@ -767,7 +780,7 @@ var RoleLanding = class _RoleLanding {
             <h2 class="text-2xl font-semibold text-gray-900" style="margin-bottom: 0px;font-weight: 700">Welcome, User!</h2>\r
             <p class="text-[#6F6C8F]" style="font-weight: 500;">Please choose your role to continue:</p>\r
         </div>\r
-        <button (click)="selectRole(adminRole)">\r
+        <button (click)="selectRole(Role.SuperAdmin)">\r
             <div class="group bg-[var(--NEUTRAL_BUTTON_BACKGROUND_COLOR)] text-[var(--NEUTRAL_BUTTON_TEXT_COLOR)] border rounded-xl  flex items-center gap-2  cursor-pointer hover:bg-[var(--ACTION_BUTTON_HOVER_COLOR)] transition" style="padding: 0px 3%;">\r
                 <div id="shield" class="bg-[var(--USER_ICON_BACKGROUND_COLOR)] bg-opacity-20 rounded-xl p-2 w-[22%] group-hover:bg-[var(--ADMIN_ICON_BACKGROUND_COLOR)]">\r
                     <img src="assets/images/GreyShield.svg" alt="Shield" class="shield-icon group-hover-shield"/>\r
@@ -1067,21 +1080,44 @@ var routes = [
   { path: "choose-role", component: RoleLanding },
   {
     path: "dashboard",
-    loadComponent: () => import("./chunk-BW66GE4V.js").then((m) => m.Dashboard),
+    loadComponent: () => import("./chunk-O3GKIPUM.js").then((m) => m.Dashboard),
     children: [
       { path: "", redirectTo: "/dashboard/home", pathMatch: "full" },
-      { path: "home", loadComponent: () => import("./chunk-PV27IF5U.js").then((m) => m.Home) },
-      { path: "employee", loadComponent: () => import("./chunk-B32PTA6N.js").then((m) => m.EmployeeManagement) },
-      { path: "save", loadComponent: () => import("./chunk-O6CFLK3C.js").then((m) => m.AddEmployee) },
-      { path: "profile", loadComponent: () => import("./chunk-MDVBEZJS.js").then((m) => m.Profile) }
+      {
+        path: "home",
+        loadComponent: () => import("./chunk-EK2LM6US.js").then((m) => m.Home)
+      },
+      {
+        path: "employee",
+        loadComponent: () => import("./chunk-NR2ARNSQ.js").then((m) => m.EmployeeManagement)
+      },
+      {
+        path: "save",
+        loadComponent: () => import("./chunk-H4CCV27X.js").then((m) => m.AddEmployee)
+      },
+      {
+        path: "profile",
+        loadComponent: () => import("./chunk-QYIMBGNG.js").then((m) => m.Profile)
+      },
+      {
+        path: "admin",
+        loadComponent: () => import("./chunk-YTGDELYM.js").then((m) => m.AdminManagement)
+      },
+      {
+        path: "leave",
+        loadComponent: () => import("./chunk-GV2RPPAA.js").then((m) => m.LeaveManagement)
+      }
     ]
   },
   {
     path: "employee-dashboard",
-    loadComponent: () => import("./chunk-XSUQKQRA.js").then((m) => m.EmployeeDashboard),
+    loadComponent: () => import("./chunk-M722MM5K.js").then((m) => m.EmployeeDashboard),
     children: [
       { path: "", redirectTo: "/employee-dashboard/home", pathMatch: "full" },
-      { path: "home", loadComponent: () => import("./chunk-ZHGLIVUA.js").then((m) => m.EmployeeHome) },
+      {
+        path: "home",
+        loadComponent: () => import("./chunk-XKSQC5MA.js").then((m) => m.EmployeeHome)
+      },
       {
         path: "leave",
         loadComponent: () => import("./chunk-CV76VR74.js").then((m) => m.LeaveTabs),
@@ -1093,7 +1129,7 @@ var routes = [
           },
           {
             path: "apply",
-            loadComponent: () => import("./chunk-RABQBXN3.js").then((m) => m.ApplyLeave)
+            loadComponent: () => import("./chunk-BRRDPPJ3.js").then((m) => m.ApplyLeave)
           },
           {
             path: "pending",
@@ -1115,7 +1151,7 @@ var routes = [
       },
       {
         path: "leave-balance",
-        loadComponent: () => import("./chunk-C7UIWDOA.js").then((m) => m.LeaveBalance)
+        loadComponent: () => import("./chunk-WBLJB6KJ.js").then((m) => m.LeaveBalance)
       },
       {
         path: "team-leave",
@@ -1139,6 +1175,8 @@ var routes = [
     ]
   },
   { path: "support", component: Support2 },
+  { path: "leave-type", component: LeaveTypes },
+  { path: "leave-policy-config", component: LeavePolicyConfig },
   { path: "", redirectTo: "/login", pathMatch: "full" },
   { path: "Error", component: Error },
   { path: "**", component: Error }

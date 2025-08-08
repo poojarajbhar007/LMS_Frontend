@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/shared/constants/role.ts"],
+  "sourcesContent": ["export enum Role {\r\n  Admin = 'admin',\r\n  Employee = 'employee',\r\n  SuperAdmin = 'super-admin',\r\n}"],
+  "mappings": ";AAAA,IAAY;CAAZ,SAAYA,OAAI;AACd,EAAAA,MAAA,OAAA,IAAA;AACA,EAAAA,MAAA,UAAA,IAAA;AACA,EAAAA,MAAA,YAAA,IAAA;AACF,GAJY,SAAA,OAAI,CAAA,EAAA;",
+  "names": ["Role"]
+}

@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/components/leave-management/leave-management.css"],
+  "sourcesContent": [".nav-link:focus-visible {\r\n  outline: 2px solid #0d6efd; /* visible blue outline only when keyboard focused */\r\n  outline-offset: 2px;\r\n  text-decoration: none;\r\n  transform: none !important;\r\n}"],
+  "mappings": ";AAAA,CAAA,QAAA;AACE,WAAA,IAAA,MAAA;AACA,kBAAA;AACA,mBAAA;AACA,aAAA;AACF;",
+  "names": []
+}
