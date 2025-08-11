@@ -11,11 +11,12 @@
         Define and manage different types of leave available to employees.
       </p>
     </div>
-    <button type="button" style="background-color: #f05656"
-      class="btn px-4 py-2 text-white rounded d-flex align-items-center gap-2 font-semibold" data-bs-toggle="modal"
-      data-bs-target="#AddNewLeaveModal">
-      <i class="fas fa-plus-circle p-1"></i>Add New Leave Type
-    </button>
+    <button type="button"
+  class="btn px-4 py-2  redbackgroundbtn rounded d-flex flex-wrap flex-md-nowrap align-items-center gap-2 font-semibold"
+  data-bs-toggle="modal" data-bs-target="#AddNewLeaveModal">
+  <i class="fas fa-plus-circle p-2"></i>
+ <span>Add New Leave Type</span>
+</button>
   </div>
 
   <!-- leave Table -->
@@ -54,8 +55,7 @@
           <td class="d-flex align-items-center gap-2">
             <div>
               {{ item.name }}
-              <div style="font-size: smaller; color: gray">
-                {{ item.description}}
+              <div><small class="text-secondary"> {{ item.description}}</small>
               </div>
             </div>
           </td>
@@ -63,7 +63,7 @@
           <!-- Paid/Unpaid -->
           <td>
             <span class="badge rounded-pill border border-danger text-light px-3 py-1 me-2"
-              [ngStyle]="{ 'background-color': item.is_paid ? '#f16868' : '#aaa' }">
+              [ngStyle]="{ 'background-color': item.is_paid ? 'var( --THEME_COLOR_RED)' : 'var(--TEXT_COLOR_GRAY)' }">
               {{ item.is_paid ? 'Paid' : 'Unpaid' }}
             </span>
           </td>
@@ -101,7 +101,7 @@
 
           <!-- Status -->
           <td>
-            <span [ngStyle]="{ 'background-color': item.is_active ? '#f16868' : '#aaa' }"
+            <span [ngStyle]="{ 'background-color': item.is_active ? 'var( --THEME_COLOR_RED)' : 'var(--TEXT_COLOR_GRAY)' }"
               class="badge rounded-pill border border-danger text-light px-3 py-1 me-2">
               {{ item.is_active ? 'Active' : 'Inactive' }}
             </span>

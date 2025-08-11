@@ -18,6 +18,9 @@ export class AdminManagement implements OnInit {
 
   // define variables
   selectedUserIds: number[] = [];
+  selectedUserId!: number;
+  selectedUserName!: string;
+  isConfirmModalOpened: boolean = false;
   checked: boolean = false;
   adminSearchTerm = signal('');
   empolyeeSearchTerm = signal('');
@@ -31,7 +34,7 @@ export class AdminManagement implements OnInit {
   ) { }
 
   // Methods 
- ngOnInit(): void {
+  ngOnInit(): void {
     this.displayAdminUsers();
   }
   // Method to load users based on role
@@ -68,7 +71,7 @@ export class AdminManagement implements OnInit {
 
     return this.adminUsers().filter(user =>
       user.name.toLowerCase().includes(query) ||
-      user.email.toLowerCase().includes(query) 
+      user.email.toLowerCase().includes(query)
     );
   });
 
@@ -158,5 +161,20 @@ export class AdminManagement implements OnInit {
         this.displayAdminUsers(); // Refresh admin users list
       }
     });
+  }
+
+  openConfirmModal(userId: number, username: string) {
+    this.selectedUserId = userId;
+    this.selectedUserName = username;
+    this.isConfirmModalOpened = true;
+  }
+
+  closeConfirmModal() {
+    this.isConfirmModalOpened = false;
+  }
+
+  confirmRevoke() {
+    this.revokeAdmin(this.selectedUserId);
+    this.closeConfirmModal();
   }
 }

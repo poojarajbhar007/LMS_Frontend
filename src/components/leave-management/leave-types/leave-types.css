@@ -110,3 +110,8 @@ input:disabled {
   border-color: #FF0000 !important;
   box-shadow: none !important;
 }
+
+.redbackgroundbtn{
+  background-color: var(--ACTION_BUTTON_BACKGROUND_COLOR) !important;
+  color : var(  --ACTION_BUTTON_TEXT_COLOR)!important;
+}
