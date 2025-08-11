@@ -40,6 +40,9 @@ export const REMOVE_ADMIN = API_BASE_URL + "/super-admin/remove-admin-role/";
 //url for Holidays calender
 export const GET_COMPANY_HOLIDAYS = API_BASE_URL + "/company-holidays"
 
+
+export const APPLY_LEAVE = API_BASE_URL + "/leave/request"
+
 /*
 //URL for employees
 export const EMPLOYEES_API = LOCAL_BACKEND_URL + "/employees";

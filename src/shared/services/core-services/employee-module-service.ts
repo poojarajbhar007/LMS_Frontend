@@ -1,9 +1,10 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { GET_COMPANY_HOLIDAYS, GET_EMPLOYEE_LEAVE } from '../../constants/urls';
+import { APPLY_LEAVE, EMPLOYEES_API, GET_COMPANY_HOLIDAYS, GET_EMPLOYEE, GET_EMPLOYEE_LEAVE } from '../../constants/urls';
 import { BehaviorSubject } from 'rxjs';
 import { Holiday, LeaveStat } from '../../models/employee-leaveModels/leave';
 import { CookieService } from 'ngx-cookie-service';
+import { Employee } from '../../models/responseModels/Employee';
 
 @Injectable({
   providedIn: 'root'
@@ -51,7 +52,6 @@ export class EmployeeModuleService {
         next: (res) => {
           if (res.success) {
             this.leaveSubject.next(res.data);
-            console.log('✅ Leave data fetched:', res.data);
           } else {
             console.warn('❌ Leave fetch failed: success=false');
           }
@@ -70,85 +70,25 @@ export class EmployeeModuleService {
       .subscribe({
         next: (res) => {
           this.$Holidays.next(res);
-          console.log('✅ Holidays fetched:', res);
         },
         error: (err) => console.error('❌ Error fetching holidays:', err)
       });
   }
 
+  applyLeave(data:any){
+    const headers = this.getAuthHeaders();
+    if (!headers) return;
 
+    return this.http.post(APPLY_LEAVE,data,{headers});
 
-  
-  //  getEmployeeLeave(headers:HttpHeaders):Observable<any> {
-  //   return this.http.get(GET_EMPLOYEE_LEAVE,{headers});
-  //  }
+  }
 
+  getAllEmployees(){
+    const headers = this.getAuthHeaders();
+    if (!headers) return;
 
-//   getleave(): void {
-//   const userStr = this.cookieService.get('loggedInUser');
-//   if (!userStr) {
-//     console.error('User not logged in or cookie missing');
-//     return;
-//   }
+    return this.http.get(EMPLOYEES_API,{headers});
 
-//   let token: string;
-//   try {
-//     token = JSON.parse(userStr)?.token;
-//   } catch (e) {
-//     console.error('Invalid user token in cookie', e);
-//     return;
-//   }
-
-//   const headers = new HttpHeaders({
-//     'Authorization': `Bearer ${token}`,
-//     'Accept': 'application/json'
-//   });
-
-//   this.http.get<{ success: boolean; data: LeaveStat[] }>(GET_EMPLOYEE_LEAVE, { headers })
-//     .subscribe({
-//       next: (res) => {
-//         if (res.success) {
-//           this.leaveSubject.next(res.data);
-//           console.log('✅ Leave data fetched:', res.data);
-//         } else {
-//           console.error('❌ Backend responded with success = false');
-//         }
-//       },
-//       error: (err) => console.error('❌ HTTP error:', err)
-//     });
-// }
-
-
-// getHolidays(){
-
-//     const userStr = this.cookieService.get('loggedInUser');
-//   if (!userStr) {
-//     console.error('User not logged in or cookie missing');
-//     return;
-//   }
-
-//   let token: string;
-//   try {
-//     token = JSON.parse(userStr)?.token;
-//   } catch (e) {
-//     console.error('Invalid user token in cookie', e);
-//     return;
-//   }
-
-//   const headers = new HttpHeaders({
-//     'Authorization': `Bearer ${token}`,
-//     'Accept': 'application/json'
-//   });
-//    return this.http.get<Holiday[]>(GET_COMPANY_HOLIDAYS,{headers}).subscribe(
-// {
-//   next:(res)=>{
-//     console.log(res)
-//  this.$Holidays.next(res)
-//   }
-// }
-
-//    )
-
-// }
+  }
 
 }
