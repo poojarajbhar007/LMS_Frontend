@@ -1,8 +1,8 @@
 <!--  main container for Leave types -->
-<div class="leave-management-container px-3 px-md-10 py-2 ">
+<div class="leave-management-container px-3 px-md-10 py-2 border rounded bg-white">
   <!-- header Section -->
   <div
-    class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between pb-2 gap-3">
+    class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between pb-2 gap-3 mb-2">
     <div>
       <h3 class="text-xlfont-bold mb-0">
         Leave Types
@@ -12,7 +12,7 @@
       </p>
     </div>
     <button type="button"
-  class="btn px-4 py-2  redbackgroundbtn rounded d-flex flex-wrap flex-md-nowrap align-items-center gap-2 font-semibold"
+  class="btn px-3 redbackgroundbtn rounded d-flex flex-wrap flex-md-nowrap align-items-center gap-2 font-semibold h-10"
   data-bs-toggle="modal" data-bs-target="#AddNewLeaveModal">
   <i class="fas fa-plus-circle p-2"></i>
  <span>Add New Leave Type</span>
@@ -20,9 +20,9 @@
   </div>
 
   <!-- leave Table -->
-  <div class="table-responsive scrollable-content overflow-auto max-h-[55vh]">
+  <div class="table-responsive scrollable-content overflow-auto max-h-[45vh] ">
     <table class="table rounded">
-      <thead>
+      <thead class="table-light">
         <tr class="align-middle">
           <th class="text-secondary small text-start">
             Type Name
@@ -62,8 +62,8 @@
 
           <!-- Paid/Unpaid -->
           <td>
-            <span class="badge rounded-pill border border-danger text-light px-3 py-1 me-2"
-              [ngStyle]="{ 'background-color': item.is_paid ? 'var( --THEME_COLOR_RED)' : 'var(--TEXT_COLOR_GRAY)' }">
+            <span class="badge rounded-pill border text-light px-3 py-1 me-2"
+              [ngStyle]="{ 'background-color': item.is_paid ? 'var( --SUCCESS_COLOR)' : 'var(--TEXT_COLOR_GRAY)' }">
               {{ item.is_paid ? 'Paid' : 'Unpaid' }}
             </span>
           </td>
@@ -101,8 +101,8 @@
 
           <!-- Status -->
           <td>
-            <span [ngStyle]="{ 'background-color': item.is_active ? 'var( --THEME_COLOR_RED)' : 'var(--TEXT_COLOR_GRAY)' }"
-              class="badge rounded-pill border border-danger text-light px-3 py-1 me-2">
+            <span [ngStyle]="{ 'background-color': item.is_active ? 'var( --SUCCESS_COLOR)' : 'var(--THEME_COLOR_RED)' }"
+              class="badge rounded-pill border text-light px-3 py-1 me-2">
               {{ item.is_active ? 'Active' : 'Inactive' }}
             </span>
           </td>
@@ -147,9 +147,7 @@
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <form [formGroup]="leaveTypeForm" (ngSubmit)="saveLeaveType()">
-        <div class="modal-body scrollable-content overflow-auto max-h-[55vh] p-3 p-md-4">
-
-
+        <div class="modal-body scrollable-content overflow-auto max-h-[50vh] p-3 p-md-4">
           <mat-accordion>
             <!-- Panel 1: Basic Info -->
             <mat-expansion-panel>
@@ -171,7 +169,7 @@
                     <div class="mb-3">
                       <label class="form-label small mb-0">Paid / Unpaid *</label>
                       <select class="form-select" formControlName="is_paid">
-                        <option [value]="true">Paid</option>
+                        <option selected [value]="true">Paid</option>
                         <option [value]="false">Unpaid</option>
                       </select>
                     </div>
@@ -224,7 +222,7 @@
                 <div class="col-12 col-md">
                   <div class="mb-3">
                     <label class="form-label small mb-0">Accrual (leave per period)</label>
-                    <input type="number" class="form-control mb-0" formControlName="accrualDays" min="0" max="365"
+                    <input type="number" class="form-control mb-0" formControlName="accrual_amount" min="0" max="365"
                       step="0.1" (input)="onAccrualDaysChange($event)" />
                     <div class="text-secondary small">Decimal values accepted, positive only</div>
                   </div>
@@ -232,8 +230,8 @@
                 <div class="col-12 col-md">
                   <div class="mb-3">
                     <label class="form-label small mb-0">Accrual Period</label>
-                    <input type="number" class="form-control mb-0" formControlName="accrualPeriod"
-                      placeholder="Enter accrual period" />
+                    <input type="number" class="form-control mb-0" formControlName="accrual_period"
+                      placeholder="Enter accrual period"  min="0" max="365"/>
                     <div class="text-secondary small">Required if accrual &gt; 0</div>
                   </div>
                 </div>
@@ -243,7 +241,7 @@
                 <div class="col-12 col-md">
                   <div class="mb-3">
                     <label class="form-label small mb-0">Minimum Service (Months)</label>
-                    <input type="number" class="form-control mb-0" formControlName="minServiceMonths" min="0" max="12"
+                    <input type="number" class="form-control mb-0" formControlName="min_service_months" min="0" max="12"
                       step="1" />
                     <div class="text-secondary small">Positive integer only</div>
                   </div>
@@ -252,7 +250,7 @@
                 <div class="col-12 col-md">
                   <div class="mb-3">
                     <label class="form-label small mb-0">Gender Eligibility</label>
-                    <select class="form-select" formControlName="genderEligibility">
+                    <select class="form-select" formControlName="gender_eligibility">
                       <option value="all">All</option>
                       <option value="male">Male</option>
                       <option value="female">Female</option>
@@ -314,7 +312,7 @@
                       <div class="col-3 d-flex align-items-center justify-content-end">
                         <label class="toggle-switch d-inline-block position-relative">
                           <input type="checkbox" class="d-none"
-                            [checked]="leaveTypeForm.get('carryForwardAllowed')?.value"
+                            [checked]="leaveTypeForm.get('carry_forward')?.value"
                             (change)="onCarryForwardChange($event)" />
                           <div
                             class="toggle-switch-background position-absolute top-0 start-0 w-100 h-100 rounded-pill">
@@ -339,7 +337,7 @@
                       <div class="col-3 d-flex align-items-center justify-content-end">
                         <label class="toggle-switch d-inline-block position-relative">
                           <input type="checkbox" class="d-none"
-                            [checked]="leaveTypeForm.get('encashmentAllowed')?.value"
+                            [checked]="leaveTypeForm.get('encashment_allowed')?.value"
                             (change)="onEncashmentChange($event)" />
                           <div
                             class="toggle-switch-background position-absolute top-0 start-0 w-100 h-100 rounded-pill">
@@ -355,9 +353,9 @@
               <div class="row">
                 <!-- Carry Forward Limit -->
                 <div class="col-12 col-md-6">
-                  <div *ngIf="leaveTypeForm.get('carryForwardAllowed')?.value" class="mb-3">
+                  <div *ngIf="leaveTypeForm.get('carry_forward')?.value" class="mb-3">
                     <label for="carryForwardLimit" class="form-label small mb-0">Carry Forward Limit *</label>
-                    <input type="number" class="form-control mb-0" formControlName="carryForwardLimit" min="0" />
+                    <input type="number" class="form-control mb-0" formControlName="carry_forward_limit" min="0" />
                     <div class="text-secondary small">
                       Required when carry forward is enabled
                     </div>
@@ -366,9 +364,9 @@
 
                 <!-- Encashment Limit -->
                 <div class="col-12 col-md-6">
-                  <div *ngIf="leaveTypeForm.get('encashmentAllowed')?.value" class="mb-3">
+                  <div *ngIf="leaveTypeForm.get('encashment_allowed')?.value" class="mb-3">
                     <label for="encashmentLeaveDays" class="form-label small mb-0">Max Encashment Leave Days *</label>
-                    <input type="number" class="form-control mb-0" formControlName="encashmentLeaveDays" min="0" />
+                    <input type="number" class="form-control mb-0" formControlName="encashment_leave_days" min="0" />
                     <div class="text-secondary small">
                       Must be ≤ 50% of entitlement days
                     </div>
@@ -385,7 +383,7 @@
 
               <div class="mb-3 w-md-40" style="width: 40%">
                 <label class="form-label small mb-0">Advance Notice (Days)</label>
-                <input type="number" class="form-control mb-0" formControlName="advanceNotice" min="0" step="1" />
+                <input type="number" class="form-control mb-0" formControlName="notice_period_days" min="0" step="1" />
                 <div class="text-secondary small">Positive integer only</div>
               </div>
             </mat-expansion-panel>

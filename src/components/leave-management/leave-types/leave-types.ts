@@ -22,7 +22,7 @@ import { ToastrService } from 'ngx-toastr';
   styleUrl: './leave-types.css'
 })
 export class LeaveTypes implements OnInit {
-  
+
   // Define signals and form group
   leaveTypes = signal<LeaveType[]>([]);
   leaveTypeForm!: FormGroup;
@@ -42,20 +42,21 @@ export class LeaveTypes implements OnInit {
       entitlement_amount: [1, [Validators.required, Validators.min(1), Validators.max(365)]],
       entitlement_unit: ['days', Validators.required],
       entitlement_frequency: ['annual', Validators.required],
-      accrualDays: [0, [Validators.min(0), Validators.max(365)]],
-      accrualPeriod: [{ value: 0, disabled: true }],
-      minServiceMonths: [0, [Validators.min(0), Validators.max(12)]],
-      genderEligibility: ['all'],
-      carryForwardAllowed: [false],
-      carryForwardLimit: [null, Validators.min(0)],
-      encashmentAllowed: [false],
+      accrual_amount: [0, [Validators.min(0), Validators.max(365)]],
+      accrual_period: [{ value: 0, disabled: true }],
+      min_service_months: [0, [Validators.min(0), Validators.max(12)]],
+      gender_eligibility: ['all'],
+      carry_forward: [false],
+      carry_forward_limit: [null, Validators.min(0)],
+      encashment_allowed: [false],
       applicable_to: [[]],
-      encashmentLeaveDays: [null, Validators.min(0)],
-      advanceNotice: [3, [Validators.min(0)]],
+      encashment_leave_days: [null, Validators.min(0)],
+      notice_period_days: [3, [Validators.min(0)]],
+      is_active: [true]
     });
   }
 
-// Method to initialize the form and load leave types
+  // Method to initialize the form and load leave types
   ngOnInit(): void {
     this.getAllLeaveTypes();
   }
@@ -86,6 +87,20 @@ export class LeaveTypes implements OnInit {
     }
 
     const formValue = this.leaveTypeForm.value;
+    formValue.code = this.generateCodeFromName(formValue.name);
+    try {
+      this.leaveManagementService.saveLeaveType(formValue).subscribe({
+        next: (response) => {
+          this.toastr.success(response.message, 'Success');
+          this.getAllLeaveTypes(); // Refresh the list after saving
+        },
+        error: (error) => {
+          this.toastr.error(error.message || 'Failed to save leave type', 'Error');
+        }
+      });
+    } catch (error) {
+      this.toastr.error('Failed to load leave types', 'Error');
+    }
     this.toastr.success(formValue);
     // Continue with your save logic using `formValue`...
     this.leaveTypeForm.reset();
@@ -93,13 +108,33 @@ export class LeaveTypes implements OnInit {
 
   // Method to clear the form
   clearForm() {
-    this.leaveTypeForm.reset();
+    this.leaveTypeForm.reset({
+      name: '',
+      is_paid: true,
+      description: '',
+      entitlement_amount: 1,
+      entitlement_unit: 'days',
+      entitlement_frequency: 'annual',
+      accrual_amount: 0,
+      accrual_period: 0,
+      min_service_months: 0,
+      gender_eligibility: 'all',
+      carry_forward: false,
+      carry_forward_limit: null,
+      encashment_allowed: false,
+      applicable_to: ['all'],  // <-- default to non-null array
+      encashment_leave_days: null,
+      notice_period_days: 3,
+      is_active: true
+    });
+    this.leaveTypeForm.get('accrual_period')?.disable();
+
   }
 
   // Method to handle accrual days change
   onAccrualDaysChange($event: Event) {
     const input = $event.target as HTMLInputElement;
-    const accrualPeriod = this.leaveTypeForm.get('accrualPeriod');
+    const accrualPeriod = this.leaveTypeForm.get('accrual_period');
 
     if (+input.value > 0) {
       accrualPeriod?.enable();
@@ -127,25 +162,36 @@ export class LeaveTypes implements OnInit {
   // Method to handle carry forward checkbox change
   onCarryForwardChange($event: Event) {
     const checkbox = $event.target as HTMLInputElement;
-    this.leaveTypeForm.get('carryForwardAllowed')?.setValue(checkbox.checked);
+    this.leaveTypeForm.get('carry_forward')?.setValue(checkbox.checked);
     if (!checkbox.checked) {
-      this.leaveTypeForm.get('carryForwardLimit')?.setValue(null);
-      this.leaveTypeForm.get('carryForwardLimit')?.disable();
+      this.leaveTypeForm.get('carry_forward')?.setValue(null);
+      this.leaveTypeForm.get('carry_forward')?.disable();
     } else {
-      this.leaveTypeForm.get('carryForwardLimit')?.enable();
+      this.leaveTypeForm.get('carry_forward')?.enable();
     }
   }
 
   // Method to handle encashment checkbox change
   onEncashmentChange($event: Event) {
     const checkbox = $event.target as HTMLInputElement;
-    this.leaveTypeForm.get('encashmentAllowed')?.setValue(checkbox.checked);
+    this.leaveTypeForm.get('encashment_allowed')?.setValue(checkbox.checked);
     if (!checkbox.checked) {
-      this.leaveTypeForm.get('encashmentLeaveDays')?.setValue(null);
-      this.leaveTypeForm.get('encashmentLeaveDays')?.disable();
+      this.leaveTypeForm.get('encashment_leave_days')?.setValue(null);
+      this.leaveTypeForm.get('encashment_leave_days')?.disable();
     } else {
-      this.leaveTypeForm.get('encashmentLeaveDays')?.enable();
+      this.leaveTypeForm.get('encashment_leave_days')?.enable();
     }
+  }
+
+  generateCodeFromName(name: string, maxLength = 5): string {
+    if (!name) return '';
+    const words = name.match(/\b\w/g) || []; // first letters of words
+    // Join initials and uppercase
+    let code = words.join('').toUpperCase();
+    // Remove any non-alphanumeric (should be none here) and limit length
+    code = code.replace(/[^A-Z0-9]/g, '').slice(0, maxLength);
+
+    return code;
   }
 }
 

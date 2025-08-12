@@ -42,13 +42,13 @@
     </div>
 
     <div class="table-container">
-      <div class="relative overflow-auto max-h-90"
-        style="background-color: white; scrollbar-width: none; -ms-overflow-style: none;">
+      <div class="relative scrollable-content overflow-auto max-h-[50vh]">
+        <!-- style="background-color: white; scrollbar-width: none; -ms-overflow-style: none;">
         <style>
           .relative.overflow-auto::-webkit-scrollbar {
             display: none;
           }
-        </style>
+        </style> -->
         <table mat-table [dataSource]="filteredEmployees()" class="w-full min-w-full"
           style="border-collapse: collapse;">
 
@@ -115,7 +115,6 @@
               <button (click)="viewEmployee(employee.employee_id)"
                 class="view-btn flex items-center px-3 py-1 text-sm ">
                 View
-                <img src="../../assets/images/eye.svg" alt="View" class="w-4 h-4 ml-1" />
               </button>
             </td>
           </ng-container>

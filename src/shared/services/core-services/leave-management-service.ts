@@ -4,8 +4,9 @@ import { Observable } from 'rxjs';
 import { apiResponseHandler } from '../../pipes/operators/api-response.operator';
 import {GET_LEAVE_TYPES , GET_LEAVE_POLICY_CONFIG } from '../../constants/urls';
 import { MessageResponse } from '../../models/responseModels/MessageResponse';
-import { LeaveTypeResponse } from '../../models/responseModels/leaveTypeResponse';
+import {LeaveTypeResponse } from '../../models/responseModels/leaveTypeResponse';
 import { LeavePolicyResponse } from '../../models/responseModels/leavePolicyResponse';
+import { LeaveTypeRequest } from '../../models/requestModels/leaveTypeRequest ';
 
 @Injectable({
   providedIn: 'root'
@@ -18,6 +19,12 @@ export class leaveManagement {
   getLeaveTypes(): Observable<LeaveTypeResponse> {
     return this.http.get(GET_LEAVE_TYPES).pipe(
       apiResponseHandler<LeaveTypeResponse>()
+    );
+  }
+
+  saveLeaveType(leaveType: LeaveTypeRequest): Observable<MessageResponse> {
+    return this.http.post<MessageResponse>(GET_LEAVE_TYPES, leaveType).pipe(
+      apiResponseHandler<MessageResponse>()
     );
   }
 

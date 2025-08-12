@@ -4,8 +4,8 @@ export interface LeaveTypeRequest {
   description?: string;
   is_paid: boolean;
   entitlement_amount: number;
-  entitlement_unit: 'days' | 'weeks';
-  entitlement_frequency: 'monthly' | 'annual' | 'bi-annual' | 'one-time';
+  entitlement_unit: string; // E.g. "days", "hours"
+  entitlement_frequency: string; // E.g. "annual", "monthly"
   code: string;
   carry_forward: boolean;
   notice_period_days: number;
@@ -15,8 +15,8 @@ export interface LeaveTypeRequest {
   accrual_amount?: number;              // Optional: only if accrual is enabled
   accrual_period?: number;             // E.g. "per month", required if accrual > 0
   min_service_months?: number;         // Minimum months before eligible
-  gender_eligibility: 'all' | 'male' | 'female';
-  applicable_to: 'full_time' | 'part_time' | 'contractor';
+  gender_eligibility: string; // E.g. "all';
+  applicable_to: string[]; // E.g. ['all', 'employees', 'contractors']
 
   // Carry Forward & Encashment
   carry_forward_limit?: number;        // Required if carry_forward = true

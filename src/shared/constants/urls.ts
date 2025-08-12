@@ -42,9 +42,13 @@ export const GET_COMPANY_HOLIDAYS = API_BASE_URL + "/company-holidays"
 //URL for leave management
 // to get leave types
 export const GET_LEAVE_TYPES = API_BASE_URL + "/leave-types";
+//URL for saving leave type
+export const SAVE_LEAVE_TYPE = API_BASE_URL + "/leave-types";
 
 //URL for leave policy config
 export const GET_LEAVE_POLICY_CONFIG = API_BASE_URL + "/leave-policies";
+
+//URL for leave
 
 /*
 //URL for employees
