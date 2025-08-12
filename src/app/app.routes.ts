@@ -88,8 +88,8 @@ export const routes: Routes = [
         {
           path: 'apply',
           loadComponent: () =>
-            import('../employee-module/leave-module/apply-leave/apply-leave').then(
-              (m) => m.ApplyLeave
+            import('../employee-module/leave-module/apply-leaves/apply-leaves').then(
+              (m) => m.ApplyLeaves
             ),
         },
         {
