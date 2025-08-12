@@ -44,10 +44,7 @@ mat-accordion > mat-expansion-panel:not(:last-child) {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;  /* subtle shadow */
   border-radius: 3px !important; /* optional, for smooth edges */
 }
-.scrollable-content {
-  max-height: 50vh; /* or 20rem or 20em, use any relative unit you prefer */
-  overflow-y: auto;
-}
+
 
 .form-control::placeholder {
     font-size: 0.8rem;
@@ -101,4 +98,20 @@ mat-accordion > mat-expansion-panel:not(:last-child) {
 }
 input:disabled {
   cursor: not-allowed;
+}
+
+.custom-checkbox {
+  box-shadow: none !important;
+  border: 2px solid #ccc;
+}
+
+.custom-checkbox:checked {
+  background-color: #FF0000 !important;
+  border-color: #FF0000 !important;
+  box-shadow: none !important;
+}
+
+.redbackgroundbtn{
+  background-color: var(--ACTION_BUTTON_BACKGROUND_COLOR) !important;
+  color : var(  --ACTION_BUTTON_TEXT_COLOR)!important;
 }

@@ -9,7 +9,7 @@ import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [CommonModule, 
+  imports: [CommonModule,
     FormsModule,
     MatIconModule,
     RouterOutlet],
@@ -21,8 +21,8 @@ export class Dashboard implements OnInit {
   currentUser = 'Admin';
   companyBanner = '';
   showProfileDropdown = false;
-  isSidebarCollapsed = false; 
-  
+  isSidebarCollapsed = false;
+
   menuItems = [
     { icon: 'Dashboard', name: 'Dashboard', active: true },
     { icon: 'Employee', name: 'Employee Management', active: false },
@@ -43,7 +43,7 @@ export class Dashboard implements OnInit {
   ngOnInit(): void {
     this.companyBanner = COMPANY_BANNER;
     const user = this.cookieService.get('loggedInUser');
-    if(user) {
+    if (user) {
       this.currentUser = JSON.parse(user).name;
     } else {
       this.currentUser = 'Admin';
@@ -67,47 +67,47 @@ export class Dashboard implements OnInit {
       }
     });
   }
-  
+
   selectMenuItem(item: any): void {
-    
+
     this.menuItems.forEach(menuItem => menuItem.active = false);
     item.active = true;
-    
-    if(item.name === 'Dashboard') {
-      this.router.navigate(['/dashboard']);
-    } 
-    else {
-      if (item.name === 'Employee Management') {
+
+    switch (item.name) {
+      case 'Dashboard':
+        this.router.navigate(['/dashboard']);
+        break;
+
+      case 'Employee Management':
         this.router.navigate(['/dashboard/employee']).then(success => {
-          if (success) {
-          } else {
-            if(this.getActiveMenuItemName() !== 'Employee Management') {
-              this.toastr.error('Failed to load Employee Management', 'Navigation Error');
-            }
+          if (!success && this.getActiveMenuItemName() !== 'Employee Management') {
+            this.toastr.error('Failed to load Employee Management', 'Navigation Error');
           }
         });
-      }
-      if (item.name === 'Admin Management') {
+        break;
+
+      case 'Admin Management':
         this.router.navigate(['/dashboard/admin']).then(success => {
-          if (success) {
-          } else {
-                if(this.getActiveMenuItemName() !== 'Admin Management') {
+          if (!success && this.getActiveMenuItemName() !== 'Admin Management') {
             this.toastr.error('Failed to load Admin Management', 'Navigation Error');
-                }
           }
         });
-      }
-        if (item.name === 'Leave Management') {
+        break;
+
+      case 'Leave Management':
         this.router.navigate(['/dashboard/leave']).then(success => {
-          if (success) {
-          } else {
-             if(this.getActiveMenuItemName() !== 'Leave Management') {
+          if (!success && this.getActiveMenuItemName() !== 'Leave Management') {
             this.toastr.error('Failed to load Leave Management', 'Navigation Error');
-             }
           }
         });
-      }
+        break;
+
+      default:
+        // Optional: Handle unknown items
+        this.toastr.warning('This feature is not implemented yet', 'Feature Not Available');
+        break;
     }
+
   }
 
   logout(): void {

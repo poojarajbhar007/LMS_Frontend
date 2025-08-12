@@ -10,59 +10,61 @@
     </p>
   </div>
 
-  <nav class="nav mb-3 rounded p-2" style="background-color:#f1f5f9; display:inline-flex;">
-    <a href="#" class="nav-link rounded px-4 py-2 w-45 text-center " (click)="selectedPage = 'leaveType'; $event.preventDefault()"
-      [class.fw-semibold]="selectedPage === 'leaveType'" [class.text-dark]="selectedPage === 'leaveType'"
-      [class.bg-white]="selectedPage === 'leaveType'" [class.text-secondary]="selectedPage !== 'leaveType'"
-      [class.text-secondary]="selectedPage !== 'leaveType'">
-      Leave Types
-    </a>
+<nav class="nav mb-3 rounded px-2 py-1 gap-2 d-inline-flex">
+  <a href="#" class="nav-link rounded px-4 py-1 text-center flex-fill flex-sm-grow-0"
+     (click)="selectedPage = 'leaveType'; $event.preventDefault()"
+     [class.fw-semibold]="selectedPage === 'leaveType'"
+     [class.text-dark]="selectedPage === 'leaveType'"
+     [class.bg-white]="selectedPage === 'leaveType'"
+     [class.text-secondary]="selectedPage !== 'leaveType'">
+    Leave Types
+  </a>
 
-    <a href="#" class="nav-link rounded px-4 py-2 w-45 text-center"
-      (click)="selectedPage = 'leavePolicy'; $event.preventDefault()"
-      [class.fw-semibold]="selectedPage === 'leavePolicy'" [class.text-dark]="selectedPage === 'leavePolicy'"
-      [class.bg-white]="selectedPage === 'leavePolicy'" [class.text-secondary]="selectedPage !== 'leavePolicy'"
-      [class.text-secondary]="selectedPage !== 'leavePolicy'">
-      Leave Policy
-    </a>
+  <a href="#" class="nav-link rounded px-4 py-1 text-center flex-fill flex-sm-grow-0"
+     (click)="selectedPage = 'leavePolicy'; $event.preventDefault()"
+     [class.fw-semibold]="selectedPage === 'leavePolicy'"
+     [class.text-dark]="selectedPage === 'leavePolicy'"
+     [class.bg-white]="selectedPage === 'leavePolicy'"
+     [class.text-secondary]="selectedPage !== 'leavePolicy'">
+    Leave Policy & Config
+  </a>
 
-    <a href="#" class="nav-link rounded px-4 py-2 w-45 text-center"
-      (click)="selectedPage = 'leaveSettings'; $event.preventDefault()"
-      [class.fw-semibold]="selectedPage === 'leaveSettings'" [class.text-dark]="selectedPage === 'leaveSettings'"
-      [class.bg-white]="selectedPage === 'leaveSettings'" [class.text-secondary]="selectedPage !== 'leaveSettings'"
-      [class.text-secondary]="selectedPage !== 'leaveSettings'">
-      Leave Settings
-    </a>
+  <a href="#" class="nav-link rounded px-4 py-1 text-center flex-fill flex-sm-grow-0"
+     (click)="selectedPage = 'leaveHistory'; $event.preventDefault()"
+     [class.fw-semibold]="selectedPage === 'leaveHistory'"
+     [class.text-dark]="selectedPage === 'leaveHistory'"
+     [class.bg-white]="selectedPage === 'leaveHistory'"
+     [class.text-secondary]="selectedPage !== 'leaveHistory'">
+    Leave History
+  </a>
+</nav>
 
-    <a href="#" class="nav-link rounded px-4 py-2 w-45 text-center"
-      (click)="selectedPage = 'leaveHistory'; $event.preventDefault()"
-      [class.fw-semibold]="selectedPage === 'leaveHistory'" [class.text-dark]="selectedPage === 'leaveHistory'"
-      [class.bg-white]="selectedPage === 'leaveHistory'" [class.text-secondary]="selectedPage !== 'leaveHistory'"
-      [class.text-secondary]="selectedPage !== 'leaveHistory'">
-      Leave History
-    </a>
-  </nav>
+<div class="row scrollable-content overflow-auto" style="max-height: 70vh;">
+  <div class="col-lg-12 col-md-12 p-0 m-0" [ngSwitch]="selectedPage">
 
+    <ng-container *ngSwitchCase="'leaveType'">
+      <app-leave-types></app-leave-types>
+    </ng-container>
 
+    <ng-container *ngSwitchCase="'leavePolicy'">
+      <app-leave-policy-config></app-leave-policy-config>
+    </ng-container>
 
-  <div class="row">
-    <div class="col-lg-12 col-md-12 p-0 m-0">
-      <ng-container *ngIf="selectedPage === 'leaveType'">
-        <app-leave-types></app-leave-types>
-      </ng-container>
+    <ng-container *ngSwitchCase="'leaveSettings'">
+      <h1 class="h4 mb-1">Leave Settings</h1>
+    </ng-container>
 
-      <ng-container *ngIf="selectedPage === 'leavePolicy'">
-        <app-leave-policy-config></app-leave-policy-config>
-      </ng-container>
+    <ng-container *ngSwitchCase="'leaveHistory'">
+      <h1 class="h4 mb-1">Leave History</h1>
+    </ng-container>
 
-      <ng-container *ngIf="selectedPage === 'leaveSettings'">
-        <h1 class="h4 mb-1">Leave Settings</h1>
-      </ng-container>
+    <ng-container *ngSwitchDefault>
+      <!-- Optional: content for default or unknown selectedPage -->
+      <p>Select a page</p>
+    </ng-container>
 
-      <ng-container *ngIf="selectedPage === 'leaveHistory'">
-        <h1 class="h4 mb-1">Leave History</h1>
-      </ng-container>
-    </div>
   </div>
+</div>
+
 
 </div>

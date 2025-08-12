@@ -1,0 +1,107 @@
+.manage-button {
+  border: 1px solid var(--BORDER-COLOR);
+  background-color: transparent;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.manage-button:hover {
+  background-color: var(--NEUTRAL_BUTTON_HOVER_COLOR);
+}
+
+/* Modal wrapper */
+.custom-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2000;
+}
+
+/* Dark semi-transparent background */
+.modal-overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: var(--modal-background-color);
+}
+
+/* Modal box styling */
+.modal-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--modal-color-light-grey);
+  padding: 2rem;
+  width: 90%;
+  max-height: 90vh; /* limit vertical height */
+  max-width: 60vw;
+  border-radius: 10px;
+  box-shadow: 0 0 20px var(--BOX_SHADOW_COLOR);
+
+  overflow-y: auto;       /* enable vertical scroll when needed */
+  overflow-x: hidden;     /* hide horizontal scroll */
+}
+
+
+
+.toggle-switch {
+  display: inline-block;
+  position: relative;
+  width: 3rem;
+  height: 1.3rem;
+  cursor: pointer;
+}
+
+.toggle-switch-handle {
+  position: absolute;
+  width: 1.1rem;
+  height: 1.1rem;
+  top: 0.1rem;
+  left: 0.1rem;
+  background-color: white;
+  border-radius: 50%;
+  transition: transform 0.3s ease-in-out;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.toggle-switch-background {
+  background-color: #ddd;
+  box-shadow: inset 0 0 0 0.125rem #ccc;
+  transition: background-color 0.3s ease-in-out;
+}
+
+.toggle-switch input[type="checkbox"]:checked+.toggle-switch-background {
+  background-color: #ef4444;
+  box-shadow: inset 0 0 0 0.125rem #ef4444;
+}
+
+.toggle-switch input[type="checkbox"]:checked+.toggle-switch-background+.toggle-switch-handle {
+  transform: translateX(1.75rem);
+  /* Adjusted to reach the right edge */
+  box-shadow: 0 0.125rem 0.3125rem rgba(0, 0, 0, 0.2), 0 0 0 0.1875rem #ef4444;
+}
+
+.btn-save {
+  background-color: var(--ACTION_BUTTON_BACKGROUND_COLOR) !important;
+  color: var(--ACTION_BUTTON_TEXT_COLOR) !important;
+  cursor: pointer !important;
+  transition: background-color 0.3s ease, color 0.3s ease !important;
+}
+
+.custom-checkbox {
+  box-shadow: none !important;
+  border: 2px solid #ccc;
+}
+
+.custom-checkbox:checked {
+  background-color: #FF0000 !important;
+  border-color: #FF0000 !important;
+  box-shadow: none !important;
+}
+
+.custom-bg {
+  background-color: #f9fafb !important;
+}
