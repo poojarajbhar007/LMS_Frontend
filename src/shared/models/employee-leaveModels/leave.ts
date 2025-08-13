@@ -27,3 +27,14 @@ export interface Holiday {
   created_at: string;
   updated_at: string;
 }
+
+
+export interface ApplyLeaveResponse {
+  success: boolean;
+  message: string;
+  data?: {
+    days_requested?: string;
+    remaining_balance?: number;
+    leave_request?: any; // you can type this more strictly if needed
+  };
+}
