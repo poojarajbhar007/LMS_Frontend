@@ -1,8 +1,8 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { APPLY_LEAVE, EMPLOYEES_API, GET_COMPANY_HOLIDAYS, GET_EMPLOYEE, GET_EMPLOYEE_LEAVE } from '../../constants/urls';
-import { BehaviorSubject } from 'rxjs';
-import { Holiday, LeaveStat } from '../../models/employee-leaveModels/leave';
+import { BehaviorSubject, Observable } from 'rxjs';
+import { ApplyLeaveResponse, Holiday, LeaveStat } from '../../models/employee-leaveModels/leave';
 import { CookieService } from 'ngx-cookie-service';
 import { Employee } from '../../models/responseModels/Employee';
 
@@ -75,7 +75,7 @@ export class EmployeeModuleService {
       });
   }
 
-  applyLeave(data:any){
+  applyLeave(data:any) : any  {
     const headers = this.getAuthHeaders();
     if (!headers) return;
 

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
@@ -10,10 +10,11 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { FormArray, FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { MatAutocompleteModule, MatAutocompleteSelectedEvent } from '@angular/material/autocomplete';
-import { map, Observable, startWith } from 'rxjs';
+import { map, Observable, shareReplay, startWith } from 'rxjs';
 import { EmployeeModuleService } from '../../../shared/services/core-services/employee-module-service';
-import { Holiday } from '../../../shared/models/employee-leaveModels/leave';
+import { ApplyLeaveResponse, Holiday, LeaveStat } from '../../../shared/models/employee-leaveModels/leave';
 import { Employee } from '../../../shared/models/responseModels/Employee';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-apply-leaves',
@@ -28,8 +29,8 @@ import { Employee } from '../../../shared/models/responseModels/Employee';
     MatButtonModule,
     CommonModule,
     ReactiveFormsModule,
-    MatAutocompleteModule
-  ],
+    MatAutocompleteModule,
+],
   templateUrl: './apply-leaves.html',
   styleUrl: './apply-leaves.css'
 })
@@ -45,10 +46,22 @@ export class ApplyLeaves implements OnInit {
   filteredEmployees!: Observable<any[]>;
   ccList: any[] = [];
   selectedEmployees: any[] = [];
-  employees: Employee[] = []
+  employees: Employee[] = [];
+  isDisabled:boolean = false;
+
+  selectedFile: File | null = null;
+
+  leaveCards :LeaveStat[] =[];
+  leaveData$ :Observable<LeaveStat[]> | undefined ;
+  selectedLeaveTypeData: any = null;
 
 
-  constructor(private fb: FormBuilder, private _employeService: EmployeeModuleService) {
+  
+
+  constructor(private fb: FormBuilder, private _employeService: EmployeeModuleService,
+    private toastr: ToastrService,
+    private cdRef: ChangeDetectorRef,
+  ) {
     this.leaveForm = this.fb.group({
 
       leave_type_id: ['', Validators.required],
@@ -57,8 +70,8 @@ export class ApplyLeaves implements OnInit {
       days_requested: [0, Validators.required],
       reason: ['', Validators.required],
       partialLeave: [false],
-      session_1: [],
-      session_2: [ ],
+      session_1: [null],
+      session_2: [null],
       document: [null],
       cc: this.fb.array([]),
 
@@ -73,22 +86,23 @@ export class ApplyLeaves implements OnInit {
       map(value => this._filterEmployees(typeof value === 'string' ? value : value?.name || ''))
     );
 
-    this._employeService.holiday$.subscribe(res => this.holidays = res.map(res => res.date))
-  }
+    this._employeService.holiday$.subscribe(res => this.holidays = res.map(res => res.date));
+  } 
 
   ngOnInit(): void {
     this._employeService.getAllEmployees()?.subscribe(
       {
         next: (res: any) => {
           this.employees = res.employees;
-          console.log(this.employees, 'emp')
-          console.log(res, 'ee');
-
           this.employeeCtrl.setValue(this.employeeCtrl.value || '');
 
         }
       }
     )
+     this._employeService.leave$.subscribe((res:LeaveStat[]) => this.leaveCards = res) ;
+     this.leaveForm.get('leave_type_id')!.valueChanges.subscribe(id => {
+    this.selectedLeaveTypeData = this.leaveCards.find(lt => lt.leave_type_id === +id) || null;
+  });
   }
 
 
@@ -186,17 +200,9 @@ export class ApplyLeaves implements OnInit {
   togglePartialLeave(event: any) {
     this.showPartialLeave = !this.showPartialLeave;
      this.leaveForm.patchValue({
-    session_1: '',
-    session_2: ''
+    session_1: null,
+    session_2: null
   });
-  }
-
-
-  onFileChange(event: any) {
-    const file = event.target.files[0];
-    if (file) {
-      this.leaveForm.patchValue({ document: file });
-    }
   }
 
 
@@ -225,10 +231,12 @@ export class ApplyLeaves implements OnInit {
 
   onSubmit() {
 
+
     if (this.leaveForm.invalid) {
-      console.log('form is invalid')
       return;
     }
+
+    this.isDisabled = true;
 
     this.leaveForm.patchValue({
       days_requested: this.totalDays,
@@ -245,8 +253,8 @@ export class ApplyLeaves implements OnInit {
     formData.append('days_requested', this.leaveForm.value.days_requested);
     formData.append('reason', this.leaveForm.value.reason);
     formData.append('partialLeave', this.leaveForm.value.partialLeave ? '1' : '0');
-    formData.append('session_1', this.leaveForm.value.session_1);
-    formData.append('session_2', this.leaveForm.value.session_2);
+    formData.append('session_1', this.leaveForm.value.session_1 || '');
+    formData.append('session_2', this.leaveForm.value.session_2 || '');
 
     // Append array fields (like cc)
     this.leaveForm.value.cc.forEach((id: string, index: number) => {
@@ -258,22 +266,42 @@ export class ApplyLeaves implements OnInit {
       formData.append('document', this.leaveForm.value.document);
     }
 
-    console.log(this.leaveForm.value)
-
     this._employeService.applyLeave(formData)?.subscribe(
-      (res) => console.log(res)
+      {
+        next:(res:ApplyLeaveResponse)=>{
+      if (res?.success) {
+        this.isDisabled = false;
+         this.cdRef.detectChanges();
+
+      this.toastr.success(res.message || 'Leave applied successfully');
+    } else {
+      this.toastr.error(res.message || 'Something went wrong');
+    }        },
+        error:(err: { error: { message: string; }; })=>{
+           const errorMessage = err?.error?.message || 'Something went wrong';
+           this.toastr.error(errorMessage);
+           this.isDisabled = false;
+             this.cdRef.detectChanges();
+
+
+        }
+
+      }
     )
   }
 
-  // private formatDate(date: Date): string {
-  // return date instanceof Date
-  //   ? date.toISOString().split('T')[0]
-  //   : date;
-  // }
 
-  formatDate(date: Date): string {
-    return date ? date.toLocaleDateString('en-CA') : ''; // YYYY-MM-DD
-  }
+ formatDate(date: any): string {
+  if (!date) return '';
+
+  const parsedDate = date instanceof Date ? date : new Date(date);
+  if (isNaN(parsedDate.getTime())) return '';
+
+  // Adjust for local timezone so UTC conversion won't shift the date
+  parsedDate.setMinutes(parsedDate.getMinutes() - parsedDate.getTimezoneOffset());
+
+  return parsedDate.toISOString().split('T')[0]; // YYYY-MM-DD
+}
 
 
 
@@ -286,10 +314,65 @@ export class ApplyLeaves implements OnInit {
     const day = date.getDay();
     const isWeekend = day === 0 || day === 6; // Sunday or Saturday
 
-    const dateStr = date.toISOString().split('T')[0];
+      const dateStr = date.toLocaleDateString('en-CA'); 
+
 
     return !isWeekend && !this.holidays.includes(dateStr) &&
     date >= today;
 
   };
+
+
+ selectedLeaveType: string | null = null;
+
+selectLeave(type: string) {
+  this.selectedLeaveType = type;
+  this.leaveForm.patchValue({ leave_type_id: type });
+}
+
+
+
+onFileChange(event: Event) {
+
+  const input = event.target as HTMLInputElement;
+
+  if (input.files && input.files.length > 0) {
+    const file = input.files[0];
+    // this.selectedFile = input.files[0];
+    const maxSize = 2 * 1024 * 1024; // 2MB in bytes
+
+    if (file.size > maxSize) {
+      // Set custom validation error
+      // this.leaveForm.get('document')?.setErrors({ fileSize: true });
+      this.toastr.error('File size exceeds 2MB', 'Error')
+      this.selectedFile = null;
+      this.leaveForm.patchValue({ document: null });
+    } else {
+      // Valid file - update form control
+      this.selectedFile = file;
+      this.leaveForm.patchValue({ document: this.selectedFile });
+      // this.leaveForm.get('document')?.setErrors(null); // Clear error
+    }
+  }
+  input.value = '';
+}
+
+removeFile() {
+  this.selectedFile = null;
+
+  this.leaveForm.patchValue({ document: null });
+    // this.leaveForm.get('document')?.setErrors(null);
+
+  //reset file input element
+  (document.getElementById('fileUpload') as HTMLInputElement).value = '';
+}
+
+onCancel(){
+  this.leaveForm.reset();
+  this.selectedEmployees.length = 0;
+  this.removeFile();
+
+}
+
+
 }
