@@ -49,7 +49,7 @@ export class LeaveTypes implements OnInit {
       carry_forward: [false],
       carry_forward_limit: [null, Validators.min(0)],
       encashment_allowed: [false],
-      applicable_to: [[]],
+       applicable_to: [[], Validators.required],
       encashment_leave_days: [null, Validators.min(0)],
       notice_period_days: [3, [Validators.min(0)]],
       is_active: [true]
@@ -85,9 +85,15 @@ export class LeaveTypes implements OnInit {
       this.leaveTypeForm.markAllAsTouched();
       return;
     }
-
     const formValue = this.leaveTypeForm.value;
     formValue.code = this.generateCodeFromName(formValue.name);
+      if (
+    !this.leaveTypeForm.get('accrual_period')?.enabled || 
+    formValue.accrual_period == null
+  ) {
+    formValue.accrual_period = 0;
+  }
+
     try {
       this.leaveManagementService.saveLeaveType(formValue).subscribe({
         next: (response) => {
@@ -101,9 +107,7 @@ export class LeaveTypes implements OnInit {
     } catch (error) {
       this.toastr.error('Failed to load leave types', 'Error');
     }
-    this.toastr.success(formValue);
-    // Continue with your save logic using `formValue`...
-    this.leaveTypeForm.reset();
+   this.clearForm();
   }
 
   // Method to clear the form
@@ -122,7 +126,7 @@ export class LeaveTypes implements OnInit {
       carry_forward: false,
       carry_forward_limit: null,
       encashment_allowed: false,
-      applicable_to: ['all'],  // <-- default to non-null array
+      applicable_to: [],  // <-- default to non-null array
       encashment_leave_days: null,
       notice_period_days: 3,
       is_active: true

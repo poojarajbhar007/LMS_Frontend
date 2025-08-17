@@ -12,10 +12,9 @@
       </p>
     </div>
     <button type="button"
-  class="btn px-3 redbackgroundbtn rounded d-flex flex-wrap flex-md-nowrap align-items-center gap-2 font-semibold h-10"
+  class="btn px-3 redbackgroundbtn rounded d-inline-flex flex-nowrap align-items-center gap-2 fw-semibold h-10 text-nowrap w-auto"
   data-bs-toggle="modal" data-bs-target="#AddNewLeaveModal">
-  <i class="fas fa-plus-circle p-2"></i>
- <span>Add New Leave Type</span>
+  <span>Add New Leave Type</span>
 </button>
   </div>
 
@@ -87,7 +86,7 @@
 
           <td>
             <span class="badge rounded-pill border text-dark px-3 py-1 me-2">
-              {{ item.applicable_to }}
+              {{ item.applicable_to || 'full-time' }}
             </span>
           </td>
 
@@ -265,12 +264,12 @@
 
                 <div class="col-12 col-md-6 d-flex flex-column gap-2">
                   <div class="form-check">
-                    <input class="form-check-input m-1  custom-checkbox" type="checkbox" id="fullTime" [value]="'Full-time'"
+                    <input class="form-check-input m-1  custom-checkbox" type="checkbox" id="fullTime" [value]="'full_time'"
                       (change)="onLeaveTypeChange($event)">
                     <label class="form-check-label small" for="fullTime">Full-time</label>
                   </div>
                   <div class="form-check">
-                    <input class="form-check-input m-1  custom-checkbox" type="checkbox" id="partTime" [value]="'Part-time'"
+                    <input class="form-check-input m-1  custom-checkbox" type="checkbox" id="partTime" [value]="'part_time'"
                       (change)="onLeaveTypeChange($event)">
                     <label class="form-check-label small" for="partTime">Part-time</label>
                   </div>
@@ -278,12 +277,12 @@
 
                 <div class="col-12 col-md-6 d-flex flex-column gap-2 align-items-start">
                   <div class="form-check">
-                    <input class="form-check-input m-1  custom-checkbox" type="checkbox" id="contractor" [value]="'Contractor'"
+                    <input class="form-check-input m-1  custom-checkbox" type="checkbox" id="contractor" [value]="'contractor'"
                       (change)="onLeaveTypeChange($event)">
                     <label class="form-check-label small" for="contractor">Contractor</label>
                   </div>
                   <div class="form-check">
-                    <input class="form-check-input m-1  custom-checkbox" type="checkbox" id="intern" [value]="'Intern'"
+                    <input class="form-check-input m-1  custom-checkbox" type="checkbox" id="intern" [value]="'intern'"
                       (change)="onLeaveTypeChange($event)">
                     <label class="form-check-label small" for="intern">Intern</label>
                   </div>

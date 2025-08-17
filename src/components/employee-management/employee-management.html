@@ -60,7 +60,9 @@
                 </div>
                 <div class="flex-1 min-w-0">
                   <div class="flex items-center space-x-2">
-                    <span class="font-medium text-gray-900 truncate">{{ employee.name }}</span>
+                    <span class="font-medium text-gray-900 truncate me-1">{{ employee.name }}</span>
+                    
+                    <!-- <img src="../../../assets/images/adminDashboardIcons/error.svg"> -->
                     <i *ngIf="employee.email_verified_at" class="fas fa-check-circle text-green-500 text-sm"></i>
                   </div>
                   <div class="text-sm text-gray-500 truncate" [title]="employee.email">

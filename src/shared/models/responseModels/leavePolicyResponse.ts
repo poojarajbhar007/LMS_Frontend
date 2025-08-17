@@ -11,10 +11,10 @@ export interface LeavePolicy {
   config: LeavePolicyConfig;
   applicable_leave_types: string[];
   enabled: boolean;
+  description: string;
   created_at: string; // ISO date string
   updated_at: string; // ISO date string
 }
-
 // Interface for config object inside each policy
 export interface LeavePolicyConfig {
   min_notice_days: number;

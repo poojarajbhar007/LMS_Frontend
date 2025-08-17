@@ -66,21 +66,24 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
     }
   }
 
-  onSearch(): void {
-    if (!this.searchTerm.trim()) {
-      this.filteredEmployees.set([...this.employees()]);
-      return;
-    }
-    const searchLower = this.searchTerm.toLowerCase();
-    this.filteredEmployees.set(
-      this.employees().filter(employee =>
-        employee.name.toLowerCase().includes(searchLower) ||
-        employee.email.toLowerCase().includes(searchLower) ||
-        employee.employee_id.toLowerCase().includes(searchLower) ||
-        employee.designation.toLowerCase().includes(searchLower)
-      )
-    );
+ onSearch(): void {
+  const term = this.searchTerm?.trim().toLowerCase();
+
+  if (!term) {
+    // If search term is empty or only spaces, reset the list
+    this.filteredEmployees.set([...this.employees()]);
+    return;
   }
+
+  const filtered = this.employees().filter(employee =>
+    employee.name?.toLowerCase().includes(term) ||
+    employee.email?.toLowerCase().includes(term) ||
+    employee.employee_id?.toLowerCase().includes(term) ||
+    employee.designation?.toLowerCase().includes(term)
+  );
+
+  this.filteredEmployees.set(filtered);
+}
 
   async viewEmployee(employee_id: string | number): Promise<void> {
     this.selectedEmployee.set(null);

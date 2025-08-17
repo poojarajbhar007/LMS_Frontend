@@ -27,12 +27,6 @@
   font-weight: 400;
 }
 
-.search-filter-section {
-  margin-bottom: 5%;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
 
 .search-box {
   position: relative;
@@ -152,6 +146,13 @@
   gap: 20px;
   align-items: stretch;
 }
+.search-filter-section {
+  margin-bottom: 5%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 
 .search-filter-section {
   justify-content: flex-end;

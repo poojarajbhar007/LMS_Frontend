@@ -7,7 +7,7 @@ import { ToastrService } from 'ngx-toastr';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 interface ApprovalLevel {
   value: string;
@@ -29,16 +29,45 @@ export class LeavePolicyConfig implements OnInit {
   SelectedRole = new FormControl('reporting_manager');
   level: number = 0;
   approvalLevels: number[] = [1];
+  fiscalYearForm!: FormGroup;
+  selectedYearCycle = '';
+
 
   constructor(
     private leaveManagementService: leaveManagement,
     private fetchResource: FetchResource,
-    private toastr: ToastrService
-  ) { }
+    private toastr: ToastrService,
+    private fb: FormBuilder
+  ) { 
+     this.fiscalYearForm = this.fb.group({
+      month: ['']  // default empty; set default if you want
+    });
+  }
 
   ngOnInit(): void {
     this.getLeavePolicyConfig();
   }
+
+    months = [
+  { value: 'January', label: 'January' },
+  { value: 'February', label: 'February' },
+  { value: 'March', label: 'March' },
+  { value: 'April', label: 'April' },
+  { value: 'May', label: 'May' },
+  { value: 'June', label: 'June' },
+  { value: 'July', label: 'July' },
+  { value: 'August', label: 'August' },
+  { value: 'September', label: 'September' },
+  { value: 'October', label: 'October' },
+  { value: 'November', label: 'November' },
+  { value: 'December', label: 'December' },
+];
+
+ yearCycleOptions = [
+  { id: 'option1', label: 'Calendar year (January - December)', value: 'option1' },
+  { id: 'option2', label: "Fiscal year (based on your organization's financial year)", value: 'option2' },
+];
+
 
   Roles = [
     { value: 'reporting_manager', viewValue: 'Reporting Manager' },
@@ -51,6 +80,7 @@ export class LeavePolicyConfig implements OnInit {
     { value: 'Single-Level', viewValue: 'Single-Level' },
     { value: 'Multi-Level', viewValue: 'Multi-Level' },
   ];
+
 
   addApprovalLevel() {
     this.approvalLevels.push(this.approvalLevels.length + 1);
@@ -106,6 +136,14 @@ export class LeavePolicyConfig implements OnInit {
         this.activeModal = 'leaveCancellation';
         break;
 
+      case 'Fiscal Year Start':
+        this.activeModal = 'fiscalYearStart'
+        break;
+
+      case 'Leave Year Cycle':
+        this.activeModal = 'leaveYearCycle'
+        break;
+
       case 'Other Policy':
         this.activeModal = 'other';
         break;
@@ -122,5 +160,9 @@ export class LeavePolicyConfig implements OnInit {
   onToggleCarryForward(event: Event): void {
     const input = event.target as HTMLInputElement;
     this.isCarryForwardAllowed.set(input.checked);
+  }
+
+  fiscalYearStartSubmit(){
+    this.toastr.info('Year saved');
   }
 }

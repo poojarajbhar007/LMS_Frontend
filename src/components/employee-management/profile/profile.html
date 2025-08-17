@@ -1,10 +1,11 @@
 <div *ngIf="open" class="profile-modal-overlay">
   <form [formGroup]="profileForm">
     <div class="profile-modal-dialog">
-      <div class="profile-modal-header">
-        <span class="profile-modal-title">Employee Profile</span>
-        <button class="profile-close-btn" (click)="onClose()">&times;</button>
-      </div>
+     <div class="profile-modal-header">
+    <span class="profile-modal-title">Employee Profile</span>
+    <button class="profile-close-btn" (click)="onClose()">&times;</button>
+  </div>
+
       <div class="profile-modal-desc">Detailed information about the employee.</div>
       <div class="profile-scrollable-content">
         <div class="profile-main">
@@ -12,7 +13,7 @@
             <div class="profile-avatar"></div>
             <div class="profile-user-info">
               <div class="flex items-center gap-1 font-bold text-base">
-                {{ profileForm.value.name }}
+                {{ profileForm.value.name }} 
                 <ng-container *ngIf="profileForm.value.email_verified_at">
                   <i class="fas fa-check-circle text-yellow-400 text-xs"></i>
                 </ng-container>
@@ -22,10 +23,13 @@
             <div class="profile-status">
               <span class="pr-[57%]">Status:</span>
               <div class="profile-status-row">
-                <span [class.status-active]="profileForm.value.status.toLowerCase() === 'active'" [class.status-inactive]="profileForm.value.status.toLowerCase() !== 'active'">
-                  {{ profileForm.value.status.charAt(0).toUpperCase() + profileForm.value.status.slice(1).toLowerCase() }}
+                <span [class.status-active]="profileForm.value.status.toLowerCase() === 'active'"
+                  [class.status-inactive]="profileForm.value.status.toLowerCase() !== 'active'">
+                  {{ profileForm.value.status.charAt(0).toUpperCase() + profileForm.value.status.slice(1).toLowerCase()
+                  }}
                 </span>
-                <button type="button" class="custom-switch" [class.active]="profileForm.value.status.toLowerCase() === 'active'" (click)="toggleStatus()">
+                <button type="button" class="custom-switch"
+                  [class.active]="profileForm.value.status.toLowerCase() === 'active'" (click)="toggleStatus()">
                   <span class="switch-knob"></span>
                 </button>
               </div>
@@ -50,100 +54,128 @@
           <div class="profile-section">
             <div class="profile-section-title">Personal Information</div>
             @if(!IsPersonalInfoCompleted){
-              <div class="profile-warning-box">
+            <div class="profile-warning-box">
               <i class="fas fa-exclamation-circle profile-warning-icon"></i>
               <div class="profile-warning-content">
                 <span class="profile-warning-title">Incomplete Information</span>
-                <div class="profile-warning-desc">Some personal details are missing. Click 'Edit' to update the profile.</div>
+                <div class="profile-warning-desc">Some personal details are missing. Click 'Edit' to update the profile.
+                </div>
               </div>
             </div>
             }
             @else{
-              <div class="personalInfo flex gap-1">
-                <div class="column-1 w-1/2">
+            <div class="personalInfo flex gap-1">
+              <div class="column-1 w-1/2">
+                <div>
+                  <div><label class="label-name font-medium">Phone Number</label></div>
                   <div>
-                    <div><label class="label-name font-medium">Phone Number</label></div>
-                    <div><p>{{profileForm.value.phone_number}}</p></div>
-                  </div>
-                  <div>
-                    <div><label class="label-name font-medium">Date of Birth</label></div>
-                    <div><p>{{profileForm.value.dob}}</p></div>
-                  </div>
-                  <div>
-                    <div><label class="label-name font-medium">Gender</label></div>
-                    <div><p>{{profileForm.value.gender}}</p></div>
+                    <p>{{profileForm.value.phone_number}}</p>
                   </div>
                 </div>
-
-                <div class="column-2 w-1/2">
-                  <div >
-                    <div><label class="label-name font-medium">Blood Group</label></div>
-                    <div><p>{{profileForm.value.bloodgroup}}</p></div>
-                  </div>
-                  <div >
-                    <div><label class="label-name font-medium">Address</label></div>
-                    <div><p>{{profileForm.value.address}}</p></div>
-                  </div>
+                <div>
+                  <div><label class="label-name font-medium">Date of Birth</label></div>
                   <div>
-                    <div><label class="label-name font-medium">Work Location</label></div>
-                    <div><p>{{profileForm.value.work_location}}</p></div>
+                    <p>{{profileForm.value.dob}}</p>
+                  </div>
+                </div>
+                <div>
+                  <div><label class="label-name font-medium">Gender</label></div>
+                  <div>
+                    <p>{{profileForm.value.gender}}</p>
                   </div>
                 </div>
               </div>
+
+              <div class="column-2 w-1/2">
+                <div>
+                  <div><label class="label-name font-medium">Blood Group</label></div>
+                  <div>
+                    <p>{{profileForm.value.bloodgroup}}</p>
+                  </div>
+                </div>
+                <div>
+                  <div><label class="label-name font-medium">Address</label></div>
+                  <div>
+                    <p>{{profileForm.value.address}}</p>
+                  </div>
+                </div>
+                <div>
+                  <div><label class="label-name font-medium">Work Location</label></div>
+                  <div>
+                    <p>{{profileForm.value.work_location}}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
             }
           </div>
           <div class="profile-section">
             <div class="profile-section-title">Financial & Compliance</div>
             @if(!IsFinancialsCompleted){
-              <div class="profile-warning-box">
+            <div class="profile-warning-box">
               <i class="fas fa-exclamation-circle profile-warning-icon"></i>
               <div class="profile-warning-content">
                 <span class="profile-warning-title">Information Missing</span>
-                <div class="profile-warning-desc">Some Financial details are missing. Click 'Edit' to update the profile.</div>
+                <div class="profile-warning-desc">Some Financial details are missing. Click 'Edit' to update the
+                  profile.</div>
               </div>
             </div>
             }
             @else{
-              <div class="personalInfo flex gap-1">
-                <div class="column-1 w-1/2">
+            <div class="personalInfo flex gap-1">
+              <div class="column-1 w-1/2">
+                <div>
+                  <div><label class="label-name font-medium">Aadhar Number</label></div>
                   <div>
-                    <div><label class="label-name font-medium">Aadhar Number</label></div>
-                    <div><p>{{financials.aadhaar_number}}</p></div>
-                  </div>
-                  <div>
-                    <div><label class="label-name font-medium">Account Holder Name</label></div>
-                    <div><p>{{financials.account_holder_name}}</p></div>
-                  </div>
-                  <div>
-                    <div><label class="label-name font-medium">Bank Name</label></div>
-                    <div><p>{{financials.bank_name}}</p></div>
+                    <p>{{financials.aadhaar_number}}</p>
                   </div>
                 </div>
-
-                <div class="column-2 w-1/2">
-                  <div >
-                    <div><label class="label-name font-medium">PAN Number</label></div>
-                    <div><p>{{financials.pan_number}}</p></div>
-                  </div>
-                  <div >
-                    <div><label class="label-name font-medium">Account Number</label></div>
-                    <div><p>{{financials.account_number}}</p></div>
-                  </div>
+                <div>
+                  <div><label class="label-name font-medium">Account Holder Name</label></div>
                   <div>
-                    <div><label class="label-name font-medium">IFSC Code</label></div>
-                    <div><p>{{financials.ifsc_code}}</p></div>
+                    <p>{{financials.account_holder_name}}</p>
+                  </div>
+                </div>
+                <div>
+                  <div><label class="label-name font-medium">Bank Name</label></div>
+                  <div>
+                    <p>{{financials.bank_name}}</p>
                   </div>
                 </div>
               </div>
+
+              <div class="column-2 w-1/2">
+                <div>
+                  <div><label class="label-name font-medium">PAN Number</label></div>
+                  <div>
+                    <p>{{financials.pan_number}}</p>
+                  </div>
+                </div>
+                <div>
+                  <div><label class="label-name font-medium">Account Number</label></div>
+                  <div>
+                    <p>{{financials.account_number}}</p>
+                  </div>
+                </div>
+                <div>
+                  <div><label class="label-name font-medium">IFSC Code</label></div>
+                  <div>
+                    <p>{{financials.ifsc_code}}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
             }
-            
-          </div>
-          <div class="profile-footer flex justify-end gap-4 pb-4">
-            <button class="px-6 py-2 border border-gray-300 rounded bg-white text-black font-semibold hover:bg-gray-100 transition" (click)="$event.stopPropagation(); openEditEmployee()">Edit</button>
-            <button class="px-6 py-2 rounded bg-red-500 text-white font-semibold hover:bg-red-600 transition" (click)="openDeleteConfirm()">Delete</button>
           </div>
         </div>
       </div>
+       <div class="profile-footer flex justify-end gap-4 pb-4">
+    <button
+      class="px-6 py-2 border border-gray-300 rounded bg-white text-black font-semibold hover:bg-gray-100 transition"
+      (click)="$event.stopPropagation(); openEditEmployee()">Edit</button>
+    <button class="px-6 py-2 rounded bg-red-500 text-white font-semibold hover:bg-red-600 transition"
+      (click)="openDeleteConfirm()">Delete</button>
+  </div>
     </div>
   </form>
 </div>
@@ -155,7 +187,8 @@
     </div>
     <div class="delete-confirm-title">Are you sure?</div>
     <div class="delete-confirm-desc">
-      This action cannot be undone. This will permanently delete the employee profile for <span class="font-bold">{{ profileForm.value.name }}</span>.
+      This action cannot be undone. This will permanently delete the employee profile for <span class="font-bold">{{
+        profileForm.value.name }}</span>.
     </div>
     <div class="delete-confirm-actions">
       <button class="delete-cancel-btn" (click)="closeDeleteConfirm()">Cancel</button>

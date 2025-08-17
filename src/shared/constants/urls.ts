@@ -52,7 +52,7 @@ export const SAVE_LEAVE_TYPE = API_BASE_URL + "/leave-types";
 export const GET_LEAVE_POLICY_CONFIG = API_BASE_URL + "/leave-policies";
 
 //URL for leave
-
+export const APPLY_LEAVE = API_BASE_URL + "/leave/request"
 /*
 //URL for employees
 export const EMPLOYEES_API = LOCAL_BACKEND_URL + "/employees";

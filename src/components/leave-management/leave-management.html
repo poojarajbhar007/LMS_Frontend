@@ -10,8 +10,10 @@
     </p>
   </div>
 
-<nav class="nav mb-3 rounded px-2 py-1 gap-2 d-inline-flex">
-  <a href="#" class="nav-link rounded px-4 py-1 text-center flex-fill flex-sm-grow-0"
+<nav class="nav mb-3 rounded px-2 py-1 gap-2 d-flex flex-nowrap overflow-auto bg-light">
+  <a href="#"
+     class="nav-link rounded px-4 py-2 text-center text-truncate mw-100 mw-md-auto"
+     style="max-width: 160px;"
      (click)="selectedPage = 'leaveType'; $event.preventDefault()"
      [class.fw-semibold]="selectedPage === 'leaveType'"
      [class.text-dark]="selectedPage === 'leaveType'"
@@ -20,7 +22,9 @@
     Leave Types
   </a>
 
-  <a href="#" class="nav-link rounded px-4 py-1 text-center flex-fill flex-sm-grow-0"
+  <a href="#"
+     class="nav-link rounded px-4 py-2 text-center text-truncate mw-100 mw-md-auto"
+     style="max-width: 160px;"
      (click)="selectedPage = 'leavePolicy'; $event.preventDefault()"
      [class.fw-semibold]="selectedPage === 'leavePolicy'"
      [class.text-dark]="selectedPage === 'leavePolicy'"
@@ -29,7 +33,9 @@
     Leave Policy & Config
   </a>
 
-  <a href="#" class="nav-link rounded px-4 py-1 text-center flex-fill flex-sm-grow-0"
+  <a href="#"
+     class="nav-link rounded px-4 py-2 text-center text-truncate mw-100 mw-md-auto"
+     style="max-width: 160px;"
      (click)="selectedPage = 'leaveHistory'; $event.preventDefault()"
      [class.fw-semibold]="selectedPage === 'leaveHistory'"
      [class.text-dark]="selectedPage === 'leaveHistory'"
@@ -39,7 +45,8 @@
   </a>
 </nav>
 
-<div class="row scrollable-content overflow-auto" style="max-height: 70vh;">
+
+<div class="row scrollable-content overflow-auto max-h-[70vh]">
   <div class="col-lg-12 col-md-12 p-0 m-0" [ngSwitch]="selectedPage">
 
     <ng-container *ngSwitchCase="'leaveType'">
@@ -48,10 +55,6 @@
 
     <ng-container *ngSwitchCase="'leavePolicy'">
       <app-leave-policy-config></app-leave-policy-config>
-    </ng-container>
-
-    <ng-container *ngSwitchCase="'leaveSettings'">
-      <h1 class="h4 mb-1">Leave Settings</h1>
     </ng-container>
 
     <ng-container *ngSwitchCase="'leaveHistory'">

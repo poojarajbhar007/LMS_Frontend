@@ -16,7 +16,7 @@ export interface LeaveTypeRequest {
   accrual_period?: number;             // E.g. "per month", required if accrual > 0
   min_service_months?: number;         // Minimum months before eligible
   gender_eligibility: string; // E.g. "all';
-  applicable_to: string[]; // E.g. ['all', 'employees', 'contractors']
+  applicable_to: []; // E.g. ['all', 'employees', 'contractors']
 
   // Carry Forward & Encashment
   carry_forward_limit?: number;        // Required if carry_forward = true
