@@ -1,0 +1,95 @@
+<div *ngIf="open" 
+     class="modal-backdrop fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4"
+     (click)="onBackdropClick($event)">
+  
+  <div class="bg-white rounded-lg shadow-xl w-full max-w-2xl max-h-[90vh] overflow-hidden flex flex-col">
+    
+    <div class="flex items-center justify-between p-6 border-b border-gray-200">
+      <div>
+        <h2 class="text-xl font-semibold !text-[var(--THEME_COLOR_RED)]">Welcome Email Template</h2>
+        <p class="text-sm text-gray-600 mt-1">Customize the email that new employees receive when they are added to the system.</p>
+      </div>
+      <button 
+        (click)="closeModal()"
+        class="text-gray-400 hover:text-gray-600 transition-colors duration-200 p-2">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-6">
+      <form [formGroup]="emailForm" class="space-y-6">
+        
+        <div class="mb-3">
+          <label for="subject" class="block text-base font-semibold">
+            Email Subject
+          </label>
+          <input 
+            type="text" 
+            id="subject"
+            formControlName="subject"
+            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-colors duration-200"
+            placeholder="Enter email subject">
+          <div *ngIf="getFieldError('subject')" class="text-red-500 text-sm mt-1">
+            {{ getFieldError('subject') }}
+          </div>
+        </div>
+        <div class="mb-3">
+          <label for="body" class="block text-base font-semibold ">
+            Email Body
+          </label>
+          <textarea 
+            id="body"
+            formControlName="body"
+            rows="12"
+            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-colors duration-200 resize-none"
+            placeholder="Enter email body content"></textarea>
+                     <div *ngIf="getFieldError('body')" class="text-red-500 text-sm mt-1">
+             {{ getFieldError('body') }}
+           </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="footer" class="block text-base font-semibold ">
+            Email Footer
+          </label>
+          <textarea 
+            id="footer"
+            formControlName="footer"
+            rows="2"
+            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-colors duration-200 resize-none"
+            placeholder="Enter email footer content"></textarea>
+          <div *ngIf="getFieldError('footer')" class="text-red-500 text-sm mt-1">
+            {{ getFieldError('footer') }}
+          </div>
+        </div>
+
+      </form>
+    </div>
+
+    <div class="flex items-center justify-end gap-3 p-6 border-t border-gray-200 bg-gray-50">
+             <button 
+         type="button"
+         (click)="closeModal()"
+         class="px-4 py-2 !rounded-[5px] text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-full hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 transition-colors duration-200">
+         Close
+       </button>
+             <button 
+         type="button"
+         (click)="onSaveChanges()"
+         [disabled]="isSaving"
+         [class]="'px-4 !rounded-[5px] py-2 text-sm font-medium text-white border rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 transition-colors duration-200 ' + (isSaving ? 'bg-red-400 cursor-not-allowed' : 'bg-red-600 hover:bg-red-700')">
+        <span *ngIf="!isSaving">Save Changes</span>
+        <span *ngIf="isSaving" class="flex items-center gap-2">
+          <svg class="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+          Saving...
+        </span>
+      </button>
+    </div>
+
+  </div>
+</div>

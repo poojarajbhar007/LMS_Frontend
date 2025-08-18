@@ -8,10 +8,11 @@ import { EmployeeManagement as EmployeeService } from '../../shared/services/cor
 import { Employee } from '../../shared/models/responseModels/Employee';
 import { AddEmployee } from './add-employee/add-employee';
 import { Profile } from './profile/profile';
+import { CustomEmailTemplate } from './custom-email-template/custome-email-template';
 
 @Component({
   selector: 'app-employee-management',
-  imports: [CommonModule, FormsModule, MatTableModule, AddEmployee, Profile],
+  imports: [CommonModule, FormsModule, MatTableModule, AddEmployee, Profile, CustomEmailTemplate],
   templateUrl: './employee-management.html',
   styleUrl: './employee-management.css',
   standalone: true
@@ -22,6 +23,7 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
   filteredEmployees = signal<Employee[]>([]);
   showAddEmployeeModal: boolean = false;
   showProfileModal: boolean = false;
+  showEmailTemplateModal: boolean = false;
   selectedEmployeeForEdit: any = null;
   addEmployeeMode: 'add' | 'edit' = 'add';
   @ViewChild(Profile) profileComponent?: Profile;
@@ -121,7 +123,7 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
   }
 
   onEmailSettings(): void {
-    this.toastr.info('Email Settings feature clicked', 'Info');
+    this.showEmailTemplateModal = true;
   }
 
   onBulkUpload(): void {
@@ -129,6 +131,16 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
 
   closeProfileModal(): void {
     this.showProfileModal = false;
+  }
+
+  closeEmailTemplateModal(): void {
+    this.showEmailTemplateModal = false;
+  }
+
+  onEmailTemplateSaved(templateData: any): void {
+    this.toastr.success('Email template saved successfully!', 'Success');
+    // Here you can add logic to send the template data to your backend
+    console.log('Email template saved:', templateData);
   }
 
   async handleEmployeeDeleted(): Promise<void> {
