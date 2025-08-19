@@ -38,3 +38,34 @@ export interface ApplyLeaveResponse {
     leave_request?: any; // you can type this more strictly if needed
   };
 }
+
+
+
+export interface LeaveType {
+  id: number;
+  name: string;
+  code: string;
+}
+export interface LeaveHistory {
+  id: number;
+  user_id: number;
+  leave_type_id: number;
+  start_date: string; 
+  end_date: string;
+  status: string;
+  reason: string;
+  created_at: string;
+  updated_at: string;
+  days_requested: string;
+  session_1: string | null;
+  session_2: string | null;
+  cc: string | null; 
+  document: string | null;
+  assigning_manager: string | null;
+  leave_type: LeaveType;
+}
+
+export interface LeaveHistoryApiResponse {
+  success: boolean;
+  data: LeaveHistory[];
+}

@@ -1,8 +1,8 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { APPLY_LEAVE, EMPLOYEES_API, GET_COMPANY_HOLIDAYS, GET_EMPLOYEE, GET_EMPLOYEE_LEAVE } from '../../constants/urls';
-import { BehaviorSubject, Observable } from 'rxjs';
-import { ApplyLeaveResponse, Holiday, LeaveStat } from '../../models/employee-leaveModels/leave';
+import { APPLY_LEAVE, EMPLOYEES_API, GET_COMPANY_HOLIDAYS, GET_EMPLOYEE, GET_EMPLOYEE_LEAVE, LEAVE_HISTORY } from '../../constants/urls';
+import { BehaviorSubject, map, Observable, of } from 'rxjs';
+import { ApplyLeaveResponse, Holiday, LeaveHistory, LeaveHistoryApiResponse, LeaveStat } from '../../models/employee-leaveModels/leave';
 import { CookieService } from 'ngx-cookie-service';
 import { Employee } from '../../models/responseModels/Employee';
 
@@ -15,6 +15,8 @@ export class EmployeeModuleService {
   private $Holidays = new BehaviorSubject<Holiday[]>([]);
   leave$ = this.leaveSubject.asObservable();
   holiday$ = this.$Holidays.asObservable();
+  leaveHistory = new BehaviorSubject<LeaveHistory[]>([]); 
+  leaveHistory$ = this.leaveHistory.asObservable()
 
   constructor(private http:HttpClient ,private cookieService:CookieService ) {
 
@@ -25,7 +27,7 @@ export class EmployeeModuleService {
     const userStr = this.cookieService.get('loggedInUser');
 
     if (!userStr) {
-      console.error('⚠️ User not logged in or cookie missing');
+      // console.error('⚠️ User not logged in or cookie missing');
       return null;
     }
 
@@ -90,5 +92,25 @@ export class EmployeeModuleService {
     return this.http.get(EMPLOYEES_API,{headers});
 
   }
+
+
+// getLeavesHistory(): Observable<LeaveHistory[]> {
+ 
+//   return this.http.get<LeaveHistoryApiResponse>(LEAVE_HISTORY ).pipe(map( res => res.data))  ;
+// }
+
+
+getLeavesHistory():void {
+ 
+   this.http.get<LeaveHistoryApiResponse>(LEAVE_HISTORY).pipe(map(res => res.data)).subscribe(
+    {
+      next:(res)=>{
+        this.leaveHistory.next(res)
+      }
+    }
+   )  ;
+}
+
+
 
 }

@@ -3,7 +3,7 @@
 
 * {
   margin: 0px;
-  overflow: hidden;
+  /* overflow: hidden; */ 
 }
 
 @font-face {
@@ -51,4 +51,11 @@ select.form-select:focus,
 {
   border-color: #0d6efd !important;
   box-shadow: none !important;
+}
+
+
+
+.bs-datepicker-container {
+  animation: none !important;
+  transition: none !important;
 }

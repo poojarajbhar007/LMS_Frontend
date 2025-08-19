@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, HostListener, OnInit, ViewChild } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
@@ -7,18 +7,20 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
-import { FormArray, FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormArray, FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { MatAutocompleteModule, MatAutocompleteSelectedEvent } from '@angular/material/autocomplete';
-import { map, Observable, shareReplay, startWith } from 'rxjs';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
+import { Observable } from 'rxjs';
 import { EmployeeModuleService } from '../../../shared/services/core-services/employee-module-service';
 import { ApplyLeaveResponse, Holiday, LeaveStat } from '../../../shared/models/employee-leaveModels/leave';
 import { Employee } from '../../../shared/models/responseModels/Employee';
 import { ToastrService } from 'ngx-toastr';
+import { LmsCalender } from '../../lms-calender/lms-calender';
 
 @Component({
   selector: 'app-apply-leaves',
   imports: [
+    FormsModule,
     MatFormFieldModule,
     MatInputModule,
     MatSelectModule,
@@ -30,11 +32,13 @@ import { ToastrService } from 'ngx-toastr';
     CommonModule,
     ReactiveFormsModule,
     MatAutocompleteModule,
+    LmsCalender
 ],
   templateUrl: './apply-leaves.html',
   styleUrl: './apply-leaves.css'
 })
 export class ApplyLeaves implements OnInit {
+@ViewChild('dropdownWrapper', { static: true }) dropdownWrapper!: ElementRef;
 
   leaveForm: FormGroup;
   totalDays: number = 0;
@@ -43,9 +47,8 @@ export class ApplyLeaves implements OnInit {
   holidays: string[] = []
 
   employeeCtrl = new FormControl();
-  filteredEmployees!: Observable<any[]>;
   ccList: any[] = [];
-  selectedEmployees: any[] = [];
+  selectedEmployees: Employee[] = [];
   employees: Employee[] = [];
   isDisabled:boolean = false;
 
@@ -55,12 +58,16 @@ export class ApplyLeaves implements OnInit {
   leaveData$ :Observable<LeaveStat[]> | undefined ;
   selectedLeaveTypeData: any = null;
 
+  dropdownOpen = false;
+  searchTerm = '';
 
-  
+  selectedLeave: LeaveStat | null = null;
+
 
   constructor(private fb: FormBuilder, private _employeService: EmployeeModuleService,
     private toastr: ToastrService,
     private cdRef: ChangeDetectorRef,
+    private eRef: ElementRef
   ) {
     this.leaveForm = this.fb.group({
 
@@ -74,28 +81,40 @@ export class ApplyLeaves implements OnInit {
       session_2: [null],
       document: [null],
       cc: this.fb.array([]),
-
+  leaveDates: this.fb.control<{ start: Date | null; end: Date | null } | null>(
+    null,
+    Validators.required
+  ),
     });
 
+    this.leaveForm.get('leaveDates')?.valueChanges.subscribe((range: { start: Date | null, end: Date | null }) => {
+  if (range) {
+    this.leaveForm.patchValue({
+      start_date: range.start,
+      end_date: range.end,
+    }, { emitEvent: false }); // avoid infinite loop
+  }
+});
     this.leaveForm.valueChanges.subscribe(() => this.calculateLeaveDays());
-
-
-
-    this.filteredEmployees = this.employeeCtrl.valueChanges.pipe(
-      startWith(''),
-      map(value => this._filterEmployees(typeof value === 'string' ? value : value?.name || ''))
-    );
-
     this._employeService.holiday$.subscribe(res => this.holidays = res.map(res => res.date));
   } 
+
+
+@HostListener('document:mousedown', ['$event'])
+clickOutside(event: Event) {
+  const target = event.target as HTMLElement;
+  
+  if (!this.dropdownWrapper.nativeElement.contains(target)) {
+    this.dropdownOpen = false;
+  }
+}
 
   ngOnInit(): void {
     this._employeService.getAllEmployees()?.subscribe(
       {
         next: (res: any) => {
-          this.employees = res.employees;
-          this.employeeCtrl.setValue(this.employeeCtrl.value || '');
-
+          this.employees = res.employees ;
+          // this.employeeCtrl.setValue(this.employeeCtrl.value || '');
         }
       }
     )
@@ -108,48 +127,20 @@ export class ApplyLeaves implements OnInit {
 
 
 
-  private _filterEmployees(value: string): any[] {
-    const filterValue = value.toLowerCase();
-    return (this.employees || [])
-      .filter(emp => !this.selectedEmployees.some(e => e.email === emp.email))
-      .filter(emp =>
-        emp.name.toLowerCase().includes(filterValue) ||
-        emp.email.toLowerCase().includes(filterValue)
-      );
-  }
-
-  displayEmployee(employee: any): string {
-    return employee ? `${employee.name} (${employee.email})` : '';
-  }
-
-  addEmployee(event: MatAutocompleteSelectedEvent) {
-
-    const selected = event.option.value;
-
-    if (!this.selectedEmployees.some(e => e.email === selected.email)) {
-      this.selectedEmployees.push(selected)
-
-      this.ccList.push(selected);
-      const ccArray = this.leaveForm.get('cc') as FormArray;
-      ccArray.push(this.fb.control(selected.employee_id)); // store only the id
-
-    }
-
-    this.employeeCtrl.setValue('');
-
-  }
-
-  removeEmployee(emp: any) {
-    this.selectedEmployees = this.selectedEmployees.filter(e => e !== emp);
-  }
-
-
-
 
   calculateLeaveDays() {
     const from = new Date(this.leaveForm.value.start_date);
     const to = new Date(this.leaveForm.value.end_date);
+
     let days = 0;
+
+    const start = this.leaveForm.value.start_date;
+    const end = this.leaveForm.value.end_date;
+
+  if (!start || !end) {
+    this.totalDays = 0;
+    return;
+  }
 
     if (from && to && to >= from) {
       const current = new Date(from);
@@ -158,8 +149,8 @@ export class ApplyLeaves implements OnInit {
         const day = current.getDay(); // 0 = Sunday, 6 = Saturday
         const isWeekend = day === 0 || day === 6;
 
-        const currentDateStr = current.toISOString().split('T')[0]; // 'yyyy-mm-dd'
 
+        const currentDateStr = current.toLocaleDateString('en-CA'); // yyyy-mm-dd in local time
         const isHoliday = this.holidays.includes(currentDateStr);
 
         if (!isWeekend && !isHoliday) {
@@ -169,28 +160,35 @@ export class ApplyLeaves implements OnInit {
         current.setDate(current.getDate() + 1);
       }
 
-      // THIS IS ALTERNATE LOGIC 
-
-      // if (this.leaveForm.value.partialLeave) {
-      //   const session_1 = this.leaveForm.value.session_1;
-      //   const session_2 = this.leaveForm.value.session_2;
-
-      //   if (session_1 === 'second') days -= 0.5;
-      //   if (session_2 === 'first') days -= 0.5;
-      // }
-
+     
       if (this.leaveForm.value.partialLeave) {
         const session_1 = this.leaveForm.value.session_1;
         const session_2 = this.leaveForm.value.session_2;
+         const isSameDay =
+         from.getFullYear() === to.getFullYear() &&
+         from.getMonth() === to.getMonth() &&
+          from.getDate() === to.getDate();
 
-        if (session_1) {
-          days -= 0.5;
-        }
+  // Case 1: Single-day leave
+  if (isSameDay) {
+    if (session_1 === 'second_half' || session_1 === 'first_half' ) {
+      days -= 0.5; // Deduct only half day if any session is selected
+    }
 
-        if (session_2) {
-          days -= 0.5;
-        }
+  } 
+  
+  // Case 2: Multi-day leave
+  else {
+    if (session_1 === 'second_half') {
+      days -= 0.5; // First day second half → deduct half
+    }
+    if (session_2 === 'first_half') {
+      days -= 0.5; // Last day first half → deduct half
+    }
+  }
 }
+
+
     }
 
     this.totalDays = days;
@@ -205,18 +203,6 @@ export class ApplyLeaves implements OnInit {
   });
   }
 
-
-  addCcUser(event: any) {
-    const email = event.target.value;
-    const user = this.employees.find(u => u.email === email);
-    const ccArray = this.leaveForm.get('cc') as FormArray;
-
-    if (user && !this.ccList.some(u => u.email === email)) {
-      this.ccList.push(user);
-      ccArray.push(this.fb.group(user));
-    }
-    event.target.value = '';
-  }
 
   getInitials(name: string): string {
     return name
@@ -243,6 +229,8 @@ export class ApplyLeaves implements OnInit {
       start_date: this.formatDate(this.leaveForm.value.start_date),
       end_date: this.formatDate(this.leaveForm.value.end_date)
     });
+
+    console.log(this.leaveForm.value)
 
     const formData = new FormData();
 
@@ -323,14 +311,6 @@ export class ApplyLeaves implements OnInit {
   };
 
 
- selectedLeaveType: string | null = null;
-
-selectLeave(type: string) {
-  this.selectedLeaveType = type;
-  this.leaveForm.patchValue({ leave_type_id: type });
-}
-
-
 
 onFileChange(event: Event) {
 
@@ -372,6 +352,59 @@ onCancel(){
   this.selectedEmployees.length = 0;
   this.removeFile();
 
+}
+
+
+ toggleSelect(emp: Employee) {
+    if (this.isSelected(emp)) {
+      this.remove(emp);
+    } else {
+      this.selectedEmployees.push(emp);
+       const ccArray = this.leaveForm.get('cc') as FormArray;
+      ccArray.push(this.fb.control(emp.employee_id)); // store only the id
+    }
+  }
+
+   remove(emp: Employee) {
+    this.selectedEmployees = this.selectedEmployees.filter(e => e.email !== emp.email);
+     const ccArray = this.leaveForm.get('cc') as FormArray;
+      const index = ccArray.controls.findIndex(ctrl => ctrl.value === emp.employee_id);
+  
+  if (index !== -1) {
+    ccArray.removeAt(index);
+  }
+
+  }
+openDropdown() {
+    this.dropdownOpen = true;
+  }
+
+  isSelected(emp: Employee): boolean {
+    return this.selectedEmployees.some(e => e.email === emp.email);
+  }
+
+
+    filteredEmployees(): Employee[] {
+    return this.employees.filter(emp =>
+      emp.name.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+      emp.email.toLowerCase().includes(this.searchTerm.toLowerCase())
+    );
+  }
+
+
+    selectLeave(leave: LeaveStat) {
+    this.selectedLeave = leave;
+    this.leaveForm.patchValue({ leave_type_id: leave.leave_type_id });
+
+    //  this.leaveForm.get('leave_type_id')?.setValue(leave.leave_type_id);
+      this.leaveForm.get('leave_type_id')?.markAsTouched(); 
+  }
+
+  onDateRangeSelected(range: { start: Date | null, end: Date|null }) {
+  this.leaveForm.patchValue({
+    start_date: range.start,
+    end_date: range.end
+  });
 }
 
 
