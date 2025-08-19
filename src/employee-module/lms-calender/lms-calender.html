@@ -1,0 +1,39 @@
+<div class="date-range-picker">
+  <input
+    class="picker-input"
+    placeholder="Pick your leave dates"
+    [value]="displayValue"
+    readonly
+    (click)="toggleCalendar()"
+      (blur)="onTouched()"
+    type="text"
+  />
+
+  <div class="picker-popup" *ngIf="showCalendar">
+    <div class="picker-header">
+      <button (click)="prevMonth()">‹</button>
+      <span>
+        {{ currentMonth | date: 'MMMM yyyy' }}
+      </span>
+      <button (click)="nextMonth()">›</button>
+    </div>
+
+    <div class="picker-grid">
+      <div class="picker-day header" *ngFor="let day of ['Su','Mo','Tu','We','Th','Fr','Sa']">
+        {{ day }}
+      </div>
+      <ng-container *ngFor="let week of weeks">
+        <div
+          *ngFor="let date of week"
+          class="picker-day calendar-day"
+          [class.disabled]="isDisabled(date)"
+          [class.selected]="isSelected(date)"
+          [class.in-range]="isInRange(date)"
+            (click)="selectDate(date, $event);$event.stopPropagation() "   
+        >
+          {{ date?.getDate() || '' }}
+        </div>
+      </ng-container>
+    </div>
+  </div>
+</div>
