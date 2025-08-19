@@ -1,8 +1,8 @@
-<div class="container card px-4 py-3  bg-white">
+<div class="container card px-4 py-3  bg-white" *ngIf="leaveData$ | async as leave">
   <!-- Header -->
   <div class="mb-4">
     <h4 class="fw-medium">Leave Request</h4>
-    <p class="text-muted">Applied on {{ appliedDate | date: 'dd MMM, yyyy' }}</p>
+    <p class="text-muted">Applied on {{ leave.created_at| date: 'dd MMM, yyyy' }}</p>
   </div>
 
   <!-- Request Summary -->
@@ -14,24 +14,24 @@
           <span class="me-2 rounded-circle bg-warning" style="width: 10px; height: 10px;"></span>
           <span class="">Pending With</span>&nbsp;
           <!-- {{ approver }} -->
-          <span class="fw-semibold">{{ approver }}</span>
+          <span class="fw-semibold">{{ leave.assigning_manager }}</span>
         </div>
 
         <div class=" rounded-2 p-3 mb-3 text-center card1">
           <div class="row">
             <div class="col-4">
               <p class="text-muted mb-1">From Date</p>
-              <p class="fw-semibold mb-0">{{ leave.fromDate | date: 'MMMM dd, yyyy' }}</p>
-              <p class="text-muted small">Session {{ leave.session1 }}</p>
+              <p class="fw-semibold mb-0">{{ leave.start_date | date: 'MMMM dd, yyyy' }}</p>
+              <!-- <p class="text-muted small">Session {{ leave.session1 }}</p> -->
             </div>
             <div class="col-4">
               <p class="text-muted mb-1">To Date</p>
-              <p class="fw-semibold mb-0">{{ leave.toDate | date: 'MMMM dd, yyyy' }}</p>
-              <p class="text-muted small">Session {{ leave.session2 }}</p>
+              <p class="fw-semibold mb-0">{{ leave.end_date | date: 'MMMM dd, yyyy' }}</p>
+              <!-- <p class="text-muted small">Session {{ leave.session2 }}</p> -->
             </div>
             <div class="col-4">
               <p class="text-muted mb-1">Duration</p>
-              <p class="fw-bold text-warning mb-0">{{ leave.duration }}</p>
+              <p class="fw-bold text-warning mb-0">{{ leave.days_requested }}</p>
               <p class="text-muted small">Day</p>
             </div>
           </div>
@@ -40,11 +40,11 @@
         <div class="d-flex justify-content-between align-items-center">
             <div>
                  <span class="text-muted me-2">Available Balance</span>
-          <span class="fw-semibold">{{ leave.balance }}</span>
+          <span class="fw-semibold">{{ 1 }}</span>
             </div>
             <div class="mt-2">
           <span class="badge bg-light r-color border leave-status rounded-pill px-3 py-2">
-            {{ leave.type }}
+            {{ leave.leave_type.name }}
           </span>
         </div>
          
@@ -104,7 +104,7 @@
           </tr>
           <tr class="border-bottom">
             <th class="text-muted">Contact</th>
-            <td class="text-muted">{{ leave.contact }}</td>
+            <td class="text-muted">{{ 80 }}</td>
           </tr>
           <tr class="border-bottom">
             <th class="text-muted">Attachments</th>
@@ -112,10 +112,10 @@
               <div class="d-inline-flex align-items-center border p-2 rounded-3 bg-light">
                 <i class="bi bi-file-earmark-pdf-fill text-danger me-2 fs-5"></i>
                 <div class="me-3 s-text">
-                  <strong>{{ leave.attachment.name }}</strong>
-                  <div class="text-muted s-text">{{ leave.attachment.size }}</div>
+                  <strong>{{ leave.document }}</strong>
+                  <!-- <div class="text-muted s-text">{{ leave.attachment.size }}</div> -->
                 </div>
-                <a href="{{ leave.attachment.url }}" download>
+                <a href="{{ leave.document }}" download>
                   <i class="bi bi-download fs-5"></i>
                 </a>
               </div>
@@ -123,19 +123,11 @@
           </tr>
           <tr class="border-bottom">
             <th class="text-muted">CC Recipients</th>
+            
             <td>
-              <span *ngFor="let recipient of leave.ccRecipients; let last = last">
-                <span class="fw-semibold">
-                 {{ recipient.split('(')[0] }}
-                </span>
-                <span class="text-muted">
-                ({{ recipient.split('(')[1] }}
-                </span>
+        {{ parseCC(leave?.cc).join(', ') }}
 
-                <!-- {{ recipient }} -->
-                <span *ngIf="!last">, </span>
-              </span>
-            </td>
+        </td>
           </tr>
         </tbody>
       </table>
