@@ -43,6 +43,8 @@ export const GET_COMPANY_HOLIDAYS = API_BASE_URL + "/company-holidays"
 
 export const APPLY_LEAVE = API_BASE_URL + "/leave/request"
 
+export const LEAVE_HISTORY = API_BASE_URL + "/leave/requests"
+
 /*
 //URL for employees
 export const EMPLOYEES_API = LOCAL_BACKEND_URL + "/employees";
