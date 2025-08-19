@@ -2,8 +2,7 @@
 export const LOCAL_BACKEND_URL = 'http://localhost:8000/api';
 
 //Base url for api 
-//export const API_BASE_URL = 'https://lms.acelucid.com/api';
-export const API_BASE_URL = 'http://localhost:8000/api';
+export const API_BASE_URL = 'https://lms.acelucid.com/api';
 
 //URL for user login through google auth
 export const LOGIN_URL = API_BASE_URL + "/auth/redirect/google";
@@ -49,10 +48,26 @@ export const GET_LEAVE_TYPES = API_BASE_URL + "/leave-types";
 export const SAVE_LEAVE_TYPE = API_BASE_URL + "/leave-types";
 
 //URL for leave policy config
-export const GET_LEAVE_POLICY_CONFIG = API_BASE_URL + "/leave-policies";
+export const GET_LEAVE_POLICY = API_BASE_URL + "/leave-policies";
 
 //URL for leave
-export const APPLY_LEAVE = API_BASE_URL + "/leave/request"
+export const APPLY_LEAVE = API_BASE_URL + "/leave/request";
+
+//URl to Get Leave Config data
+export const Get_Leave_Config = API_BASE_URL + "/leave-config";
+
+//URL to Configure Working Hour
+export const Working_Hours = API_BASE_URL + "/leave-config/working-hours";
+
+//URL to Configure Working days
+export const Working_Days = API_BASE_URL + "/leave-config/working-days";
+
+//URL to configure fiscal Year cycle
+export const Fiscal_Year_Cycle = API_BASE_URL + "/leave-config/year-cycle";
+
+//URL to configure fiscal Year start Month
+export const Fiscal_Year_Start_Month = API_BASE_URL + "/leave-config/fiscal-year";
+
 /*
 //URL for employees
 export const EMPLOYEES_API = LOCAL_BACKEND_URL + "/employees";

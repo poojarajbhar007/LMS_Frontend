@@ -46,7 +46,7 @@
 </nav>
 
 
-<div class="row scrollable-content overflow-auto max-h-[70vh]">
+<div class="row scrollable-content overflow-y-none max-h-[70vh]">
   <div class="col-lg-12 col-md-12 p-0 m-0" [ngSwitch]="selectedPage">
 
     <ng-container *ngSwitchCase="'leaveType'">
@@ -60,12 +60,6 @@
     <ng-container *ngSwitchCase="'leaveHistory'">
       <h1 class="h4 mb-1">Leave History</h1>
     </ng-container>
-
-    <ng-container *ngSwitchDefault>
-      <!-- Optional: content for default or unknown selectedPage -->
-      <p>Select a page</p>
-    </ng-container>
-
   </div>
 </div>
 

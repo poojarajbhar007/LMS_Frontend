@@ -2,9 +2,9 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { apiResponseHandler } from '../../pipes/operators/api-response.operator';
-import {GET_LEAVE_TYPES , GET_LEAVE_POLICY_CONFIG } from '../../constants/urls';
+import { GET_LEAVE_TYPES, GET_LEAVE_POLICY, Get_Leave_Config, Fiscal_Year_Start_Month, Fiscal_Year_Cycle, Working_Days, Working_Hours } from '../../constants/urls';
 import { MessageResponse } from '../../models/responseModels/MessageResponse';
-import {LeaveTypeResponse } from '../../models/responseModels/leaveTypeResponse';
+import { LeaveTypeResponse } from '../../models/responseModels/leaveTypeResponse';
 import { LeavePolicyResponse } from '../../models/responseModels/leavePolicyResponse';
 import { LeaveTypeRequest } from '../../models/requestModels/leaveTypeRequest ';
 
@@ -29,9 +29,37 @@ export class leaveManagement {
   }
 
   getLeavePolicyConfig(): Observable<LeavePolicyResponse> {
-    return this.http.get(GET_LEAVE_POLICY_CONFIG).pipe(
+    return this.http.get(GET_LEAVE_POLICY).pipe(
       apiResponseHandler<LeavePolicyResponse>()
     );
   }
-  
+
+  getLeaveConfig(): Observable<any> {
+    return this.http.get(Get_Leave_Config).pipe(
+      apiResponseHandler<any>()
+    );
+  }
+
+  fiscalYearStart(body: any): Observable<any> {
+    return this.http.put(Fiscal_Year_Start_Month, body).pipe(
+      apiResponseHandler<any>()
+    );
+  }
+
+  fiscalYearCycle(body: any): Observable<any> {
+    return this.http.put(Fiscal_Year_Cycle, body).pipe(
+      apiResponseHandler<any>()
+    );
+  }
+
+  workingDays(body: any): Observable<any> {
+    return this.http.put(Working_Days, body).pipe(
+      apiResponseHandler<any>()
+    );
+  }
+  workingHours(body: any): Observable<any> {
+    return this.http.put(Working_Hours, body).pipe(
+      apiResponseHandler<any>()
+    );
+  }
 }

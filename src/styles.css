@@ -1,11 +1,6 @@
 @import "tailwindcss";
 @import '../node_modules/ngx-toastr/toastr.css';
 
-* {
-  margin: 0px;
-  overflow: hidden;
-}
-
 @font-face {
   font-family: 'Outfit';
   src: url('/assets/fonts/Outfit/Outfit-Regular.ttf') format('truetype');

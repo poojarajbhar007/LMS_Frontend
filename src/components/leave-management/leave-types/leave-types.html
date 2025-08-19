@@ -12,10 +12,10 @@
       </p>
     </div>
     <button type="button"
-  class="btn px-3 redbackgroundbtn rounded d-inline-flex flex-nowrap align-items-center gap-2 fw-semibold h-10 text-nowrap w-auto"
-  data-bs-toggle="modal" data-bs-target="#AddNewLeaveModal">
-  <span>Add New Leave Type</span>
-</button>
+      class="btn px-3 redbackgroundbtn rounded d-inline-flex flex-nowrap align-items-center gap-2 fw-semibold h-10 text-nowrap w-auto"
+      data-bs-toggle="modal" data-bs-target="#AddNewLeaveModal">
+      <span>Add New Leave Type</span>
+    </button>
   </div>
 
   <!-- leave Table -->
@@ -35,7 +35,7 @@
           <th class="text-secondary small text-start ">
             Notice Period
           </th>
-          <th class="text-secondary small text-start">
+          <th class="text-secondary small text-center">
             Applicable To
           </th>
           <th class="text-secondary small text-start">
@@ -85,9 +85,17 @@
           </td>
 
           <td>
-            <span class="badge rounded-pill border text-dark px-3 py-1 me-2">
-              {{ item.applicable_to || 'full-time' }}
-            </span>
+            <ng-container *ngIf="item.applicable_to?.length; else defaultPill">
+              <span *ngFor="let value of item.applicable_to" class="badge rounded-pill border text-dark px-3 py-1 me-2">
+                {{ value }}
+              </span>
+            </ng-container>
+
+            <ng-template #defaultPill>
+              <span class="badge rounded-pill border text-dark px-3 py-1 me-2">
+                full-time
+              </span>
+            </ng-template>
           </td>
 
           <!-- Applicable To -->
@@ -100,7 +108,8 @@
 
           <!-- Status -->
           <td>
-            <span [ngStyle]="{ 'background-color': item.is_active ? 'var( --SUCCESS_COLOR)' : 'var(--THEME_COLOR_RED)' }"
+            <span
+              [ngStyle]="{ 'background-color': item.is_active ? 'var( --SUCCESS_COLOR)' : 'var(--THEME_COLOR_RED)' }"
               class="badge rounded-pill border text-light px-3 py-1 me-2">
               {{ item.is_active ? 'Active' : 'Inactive' }}
             </span>
@@ -230,7 +239,7 @@
                   <div class="mb-3">
                     <label class="form-label small mb-0">Accrual Period</label>
                     <input type="number" class="form-control mb-0" formControlName="accrual_period"
-                      placeholder="Enter accrual period"  min="0" max="365"/>
+                      placeholder="Enter accrual period" min="0" max="365" />
                     <div class="text-secondary small">Required if accrual &gt; 0</div>
                   </div>
                 </div>
@@ -264,21 +273,21 @@
 
                 <div class="col-12 col-md-6 d-flex flex-column gap-2">
                   <div class="form-check">
-                    <input class="form-check-input m-1  custom-checkbox" type="checkbox" id="fullTime" [value]="'full_time'"
-                      (change)="onLeaveTypeChange($event)">
+                    <input class="form-check-input m-1  custom-checkbox" type="checkbox" id="fullTime"
+                      [value]="'full_time'" (change)="onLeaveTypeChange($event)">
                     <label class="form-check-label small" for="fullTime">Full-time</label>
                   </div>
                   <div class="form-check">
-                    <input class="form-check-input m-1  custom-checkbox" type="checkbox" id="partTime" [value]="'part_time'"
-                      (change)="onLeaveTypeChange($event)">
+                    <input class="form-check-input m-1  custom-checkbox" type="checkbox" id="partTime"
+                      [value]="'part_time'" (change)="onLeaveTypeChange($event)">
                     <label class="form-check-label small" for="partTime">Part-time</label>
                   </div>
                 </div>
 
                 <div class="col-12 col-md-6 d-flex flex-column gap-2 align-items-start">
                   <div class="form-check">
-                    <input class="form-check-input m-1  custom-checkbox" type="checkbox" id="contractor" [value]="'contractor'"
-                      (change)="onLeaveTypeChange($event)">
+                    <input class="form-check-input m-1  custom-checkbox" type="checkbox" id="contractor"
+                      [value]="'contractor'" (change)="onLeaveTypeChange($event)">
                     <label class="form-check-label small" for="contractor">Contractor</label>
                   </div>
                   <div class="form-check">
@@ -310,8 +319,7 @@
                       </div>
                       <div class="col-3 d-flex align-items-center justify-content-end">
                         <label class="toggle-switch d-inline-block position-relative">
-                          <input type="checkbox" class="d-none"
-                            [checked]="leaveTypeForm.get('carry_forward')?.value"
+                          <input type="checkbox" class="d-none" [checked]="leaveTypeForm.get('carry_forward')?.value"
                             (change)="onCarryForwardChange($event)" />
                           <div
                             class="toggle-switch-background position-absolute top-0 start-0 w-100 h-100 rounded-pill">
@@ -394,7 +402,7 @@
             <button type="button" class="btn btn-light flex-fill" (click)="clearForm()" data-bs-dismiss="modal">
               Cancel
             </button>
-            <button type="button" class="btn btn-danger flex-fill" (click)="saveLeaveType()">
+            <button type="button" class="btn btn-danger flex-fill" (click)="saveLeaveType()" data-bs-dismiss="modal">
               Save Leave Type
             </button>
           </div>
