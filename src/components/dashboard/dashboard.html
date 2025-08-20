@@ -1,44 +1,38 @@
 <div class="flex h-screen bg-[var(--BACKGROUND_COLOR)]">
 
-  <div class="sideNav w-64 bg-[var(--THEME_COLOR_WHITE)] shadow-lg border-r border-[var(--BACKGROUND_COLOR)]" [ngClass]="{'collapsed': isSidebarCollapsed}">
-    <div class="p-6 border-[var(--BACKGROUND_COLOR)] flex gap-2">
-        <div class="flex items-center justify-center" [ngClass]="{'companySideBanner': isSidebarCollapsed}">
-          <img *ngIf="!isSidebarCollapsed" [src]="companyBanner" alt="Acelucid Logo" class="h-10 w-auto sidebar-logo">
-          <img *ngIf="isSidebarCollapsed" src="assets/AL.svg" alt="AL Logo" class="h-9 p-1 w-auto sidebar-logo">
-        </div>
-        <div>
-        <button mat-icon-button 
-      (click)="toggleSidebar()"
-        class="sidebar-toggle-btn"
+  <div class="sideNav w-64 bg-[var(--THEME_COLOR_WHITE)] shadow-lg border-r border-[var(--BACKGROUND_COLOR)]"
+    [ngClass]="{'collapsed': isSidebarCollapsed}">
+    <div class="p-6 border-[var(--BACKGROUND_COLOR)] d-flex align-items-center justify-content-between gap-2">
+      <!-- Logo Section -->
+      <div class="d-flex align-items-center" [ngClass]="{'companySideBanner': isSidebarCollapsed}">
+        <img *ngIf="!isSidebarCollapsed" [src]="companyBanner" alt="Acelucid Logo" class="h-10 w-auto sidebar-logo">
+        <img *ngIf="isSidebarCollapsed" src="assets/AL.svg" alt="AL Logo" class="h-9 p-1 w-auto sidebar-logo">
+      </div>
+
+      <!-- Button Aligned to End -->
+      <button mat-icon-button (click)="toggleSidebar()" class="sidebar-toggle-btn"
         [ngClass]="{ 'collapsed': isSidebarCollapsed }"
-        [attr.aria-label]="isSidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'"
-        style="border: 0px;"
-      >
+        [attr.aria-label]="isSidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'" style="border: 0;">
         <mat-icon>{{ isSidebarCollapsed ? 'chevron_right' : 'chevron_left' }}</mat-icon>
       </button>
-      </div>
     </div>
 
-    <nav style="margin-top: 25%;">
+    <nav>
       @for (item of menuItems; track item.name) {
-        <div (click)="selectMenuItem(item)"
-          class="relative flex items-center px-6 py-3 cursor-pointer transition-colors gap-1 sideNavel-item"
-          [ngClass]="{
+      <div (click)="selectMenuItem(item)"
+        class="relative flex items-center px-6 py-3 cursor-pointer transition-colors gap-1 sideNavel-item" [ngClass]="{
             'bg-[#ffe6e6] text-[var(--THEME_COLOR_RED)]': item.active,
             'text-[var(--TEXT_COLOR_GRAY)] hover:bg-[var(--HOVER_COLOR)]': !item.active
           }">
 
-          <div *ngIf="item.active"
-          class="absolute left-0 top-0 h-full w-1 bg-[var(--THEME_COLOR_RED)] rounded-r-3xl"></div>
-
-            <img 
-              [src]="'assets/images/adminDashboardIcons/' + item.icon + (item.active ? 'Active' : '') + '.svg'"
-              [alt]="item.name"
-              class="menu-icon mr-3 p-1 icons-dashboard"
-              style="width: 24px; height: 24px;" />
-
-            <span class="font-medium menu-text">{{ item.name }}</span>
+        <div *ngIf="item.active" class="absolute left-0 top-0 h-full w-1 bg-[var(--THEME_COLOR_RED)] rounded-r-3xl">
         </div>
+
+        <img [src]="'assets/images/adminDashboardIcons/' + item.icon + (item.active ? 'Active' : '') + '.svg'"
+          [alt]="item.name" class="menu-icon mr-3 p-1 icons-dashboard" style="width: 24px; height: 24px;" />
+
+        <span class="font-medium menu-text">{{ item.name }}</span>
+      </div>
       }
     </nav>
   </div>
@@ -50,7 +44,9 @@
           <button (click)="viewNotifications()" class="text-gray-400 hover:text-gray-600 ">
             <img src="assets/images/topBarNotification.svg" alt="Notifications" class="pr-4 h-[3vh]" />
           </button>
-          <button (click)="viewProfile()" class="w-8 h-8 bg-gray-300 rounded-full hover:bg-gray-400 transition-colors relative" style="background: transparent">
+          <button (click)="viewProfile()"
+            class="w-8 h-8 bg-gray-300 rounded-full hover:bg-gray-400 transition-colors relative"
+            style="background: transparent">
             <div class="avatar-placeholder">
               {{ getInitials(currentUser) }}
             </div>

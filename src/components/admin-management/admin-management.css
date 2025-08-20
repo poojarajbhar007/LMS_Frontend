@@ -5,7 +5,8 @@
   height: 1.3rem;
   cursor: pointer;
 }
-  .toggle-switch-handle {
+
+.toggle-switch-handle {
   position: absolute;
   width: 1.1rem;
   height: 1.1rem;
@@ -23,13 +24,144 @@
   transition: background-color 0.3s ease-in-out;
 }
 
-.toggle-switch input[type="checkbox"]:checked + .toggle-switch-background {
-  background-color: #ef4444;
-  box-shadow: inset 0 0 0 0.125rem #ef4444;
+.toggle-switch input[type="checkbox"]:checked+.toggle-switch-background {
+  background-color: var(--THEME_COLOR_RED);
+  box-shadow: inset 0 0 0 0.125rem var(--THEME_COLOR_RED);
 }
 
-.toggle-switch input[type="checkbox"]:checked + .toggle-switch-background + .toggle-switch-handle {
-  transform: translateX(1.75rem); /* Adjusted to reach the right edge */
-  box-shadow: 0 0.125rem 0.3125rem rgba(0, 0, 0, 0.2), 0 0 0 0.1875rem #ef4444;
+.toggle-switch input[type="checkbox"]:checked+.toggle-switch-background+.toggle-switch-handle {
+  transform: translateX(1.75rem);
+  /* Adjusted to reach the right edge */
+  box-shadow: 0 0.125rem 0.3125rem rgba(0, 0, 0, 0.2), 0 0 0 0.1875rem var(--THEME_COLOR_RED);
 }
 
+.backgroundRed {
+  background-color: var(--ACTION_BUTTON_BACKGROUND_COLOR) !important;
+}
+
+.colorBorderRed {
+  color: var(  --SUCCESS_COLOR) !important;
+  border: 1px solid var(  --SUCCESS_COLOR) !important;
+}
+
+.heading, h2 {
+  color: var(--THEME_COLOR_RED);
+}
+
+.custombtn {
+  background-color: var(--THEME_COLOR_RED);
+  color: var(--THEME_COLOR_WHITE);
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+}
+
+/* Confirmation Modal Overlay */
+.confirm-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 10000;
+  /* High z-index */
+}
+
+/* Confirmation Modal container */
+.confirm-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  max-width: 400px;
+  max-height: 50vh;
+  background: var(--THEME_COLOR_WHITE);
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  z-index: 10001;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: var(--TEXT_COLOR_BLACK);
+}
+
+/* Header */
+.confirm-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  border-bottom: 1px solid var(--FOOTER_PARA_TEXT_COLOR);
+}
+
+.confirm-modal-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+/* Close button */
+.confirm-modal .close-btn {
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--TEXT_COLOR_GRAY);
+  line-height: 1;
+  padding: 0;
+}
+
+/* Body */
+.confirm-modal-body {
+  padding: 1rem;
+  font-size: 1rem;
+  color: var(--PARA_TEXT_COLOR);
+  overflow-y: auto;
+  max-height: calc(50vh - 120px);
+}
+
+/* Footer */
+.confirm-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 1rem;
+  border-top: 1px solid var(--FOOTER_PARA_TEXT_COLOR);
+}
+
+/* Buttons inside confirm modal */
+.confirm-modal .btn {
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  border: none;
+}
+
+/* Secondary button */
+.confirm-modal .btn-secondary {
+  background-color: var(--TEXT_COLOR_GRAY);
+  color: var(--THEME_COLOR_WHITE);
+}
+
+.confirm-modal .btn-secondary:hover {
+  background-color: var(--modal-background-color);
+}
+
+/* Danger button */
+.confirm-modal .btn-danger {
+  background-color: var(--THEME_COLOR_RED);
+  color: var(--THEME_COLOR_WHITE);
+}
+
+.confirm-modal .btn-danger:hover {
+  background-color: var(--ACTION_BUTTON_HOVER_COLOR);
+}

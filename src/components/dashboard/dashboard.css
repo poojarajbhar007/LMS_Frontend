@@ -159,10 +159,7 @@ header.expanded {
   .menu-text{
     font-size: small;
   }
-  .sideNavel-item{
-    padding-left: 7%;
-    padding-right: 1%;
-  }
+
 
   .collapsed .sideNavel-item{
     padding-left: 30%;

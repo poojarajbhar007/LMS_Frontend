@@ -4,3 +4,7 @@
   text-decoration: none;
   transform: none !important;
 }
+
+nav {
+  background-color: var(--nav-bar-background-color);
+}

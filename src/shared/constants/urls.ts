@@ -28,7 +28,8 @@ export const FINANCIALS_API = API_BASE_URL + "/financials";
 //url for  employe leave
 export const GET_EMPLOYEE_LEAVE = API_BASE_URL + "/leave/balance";
 
-//URL for admin management to get users by role
+//URL for admin management
+// to get users by role
 export const Get_USERS_BY_ROLE = API_BASE_URL + "/super-admin/employees?role=";
 
 //URL for assigning admin roles
@@ -40,8 +41,32 @@ export const REMOVE_ADMIN = API_BASE_URL + "/super-admin/remove-admin-role/";
 //url for Holidays calender
 export const GET_COMPANY_HOLIDAYS = API_BASE_URL + "/company-holidays"
 
+//URL for leave management
+// to get leave types
+export const GET_LEAVE_TYPES = API_BASE_URL + "/leave-types";
+//URL for saving leave type
+export const SAVE_LEAVE_TYPE = API_BASE_URL + "/leave-types";
 
-export const APPLY_LEAVE = API_BASE_URL + "/leave/request"
+//URL for leave policy config
+export const GET_LEAVE_POLICY = API_BASE_URL + "/leave-policies";
+
+//URL for leave
+export const APPLY_LEAVE = API_BASE_URL + "/leave/request";
+
+//URl to Get Leave Config data
+export const Get_Leave_Config = API_BASE_URL + "/leave-config";
+
+//URL to Configure Working Hour
+export const Working_Hours = API_BASE_URL + "/leave-config/working-hours";
+
+//URL to Configure Working days
+export const Working_Days = API_BASE_URL + "/leave-config/working-days";
+
+//URL to configure fiscal Year cycle
+export const Fiscal_Year_Cycle = API_BASE_URL + "/leave-config/year-cycle";
+
+//URL to configure fiscal Year start Month
+export const Fiscal_Year_Start_Month = API_BASE_URL + "/leave-config/fiscal-year";
 
 export const LEAVE_HISTORY = API_BASE_URL + "/leave/requests"
 
