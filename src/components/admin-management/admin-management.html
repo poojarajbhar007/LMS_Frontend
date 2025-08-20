@@ -1,9 +1,9 @@
 <!--  main container for admin management -->
-<div class="admin-management-container px-10 py-2">
+<div class="admin-management-container px-10 py-2 ">
   <!-- header Section -->
   <div class="flex items-center justify-between pb-2">
     <div>
-      <h2 class="text-3xl font-bold mb-0" style="color: #ff1916">
+      <h2 class="text-3xl font-bold mb-0">
         Admin Management
       </h2>
       <p class="text-[#6b7280]">
@@ -11,14 +11,14 @@
       </p>
     </div>
     <div class="mb-3 d-flex gap-2">
-      <button class="px-2 py-2 border rounded bg-light d-flex align-items-center gap-2 text-dark fw-bold fs-6"
+      <button class="px-2 py-2 border rounded backgroundRed d-flex align-items-center gap-2 text-light fw-bold fs-6"
         (click)="displayNonAdminUsers()" data-bs-toggle="modal" data-bs-target="#AssignAdminModal">
         <img src="../../assets/images/adminDashboardIcons/person_add.svg" alt="" />Assign Admin
       </button>
     </div>
   </div>
 
-  <div class="px-4 py-4 border border-secondary bg-white" style="border-radius: 20px; height: 70vh">
+  <div class="px-4 py-4 border border-secondary bg-white rounded-3 h-70vh">
     <div class="d-flex align-items-center justify-content-between flex-wrap mb-4 gap-3">
       <!-- Title Section -->
       <div>
@@ -27,26 +27,27 @@
       </div>
 
       <!-- Search & Filter Section -->
-      <div class="d-flex flex-nowrap align-items-center gap-2 w-100" style="max-width: 30vw">
+      <div class="d-flex align-items-center gap-2  max-w-30vw">
         <!-- Search Box -->
         <div class="input-group flex-grow-1">
           <span class="input-group-text bg-white border-end-0">
             <i class="bi bi-search"></i>
           </span>
-          <input type="text" class="form-control border-start-0" placeholder="Search admin..." />
+          <input type="text" class="form-control border-start-0" placeholder="Search admin..."
+            [value]="adminSearchTerm()" (input)="adminSearchTerm.set($any($event.target).value)" />
         </div>
 
         <!-- Filter Button -->
-        <button class="btn btn-light d-flex align-items-center gap-2 flex-shrink-0">
+        <!-- <button class="btn btn-light d-flex align-items-center gap-2 flex-shrink-0">
           <img src="../../assets/images/filter_alt.svg" alt="Filter" class="img-fluid" width="16" height="16" />
           <span class="fw-semibold">Filter</span>
-        </button>
+        </button> -->
       </div>
     </div>
     <!-- Admin Table -->
-    <div class="table-responsive scrollable-content overflow-auto max-h-[55vh]">
+    <div class="table-responsive scrollable-content overflow-auto max-h-[50vh]">
       <table class="table rounded">
-        <thead>
+        <thead class="table-light">
           <tr>
             <th class="text-secondary">Name & Email</th>
             <th class="text-secondary">Department</th>
@@ -56,28 +57,27 @@
         </thead>
         <tbody>
           <!-- Show users if any -->
-          <tr *ngFor="let user of adminUsers()" class="align-middle">
+          <tr *ngFor="let user of filteredAdminUsers()" class="align-middle">
             <td class="d-flex align-items-center gap-2">
               <button class="w-8 h-8 bg-light rounded-circle transition-colors relative" aria-label="View profile">
                 <div class="avatar-placeholder">{{ getInitials(user.name) }}</div>
               </button>
               <div>
                 {{ user.name }}
-                <div style="font-size: smaller; color: gray">
-                  {{ user.email }}
+                <div><small class="text-secondary"> {{ user.email }}</small>
                 </div>
               </div>
             </td>
             <td>Active</td>
             <td>
-              <span *ngIf="user.isAdmin" class="badge rounded-pill border border-danger text-danger px-3 py-1 me-2">{{
-                user.role }}</span>
+              <span *ngIf="user.isAdmin" class="badge rounded-pill colorBorderRed px-3 py-1 me-2">
+                {{ user.role }}
+              </span>
             </td>
             <td>
-              
-              <button *ngIf="user.isAdmin" style="background-color: #ef4444;" class="btn btn-sm text-white "
-                title="Remove admin privileges from this user"
-                (click)="revokeAdmin(user.id)">
+
+              <button *ngIf="user.isAdmin" class="btn btn-sm custombtn" title="Remove admin privileges from this user"
+                (click)="openConfirmModal(user.id,user.name)">
                 Revoke
               </button>
             </td>
@@ -100,35 +100,34 @@
         <button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal"></button>
         <form>
           <div>
-            <h2 class="text-3xl font-bold mb-0" style="color: #ff1916">
+            <label class="text-2xl heading font-medium mb-0">
               Assign Admin Access
-            </h2>
+            </label>
             <p class="text-[#6b7280]">
               Assign admin access by selecting the profile
             </p>
           </div>
 
-          <div class="input-group flex-grow-1">
-            <span class="input-group-text bg-light border-end-0">
-              <i class="bi bi-search"></i>
-            </span>
-            <input type="text" class="form-control border-start-0"
-              placeholder="Search by name, email, or department...." />
+          <div class="d-flex justify-content-center">
+            <div class="col-12 mb-3">
+              <div class="input-group position-relative">
+                <input type="text" class="form-control ps-5  border rounded" placeholder="Search employees..."
+                  [value]="empolyeeSearchTerm()" (input)="empolyeeSearchTerm.set($any($event.target).value)">
+                <i class="fas fa-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
+              </div>
+            </div>
           </div>
           <div class="scrollable-content max-h-[60vh] overflow-auto">
             <!-- List of employees -->
-            <div *ngFor="let user of Employees()" class="mt-3 border p-2 rounded d-flex align-items-center gap-2">
-              <button class="btn p-0 rounded-circle" style="
-                width: 32px;
-                height: 32px;
-                background-color: rgb(237, 237, 237);
-              " aria-label="View profile">
+            <div *ngFor="let user of filteredEmployees()"
+              class="mt-3 border p-2 rounded d-flex align-items-center gap-2">
+              <button class="btn p-0 w-8 h-8 rounded-full bg-[#ededed]" aria-label="View profile">
                 <div class="avatar-placeholder">{{ getInitials(user.name) }}</div>
               </button>
 
               <div>
                 {{ user.name }}
-                <div style="font-size: smaller; color: gray">{{user.email}}</div>
+                <div><small class="text-secondary">{{user.email}}</small></div>
               </div>
 
               <!-- custom toggle -->
@@ -158,5 +157,21 @@
         </div>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- Confirmation Modal -->
+<div class="confirm-modal-overlay" *ngIf="isConfirmModalOpened" (click)="closeConfirmModal()"></div>
+<div class="confirm-modal" *ngIf="isConfirmModalOpened" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="confirm-modal-header">
+    <h2 id="modalTitle">Confirm Action</h2>
+    <button class="close-btn" aria-label="Close" (click)="closeConfirmModal()">×</button>
+  </div>
+  <div class="confirm-modal-body">
+    Are you sure you want to revoke admin privileges from <strong>{{ selectedUserName }}</strong>?
+  </div>
+  <div class="confirm-modal-footer">
+    <button class="btn btn-secondary" (click)="closeConfirmModal()">Cancel</button>
+    <button class="btn btn-danger" (click)="confirmRevoke()">Yes, Revoke</button>
   </div>
 </div>

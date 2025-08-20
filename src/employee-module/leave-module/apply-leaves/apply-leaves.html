@@ -1,0 +1,277 @@
+<div class=" d-flex justify-content-center">
+<form [formGroup]="leaveForm" (ngSubmit)="onSubmit()" class="p-5 bg-white rounded shadow-sm col-12">
+
+  <h5><i class="bi bi-calendar3 me-2"></i> Apply for leave</h5>
+  <p class="text-muted"> Complete the form below to submit your leave application</p>
+ 
+<div class="mb-3 col-md-12">
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <label class="form-label mb-0 ">Leave Type</label>
+    <div class="leave-balance-box">
+      Leave Balance: <span class="days">{{ selectedLeaveTypeData?.remaining || '0 days' }}</span>
+    </div>
+  </div>
+    <div class="dropdown w-100">
+    <!-- Button showing selected value -->
+    <button
+      class="btn btn-white border dropdown-toggle w-100 text-start"
+      type="button"
+      id="leaveDropdown"
+      data-bs-toggle="dropdown"
+      aria-expanded="false"
+    >
+      {{ selectedLeave?.leave_type_name || 'Select Leave Type' }}
+    </button>
+
+    <!-- Dropdown menu -->
+    <ul class="dropdown-menu w-100" aria-labelledby="leaveDropdown">
+      <li
+        *ngFor="let leave of leaveCards"
+        (click)="selectLeave(leave)"
+        class="dropdown-item"
+        [ngClass]="{
+          'active': selectedLeave?.leave_type_id === leave.leave_type_id,
+          
+        }"
+      >
+        {{ leave.leave_type_name }}
+      </li>
+    </ul>
+  </div>
+
+  <!-- Validation error -->
+  <div
+    *ngIf="leaveForm.get('leave_type_id')?.invalid && leaveForm.get('leave_type_id')?.touched"
+    class="text-danger mt-1"
+  >
+    Please select a leave type
+  </div>
+</div>
+  
+
+  <div class="mb-3 col-md-6 col-sm-12">
+    <label class="form-label ">Select Leave Duration</label>
+    <div>
+        <app-lms-calender [holidays]="holidays" formControlName="leaveDates"></app-lms-calender>
+<div  class="text-danger small mt-1" *ngIf="leaveForm.get('leaveDates')?.hasError('required') && leaveForm.get('leaveDates')?.touched">
+    Please select both start and end date.
+  </div>
+
+  <div class="text-danger small mt-1" *ngIf="leaveForm.get('leaveDates')?.hasError('endDateMissing')">
+    End date is required if start date is selected.
+  </div>
+    </div>
+  </div>
+  
+
+
+  <div  ngClass=" col-md-6 col-sm-12 mb-3 "  *ngIf="!leaveForm.get('start_date')?.invalid && !leaveForm.get('end_date')?.invalid" class="border rounded p-2">
+  <label class="form-label fw-medium">Apply Half Day?</label>
+  <div class="form-check form-switch d-flex align-items-center px-1 justify-content-between ">
+  <label class="form-check-label mb-0" for="partialLeaveSwitch">
+    <p style="font-size: 13px;" class="mb-0 ms-0">
+      Turn ON to apply for half-day leave on selected dates.
+    </p>
+  </label>
+  <input
+    type="checkbox"
+    class="form-check-input ms-2"
+    id="partialLeaveSwitch"
+    formControlName="partialLeave"
+    (change)="togglePartialLeave($event)"
+  />
+</div>
+  <ng-container *ngIf="showPartialLeave" >
+  <div   class="bg-danger bg-opacity-10 px-3 py-2 rounded mb-3 d-flex justify-content-between align-items-center">
+    <div>
+      <strong>{{ leaveForm.value.start_date | date: 'd MMMM yyyy' }}</strong>
+    </div>
+    <div class="d-flex gap-3">
+      <label class="form-check-label">
+        <input type="radio" name="session_1" value="first_half" formControlName="session_1" class="form-check-input me-1" />
+        First half
+      </label>
+      <label class="form-check-label">
+        <input type="radio" name="session_1" value="second_half" formControlName="session_1" class="form-check-input me-1" />
+        Second half
+      </label>
+    </div>
+  </div>
+
+  <ng-container *ngIf="(leaveForm.value.start_date | date:'yyyy-MM-dd') != (leaveForm.value.end_date | date:'yyyy-MM-dd')" >
+  <div class="bg-danger bg-opacity-10 px-3 py-2 rounded d-flex justify-content-between align-items-center">
+    <div>
+      <strong>{{ leaveForm.value.end_date | date: 'd MMMM yyyy' }}</strong>
+    </div>
+    <div class="d-flex gap-3">
+      <label class="form-check-label">
+        <input type="radio" name="session_2" value="first_half" formControlName="session_2" class="form-check-input  me-1" />
+        First half
+      </label>
+      <label class="form-check-label">
+        <input type="radio" name="session_2" value="second_half" formControlName="session_2" class="form-check-input me-1" />
+        Second half
+      </label>
+    </div>
+  </div>
+  </ng-container>
+  </ng-container>
+</div>
+
+  <div class="leave-summary mb-3 ">
+  <div>  <label class="form-label ">Leave Summary</label>
+</div>
+
+  <div class="summary-box">
+    Applying for: <span class="days">{{ totalDays | number:'1.0' }}</span> days
+  </div>
+</div>
+
+
+
+<div class=" mb-3">
+  <div>
+    <label class="form-label ">Reporting Manager</label>
+  </div>
+  <div class="manager-card">
+    <img
+      src="assets/man.png"
+      alt="Manager Photo"
+      class="manager-avatar"
+    />
+
+    <div>
+      <div class="manager-name"> Birobin </div>
+      <div class="manager-email"> manageracelucid.com </div>
+    </div>
+  </div>
+</div>
+
+
+
+<div class="col-5 mb-3">
+  <label class="form-label ">CC To</label>
+
+  <div class="position-relative" #dropdownWrapper>
+    <input
+      type="text"
+      placeholder="Search and select employees to notify"
+      class="form-control"
+      (focus)="openDropdown()"
+      (click)="!dropdownOpen && openDropdown()"
+      [(ngModel)]="searchTerm"
+      [ngModelOptions]="{ standalone: true }"
+    />
+
+    @if (dropdownOpen) {
+      <div class="position-absolute top-100 start-0 bg-white border rounded mt-1 shadow-sm z-3" style="max-height: 12rem; overflow-y: auto;">
+        <div class="sticky-top bg-white p-2 border-bottom">
+          <input
+            type="text"
+            placeholder="Search employees..."
+            class="form-control "
+            [(ngModel)]="searchTerm"
+            [ngModelOptions]="{ standalone: true }"
+          />
+        </div>
+        @for (emp of filteredEmployees(); track emp.email) {
+          <div
+            class="px-3 py-2 d-flex justify-content-between align-items-center dropdown-item"
+            style="cursor: pointer;"
+            (click)="toggleSelect(emp)"
+          >
+            <div>
+              <div class="fw-medium">{{ emp.name }}</div>
+              <div class="small text-muted">{{ emp.email }}</div>
+            </div>
+            @if (isSelected(emp)) {
+              <span class="text-danger fw-bold">✔</span>
+            }
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="d-flex flex-wrap gap-2 mb-2 mt-2">
+    <span *ngFor="let emp of selectedEmployees" class="custom-badge  d-flex align-items-center">
+      {{ emp.name }}
+      <button type="button" class="btn-close  ms-2" aria-label="Remove" (click)="remove(emp)"></button>
+    </span>
+  </div>
+</div>
+
+<div class="mb-3">
+    <label class="form-label">Reason for Leave <span class="text-danger">*</span></label>
+    <textarea  formControlName="reason" class="form-control" rows="3" placeholder="Please provide a reason for your leave request"></textarea>
+  </div>
+
+
+ 
+
+
+  <div class="mb-3">
+  <!-- Attach Files Button -->
+  <label class="attach-btn" for="fileUpload">
+    <i class="bi bi-paperclip me-1 text-danger"></i> Attach Files
+  </label>
+  <input 
+    id="fileUpload" 
+    type="file" 
+    class="d-none"
+    accept=".pdf"
+    (change)="onFileChange($event)"
+  />
+  <p class="text-danger" style="font-size: 10px;" >* File Size must be less than 2mb</p>
+  @if (leaveForm.controls['document'].hasError('fileSize') || (leaveForm.controls['document'].touched)) {
+  <div class="text-danger">
+    File size must be less than 2MB.
+  </div>
+}
+
+  <!-- File Preview -->
+   @if(selectedFile){
+  <div 
+    class="file-preview mt-2 p-2 d-flex align-items-center justify-content-between"
+  >
+    <div class="d-flex align-items-center">
+    <img src="assets/images/pdf.svg" alt="PDF" class="me-2" style="width: 20px; height: 20px;">
+      <span>{{ selectedFile.name }}</span>
+      <small class="text-muted ms-2">
+        ({{ (selectedFile.size / 1024).toFixed(1) }} KB)
+      </small>
+    </div>
+    <button 
+      type="button" 
+      class="btn btn-sm btn-outline-danger"
+      (click)="removeFile()"
+    >
+      &times;
+    </button>
+  </div>
+}
+</div>
+   
+
+  <hr>
+  <div class="d-flex justify-content-end mt-3">
+  <button 
+    type="button" 
+    class="btn btn-outline-secondary me-2"
+    (click)="onCancel()"
+  >
+    Cancel
+  </button>
+  <button 
+    type="submit" 
+    class="btn btn-danger"
+   [disabled]="leaveForm.invalid || isDisabled "
+  >
+    Submit
+  </button>
+</div>
+
+</form>
+
+
+</div>

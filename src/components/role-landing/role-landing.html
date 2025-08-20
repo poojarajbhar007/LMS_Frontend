@@ -7,7 +7,7 @@
             <p class="text-[#6F6C8F]" style="font-weight: 500;">Please choose your role to continue:</p>
         </div>
         <button (click)="selectRole(Role.SuperAdmin)">
-            <div class="group bg-[var(--NEUTRAL_BUTTON_BACKGROUND_COLOR)] text-[var(--NEUTRAL_BUTTON_TEXT_COLOR)] border rounded-xl  flex items-center gap-2  cursor-pointer hover:bg-[var(--ACTION_BUTTON_HOVER_COLOR)] transition" style="padding: 0px 3%;">
+            <div class="group bg-[var(--NEUTRAL_BUTTON_BACKGROUND_COLOR)] text-[var(--NEUTRAL_BUTTON_TEXT_COLOR)] border rounded-xl  flex items-center gap-2  cursor-pointer hover:bg-[var(--THEME_COLOR_RED)] transition" style="padding: 0px 3%;">
                 <div id="shield" class="bg-[var(--USER_ICON_BACKGROUND_COLOR)] bg-opacity-20 rounded-xl p-2 w-[22%] group-hover:bg-[var(--ADMIN_ICON_BACKGROUND_COLOR)]">
                     <img src="assets/images/GreyShield.svg" alt="Shield" class="shield-icon group-hover-shield"/>
                 </div>
@@ -18,7 +18,7 @@
             </div>
         </button>
         <button (click)="selectRole(Role.Employee)">
-            <div class="group border rounded-xl  flex items-center gap-2 text-left cursor-pointer hover:bg-[var(--ACTION_BUTTON_HOVER_COLOR)] transition" style="padding: 0px 3%; margin-bottom: 4%;">
+            <div class="group border rounded-xl  flex items-center gap-2 text-left cursor-pointer hover:bg-[var(--THEME_COLOR_RED)] transition" style="padding: 0px 3%; margin-bottom: 4%;">
                 <div id="emp-icon" class="bg-[var(--USER_ICON_BACKGROUND_COLOR)] bg-opacity-20 rounded-xl p-2 w-[22%] group-hover:bg-[var(--ADMIN_ICON_BACKGROUND_COLOR)] ">
                     <img src="assets/images/GreyEmp.svg" alt="Employee" class="emp-icon group-hover-emp" />
                 </div>

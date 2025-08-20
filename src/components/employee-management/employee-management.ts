@@ -1,4 +1,4 @@
-import { Component, OnInit, AfterViewInit, ViewChild, effect, signal, computed } from '@angular/core';
+import { Component, OnInit, AfterViewInit, ViewChild, effect, signal, computed, Signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatTableModule } from '@angular/material/table';
@@ -19,9 +19,8 @@ import { BulkUpload } from './bulk-upload/bulk-upload';
   standalone: true
 })
 export class EmployeeManagement implements OnInit, AfterViewInit {
-  searchTerm: string = '';
-  employees = signal<Employee[]>([]);
-  filteredEmployees = signal<Employee[]>([]);
+  employeeSearchTerm = signal('');
+  employees = signal<Employee[]>([]); 
   showAddEmployeeModal: boolean = false;
   showProfileModal: boolean = false;
   showEmailTemplateModal: boolean = false;
@@ -45,7 +44,7 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
 
   ngAfterViewInit() {
     setTimeout(() => {
-      this.filteredEmployees.set([...this.employees()]);
+      this.employees.set([...this.employees()]);
     });
   }
 
@@ -55,7 +54,7 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
         this.employeeService.getAllEmployees()
       );
       if (result !== null && result !== undefined) {
-        this.filteredEmployees.set(result.employees);
+        this.employees.set(result.employees);
         return;
       } else {
         const error = this.fetchResource.error();
@@ -70,21 +69,18 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
     }
   }
 
-  onSearch(): void {
-    if (!this.searchTerm.trim()) {
-      this.filteredEmployees.set([...this.employees()]);
-      return;
-    }
-    const searchLower = this.searchTerm.toLowerCase();
-    this.filteredEmployees.set(
-      this.employees().filter(employee =>
-        employee.name.toLowerCase().includes(searchLower) ||
-        employee.email.toLowerCase().includes(searchLower) ||
-        employee.employee_id.toLowerCase().includes(searchLower) ||
-        employee.designation.toLowerCase().includes(searchLower)
-      )
-    );
-  }
+filteredEmployees = computed(() => {
+  const term = this.employeeSearchTerm().toLowerCase().trim();
+
+  if (!term) return this.employees();
+
+  return this.employees().filter(employee =>
+    employee.name?.toLowerCase().includes(term) ||
+    employee.email?.toLowerCase().includes(term) ||
+    employee.employee_id?.toLowerCase().includes(term) ||
+    employee.designation?.toLowerCase().includes(term)
+  );
+});
 
   async viewEmployee(employee_id: string | number): Promise<void> {
     this.selectedEmployee.set(null);

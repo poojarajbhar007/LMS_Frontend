@@ -1,6 +1,9 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { EmployeeModuleService } from '../../../shared/services/core-services/employee-module-service';
+import { LeaveHistory } from '../../../shared/models/employee-leaveModels/leave';
+import { filter, map, Observable } from 'rxjs';
 
 @Component({
   selector: 'app-pending-leave-detail',
@@ -10,45 +13,29 @@ import { ActivatedRoute } from '@angular/router';
 })
 export class PendingLeaveDetail {
 
-   appliedDate = new Date('2025-07-09');
-   approver = 'John Doe';
-
-   approvalDate = '09 July, 2025';
-   approvalTime = '11:11 PM';
+  leaveData$!: Observable<LeaveHistory | undefined>;
 
 
-
-  leave = {
-    fromDate: new Date('2025-07-10'),
-    toDate: new Date('2025-07-10'),
-    duration: '01',
-    session1: 1,
-    session2: 2,
-    balance: '01',
-    type: 'Casual Leave - CL',
-    reason:
-      'Medical appointment and recovery period as recommended by my physician. I have attached the medical certificate for your reference.',
-    contact: '67XXXXXXXX',
-    attachment: {
-      name: 'medical.certificate.pdf',
-      size: '145 KB · PDF document',
-      url: '/assets/files/medical.certificate.pdf',
-    },
-    ccRecipients: [
-      'Olivia Martin(AL075)',
-      'Olivia Martin(AL075)',
-      'Olivia Martin(AL075)',
-      'Olivia Martin(AL075)',
-    ],
-  };
-
-
-  constructor(private route: ActivatedRoute) {}
+  constructor(private route: ActivatedRoute, private _leaveService:EmployeeModuleService ) {}
 
 ngOnInit() {
-  const leaveId = this.route.snapshot.paramMap.get('id');
+  const leaveId = this.route.snapshot.paramMap.get('id') ;
   console.log('Leave ID:', leaveId);
   // Use leaveId to fetch detail data
+  if(leaveId){
+   this.leaveData$ =  this._leaveService.leaveHistory$.pipe(map((res:LeaveHistory[]) => res.find(leave => leave.id == Number(leaveId ))))
+    
+  }
+}
+
+parseCC(cc: string | null | undefined): string[] {
+  if (!cc) return []; // handle null
+  try {
+    return JSON.parse(cc);  // convert string → array
+  } catch (e) {
+    console.error("Invalid CC format", e);
+    return [];
+  }
 }
 
 

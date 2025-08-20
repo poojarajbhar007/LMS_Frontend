@@ -1,22 +1,25 @@
 <div class="modal-overlay">
   <div class="modal-dialog" [class.blur-loading]="loading && step < 2">
     <div class="modal-header">
-      <span class="modal-title" style="height: 10vh;">{{ mode === 'edit' ? 'Edit Employee' : 'Add New Employee' }}</span>
-      <p class="text-[#6F6C8F]" style="height: 10vh;">{{ mode === 'edit' ? "Update the employee's main details." : 'Fill in the details below to add a new employee to the system' }}</p>
+      <span class="modal-title">{{ mode === 'edit' ? 'Edit Employee' : 'Add New Employee' }}</span>
+      <p class="text-[#6F6C8F]">{{ mode === 'edit' ? "Update the employee's main details." : 'Fill in the details below
+        to add a new employee to the system' }}</p>
       <button type="button" (click)="onClose()" class="close-btn">&times;</button>
     </div>
-    <div class="stepper-wrapper">
-      <div class="stepper">
-        <div class="step-circle" [class.active]="step === 1" [class.completed]="step > 1">1</div>
-        <div class="step-line-container">
-          <div class="step-line-left" [class.filled]="step > 1"></div>
-          <div class="step-line-right"></div>
+    <div class="stepper-Cover">
+      <div class="stepper-wrapper">
+        <div class="stepper ">
+          <div class="step-circle" [class.active]="step === 1" [class.completed]="step > 1">1</div>
+          <div class="step-line-container">
+            <div class="step-line-left" [class.filled]="step > 1"></div>
+            <div class="step-line-right"></div>
+          </div>
+          <div class="step-circle" [class.active]="step === 2">2</div>
         </div>
-        <div class="step-circle" [class.active]="step === 2">2</div>
-      </div>
-      <div class="step-labels">
-        <span [class.active]="step === 1">Employee Details</span>
-        <span [class.active]="step === 2">Financial & Compliance</span>
+        <div class="step-labels">
+          <span [class.active]="step === 1">Employee Details</span>
+          <span [class.active]="step === 2">Financial & Compliance</span>
+        </div>
       </div>
     </div>
     <div class="modal-content">
@@ -25,207 +28,257 @@
           <div class="profile-upload-row">
             <div class="profile-upload">
               <div class="profile-img-placeholder h-[20vh] relative ">
-                <img src="assets/images/GroupAddEmp.svg" alt="Add Employee" class="profile-svg" style="width: 60%; height: 75%; display: block; margin: 2% auto;" />
+                <img src="assets/images/GroupAddEmp.svg" alt="Add Employee" class="profile-svg"
+                  style="width: 60%; height: 75%; display: block; margin: 2% auto;" />
                 <label class="profile-upload-label">
-                  <input type="file" style="display:none" />
+                  <input type="file " style="display:none" />
                 </label>
               </div>
             </div>
           </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label class="label-name font-medium">Full Name</label>
-              <input formControlName="name" [placeholder]="mode === 'add' ? 'e.g. John Doe' : ''" />
-              <ng-container *ngIf="employeeForm.get('name') as nameCtrl">
-                <p *ngIf="(nameCtrl.touched || nameCtrl.dirty) && nameCtrl.errors" class="text-red-500 text-sm" style="margin-top: 0px; margin-bottom: 0%;">
-                  <span *ngIf="nameCtrl.errors['required']; else nameInvalid">
-                    Name is required.
-                  </span>
-                  <ng-template #nameInvalid>
-                    <span *ngIf="nameCtrl.errors['invalidFullName']">
-                      Please enter a valid full name
+          <div class="row g-3 mb-2">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label class="label-name fw-medium">Full Name</label>
+                <input class="form-control custom-input" formControlName="name"
+                  [placeholder]="mode === 'add' ? 'e.g. John Doe' : ''" />
+                <ng-container *ngIf="employeeForm.get('name') as nameCtrl">
+                  <p *ngIf="(nameCtrl.touched || nameCtrl.dirty) && nameCtrl.errors"
+                    class="text-danger small mt-1 mb-0">
+                    <span *ngIf="nameCtrl.errors['required']; else nameInvalid">
+                      Name is required.
                     </span>
-                  </ng-template>
-                </p>
-              </ng-container>
-            </div>
-            <div class="form-group">
-              <label class="label-name font-medium">Email Address</label>
-              <input formControlName="email" [placeholder]="mode === 'add' ? 'e.g. john.doe@email.com' : ''" />
-              <ng-container *ngIf="employeeForm.get('email') as emailCtrl">
-                <p *ngIf="(emailCtrl.touched || emailCtrl.dirty) && emailCtrl.errors" class="text-red-500 text-sm "style="margin-top: 0px; margin-bottom: 0%;">
-                  <span *ngIf="emailCtrl.errors['required']; else emailFormat">
-                    Email is required
-                  </span>
-                  <ng-template #emailFormat>
-                    <span *ngIf="emailCtrl.errors['email']; else emailDomain">
-                      Invalid email format
-                    </span>
-                    <ng-template #emailDomain>
-                      <span *ngIf="emailCtrl.errors['acelucidDomain']">
-                        Email must end with &#64;acelucid.com.
+                    <ng-template #nameInvalid>
+                      <span *ngIf="nameCtrl.errors['invalidFullName']">
+                        Please enter a valid full name
                       </span>
                     </ng-template>
-                  </ng-template>
-                </p>
-              </ng-container>
+                  </p>
+                </ng-container>
+              </div>
             </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label class="label-name font-medium">Department/Team</label>
-              <input formControlName="department" [placeholder]="mode === 'add' ? 'e.g. Engineering' : ''" />
-              <ng-container *ngIf="employeeForm.get('department') as departmentCtrl">
-                <p *ngIf="(departmentCtrl.touched || departmentCtrl.dirty) && departmentCtrl.errors?.['required']" class="text-red-500 text-sm" style="margin-top: 0px; margin-bottom: 0%;">Department is required</p>
-              </ng-container>
-            </div>
-            <div class="form-group">
-              <label class="label-name font-medium">Designation/Job Title</label>
-              <input formControlName="designation" [placeholder]="mode === 'add' ? 'e.g. Software Engineer' : ''" />
-              <ng-container *ngIf="employeeForm.get('designation') as designationCtrl">
-                <p *ngIf="(designationCtrl.touched || designationCtrl.dirty) && designationCtrl.errors?.['required']" class="text-red-500 text-sm" style="margin-top: 0px; margin-bottom: 0%;">Designation is required</p>
-              </ng-container>
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group" style="width: 48%; height: 12vh;">
-              <label class="label-name font-medium">Date of Joining</label>
-              <mat-form-field appearance="outline" style="width: 100%;">
-                <input
-                  type="text"
-                  matInput
-                  [matDatepicker]="picker1"
-                  formControlName="joining_date"
-                  placeholder="dd-mm-yyyy"
-                  readonly
-                />
-                <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
-                <mat-datepicker #picker1></mat-datepicker>
-              </mat-form-field>
-            </div>
-            <div class="form-group flex flex-col" style="width: 48%; height: 12vh;">
-              <label class="label-name font-medium">Employment Type</label>
-              <select formControlName="type" [ngClass]="{'placeholder': !employeeForm.get('type')?.value}" [attr.placeholder]="mode === 'add' ? 'Select type' : null" style="padding-top: 3%;padding-bottom: 3%;">
-                <option value="" disabled hidden>Select type</option>
-                <option>Full-time</option>
-                <option>Part-time</option>
-                <option>Contract</option>
-                <option>Intern</option>
-              </select>
-              <ng-container *ngIf="employeeForm.get('type') as typeCtrl">
-                <p *ngIf="(typeCtrl.touched || typeCtrl.dirty) && typeCtrl.errors" class="text-red-500 text-sm" style="margin-top: 0px; margin-bottom: 0%;">
-                  <span *ngIf="typeCtrl.errors['required']">Employment type is required</span>
-                </p>
-              </ng-container>
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group flex flex-col "style="width: 100%; height: 12vh;">
-              <label class="label-name font-medium">Assigning Manager</label>
-              <select formControlName="assigning_manager" [ngClass]="{'placeholder': !employeeForm.get('assigning_manager')?.value}" [attr.placeholder]="mode === 'add' ? 'Select a manager' : null" style="padding-top: 2%;padding-bottom: 2%;">
-                <option value="" disabled selected hidden>Select a manager</option>
-              </select>
-            </div>
-          </div>
-          <div class="section-label py-3"><h5>Personal Information (Optional)</h5></div>
-          <div class="form-row" style="margin-bottom: 2%;">
-            <div class="form-group" style="width: 48%;">
-              <label class="label-name font-medium">Phone Number</label>
-              <input
-                type="text"
-                inputmode="numeric"
-                pattern="[0-9]*"
-                formControlName="phone_number"
-                [placeholder]="mode === 'add' ? 'e.g. 9876543210' : ''"
-                (keypress)="allowOnlyNumbers($event)"
-              />
-              <ng-container *ngIf="employeeForm.get('phone_number') as phoneCtrl">
-                <p *ngIf="(phoneCtrl.touched || phoneCtrl.dirty) && phoneCtrl.errors" class="text-red-500 text-sm" style="margin-top: 0px; margin-bottom: 0%;">
-                  <span *ngIf="phoneCtrl.errors['required']; else phoneInvalid">
-                    Phone number is required.
-                  </span>
-                  <ng-template #phoneInvalid>
-                    <span *ngIf="phoneCtrl.errors['invalidPhoneNumber']">
-                      Invalid phone number
+
+            <div class="col-md-6">
+              <div class="form-group">
+                <label class="label-name fw-medium">Email Address</label>
+                <input class="form-control custom-input" formControlName="email"
+                  [placeholder]="mode === 'add' ? 'e.g. john.doe@email.com' : ''" />
+                <ng-container *ngIf="employeeForm.get('email') as emailCtrl">
+                  <p *ngIf="(emailCtrl.touched || emailCtrl.dirty) && emailCtrl.errors"
+                    class="text-danger small mt-1 mb-0">
+                    <span *ngIf="emailCtrl.errors['required']; else emailFormat">
+                      Email is required
                     </span>
-                  </ng-template>
-                </p>
-              </ng-container>
-            </div>
-            <div class="form-group flex flex-col dob" style="width: 48%; height: 12vh;">
-              <label class="label-name font-medium">Date of Birth</label>
-              <mat-form-field appearance="outline" style="width: 100%;">
-                <input
-                  type="text"
-                  matInput
-                  [matDatepicker]="picker2"
-                  formControlName="dob"
-                  placeholder="dd-mm-yyyy"
-                  readonly
-                />
-                <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
-                <mat-datepicker #picker2></mat-datepicker>
-              </mat-form-field>
+                    <ng-template #emailFormat>
+                      <span *ngIf="emailCtrl.errors['email']; else emailDomain">
+                        Invalid email format
+                      </span>
+                      <ng-template #emailDomain>
+                        <span *ngIf="emailCtrl.errors['acelucidDomain']">
+                          Email must end with &#64;acelucid.com.
+                        </span>
+                      </ng-template>
+                    </ng-template>
+                  </p>
+                </ng-container>
+              </div>
             </div>
           </div>
-          <div class="form-row">
-            <div class="form-group flex flex-col" style="width: 48%;">
-              <label class="label-name font-medium">Gender</label>
-              <select formControlName="gender" [ngClass]="{'placeholder': !employeeForm.get('gender')?.value}" [attr.placeholder]="mode === 'add' ? 'Select gender' : null" style="padding-top: 3%;padding-bottom: 3%;">
-                <option value="" disabled selected hidden>Select gender</option>
-                <option>Male</option>
-                <option>Female</option>
-                <option>Other</option>
-              </select>
+
+
+          <div class="row g-3 mb-2">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label class="label-name fw-medium">Department/Team</label>
+                <input class="form-control custom-input" formControlName="department"
+                  [placeholder]="mode === 'add' ? 'e.g. Engineering' : ''" />
+                <ng-container *ngIf="employeeForm.get('department') as departmentCtrl">
+                  <p *ngIf="(departmentCtrl.touched || departmentCtrl.dirty) && departmentCtrl.errors?.['required']"
+                    class="text-danger small mt-1 mb-0">
+                    Department is required
+                  </p>
+                </ng-container>
+              </div>
             </div>
-            <div class="form-group flex flex-col" style="width: 48%;">
-              <label class="label-name font-medium">Blood Group</label>
-              <select formControlName="bloodgroup" [ngClass]="{'placeholder': !employeeForm.get('bloodgroup')?.value}" [attr.placeholder]="mode === 'add' ? 'Select blood group' : null" style="padding-top: 3%;padding-bottom: 3%;"
-              >
-                <option value="" disabled selected hidden>Select blood group</option>
-                <option>A+</option>
-                <option>A-</option>
-                <option>B+</option>
-                <option>B-</option>
-                <option>AB+</option>
-                <option>AB-</option>
-                <option>O+</option>
-                <option>O-</option>
-              </select>
-            </div>
-          </div>
-          <div class="form-row textArea">
-            <div class="form-group flex flex-col w-[100%]" style="height: 20vh; gap: 7%;">
-              <label class="label-name font-medium">Address</label>
-              <textarea formControlName="address" [placeholder]="mode === 'add' ? 'e.g. 123 Main St, City, State' : ''" style="padding: 8px 12px; height: 20vh;
-              border: 1px solid #ddd;
-              border-radius: 4px;
-              font-size: 1rem;"></textarea>
+
+            <div class="col-md-6">
+              <div class="form-group">
+                <label class="label-name fw-medium">Designation/Job Title</label>
+                <input class="form-control custom-input" formControlName="designation"
+                  [placeholder]="mode === 'add' ? 'e.g. Software Engineer' : ''" />
+                <ng-container *ngIf="employeeForm.get('designation') as designationCtrl">
+                  <p *ngIf="(designationCtrl.touched || designationCtrl.dirty) && designationCtrl.errors?.['required']"
+                    class="text-danger small mt-1 mb-0">
+                    Designation is required
+                  </p>
+                </ng-container>
+              </div>
             </div>
           </div>
-          <div class="form-row">
-            <div class="form-group flex flex-col " style="width: 100%;">
-              <label class="label-name font-medium">Work Location</label>
-              <input formControlName="work_location" [placeholder]="mode === 'add' ? 'e.g. Mumbai' : ''" />
+
+          <div class="row g-3">
+            <!-- Date of Joining -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label class="label-name fw-medium">Date of Joining</label>
+                <mat-form-field appearance="outline" class="w-100 custom-date-field">
+                  <input type="text" matInput [matDatepicker]="picker1" formControlName="joining_date"
+                    placeholder="dd-mm-yyyy" readonly />
+                  <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+                  <mat-datepicker #picker1></mat-datepicker>
+                </mat-form-field>
+              </div>
+            </div>
+
+            <!-- Employment Type -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label class="label-name fw-medium">Employment Type</label>
+                <select class="form-select custom-input" formControlName="type"
+                  [ngClass]="{'placeholder': !employeeForm.get('type')?.value}"
+                  [attr.placeholder]="mode === 'add' ? 'Select type' : null">
+                  <option value="" disabled hidden>Select type</option>
+                  <option>Full-time</option>
+                  <option>Part-time</option>
+                  <option>Contract</option>
+                  <option>Intern</option>
+                </select>
+                <ng-container *ngIf="employeeForm.get('type') as typeCtrl">
+                  <p *ngIf="(typeCtrl.touched || typeCtrl.dirty) && typeCtrl.errors?.['required']"
+                    class="text-danger small mt-1 mb-0">
+                    Employment type is required
+                  </p>
+                </ng-container>
+              </div>
             </div>
           </div>
+
+          <div class="row g-3">
+            <div class="col-12">
+              <div class="form-group">
+                <label class="label-name fw-medium">Assigning Manager</label>
+                <select class="form-select custom-input" formControlName="assigning_manager"
+                  [ngClass]="{'placeholder': !employeeForm.get('assigning_manager')?.value}"
+                  [attr.placeholder]="mode === 'add' ? 'Select a manager' : null">
+                  <option value="" disabled selected hidden>Select a manager</option>
+                  <!-- Populate with actual manager options -->
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-label py-3">
+            <h5>Personal Information (Optional)</h5>
+          </div>
+          <div class="row mb-3">
+            <!-- Phone Number -->
+            <div class="col-md-6 mb-3">
+              <div class="form-group">
+                <label class="label-name fw-medium">Phone Number</label>
+                <input type="text" inputmode="numeric" pattern="[0-9]*" formControlName="phone_number"
+                  class="form-control custom-input" [placeholder]="mode === 'add' ? 'e.g. 9876543210' : ''"
+                  (keypress)="allowOnlyNumbers($event)" />
+                <ng-container *ngIf="employeeForm.get('phone_number') as phoneCtrl">
+                  <p *ngIf="(phoneCtrl.touched || phoneCtrl.dirty) && phoneCtrl.errors"
+                    class="text-danger small mb-0 mt-1">
+                    <span *ngIf="phoneCtrl.errors['required']; else phoneInvalid">
+                      Phone number is required.
+                    </span>
+                    <ng-template #phoneInvalid>
+                      <span *ngIf="phoneCtrl.errors['invalidPhoneNumber']">
+                        Invalid phone number
+                      </span>
+                    </ng-template>
+                  </p>
+                </ng-container>
+              </div>
+            </div>
+
+            <!-- Date of Birth -->
+            <div class="col-md-6 mb-3">
+              <div class="form-group">
+                <label class="label-name fw-medium">Date of Birth</label>
+                <mat-form-field appearance="outline" class="w-100 custom-date-field" color="accent">
+                  <input type="text" class="custom-input" matInput [matDatepicker]="picker2" formControlName="dob" placeholder="dd-mm-yyyy"
+                    readonly />
+                  <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+                  <mat-datepicker #picker2></mat-datepicker>
+                </mat-form-field>
+              </div>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <!-- Gender -->
+            <div class="col-md-6 mb-3">
+              <div class="form-group">
+                <label class="label-name fw-medium">Gender</label>
+                <select formControlName="gender" [ngClass]="{'placeholder': !employeeForm.get('gender')?.value}"
+                  [attr.placeholder]="mode === 'add' ? 'Select gender' : null" class="form-control py-2 custom-input">
+                  <option value="" disabled selected hidden>Select gender</option>
+                  <option>Male</option>
+                  <option>Female</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Blood Group -->
+            <div class="col-md-6 mb-3">
+              <div class="form-group">
+                <label class="label-name fw-medium">Blood Group</label>
+                <select formControlName="bloodgroup" [ngClass]="{'placeholder': !employeeForm.get('bloodgroup')?.value}"
+                  [attr.placeholder]="mode === 'add' ? 'Select blood group' : null" class="form-control py-2 custom-input">
+                  <option value="" disabled selected hidden>Select blood group</option>
+                  <option>A+</option>
+                  <option>A-</option>
+                  <option>B+</option>
+                  <option>B-</option>
+                  <option>AB+</option>
+                  <option>AB-</option>
+                  <option>O+</option>
+                  <option>O-</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-12">
+              <div class="form-group">
+                <label class="label-name fw-medium">Address</label>
+                <textarea formControlName="address"
+                  [placeholder]="mode === 'add' ? 'e.g. 123 Main St, City, State' : ''" class="form-control custom-input"
+                  rows="5"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-12">
+              <div class="form-group">
+                <label class="label-name fw-medium">Work Location</label>
+                <input formControlName="work_location" [placeholder]="mode === 'add' ? 'e.g. Mumbai' : ''"
+                  class="form-control custom-input" type="text" />
+              </div>
+            </div>
+          </div>
+
         </div>
         <div *ngIf="step === 2">
-          <div class="section-label pt-4"><h5 class="">Financial & Compliance Information (Optional)</h5></div>
-          <div class="form-row">
-            <div class="form-group w-full font-semibold" style="height: 11vh;">
-              <label>Aadhaar Number</label>
-              <div>
-                <input 
-                  formControlName="aadhaar" 
-                  [placeholder]="mode === 'add' ? 'e.g. 1234 5678 9012' : ''" 
-                  (keypress)="allowOnlyNumbers($event)"
-                  maxlength="12"
-                  inputmode="numeric"
-                  pattern="[0-9]*"
-                />
+          <div class="section-label pt-4">
+            <h5 class="">Financial & Compliance Information (Optional)</h5>
+          </div>
+          <div class="row mb-3">
+            <div class="col-12">
+              <div class="form-group fw-semibold">
+                <label for="aadhaar">Aadhaar Number</label>
+                <input id="aadhaar" type="text" class="form-control custom-input" formControlName="aadhaar" maxlength="12"
+                  inputmode="numeric" pattern="[0-9]*" [placeholder]="mode === 'add' ? 'e.g. 1234 5678 9012' : ''"
+                  (keypress)="allowOnlyNumbers($event)" />
                 <ng-container *ngIf="employeeForm.get('aadhaar') as aadhaarCtrl">
-                  <p *ngIf="(aadhaarCtrl.touched || aadhaarCtrl.dirty) && aadhaarCtrl.errors" class="text-red-500 text-sm" style="margin-top: 0px; margin-bottom: 0%;">
+                  <p *ngIf="(aadhaarCtrl.touched || aadhaarCtrl.dirty) && aadhaarCtrl.errors"
+                    class="text-danger small mt-1 mb-0">
                     <span *ngIf="aadhaarCtrl.errors['required']">Aadhaar number is required</span>
                     <span *ngIf="aadhaarCtrl.errors['invalidAadhaar']">Aadhaar number must be exactly 12 digits</span>
                   </p>
@@ -233,107 +286,120 @@
               </div>
             </div>
           </div>
-          <div class="form-row">
-            <div class="form-group w-full font-semibold" style="height: 11vh;">
-              <label>PAN Number</label>
-                             <div>
-                                   <input 
-                    formControlName="pan" 
-                    [placeholder]="mode === 'add' ? 'e.g. ABCDE1234F' : ''" 
-                    (keypress)="allowPanInput($event)"
-                    (input)="onPanInput($event)"
-                    maxlength="10"
-                    style="text-transform: uppercase;"
-                  />
-                 <ng-container *ngIf="employeeForm.get('pan') as panCtrl">
-                   <p *ngIf="(panCtrl.touched || panCtrl.dirty) && panCtrl.errors" class="text-red-500 text-sm" style="margin-top: 0px; margin-bottom: 0%;">
-                     <span *ngIf="panCtrl.errors['required']">PAN number is required</span>
-                     <span *ngIf="panCtrl.errors['invalidPan']">PAN number must be in format: ABCDE1234F (5 letters + 4 digits + 1 letter)</span>
-                   </p>
-                 </ng-container>
-               </div>
+
+          <div class="row mb-3">
+            <div class="col-12">
+              <div class="form-group fw-semibold">
+                <label for="pan">PAN Number</label>
+                <input id="pan" type="text" class="form-control text-uppercase custom-input" formControlName="pan" maxlength="10"
+                  [placeholder]="mode === 'add' ? 'e.g. ABCDE1234F' : ''" (keypress)="allowPanInput($event)"
+                  (input)="onPanInput($event)" style="text-transform: uppercase;" />
+                <ng-container *ngIf="employeeForm.get('pan') as panCtrl">
+                  <p *ngIf="(panCtrl.touched || panCtrl.dirty) && panCtrl.errors" class="text-danger small mt-1 mb-0">
+                    <span *ngIf="panCtrl.errors['required']">PAN number is required</span>
+                    <span *ngIf="panCtrl.errors['invalidPan']">PAN number must be in format: ABCDE1234F (5 letters + 4
+                      digits + 1 letter)</span>
+                  </p>
+                </ng-container>
+              </div>
             </div>
           </div>
-          <div class="section-label py-2"><h5 class="">Bank Details</h5></div>
-          <div class="bank-details-box" style="border: 1px solid #ddd; border-radius: 6px; padding: 16px; margin-bottom: 16px;">
-            <div class="form-row">
-              <div class="form-group w-full font-semibold" style="height: 11vh;">
-                <label>Account Holder Name</label>
-                <div>
-                  <input formControlName="accountHolder" [placeholder]="mode === 'add' ? 'e.g. John Doe' : ''" />
+
+          <div class="section-label py-2">
+            <h5 class="">Bank Details</h5>
+          </div>
+          <div class="bank-details-box"
+            style="border: 1px solid #ddd; border-radius: 6px; padding: 16px; margin-bottom: 16px;">
+            <div class="row mb-3">
+              <div class="col-12">
+                <div class="form-group fw-semibold">
+                  <label for="accountHolder">Account Holder Name</label>
+                  <input id="accountHolder" type="text" class="form-control custom-input" formControlName="accountHolder"
+                    [placeholder]="mode === 'add' ? 'e.g. John Doe' : ''" />
                   <ng-container *ngIf="employeeForm.get('accountHolder') as accountHolderCtrl">
-                    <p *ngIf="(accountHolderCtrl.touched || accountHolderCtrl.dirty) && accountHolderCtrl.errors" class="text-red-500 text-sm" style="margin-top: 0px; margin-bottom: 0%;">
+                    <p *ngIf="(accountHolderCtrl.touched || accountHolderCtrl.dirty) && accountHolderCtrl.errors"
+                      class="text-danger small mt-1 mb-0">
                       <span *ngIf="accountHolderCtrl.errors['required']">Account holder name is required</span>
                     </p>
                   </ng-container>
                 </div>
               </div>
             </div>
-            <div class="form-row">
-              <div class="form-group w-full font-semibold" style="height: 11vh;">
-                <label>Bank Name</label>
-                <div>
-                  <input formControlName="bankName" [placeholder]="mode === 'add' ? 'e.g. HDFC Bank' : ''" />
+
+            <div class="row mb-3">
+              <div class="col-12">
+                <div class="form-group fw-semibold">
+                  <label for="bankName">Bank Name</label>
+                  <input id="bankName" type="text" class="form-control custom-input" formControlName="bankName"
+                    [placeholder]="mode === 'add' ? 'e.g. HDFC Bank' : ''" />
                   <ng-container *ngIf="employeeForm.get('bankName') as bankNameCtrl">
-                    <p *ngIf="(bankNameCtrl.touched || bankNameCtrl.dirty) && bankNameCtrl.errors" class="text-red-500 text-sm" style="margin-top: 0px; margin-bottom: 0%;">
+                    <p *ngIf="(bankNameCtrl.touched || bankNameCtrl.dirty) && bankNameCtrl.errors"
+                      class="text-danger small mt-1 mb-0">
                       <span *ngIf="bankNameCtrl.errors['required']">Bank name is required</span>
                     </p>
                   </ng-container>
                 </div>
               </div>
             </div>
-            <div class="form-row">
-              <div class="form-group w-full font-semibold" style="height: 11vh;">
-                <label>Account Number</label>
-                               <div>
-                 <input 
-                   formControlName="accountNumber" 
-                   [placeholder]="mode === 'add' ? 'e.g. 1234567890' : ''" 
-                   (keypress)="allowAccountNumberInput($event)"
-                   maxlength="18"
-                   inputmode="numeric"
-                   pattern="[0-9]*"
-                 />
-                 <ng-container *ngIf="employeeForm.get('accountNumber') as accountNumberCtrl">
-                   <p *ngIf="(accountNumberCtrl.touched || accountNumberCtrl.dirty) && accountNumberCtrl.errors" class="text-red-500 text-sm" style="margin-top: 0px; margin-bottom: 0%;">
-                     <span *ngIf="accountNumberCtrl.errors['required']">Account number is required</span>
-                     <span *ngIf="accountNumberCtrl.errors['invalidAccountNumber']">Account number must contain only digits (maximum 18 digits)</span>
-                   </p>
-                 </ng-container>
-               </div>
+
+            <div class="row mb-3">
+              <div class="col-12">
+                <div class="form-group fw-semibold">
+                  <label for="accountNumber">Account Number</label>
+                  <input id="accountNumber" type="text" class="form-control custom-input" formControlName="accountNumber"
+                    [placeholder]="mode === 'add' ? 'e.g. 1234567890' : ''" (keypress)="allowAccountNumberInput($event)"
+                    maxlength="18" inputmode="numeric" pattern="[0-9]*" />
+                  <ng-container *ngIf="employeeForm.get('accountNumber') as accountNumberCtrl">
+                    <p *ngIf="(accountNumberCtrl.touched || accountNumberCtrl.dirty) && accountNumberCtrl.errors"
+                      class="text-danger small mt-1 mb-0">
+                      <span *ngIf="accountNumberCtrl.errors['required']">Account number is required</span>
+                      <span *ngIf="accountNumberCtrl.errors['invalidAccountNumber']">Account number must contain only
+                        digits (maximum 18 digits)</span>
+                    </p>
+                  </ng-container>
+                </div>
               </div>
             </div>
-            <div class="form-row">
-              <div class="form-group w-full font-semibold" style="height: 11vh;">
-                <label>IFSC Code</label>
-                               <div>
-                                   <input 
-                    formControlName="ifsc" 
-                    [placeholder]="mode === 'add' ? 'e.g. HDFC0001234' : ''" 
-                    (keypress)="allowIfscInput($event)"
-                    (input)="onIfscInput($event)"
-                    maxlength="11"
-                    style="text-transform: uppercase;"
-                  />
-                 <ng-container *ngIf="employeeForm.get('ifsc') as ifscCtrl">
-                   <p *ngIf="(ifscCtrl.touched || ifscCtrl.dirty) && ifscCtrl.errors" class="text-red-500 text-sm" style="margin-top: 0px; margin-bottom: 0%;">
-                     <span *ngIf="ifscCtrl.errors['required']">IFSC code is required</span>
-                     <span *ngIf="ifscCtrl.errors['invalidIfsc']">IFSC code must be in format: AAAA0BBBBBB (4 letters + 0 + 6 alphanumeric)</span>
-                   </p>
-                 </ng-container>
-               </div>
+
+            <div class="row mb-3">
+              <div class="col-12">
+                <div class="form-group fw-semibold">
+                  <label for="ifsc">IFSC Code</label>
+                  <input id="ifsc" type="text" class="form-control text-uppercase custom-input" formControlName="ifsc"
+                    [placeholder]="mode === 'add' ? 'e.g. HDFC0001234' : ''" (keypress)="allowIfscInput($event)"
+                    (input)="onIfscInput($event)" maxlength="11" />
+                  <ng-container *ngIf="employeeForm.get('ifsc') as ifscCtrl">
+                    <p *ngIf="(ifscCtrl.touched || ifscCtrl.dirty) && ifscCtrl.errors"
+                      class="text-danger small mt-1 mb-0">
+                      <span *ngIf="ifscCtrl.errors['required']">IFSC code is required</span>
+                      <span *ngIf="ifscCtrl.errors['invalidIfsc']">IFSC code must be in format: AAAA0BBBBBB (4 letters +
+                        0 + 6 alphanumeric)</span>
+                    </p>
+                  </ng-container>
+                </div>
               </div>
             </div>
+
           </div>
         </div>
         <div class="modal-footer">
           <div class="footer-left">
-            <button type="button" *ngIf="step > 1" (click)="prevStep()" style="background-color: #f3f4f6; color: #333; padding: 8px 16px; border-radius: 6px; border: none; font-weight: 600; transition: background 0.2s; margin-right: 8px;">Back</button>
+            <button type="button" *ngIf="step > 1" (click)="prevStep()"
+              style="background-color: #f3f4f6; color: #333; padding: 8px 16px; border-radius: 6px; border: none; font-weight: 600; transition: background 0.2s; margin-right: 8px;">Back</button>
           </div>
           <div class="footer-right">
-            <button type="button" (click)="onClose()" style="background-color: #ef4444; color: #fff; padding: 8px 16px; border-radius: 6px; border: none; font-weight: 600; transition: background 0.2s; margin-right: 8px;" onmouseover="this.style.backgroundColor='#b91c1c'" onmouseout="this.style.backgroundColor='#ef4444'">Cancel</button>
-            <button type="submit" *ngIf="step === 2" style="background-color: #22c55e; color: #fff; padding: 8px 16px; border-radius: 6px; border: none; font-weight: 600; transition: background 0.2s;" onmouseover="this.style.backgroundColor='#16a34a'" onmouseout="this.style.backgroundColor='#22c55e'">Save</button>
-            <button type="button" *ngIf="step < 2" (click)="nextStep()" style="background-color: #22c55e; color: #fff; padding: 8px 16px; border-radius: 6px; border: none; font-weight: 600; transition: background 0.2s; margin-right: 8px;" onmouseover="this.style.backgroundColor='#16a34a'" onmouseout="this.style.backgroundColor='#22c55e'">Save & Next</button>
+            <button type="button" (click)="onClose()"
+              style="background-color: #ef4444; color: #fff; padding: 8px 16px; border-radius: 6px; border: none; font-weight: 600; transition: background 0.2s; margin-right: 8px;"
+              onmouseover="this.style.backgroundColor='#b91c1c'"
+              onmouseout="this.style.backgroundColor='#ef4444'">Cancel</button>
+            <button type="submit" *ngIf="step === 2"
+              style="background-color: #22c55e; color: #fff; padding: 8px 16px; border-radius: 6px; border: none; font-weight: 600; transition: background 0.2s;"
+              onmouseover="this.style.backgroundColor='#16a34a'"
+              onmouseout="this.style.backgroundColor='#22c55e'">Save</button>
+            <button type="button" *ngIf="step < 2" (click)="nextStep()"
+              style="background-color: #22c55e; color: #fff; padding: 8px 16px; border-radius: 6px; border: none; font-weight: 600; transition: background 0.2s; margin-right: 8px;"
+              onmouseover="this.style.backgroundColor='#16a34a'" onmouseout="this.style.backgroundColor='#22c55e'">Save
+              & Next</button>
           </div>
         </div>
       </form>
