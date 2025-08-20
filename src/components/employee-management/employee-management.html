@@ -100,4 +100,8 @@
 
   <app-add-employee *ngIf="showAddEmployeeModal" [open]="showAddEmployeeModal" [employeeData]="selectedEmployeeForEdit" [mode]="addEmployeeMode" (close)="closeAddEmployeeModal()" (employeeChanged)="handleEmployeeChanged()"></app-add-employee>
   <app-profile *ngIf="showProfileModal" [open]="showProfileModal" [employeeData]="selectedEmployee()" (close)="closeProfileModal()" (editEmployee)="openEditEmployeeFromProfile($event)" (deleteEmployee)="handleEmployeeDeleted()" (employeeChanged)="handleEmployeeChanged()"></app-profile>
+  <app-custom-email-template *ngIf="showEmailTemplateModal" [open]="showEmailTemplateModal" (close)="closeEmailTemplateModal()" (saveChanges)="onEmailTemplateSaved($event)"></app-custom-email-template>
+  @if (showBulkUploadModal) {
+    <app-bulk-upload [open]="showBulkUploadModal" (close)="closeBulkUploadModal()" (next)="handleBulkUpload($event)"></app-bulk-upload>
+  }
 </div>
