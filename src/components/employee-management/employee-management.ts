@@ -9,10 +9,11 @@ import { Employee } from '../../shared/models/responseModels/Employee';
 import { AddEmployee } from './add-employee/add-employee';
 import { Profile } from './profile/profile';
 import { CustomEmailTemplate } from './custom-email-template/custome-email-template';
+import { BulkUpload } from './bulk-upload/bulk-upload';
 
 @Component({
   selector: 'app-employee-management',
-  imports: [CommonModule, FormsModule, MatTableModule, AddEmployee, Profile, CustomEmailTemplate],
+  imports: [CommonModule, FormsModule, MatTableModule, AddEmployee, Profile, CustomEmailTemplate, BulkUpload],
   templateUrl: './employee-management.html',
   styleUrl: './employee-management.css',
   standalone: true
@@ -24,6 +25,7 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
   showAddEmployeeModal: boolean = false;
   showProfileModal: boolean = false;
   showEmailTemplateModal: boolean = false;
+  showBulkUploadModal: boolean = false;
   selectedEmployeeForEdit: any = null;
   addEmployeeMode: 'add' | 'edit' = 'add';
   @ViewChild(Profile) profileComponent?: Profile;
@@ -127,6 +129,21 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
   }
 
   onBulkUpload(): void {
+    this.showBulkUploadModal = true;
+  }
+
+  closeBulkUploadModal(): void {
+    this.showBulkUploadModal = false;
+  }
+
+  async handleBulkUpload(file: File): Promise<void> {
+    try {
+      this.toastr.success(`File "${file.name}" uploaded successfully!`, 'Success');
+      
+      await this.loadEmployees();
+    } catch (error) {
+      this.toastr.error('Failed to upload file. Please try again.', 'Error');
+    }
   }
 
   closeProfileModal(): void {
@@ -139,7 +156,6 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
 
   onEmailTemplateSaved(templateData: any): void {
     this.toastr.success('Email template saved successfully!', 'Success');
-    // Here you can add logic to send the template data to your backend
     console.log('Email template saved:', templateData);
   }
 
@@ -150,7 +166,6 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
 
   async handleEmployeeChanged(): Promise<void> {
     await this.loadEmployees();
-    // Do not close the add-employee modal here
   }
 
   getInitials(name: string): string {

@@ -13,6 +13,12 @@ export const SUPPORT_URL = API_BASE_URL + "/user-reports";
 //URL for role selection
 export const ROLE_SELECTION = API_BASE_URL + "/auth/select-role";
 
+//URL for download employee data
+export const DOWNLOAD_EMPLOYEE_DATA = API_BASE_URL + "/employees/template";
+
+//URL for bulk upload
+export const BULK_UPLOAD = API_BASE_URL + "/employees/bulk-create";
+
 //URL for employees
 export const EMPLOYEES_API = API_BASE_URL + "/employees";
 

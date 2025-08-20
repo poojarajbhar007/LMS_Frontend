@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { EMPLOYEES_API, FINANCIALS_API, GET_EMPLOYEE, UPDATE_EMPLOYEE_STATUS } from '../../constants/urls';
+import { EMPLOYEES_API, FINANCIALS_API, GET_EMPLOYEE, UPDATE_EMPLOYEE_STATUS, BULK_UPLOAD } from '../../constants/urls';
 import { apiResponseHandler } from '../../pipes/operators/api-response.operator';
 import { Employee } from '../../models/responseModels/Employee';
 
@@ -78,6 +78,15 @@ export class EmployeeManagement {
   getFinancialsById(user_id: string | number): Observable<any> {
     const url = FINANCIALS_API;
     return this.http.get<any>(url,{params:{user_id:user_id}}).pipe(
+      apiResponseHandler<any>()
+    );
+  }
+
+  bulkUploadEmployees(file: File): Observable<any> {
+    const formData = new FormData();
+    formData.append('file', file);
+    
+    return this.http.post<any>(BULK_UPLOAD, formData).pipe(
       apiResponseHandler<any>()
     );
   }

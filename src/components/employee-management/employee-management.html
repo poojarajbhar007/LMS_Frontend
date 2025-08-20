@@ -5,16 +5,17 @@
       <h2 class="text-3xl font-bold mb-0" style="color: #ff1916;">Employee Management</h2>
       <p class="text-[#6b7280]">View, add, and manage your organization's employees.</p>
     </div>
-    <div class="flex gap-2 employee-management-buttons grid-col-1019" style="margin-bottom: 2%; padding-top: 2%;">
-      <button class=" h-[6vh] border rounded bg-[#F5F5F5] flex items-center gap-2 text-gray-700 font-semibold" (click)="onEmailSettings()">
+    <div class="flex gap-2 employee-management-buttons grid-col-1019 !mb-2 !pt-2 flex-row-reverse !mr-8" >
+      <!-- <button class=" h-[6vh] border rounded bg-[#F5F5F5] flex items-center gap-2 text-gray-700 font-semibold" (click)="onEmailSettings()">
         <div class="p-2 employee-management-icon"><i class="fas fa-upload "></i></div><div><p class="mb-0"> Email Settings</p></div>
+      </button> -->
+      <button class=" h-[6vh] py-2 bg-[#F5F5F5] border rounded  flex items-center gap-2 text-gray-700 font-semibold" (click)="onBulkUpload()">
+        <div class="p-2 employee-management-icon"><i class="fas fa-upload"></i></div><div><p class="mb-0"> Bulk Upload</p></div>
       </button>
       <button class=" h-[6vh] py-2 bg-red-600 text-white rounded  flex items-center gap-2 font-semibold" (click)="addNewEmployee()">
         <div class="p-2 employee-management-icon"><i class="fas fa-plus-circle pt-1 pr-1"></i></div><div><p class="mb-0"> Add New Employee</p></div>
       </button>
-      <button class=" h-[6vh] py-2 bg-[#F5F5F5] border rounded  flex items-center gap-2 text-gray-700 font-semibold" (click)="onBulkUpload()">
-        <div class="p-2 employee-management-icon"><i class="fas fa-upload"></i></div><div><p class="mb-0"> Bulk Upload</p></div>
-      </button>
+      
     </div>
   </div>
 
@@ -120,4 +121,7 @@
   <app-add-employee *ngIf="showAddEmployeeModal" [open]="showAddEmployeeModal" [employeeData]="selectedEmployeeForEdit" [mode]="addEmployeeMode" (close)="closeAddEmployeeModal()" (employeeChanged)="handleEmployeeChanged()"></app-add-employee>
   <app-profile *ngIf="showProfileModal" [open]="showProfileModal" [employeeData]="selectedEmployee()" (close)="closeProfileModal()" (editEmployee)="openEditEmployeeFromProfile($event)" (deleteEmployee)="handleEmployeeDeleted()" (employeeChanged)="handleEmployeeChanged()"></app-profile>
   <app-custom-email-template *ngIf="showEmailTemplateModal" [open]="showEmailTemplateModal" (close)="closeEmailTemplateModal()" (saveChanges)="onEmailTemplateSaved($event)"></app-custom-email-template>
+  @if (showBulkUploadModal) {
+    <app-bulk-upload [open]="showBulkUploadModal" (close)="closeBulkUploadModal()" (next)="handleBulkUpload($event)"></app-bulk-upload>
+  }
 </div>
