@@ -1,35 +1,33 @@
 <div class="container-fluid py-2 px-3 employee-management-container">
 
-  <!-- Header Section -->
   <div class="row align-items-center mb-3">
     <div class="col-md-6">
       <h2 class="h2 fw-bold mb-1">Employee Management</h2>
       <p class="text-muted">View, add, and manage your organization's employees.</p>
     </div>
-    <div class="flex gap-2 employee-management-buttons grid-col-1019 !mb-2 !pt-2 flex-row-reverse !mr-8" >
-      <!-- <button class=" h-[6vh] border rounded bg-[#F5F5F5] flex items-center gap-2 text-gray-700 font-semibold" (click)="onEmailSettings()">
-        <div class="p-2 employee-management-icon"><i class="fas fa-upload "></i></div><div><p class="mb-0"> Email Settings</p></div>
-      </button> -->
-      <button class=" h-[6vh] py-2 bg-[#F5F5F5] border rounded  flex items-center gap-2 text-gray-700 font-semibold" (click)="onBulkUpload()">
-        <div class="p-2 employee-management-icon"><i class="fas fa-upload"></i></div><div><p class="mb-0"> Bulk Upload</p></div>
-      </button>
-      <button class=" h-[6vh] py-2 bg-red-600 text-white rounded  flex items-center gap-2 font-semibold" (click)="addNewEmployee()">
-        <div class="p-2 employee-management-icon"><i class="fas fa-plus-circle pt-1 pr-1"></i></div><div><p class="mb-0"> Add New Employee</p></div>
-      </button>
-      
+    <div class="col-md-6 text-md-end mt-3 mt-md-0">
+      <div class="d-flex flex-wrap justify-content-md-end gap-2 mb-2 p-3">
+        <!-- <button class="btn btn-light border d-flex align-items-center h-100 h-[6vh]" (click)="onEmailSettings()">
+          <i class="fas fa-upload me-2"></i> Email Settings
+        </button>  -->
+        <button class="btn custombtn d-flex align-items-center text-white fw-semibold h-[6vh]"
+          (click)="addNewEmployee()">
+          <i class="fas fa-plus-circle me-2"></i> Add New Employee
+        </button>
+        <button class="btn btn-light border d-flex align-items-center h-[6vh]" (click)="onBulkUpload()">
+          <i class="fas fa-upload me-2"></i> Bulk Upload
+        </button>
+      </div>
     </div>
   </div>
 
-  <!-- Employee List Section -->
   <div class="bg-white border rounded-4 p-4 ">
    <div class="row align-items-center">
-  <!-- First Column: Heading + description -->
   <div class="col-12 col-md-6 mb-3">
     <h5 class="mb-1">All Employees</h5>
     <p class="mb-0 text-muted">A list of all employees in the system.</p>
   </div>
 
-  <!-- Second Column: Search input aligned right -->
   <div class="col-12 col-md-6 d-flex justify-content-end mb-3">
     <div class="col-12 col-md-8 col-lg-6 p-0">
       <div class="input-group position-relative">
@@ -45,7 +43,6 @@
   </div>
 </div>
 
-    <!-- Table Section -->
     <div class="table-responsive scrollable-content overflow-auto max-h-[50vh]">
       <table class="table align-middle mb-0">
         <thead class="table-light">
