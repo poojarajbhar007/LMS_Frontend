@@ -3,7 +3,8 @@ import { Component, OnInit } from '@angular/core';
 import { Leave, LeaveHistory } from '../../../shared/models/employee-leaveModels/leave';
 import { Router } from '@angular/router';
 import { EmployeeModuleService } from '../../../shared/services/core-services/employee-module-service';
-import { BehaviorSubject, filter, map, Observable } from 'rxjs';
+import { BehaviorSubject, filter, finalize, map, Observable } from 'rxjs';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-pending-leave',
@@ -15,7 +16,11 @@ export class PendingLeave implements OnInit {
 
   leavesData : LeaveHistory[] | undefined;
   leaveData$!: Observable<LeaveHistory[]>;
-  constructor(private router:Router, private _leaveService:EmployeeModuleService ){
+  isDisabled:boolean = false;
+
+  constructor(private router:Router,
+     private _leaveService:EmployeeModuleService,
+    private toastr: ToastrService ){
 
    
   }
@@ -51,5 +56,17 @@ export class PendingLeave implements OnInit {
   goToDetail(leaveId:  number) {
   this.router.navigate(['/employee-dashboard/leave/pending', leaveId]);
 }
+
+ withdrawLeave(id: number) {
+    this.isDisabled = true;
+    this._leaveService.withdrawLeave(id).pipe(finalize(() =>this.isDisabled = false)).subscribe({
+      next: (res: any) => {
+        console.log('Leave rejected', res);
+        this.toastr.success('Leave withdrawn successfuly');
+        this._leaveService.getLeavesHistory(); // refresh list
+      },
+      error: (err: any) => console.error('Error rejecting leave', err)
+    });
+  }
 
 }

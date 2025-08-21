@@ -18,4 +18,6 @@ export interface Employee {
   work_location: string | null;
   created_at: string;
   updated_at: string;
+  assigning_manager?:string;
+  profile_picture?:string;
 }
