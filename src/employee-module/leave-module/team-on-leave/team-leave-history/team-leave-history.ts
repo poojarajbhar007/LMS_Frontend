@@ -1,7 +1,9 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { Leave } from '../../../../shared/models/employee-leaveModels/leave';
+import { Leave, LeaveHistory } from '../../../../shared/models/employee-leaveModels/leave';
 import { CommonModule } from '@angular/common';
+import { EmployeeModuleService } from '../../../../shared/services/core-services/employee-module-service';
+import { map, Observable } from 'rxjs';
 
 @Component({
   selector: 'app-team-leave-history',
@@ -11,9 +13,15 @@ import { CommonModule } from '@angular/common';
 })
 export class TeamLeaveHistory {
 
-   constructor(private router:Router){
+  leavesData : LeaveHistory[] | undefined;
+  leaveData$!: Observable<LeaveHistory[]>;
+  constructor(private router:Router, private _leaveService:EmployeeModuleService ){
 
-  }
+  
+ }
+ ngOnInit(): void {
+   this.leaveData$ = this._leaveService.teamLeaveHistory$.pipe(map(res => res.filter(item => item.status !== 'pending') ) )  ;
+ }
 
   leaves: Leave[] = [
       {
@@ -37,31 +45,15 @@ export class TeamLeaveHistory {
     ];
   
   
-  //   getStatusColor(status: string): string {
-  //   switch (status) {
-  //     case 'Approved':
-  //       return '#d4edda'; // light green
-  //     case 'Rejected':
-  //       return '#f8d7da'; // light red
-  //     case 'Pending':
-  //       return '#fff3cd'; // light yellow
-  //     case 'Cancelled':
-  //       return '#e2e3e5'; // light gray
-  //     default:
-  //       return '#f0f0f0'; // fallback color
-  //   }
-  // }
-
-
   getStatusClass(status: string): string {
   switch (status) {
-    case 'Approved':
+    case 'approved':
       return 'status-approved';
-    case 'Rejected':
+    case 'rejected':
       return 'status-rejected';
-    case 'Pending':
+    case 'pending':
       return 'status-pending';
-    case 'Cancelled':
+    case 'cancelled':
       return 'status-cancelled';
     default:
       return 'status-default';

@@ -133,16 +133,16 @@
   <div>
     <label class="form-label ">Reporting Manager</label>
   </div>
-  <div class="manager-card">
+  <div class="manager-card" *ngIf="manager$ | async as manager">
     <img
-      src="assets/man.png"
+       [src]="manager?.profile_picture || 'assets/man.png'"
       alt="Manager Photo"
       class="manager-avatar"
     />
 
-    <div>
-      <div class="manager-name"> Birobin </div>
-      <div class="manager-email"> manageracelucid.com </div>
+    <div  >
+      <div class="manager-name"> {{manager.name}} </div>
+      <div class="manager-email"> {{manager.email}} </div>
     </div>
   </div>
 </div>
