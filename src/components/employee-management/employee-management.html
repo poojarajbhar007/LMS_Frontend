@@ -1,4 +1,4 @@
-<div class="container-fluid py-2 px-3 employee-management-container">
+<div class="employee-management-container px-10 py-2">
 
   <!-- Header Section -->
   <div class="row align-items-center mb-3">
@@ -24,32 +24,30 @@
 
   <!-- Employee List Section -->
   <div class="bg-white border rounded-4 p-4 ">
-   <div class="row align-items-center">
-  <!-- First Column: Heading + description -->
-  <div class="col-12 col-md-6 mb-3">
-    <h5 class="mb-1">All Employees</h5>
-    <p class="mb-0 text-muted">A list of all employees in the system.</p>
-  </div>
+    <div class="row align-items-center">
+      <!-- First Column: Heading + description -->
+      <div class="col-12 col-md-6 mb-3">
+        <h5 class="mb-1">All Employees</h5>
+        <p class="mb-0 text-muted">A list of all employees in the system.</p>
+      </div>
 
-  <!-- Second Column: Search input aligned right -->
-  <div class="col-12 col-md-6 d-flex justify-content-end mb-3">
-    <div class="col-12 col-md-8 col-lg-6 p-0">
-      <div class="input-group position-relative">
-        <input 
-          type="text" 
-          class="form-control ps-5 border rounded" 
-          placeholder="Search employees..."
-          [value]="employeeSearchTerm()" 
-          (input)="employeeSearchTerm.set($any($event.target).value)">
-        <i class="fas fa-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
+      <!-- Second Column: Search input aligned right -->
+      <div class="col-12 col-md-6 d-flex justify-content-end mb-3">
+        <div class="col-12 col-md-8 col-lg-6 p-0">
+          <div class="input-group position-relative">
+            <input type="text" class="form-control ps-5 border rounded" placeholder="Search employees..."
+              [value]="employeeSearchTerm()" (input)="employeeSearchTerm.set($any($event.target).value)">
+            <i class="fas fa-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"
+              style="z-index: 10; pointer-events: none;">
+            </i>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
-</div>
 
     <!-- Table Section -->
-    <div class="table-responsive scrollable-content overflow-auto max-h-[50vh]">
-      <table class="table align-middle mb-0">
+    <div class="scrollable-content overflow-auto max-h-[50vh]">
+      <table class="table rounded">
         <thead class="table-light">
           <tr>
             <th class="text-secondary min-w-[20%]">Employee</th>

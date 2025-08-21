@@ -2,9 +2,9 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { apiResponseHandler } from '../../pipes/operators/api-response.operator';
-import { GET_LEAVE_TYPES, GET_LEAVE_POLICY, Get_Leave_Config, Fiscal_Year_Start_Month, Fiscal_Year_Cycle, Working_Days, Working_Hours } from '../../constants/urls';
+import { GET_LEAVE_TYPES, GET_LEAVE_POLICY, Get_Leave_Config, Fiscal_Year_Start_Month, Fiscal_Year_Cycle, Working_Days, Working_Hours , PUT_LEAVE_POLICY , PUT_DELETE_LEAVE_TYPE } from '../../constants/urls';
 import { MessageResponse } from '../../models/responseModels/MessageResponse';
-import { LeaveTypeResponse } from '../../models/responseModels/leaveTypeResponse';
+import { LeaveTypeResponse , LeaveType } from '../../models/responseModels/leaveTypeResponse';
 import { LeavePolicyResponse } from '../../models/responseModels/leavePolicyResponse';
 import { LeaveTypeRequest } from '../../models/requestModels/leaveTypeRequest ';
 
@@ -59,6 +59,23 @@ export class leaveManagement {
   }
   workingHours(body: any): Observable<any> {
     return this.http.put(Working_Hours, body).pipe(
+      apiResponseHandler<any>()
+    );
+  }
+
+    updateLeavePolicy(id: number ,body : any) : Observable<any>{
+    return this.http.put<any>( `${PUT_LEAVE_POLICY}${id}` , body).pipe(
+      apiResponseHandler<any>()
+    );
+  }
+
+  UpdateLeaveType(id : number, body : LeaveType ) : Observable<any>{
+    return this.http.put<any>(`${PUT_DELETE_LEAVE_TYPE}${id}`,body).pipe(
+      apiResponseHandler<any>()
+    );
+  }
+    DeleteLeaveType(id : number) : Observable<any>{
+    return this.http.delete<any>(`${PUT_DELETE_LEAVE_TYPE}${id}`).pipe(
       apiResponseHandler<any>()
     );
   }

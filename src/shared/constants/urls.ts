@@ -1,5 +1,5 @@
 //Local backend URL for development
-export const LOCAL_BACKEND_URL = 'http://localhost:8000/api';
+export const Local_DB_URL = 'http://localhost:8000/api';
 
 //Base url for api 
 export const API_BASE_URL = 'https://lms.acelucid.com/api';
@@ -47,6 +47,9 @@ export const GET_LEAVE_TYPES = API_BASE_URL + "/leave-types";
 //URL for saving leave type
 export const SAVE_LEAVE_TYPE = API_BASE_URL + "/leave-types";
 
+//URL to update the Leave Type
+export const PUT_DELETE_LEAVE_TYPE = API_BASE_URL + "/leave-type/";
+
 //URL for leave policy config
 export const GET_LEAVE_POLICY = API_BASE_URL + "/leave-policies";
 
@@ -69,6 +72,12 @@ export const Fiscal_Year_Cycle = API_BASE_URL + "/leave-config/year-cycle";
 export const Fiscal_Year_Start_Month = API_BASE_URL + "/leave-config/fiscal-year";
 
 export const LEAVE_HISTORY = API_BASE_URL + "/leave/requests"
+
+//URL to get Assigning managers
+export const ASSIGN_MANAGER = API_BASE_URL + "/assigning-managers";
+
+//URL to Update Leave Policies
+export const PUT_LEAVE_POLICY = API_BASE_URL + "/leave-policie/"; 
 
 /*
 //URL for employees

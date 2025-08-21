@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, EventEmitter, Input, Output, signal } from '@angular/core';
 import { FormControl, FormBuilder, FormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { MatMenuModule } from '@angular/material/menu';
@@ -9,7 +9,7 @@ import { MatInputModule } from "@angular/material/input";
 import { MatSelectModule } from "@angular/material/select";
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { leaveManagement } from '../../../shared/services/core-services/leave-management-service';
-import { LeaveType, LeaveTypeResponse } from '../../../shared/models/responseModels/leaveTypeResponse';
+import { LeaveType } from '../../../shared/models/responseModels/leaveTypeResponse';
 import { FetchResource } from '../../../shared/services/generic/fetch-resource';
 import { ToastrService } from 'ngx-toastr';
 
@@ -21,13 +21,16 @@ import { ToastrService } from 'ngx-toastr';
   templateUrl: './leave-types.html',
   styleUrl: './leave-types.css'
 })
-export class LeaveTypes implements OnInit {
+export class LeaveTypes {
 
   // Define signals and form group
-  leaveTypes = signal<LeaveType[]>([]);
   leaveTypeForm!: FormGroup;
   loading = signal(true);
   applicable_to: string[] = [];
+  @Input() leaveTypes: LeaveType[] = [];
+  @Output() refreshRequested = new EventEmitter<void>();
+  isEditMode: boolean = false;
+  LeaveTypeId : number = 0;
 
   constructor(
     private leaveManagementService: leaveManagement,
@@ -55,37 +58,18 @@ export class LeaveTypes implements OnInit {
       is_active: [true]
     });
   }
-
-  // Method to initialize the form and load leave types
-  ngOnInit(): void {
-    this.getAllLeaveTypes();
-  }
-
-  // Method to fetch all leave types
-  async getAllLeaveTypes() {
-    try {
-      const result = await this.leaveManagementService.getLeaveTypes().toPromise();
-      if (result !== null && result !== undefined) {
-        this.leaveTypes.set(Array.isArray(result.data) ? result.data : []);
-      }
-      else {
-        const error = this.fetchResource.error();
-        if (error && typeof error === 'object' && error.message) {
-          this.toastr.error(error.message, 'Error');
-        }
-      }
-    } catch (error) {
-      this.toastr.error('Failed to load leave types', 'Error');
-    }
-  }
-
   // Method to save leave type
   saveLeaveType(): void {
+    const formValue = this.leaveTypeForm.value;
+    if (this.isEditMode) {
+      this.EditLeave(formValue);
+      return;
+    }
     if (this.leaveTypeForm.invalid) {
       this.leaveTypeForm.markAllAsTouched();
       return;
     }
-    const formValue = this.leaveTypeForm.value;
+
     formValue.code = this.generateCodeFromName(formValue.name);
     if (
       !this.leaveTypeForm.get('accrual_period')?.enabled ||
@@ -97,18 +81,62 @@ export class LeaveTypes implements OnInit {
     try {
       this.leaveManagementService.saveLeaveType(formValue).subscribe({
         next: (response) => {
-          this.toastr.success(response.message, 'Success');
-          this.getAllLeaveTypes(); // Refresh the list after saving
+          this.toastr.success(response.message, 'Success', {
+            timeOut: 3000,
+            positionClass: 'toast-bottom-right',
+            progressBar: true,
+            closeButton: true
+          });
+          this.refreshRequested.emit(); // Refresh the list after saving
         },
         error: (error) => {
-          this.toastr.error(error.message || 'Failed to save leave type', 'Error');
+          this.toastr.error(error.message || 'Failed to save leave type', 'Error', {
+            timeOut: 3000,
+            positionClass: 'toast-bottom-right',
+            progressBar: true,
+            closeButton: true
+          });
         }
       });
     } catch (error) {
-      this.toastr.error('Failed to load leave types', 'Error');
+      this.toastr.error('Failed to load leave types', 'Error', {
+        timeOut: 3000,
+        positionClass: 'toast-bottom-right',
+        progressBar: true,
+        closeButton: true
+      });
     }
     this.clearForm();
   }
+  openAddModal() {
+    this.isEditMode = false;
+    this.clearForm();
+  }
+
+  openEditModal(leaveType: LeaveType) {
+    this.isEditMode = true;
+    this.LeaveTypeId = leaveType.id;
+    this.leaveTypeForm.patchValue({
+      name: leaveType.name,
+      is_paid: leaveType.is_paid,
+      description: leaveType.description,
+      entitlement_amount: leaveType.entitlement_amount,
+      entitlement_unit: leaveType.entitlement_unit,
+      entitlement_frequency: leaveType.entitlement_frequency,
+      accrual_amount: leaveType.accrual_amount,
+      accrual_period: leaveType.accrual_period,
+      min_service_months: leaveType.min_service_months,
+      gender_eligibility: leaveType.gender_eligibility,
+      carry_forward: leaveType.carry_forward,
+      carry_forward_limit: leaveType.carry_forward_limit,
+      encashment_allowed: leaveType.encashment_allowed,
+      applicable_to: leaveType.applicable_to || [],
+      encashment_leave_days: leaveType.encashment_leave_days,
+      notice_period_days: leaveType.notice_period_days,
+      is_active: leaveType.is_active,
+    });
+  }
+
 
   // Method to clear the form
   clearForm() {
@@ -134,6 +162,84 @@ export class LeaveTypes implements OnInit {
     const checkboxes = document.querySelectorAll('.custom-checkbox') as NodeListOf<HTMLInputElement>;
     checkboxes.forEach(cb => cb.checked = false);
     this.leaveTypeForm.get('accrual_period')?.disable();
+  }
+
+  async EditLeave(leaveType: LeaveType) {
+     leaveType.code = this.generateCodeFromName(leaveType.name);
+    await this.updateLeaveTypeApiHandler(this.LeaveTypeId, leaveType);
+  }
+
+  async toggleActivation(leaveType: LeaveType) {
+    leaveType.is_active = !leaveType.is_active;
+      leaveType.code = this.generateCodeFromName(leaveType.name);
+    await this.updateLeaveTypeApiHandler(this.LeaveTypeId, leaveType);
+  }
+
+  async updateLeaveTypeApiHandler(id : number ,leaveType: LeaveType) {
+    try {
+      const result = await this.leaveManagementService.UpdateLeaveType(id,leaveType).toPromise();
+      if (result !== null && result !== undefined) {
+        this.toastr.success(result.message, 'Success', {
+          timeOut: 3000,
+          positionClass: 'toast-bottom-right',
+          progressBar: true,
+          closeButton: true
+        });
+        this,this.LeaveTypeId = 0;
+        this.refreshRequested.emit();
+      }
+      else {
+        const error = this.fetchResource.error();
+        if (error && typeof error === 'object' && error.message) {
+          this.toastr.error(error.message, 'Error', {
+            timeOut: 3000,
+            positionClass: 'toast-bottom-right',
+            progressBar: true,
+            closeButton: true
+          });
+        }
+      }
+    } catch (error) {
+      this.toastr.error('Failed to load leave types', 'Error', {
+        timeOut: 3000,
+        positionClass: 'toast-bottom-right',
+        progressBar: true,
+        closeButton: true
+      });
+    }
+  }
+
+  async DeleteLeaveType(id: number) {
+    try {
+      const result = await this.leaveManagementService.DeleteLeaveType(id).toPromise();
+      if (result !== null && result !== undefined) {
+        this.toastr.success(result.message, 'Success', {
+          timeOut: 3000,
+          positionClass: 'toast-bottom-right',
+          progressBar: true,
+          closeButton: true
+        });
+        this.refreshRequested.emit();
+      }
+      else {
+        const error = this.fetchResource.error();
+        if (error && typeof error === 'object' && error.message) {
+          this.toastr.error(error.message, 'Error', {
+            timeOut: 3000,
+            positionClass: 'toast-bottom-right',
+            progressBar: true,
+            closeButton: true
+          });
+        }
+      }
+    } catch (error) {
+      this.toastr.error('Failed to load leave types', 'Error', {
+        timeOut: 3000,
+        positionClass: 'toast-bottom-right',
+        progressBar: true,
+        closeButton: true
+      });
+    }
   }
 
   // Method to handle accrual days change
