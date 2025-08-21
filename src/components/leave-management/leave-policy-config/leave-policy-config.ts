@@ -623,6 +623,7 @@ export class LeavePolicyConfig implements OnInit {
       applicable_leave_types: applicableLeaveTypes,
       enabled: formValue.enabled,
     };
+    this.closeModal();
     await this.handleUpdateLeavePolicy(sandwichPolicy.id, payload);
   }
 
@@ -661,6 +662,7 @@ export class LeavePolicyConfig implements OnInit {
           : null
       }
     };
+    this.closeModal();
     await this.handleUpdateLeavePolicy(CompOff.id, payload);
   }
 
@@ -691,7 +693,7 @@ export class LeavePolicyConfig implements OnInit {
         second_half_end: formValue.config.second_half_end
       }
     };
-
+    this.closeModal();
     await this.handleUpdateLeavePolicy(Halfday.id, payload);
   }
 
@@ -716,6 +718,7 @@ export class LeavePolicyConfig implements OnInit {
         approval_levels: formValue.approvalLevels
       }
     };
+    this.closeModal();
     await this.handleUpdateLeavePolicy(LeaveApproval.id, payload);
   }
 
@@ -740,6 +743,7 @@ export class LeavePolicyConfig implements OnInit {
         notify_approver_on_cancellation: formValue.config.notify_approver_on_cancellation
       }
     };
+    this.closeModal();
     await this.handleUpdateLeavePolicy(CancellationPolicy.id, payload);
   }
 
