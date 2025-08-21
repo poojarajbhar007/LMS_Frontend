@@ -1,0 +1,244 @@
+@if (open) {
+  <div class="modal-backdrop fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50"
+       (click)="onBackdropClick($event)">
+    
+    <div class="bg-white rounded-lg shadow-xl w-full max-w-3xl max-h-[90vh] overflow-hidden flex flex-col">
+      
+      <div class="flex items-center justify-between px-6 pt-4">
+        <div>
+          <h2 class="text-xl font-semibold !text-[var(--THEME_COLOR_RED)]">Bulk Import Employees</h2>
+          <p class="text-base text-[var(--TEXT_COLOR_GRAY)] mt-1">Download the official template, fill in the required fields and upload the completed files here</p>
+        </div>
+        <button 
+          (click)="closeModal()"
+          class="text-gray-400 hover:text-gray-600 transition-colors duration-200 p-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto px-6 py-4">
+        
+        @if (!showConfirmationScreen) {
+          <div class="space-y-6">
+            
+            <div class="mb-4">
+              <button 
+                (click)="downloadTemplate()"
+                class="flex items-center gap-2 px-4 py-2 bg-gray-100 border border-gray-300 rounded-md hover:bg-gray-200 transition-colors duration-200">
+                <img src="../../../assets/images/download.svg" alt="Download" class="w-4 h-4">
+                <span>Download Template (CSV / .XLSX)</span>
+              </button>
+            </div>
+
+            <div class="relative">
+              <div 
+                class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-red-600 transition-colors duration-200"
+                [class.border-red-600]="isDragOver"
+                (dragover)="onDragOver($event)"
+                (dragleave)="onDragLeave($event)"
+                (drop)="onDrop($event)"
+                (click)="triggerFileInput()">
+                
+                <div class="space-y-4">
+                  <div class="flex justify-center">
+                    <img src="../../../assets/images/backup.svg" alt="Upload" class="w-16 h-16 text-gray-400">
+                  </div>
+                  
+                  <div class="space-y-2">
+                    <p class="text-lg font-medium text-gray-700">
+                      <span class="text-red-600 cursor-pointer">Click to upload</span> or drag and drop
+                    </p>
+                    <p class="text-sm text-gray-500">CSV file / .XLSX (Max 5MB)</p>
+                  </div>
+                  
+                  <div class="pt-2">
+                    <button 
+                      type="button"
+                      class="px-4 py-2 bg-gray-100 border border-gray-300 !rounded-md hover:bg-gray-200 transition-colors duration-200">
+                      Browse File
+                    </button>
+                  </div>
+                </div>
+              </div>
+              
+              <input 
+                #fileInput
+                type="file" 
+                accept=".csv,.xlsx,.xls"
+                (change)="onFileSelected($event)"
+                class="hidden">
+            </div>
+
+
+
+            @if (selectedFile) {
+              <div class="mt-4 p-4 bg-gray-50 rounded-lg">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <img src="../../../assets/images/After_upload.svg" alt="File" class="w-5 h-5">
+                    <span class="font-medium">{{ selectedFile.name }}</span>
+                    <span class="text-sm text-gray-500">({{ formatFileSize(selectedFile.size) }})</span>
+                  </div>
+                  <button 
+                    (click)="removeFile()"
+                    class="text-red-500 hover:text-red-700">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            }
+          </div>
+        }
+
+        @if (showConfirmationScreen) {
+          <div class="space-y-6">
+            <div class="text-center">
+              <div class="mx-auto w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-4">
+                <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+              </div>
+              <h3 class="text-xl font-semibold text-gray-800 mb-2">Ready to Import</h3>
+              <p class="text-gray-600">Please review the import summary before proceeding</p>
+            </div>
+
+            <div class="bg-gray-50 rounded-lg p-6">
+              <h4 class="text-lg font-medium text-gray-800 mb-4">Import Summary</h4>
+              <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="text-center">
+                  <div class="text-sm text-gray-600">Valid Records</div>
+                  <div class="text-2xl font-bold text-green-600">{{ validationResult?.validRows || 0 }}</div>
+                </div>
+                <div class="text-center">
+                  <div class="text-sm text-gray-600">Errors</div>
+                  <div class="text-2xl font-bold text-red-600">{{ fileErrors.length }}</div>
+                </div>
+                <div class="text-center">
+                  <div class="text-sm text-gray-600">Duplicates</div>
+                  <div class="text-2xl font-bold text-blue-600">{{ validationResult?.duplicates || 0 }}</div>
+                </div>
+                <div class="text-center">
+                  <div class="text-sm text-gray-600">File Name</div>
+                  <div class="text-sm font-bold text-gray-600 break-all max-w-full">{{ selectedFile?.name || 'N/A' }}</div>
+                </div>
+              </div>
+            </div>
+
+            @if (fileErrors.length > 0) {
+              <div class="!mt-6">
+                <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+                  <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center gap-2">
+                      <img src="../../../assets/images/pending.svg" alt="Error" class="w-5 h-5">
+                      <h4 class="text-lg font-semibold text-red-800">Errors Found</h4>
+                    </div>
+                  </div>
+                  <div class="space-y-2 max-h-32 overflow-y-auto">
+                    @for (error of fileErrors; track $index) {
+                      <div class="flex items-center gap-2 text-sm text-red-700">
+                        <span>{{ error.message }}</span>
+                      </div>
+                    }
+                  </div>
+                </div>
+              </div>
+            }
+
+            @if (filePreview.length > 0) {
+              <div class="!mt-6">
+                <h4 class="text-lg font-medium text-gray-800 mb-4">Preview of Records to Import</h4>
+                <div class="overflow-x-auto">
+                  <table class="min-w-full bg-white border border-gray-200 rounded-lg">
+                    <thead class="bg-gray-50">
+                      <tr>
+                        <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider border-b">Name</th>
+                        <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider border-b">Email</th>
+                        <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider border-b">Type</th>
+                        <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider border-b">Designation</th>
+                        <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider border-b">Department</th>
+                        <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider border-b">Status</th>
+                        <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider border-b">Joining Date</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                      @for (row of filePreview; track $index) {
+                        <tr class="hover:bg-gray-50">
+                          <td class="px-3 py-2 text-xs text-gray-900">{{ row.name }}</td>
+                          <td class="px-3 py-2 text-xs text-gray-900">{{ row.email }}</td>
+                          <td class="px-3 py-2 text-xs text-gray-900">{{ row.type }}</td>
+                          <td class="px-3 py-2 text-xs text-gray-900">{{ row.designation }}</td>
+                          <td class="px-3 py-2 text-xs text-gray-900">{{ row.department }}</td>
+                          <td class="px-3 py-2 text-xs text-gray-900">{{ row.status }}</td>
+                          <td class="px-3 py-2 text-xs text-gray-900">{{ row.joining_date }}</td>
+                        </tr>
+                      }
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            }
+
+          </div>
+        }
+
+      </div>
+
+      <div class="flex items-center justify-end gap-3 p-6 border-t border-gray-200 bg-gray-50">
+        @if (!showConfirmationScreen) {
+          <button 
+            type="button"
+            (click)="closeModal()"
+            class="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 !rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 transition-colors duration-200">
+            Close
+          </button>
+          <button 
+            type="button"
+            (click)="onNext()"
+            [disabled]="!selectedFile || isUploading"
+            [class]="'px-4 py-2 text-sm font-medium text-white border !rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 transition-colors duration-200 ' + (isUploading || !selectedFile ? 'bg-red-400 cursor-not-allowed' : 'bg-red-600 hover:bg-red-700')">
+            @if (!isUploading) {
+              <span>Next</span>
+            } @else {
+              <span class="flex items-center gap-2">
+                <svg class="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                Processing...
+              </span>
+            }
+          </button>
+        } @else {
+          <button 
+            type="button"
+            (click)="onBackToPreview()"
+            class="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 !rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 transition-colors duration-200">
+            Back
+          </button>
+          <button 
+            type="button"
+            (click)="onConfirmImport()"
+            [disabled]="isUploading || hasErrors()"
+            [class]="'px-4 py-2 text-sm font-medium text-white border !rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 transition-colors duration-200 ' + (isUploading || hasErrors() ? 'bg-red-400 cursor-not-allowed' : 'bg-red-600 hover:bg-red-700')">
+            @if (!isUploading) {
+              <span>Import</span>
+            } @else {
+              <span class="flex items-center gap-2">
+                <svg class="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                Importing...
+              </span>
+            }
+          </button>
+        }
+      </div>
+
+    </div>
+  </div>
+}
