@@ -13,6 +13,12 @@ export const SUPPORT_URL = API_BASE_URL + "/user-reports";
 //URL for role selection
 export const ROLE_SELECTION = API_BASE_URL + "/auth/select-role";
 
+//URL for download employee data
+export const DOWNLOAD_EMPLOYEE_DATA = API_BASE_URL + "/employees/template";
+
+//URL for bulk upload
+export const BULK_UPLOAD = API_BASE_URL + "/employees/bulk-create";
+
 //URL for employees
 export const EMPLOYEES_API = API_BASE_URL + "/employees";
 
@@ -71,6 +77,8 @@ export const Fiscal_Year_Cycle = API_BASE_URL + "/leave-config/year-cycle";
 //URL to configure fiscal Year start Month
 export const Fiscal_Year_Start_Month = API_BASE_URL + "/leave-config/fiscal-year";
 
+export const CANCEL_APPLIED_LEAVE = API_BASE_URL + "/leave/cancel"
+
 export const LEAVE_HISTORY = API_BASE_URL + "/leave/requests"
 
 //URL to get Assigning managers
@@ -78,6 +86,10 @@ export const ASSIGN_MANAGER = API_BASE_URL + "/assigning-managers";
 
 //URL to Update Leave Policies
 export const PUT_LEAVE_POLICY = API_BASE_URL + "/leave-policie/"; 
+
+export const MANAGER_TEAM_LEAVES = API_BASE_URL + "/manager/leaves" 
+
+export const MANAGER_LEAVE_STATUS_ACTION = API_BASE_URL + "/manager/leave-status";
 
 /*
 //URL for employees

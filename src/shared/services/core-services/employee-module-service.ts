@@ -1,7 +1,7 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { APPLY_LEAVE, EMPLOYEES_API, GET_COMPANY_HOLIDAYS, GET_EMPLOYEE, GET_EMPLOYEE_LEAVE, LEAVE_HISTORY } from '../../constants/urls';
-import { BehaviorSubject, map, Observable, of } from 'rxjs';
+import { APPLY_LEAVE, CANCEL_APPLIED_LEAVE, EMPLOYEES_API, GET_COMPANY_HOLIDAYS, GET_EMPLOYEE, GET_EMPLOYEE_LEAVE, LEAVE_HISTORY, MANAGER_LEAVE_STATUS_ACTION, MANAGER_TEAM_LEAVES } from '../../constants/urls';
+import { BehaviorSubject, map, Observable, of, switchMap, tap } from 'rxjs';
 import { ApplyLeaveResponse, Holiday, LeaveHistory, LeaveHistoryApiResponse, LeaveStat } from '../../models/employee-leaveModels/leave';
 import { CookieService } from 'ngx-cookie-service';
 import { Employee } from '../../models/responseModels/Employee';
@@ -15,8 +15,17 @@ export class EmployeeModuleService {
   private $Holidays = new BehaviorSubject<Holiday[]>([]);
   leave$ = this.leaveSubject.asObservable();
   holiday$ = this.$Holidays.asObservable();
-  leaveHistory = new BehaviorSubject<LeaveHistory[]>([]); 
-  leaveHistory$ = this.leaveHistory.asObservable()
+  private leaveHistory = new BehaviorSubject<LeaveHistory[]>([]); 
+  leaveHistory$ = this.leaveHistory.asObservable();
+
+  teamLeaveHistory = new BehaviorSubject<LeaveHistory[]>([]); 
+  teamLeaveHistory$ = this.teamLeaveHistory.asObservable();
+
+  private employeeSubject = new BehaviorSubject<Employee | null>(null);
+  employee$ = this.employeeSubject.asObservable();
+
+  private managerSubject = new BehaviorSubject<Employee | null>(null);
+  manager$ = this.managerSubject.asObservable();
 
   constructor(private http:HttpClient ,private cookieService:CookieService ) {
 
@@ -94,6 +103,15 @@ export class EmployeeModuleService {
   }
 
 
+ getEmployee(id: string): Observable<Employee> {
+  return this.http
+    .get<{ message: string; employee: Employee }>(`${GET_EMPLOYEE}/${id}`)
+    .pipe(
+      map(res => res.employee)   // extract only employee
+    );
+}
+
+
 // getLeavesHistory(): Observable<LeaveHistory[]> {
  
 //   return this.http.get<LeaveHistoryApiResponse>(LEAVE_HISTORY ).pipe(map( res => res.data))  ;
@@ -109,6 +127,53 @@ getLeavesHistory():void {
       }
     }
    )  ;
+}
+
+getTeamLeaveHistory(): void {
+  this.http.get<{ requests: LeaveHistory[] }>(MANAGER_TEAM_LEAVES).pipe(
+    map(res => res.requests),
+    tap(requests => this.teamLeaveHistory.next(requests))
+  ).subscribe();
+}
+
+
+
+loadEmployeeAndManager(): void {
+
+   const user = this.cookieService.get('loggedInUser');
+   const userId = JSON.parse(user).userId;
+
+  if (userId) {
+    this.http
+      .get<{ message: string; employee: Employee }>(`${GET_EMPLOYEE}/${userId}`)
+      .pipe(
+        map(res => res.employee),
+        tap(emp => this.employeeSubject.next(emp)),
+        switchMap(emp =>
+          emp.assigning_manager
+            ? this.http
+                .get<{ message: string; employee: Employee }>(
+                  `${GET_EMPLOYEE}/${emp.assigning_manager}`
+                )
+                .pipe(map(res => res.employee))
+            : of(null)
+        )
+      )
+      .subscribe(manager => {
+        this.managerSubject.next(manager);
+      });
+
+    }
+  }
+
+
+updateLeaveStatus(leaveId: number, status: 'approved' | 'rejected') {
+  return this.http.post(`${MANAGER_LEAVE_STATUS_ACTION}/${leaveId}`, { status });
+}
+
+withdrawLeave(leaveId:number):any {
+    return this.http.post(`${CANCEL_APPLIED_LEAVE}/${leaveId}`,{});
+    // return this.http.post(`${GET_EMPLOYEE}/${leaveId}`)
 }
 
 

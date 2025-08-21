@@ -53,6 +53,8 @@ export class EmployeeDashboard {
     this._leaveService.fetchEmployeeLeave()
     this._leaveService.fetchCompanyHolidays()
     this._leaveService.getLeavesHistory()
+    this._leaveService.loadEmployeeAndManager()
+    this._leaveService.getTeamLeaveHistory()
   }
 
 

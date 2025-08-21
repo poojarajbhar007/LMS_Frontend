@@ -8,10 +8,12 @@ import { EmployeeManagement as EmployeeService } from '../../shared/services/cor
 import { Employee } from '../../shared/models/responseModels/Employee';
 import { AddEmployee } from './add-employee/add-employee';
 import { Profile } from './profile/profile';
+import { CustomEmailTemplate } from './custom-email-template/custome-email-template';
+import { BulkUpload } from './bulk-upload/bulk-upload';
 
 @Component({
   selector: 'app-employee-management',
-  imports: [CommonModule, FormsModule, MatTableModule, AddEmployee, Profile],
+  imports: [CommonModule, FormsModule, MatTableModule, AddEmployee, Profile, CustomEmailTemplate, BulkUpload],
   templateUrl: './employee-management.html',
   styleUrl: './employee-management.css',
   standalone: true
@@ -21,6 +23,8 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
   employees = signal<Employee[]>([]);
   showAddEmployeeModal: boolean = false;
   showProfileModal: boolean = false;
+  showEmailTemplateModal: boolean = false;
+  showBulkUploadModal: boolean = false;
   selectedEmployeeForEdit: any = null;
   addEmployeeMode: 'add' | 'edit' = 'add';
   @ViewChild(Profile) profileComponent?: Profile;
@@ -137,19 +141,38 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
   }
 
   onEmailSettings(): void {
-    this.toastr.info('Email Settings feature clicked', 'Info', {
-      timeOut: 3000,
-      positionClass: 'toast-bottom-right',
-      progressBar: true,
-      closeButton: true
-    });
+    this.showEmailTemplateModal = true;
   }
 
   onBulkUpload(): void {
+    this.showBulkUploadModal = true;
+  }
+
+  closeBulkUploadModal(): void {
+    this.showBulkUploadModal = false;
+  }
+
+  async handleBulkUpload(file: File): Promise<void> {
+    try {
+      this.toastr.success(`File "${file.name}" uploaded successfully!`, 'Success');
+      
+      await this.loadEmployees();
+    } catch (error) {
+      this.toastr.error('Failed to upload file. Please try again.', 'Error');
+    }
   }
 
   closeProfileModal(): void {
     this.showProfileModal = false;
+  }
+
+  closeEmailTemplateModal(): void {
+    this.showEmailTemplateModal = false;
+  }
+
+  onEmailTemplateSaved(templateData: any): void {
+    this.toastr.success('Email template saved successfully!', 'Success');
+    console.log('Email template saved:', templateData);
   }
 
   async handleEmployeeDeleted(): Promise<void> {
@@ -159,7 +182,6 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
 
   async handleEmployeeChanged(): Promise<void> {
     await this.loadEmployees();
-    // Do not close the add-employee modal here
   }
 
   getInitials(name: string): string {

@@ -40,11 +40,15 @@ export interface ApplyLeaveResponse {
 }
 
 
+export interface LeaveUser {
+  id: number;
+  name: string;
+}
 
 export interface LeaveType {
   id: number;
   name: string;
-  code: string;
+  code?: string;
 }
 export interface LeaveHistory {
   id: number;
@@ -63,6 +67,8 @@ export interface LeaveHistory {
   document: string | null;
   assigning_manager: string | null;
   leave_type: LeaveType;
+  user?: LeaveUser;        // optional because not always present
+
 }
 
 export interface LeaveHistoryApiResponse {

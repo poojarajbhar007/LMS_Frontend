@@ -62,7 +62,9 @@ export class ApplyLeaves implements OnInit {
   searchTerm = '';
 
   selectedLeave: LeaveStat | null = null;
-
+ 
+  manager!:Employee;
+  manager$: Observable<Employee | null> | undefined ;
 
   constructor(private fb: FormBuilder, private _employeService: EmployeeModuleService,
     private toastr: ToastrService,
@@ -122,8 +124,10 @@ clickOutside(event: Event) {
      this.leaveForm.get('leave_type_id')!.valueChanges.subscribe(id => {
     this.selectedLeaveTypeData = this.leaveCards.find(lt => lt.leave_type_id === +id) || null;
   });
-  }
 
+   this.manager$ = this._employeService.manager$
+
+  }
 
 
 
@@ -262,6 +266,7 @@ clickOutside(event: Event) {
          this.cdRef.detectChanges();
 
       this.toastr.success(res.message || 'Leave applied successfully');
+      this._employeService.getLeavesHistory();
     } else {
       this.toastr.error(res.message || 'Something went wrong');
     }        },
