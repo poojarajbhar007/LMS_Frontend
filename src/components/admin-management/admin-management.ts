@@ -54,12 +54,22 @@ export class AdminManagement implements OnInit {
       } else {
         const error = this.fetchResource.error();
         if (error && typeof error === 'object' && error.message) {
-          this.toastr.error(error.message, 'Error');
+          this.toastr.error(error.message, 'Error', {
+            timeOut: 3000,
+            positionClass: 'toast-bottom-right',
+            progressBar: true,
+            closeButton: true
+          });
         }
         return []; // return empty list on failure
       }
     } catch (error) {
-      this.toastr.error('Failed to load employees', 'Error');
+      this.toastr.error('Failed to load employees', 'Error', {
+        timeOut: 3000,
+        positionClass: 'toast-bottom-right',
+        progressBar: true,
+        closeButton: true
+      });
       return []; // return empty list on error
     }
   }
