@@ -30,7 +30,9 @@ export class LeaveTypes {
   @Input() leaveTypes: LeaveType[] = [];
   @Output() refreshRequested = new EventEmitter<void>();
   isEditMode: boolean = false;
-  LeaveTypeId : number = 0;
+  LeaveTypeId: number = 0;
+  isConfirmModalOpened: boolean = false;
+  LeaveTypeName: string = '';
 
   constructor(
     private leaveManagementService: leaveManagement,
@@ -165,19 +167,19 @@ export class LeaveTypes {
   }
 
   async EditLeave(leaveType: LeaveType) {
-     leaveType.code = this.generateCodeFromName(leaveType.name);
+    leaveType.code = this.generateCodeFromName(leaveType.name);
     await this.updateLeaveTypeApiHandler(this.LeaveTypeId, leaveType);
   }
 
   async toggleActivation(leaveType: LeaveType) {
     leaveType.is_active = !leaveType.is_active;
-      leaveType.code = this.generateCodeFromName(leaveType.name);
+    leaveType.code = this.generateCodeFromName(leaveType.name);
     await this.updateLeaveTypeApiHandler(this.LeaveTypeId, leaveType);
   }
 
-  async updateLeaveTypeApiHandler(id : number ,leaveType: LeaveType) {
+  async updateLeaveTypeApiHandler(id: number, leaveType: LeaveType) {
     try {
-      const result = await this.leaveManagementService.UpdateLeaveType(id,leaveType).toPromise();
+      const result = await this.leaveManagementService.UpdateLeaveType(id, leaveType).toPromise();
       if (result !== null && result !== undefined) {
         this.toastr.success(result.message, 'Success', {
           timeOut: 3000,
@@ -185,7 +187,7 @@ export class LeaveTypes {
           progressBar: true,
           closeButton: true
         });
-        this,this.LeaveTypeId = 0;
+        this, this.LeaveTypeId = 0;
         this.refreshRequested.emit();
       }
       else {
@@ -209,9 +211,9 @@ export class LeaveTypes {
     }
   }
 
-  async DeleteLeaveType(id: number) {
+  async DeleteLeaveType() {
     try {
-      const result = await this.leaveManagementService.DeleteLeaveType(id).toPromise();
+      const result = await this.leaveManagementService.DeleteLeaveType(this.LeaveTypeId).toPromise();
       if (result !== null && result !== undefined) {
         this.toastr.success(result.message, 'Success', {
           timeOut: 3000,
@@ -220,6 +222,8 @@ export class LeaveTypes {
           closeButton: true
         });
         this.refreshRequested.emit();
+        this.LeaveTypeId = 0;
+        this.isConfirmModalOpened = false;
       }
       else {
         const error = this.fetchResource.error();
@@ -304,6 +308,17 @@ export class LeaveTypes {
 
     return code;
   }
+
+  openConfirmModal(LeaveTypeId: number , LeaveTypeName: string) {
+    this.LeaveTypeName = LeaveTypeName;
+    this.LeaveTypeId = LeaveTypeId;
+    this.isConfirmModalOpened = true;
+  }
+
+  closeConfirmModal() {
+    this.isConfirmModalOpened = false;
+  }
+
 }
 
 

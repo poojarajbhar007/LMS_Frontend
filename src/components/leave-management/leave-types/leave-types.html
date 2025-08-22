@@ -84,6 +84,7 @@
             </div>
           </td>
 
+          <!-- Applicable To -->
           <td>
             <ng-container *ngIf="item.applicable_to?.length; else defaultPill">
               <span *ngFor="let value of item.applicable_to" class="badge rounded-pill border text-dark px-3 py-1 me-2">
@@ -98,10 +99,10 @@
             </ng-template>
           </td>
 
-          <!-- Applicable To -->
+          <!-- Gender_eligibility -->
           <td>
             <span class="badge rounded-pill border text-dark px-3 py-1 me-2">
-              All
+             {{item.gender_eligibility}}
             </span>
             <!--  -->
           </td>
@@ -132,14 +133,13 @@
                   </mat-icon>
                   {{ item.is_active ? 'Deactivate' : 'Activate' }}
                 </button>
-                <button mat-menu-item class="delete-option" (click)="DeleteLeaveType(item.id)">
+                <button mat-menu-item class="delete-option" (click)="openConfirmModal(item.id, item.name)">
                   <mat-icon class="mr-2" color="warn">delete</mat-icon> Delete
                 </button>
               </mat-menu>
             </div>
           </td>
         </tr>
-
       </tbody>
     </table>
   </div>
@@ -419,5 +419,21 @@
         </div>
       </form>
     </div>
+  </div>
+</div>
+
+<!-- Confirmation Modal -->
+<div class="confirm-modal-overlay" *ngIf="isConfirmModalOpened" (click)="closeConfirmModal()"></div>
+<div class="confirm-modal" *ngIf="isConfirmModalOpened" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="confirm-modal-header">
+    <h2 id="modalTitle">Confirm Action</h2>
+    <button class="close-btn" aria-label="Close" (click)="closeConfirmModal()">×</button>
+  </div>
+  <div class="confirm-modal-body">
+    Are you sure you want to Delete <strong>{{ this.LeaveTypeName }}</strong>?
+  </div>
+  <div class="confirm-modal-footer">
+    <button class="btn btn-secondary" (click)="closeConfirmModal()">Cancel</button>
+    <button class="btn btn-danger" (click)="DeleteLeaveType()">Yes, Delete</button>
   </div>
 </div>
