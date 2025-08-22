@@ -54,6 +54,11 @@
   font-weight: 500;
 }
 
+.badgeDate{
+    border: 1px solid #f5c2c2; /* light red border */
+
+}
+
 .leave-balance-box .days {
   color: red;
   font-weight: bold;
@@ -236,3 +241,7 @@
 .form-label{
   font-weight:500;
 }
+
+.input-card{
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+} 

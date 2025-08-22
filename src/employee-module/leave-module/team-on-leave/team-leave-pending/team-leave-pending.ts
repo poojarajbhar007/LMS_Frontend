@@ -76,7 +76,7 @@ export class TeamLeavePending {
   }
 
     goToDetail(leaveId: number | string) {
-    this.router.navigate(['/employee-dashboard/leave/pending', leaveId]);
+    this.router.navigate(['/employee-dashboard/team-leave/pending', leaveId]);
   }
 
 
