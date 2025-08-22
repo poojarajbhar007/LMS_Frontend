@@ -239,20 +239,66 @@ export class BulkUpload {
       const rowNumber = index + 2;
       
       if (!row.name || row.name.trim() === '') {
-        errors.push({ row: rowNumber, message: `Missing Name in Row ${rowNumber}` });
+        errors.push({ row: rowNumber, message: `Row ${rowNumber}: Name is required` });
+      } else if (!this.isValidFullName(row.name)) {
+        errors.push({ row: rowNumber, message: `Row ${rowNumber}: Please enter a valid full name (only letters, spaces, and dots allowed)` });
       }
       
       if (!row.email || row.email.trim() === '') {
-        errors.push({ row: rowNumber, message: `Missing Email in Row ${rowNumber}` });
+        errors.push({ row: rowNumber, message: `Row ${rowNumber}: Email is required` });
+      } else if (!this.isValidEmail(row.email)) {
+        errors.push({ row: rowNumber, message: `Row ${rowNumber}: Invalid email format` });
+      } else if (!this.isValidAcelucidEmail(row.email)) {
+        errors.push({ row: rowNumber, message: `Row ${rowNumber}: Email must end with @acelucid.com` });
       }
       
-      if (row.email && !this.isValidEmail(row.email)) {
-        errors.push({ row: rowNumber, message: `Invalid Email format in Row ${rowNumber}` });
+      if (!row.phone_number || row.phone_number.trim() === '') {
+        errors.push({ row: rowNumber, message: `Row ${rowNumber}: Phone number is required` });
+      } else if (!this.isValidPhoneNumber(row.phone_number)) {
+        errors.push({ row: rowNumber, message: `Row ${rowNumber}: Invalid phone number (must be exactly 10 digits)` });
+      }
+      
+      if (!row.department || row.department.trim() === '') {
+        errors.push({ row: rowNumber, message: `Row ${rowNumber}: Department is required` });
+      }
+      
+      if (!row.designation || row.designation.trim() === '') {
+        errors.push({ row: rowNumber, message: `Row ${rowNumber}: Designation is required` });
+      }
+      
+      if (!row.type || row.type.trim() === '') {
+        errors.push({ row: rowNumber, message: `Row ${rowNumber}: Employment type is required` });
+      } else if (!this.isValidEmploymentType(row.type)) {
+        errors.push({ row: rowNumber, message: `Row ${rowNumber}: Invalid employment type (must be: Full-time, Part-time, Contract, or Intern)` });
+      }
+      
+      if (!row.status || row.status.trim() === '') {
+        errors.push({ row: rowNumber, message: `Row ${rowNumber}: Status is required` });
+      }
+      
+      if (!row.assigning_manager || row.assigning_manager.trim() === '') {
+        errors.push({ row: rowNumber, message: `Row ${rowNumber}: Assigning manager is required` });
+      }
+      
+      if (row.joining_date && row.joining_date.trim() !== '' && !this.isValidDate(row.joining_date)) {
+        errors.push({ row: rowNumber, message: `Row ${rowNumber}: Invalid joining date format` });
+      }
+      
+      if (row.dob && row.dob.trim() !== '' && !this.isValidDate(row.dob)) {
+        errors.push({ row: rowNumber, message: `Row ${rowNumber}: Invalid date of birth format` });
+      }
+      
+      if (row.gender && row.gender.trim() !== '' && !this.isValidGender(row.gender)) {
+        errors.push({ row: rowNumber, message: `Row ${rowNumber}: Invalid gender (must be: Male, Female, or Other)` });
+      }
+      
+      if (row.bloodgroup && row.bloodgroup.trim() !== '' && !this.isValidBloodGroup(row.bloodgroup)) {
+        errors.push({ row: rowNumber, message: `Row ${rowNumber}: Invalid blood group (must be: A+, A-, B+, B-, AB+, AB-, O+, or O-)` });
       }
       
       if (row.email && emails.has(row.email.toLowerCase())) {
         duplicates++;
-        errors.push({ row: rowNumber, message: `Duplicate Email in Row ${rowNumber}` });
+        errors.push({ row: rowNumber, message: `Row ${rowNumber}: Duplicate email address` });
       } else if (row.email) {
         emails.add(row.email.toLowerCase());
       }
@@ -271,6 +317,33 @@ export class BulkUpload {
   private isValidEmail(email: string): boolean {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return emailRegex.test(email);
+  }
+
+  private isValidAcelucidEmail(email: string): boolean {
+    return email.endsWith('@acelucid.com');
+  }
+
+  private isValidFullName(name: string): boolean {
+    return !/[^a-zA-Z.\s]/.test(name);
+  }
+
+  private isValidPhoneNumber(phone: string): boolean {
+    return /^[0-9]{10}$/.test(phone);
+  }
+
+  private isValidEmploymentType(type: string): boolean {
+    const validTypes = ['full-time', 'part-time', 'contract', 'intern'];
+    return validTypes.includes(type.toLowerCase());
+  }
+
+  private isValidGender(gender: string): boolean {
+    const validGenders = ['male', 'female', 'other'];
+    return validGenders.includes(gender.toLowerCase());
+  }
+
+  private isValidBloodGroup(bloodGroup: string): boolean {
+    const validBloodGroups = ['a+', 'a-', 'b+', 'b-', 'ab+', 'ab-', 'o+', 'o-'];
+    return validBloodGroups.includes(bloodGroup.toLowerCase());
   }
 
   private isValidDate(dateString: string): boolean {
@@ -306,21 +379,69 @@ export class BulkUpload {
     try {
       const result = await this.fetchResource.fetch<any>(
         this.employeeService.bulkUploadEmployees(this.selectedFile)
-      );
-      
+      ); 
       if (result) {
         this.next.emit(this.selectedFile);
         this.closeModal();
       } else {
-        this.toastr.error('Upload failed. Please try again.', 'Error');
+        const error = this.fetchResource.error();
+        if (error?.errObj && typeof error.errObj === 'object' && 'validation_errors' in error.errObj) {
+          this.handleApiValidationErrors((error.errObj as any).validation_errors);
+        } else if (error?.message) {
+          this.toastr.error(error.message, 'Upload Failed');
+        } else {
+          this.toastr.error('Upload failed. Please try again.', 'Error');
+        }
         this.closeModal();
       }
-    } catch (error) {
-      this.toastr.error('Upload failed. Please try again.', 'Error');
+    } catch (error: any) {
+      const fetchError = this.fetchResource.error();
+      if (fetchError?.errObj && typeof fetchError.errObj === 'object' && 'validation_errors' in fetchError.errObj) {
+        this.handleApiValidationErrors((fetchError.errObj as any).validation_errors);
+      } else if (fetchError?.message) {
+        this.toastr.error(fetchError.message, 'Upload Failed');
+      } else {
+        this.toastr.error('Upload failed. Please try again.', 'Error');
+      }
       this.closeModal();
     } finally {
       this.isUploading = false;
     }
+  }
+
+  private handleApiValidationErrors(validationErrors: any): void {
+    let errorMessage = '';
+    
+    Object.keys(validationErrors).forEach(rowKey => {
+      const rowData = validationErrors[rowKey];
+      const rowNumber = rowData.row;
+      const employeeName = rowData.name || 'Unknown';
+      const employeeEmail = rowData.email || 'Unknown';
+      
+      errorMessage += `<strong>Row ${rowNumber} (${employeeName} - ${employeeEmail}):</strong><br>`;
+      
+      if (rowData.errors) {
+        Object.keys(rowData.errors).forEach(field => {
+          const fieldErrors = rowData.errors[field];
+          fieldErrors.forEach((error: string) => {
+            errorMessage += `• <strong>${field}:</strong> ${error}<br>`;
+          });
+        });
+      }
+      
+      if (Object.keys(validationErrors).length > 1) {
+        errorMessage += '<br>';
+      }
+    });
+    
+    this.toastr.error(errorMessage, '', {
+      timeOut: 15000,
+      extendedTimeOut: 10000,
+      closeButton: true,
+      progressBar: true,
+      enableHtml: true,
+      positionClass: 'toast-top-right'
+    });
   }
 
   onBackToPreview(): void {

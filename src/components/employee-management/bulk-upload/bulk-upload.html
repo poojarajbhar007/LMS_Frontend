@@ -134,15 +134,28 @@
                   <div class="flex items-center justify-between mb-4">
                     <div class="flex items-center gap-2">
                       <img src="../../../assets/images/pending.svg" alt="Error" class="w-5 h-5">
-                      <h4 class="text-lg font-semibold text-red-800">Errors Found</h4>
+                      <h4 class="text-lg font-semibold text-red-800">Validation Errors Found</h4>
                     </div>
+                    <span class="text-sm text-red-600 font-medium">{{ fileErrors.length }} error(s)</span>
                   </div>
-                  <div class="space-y-2 max-h-32 overflow-y-auto">
+                  <div class="space-y-2 max-h-48 overflow-y-auto">
                     @for (error of fileErrors; track $index) {
-                      <div class="flex items-center gap-2 text-sm text-red-700">
+                      <div class="flex items-start gap-2 text-sm text-red-700 p-2 bg-red-100 rounded">
+                        <span class="font-medium text-red-800">{{ error.row }}:</span>
                         <span>{{ error.message }}</span>
                       </div>
                     }
+                  </div>
+                  <div class="mt-4 p-3 bg-red-100 rounded border border-red-200">
+                    <p class="text-sm text-red-800 font-medium mb-2">Validation Summary:</p>
+                    <ul class="text-xs text-red-700 space-y-1">
+                      <li>• <strong>Required Fields:</strong> Name, Email, Phone Number, Department, Designation, Employment Type, Status, Assigning Manager</li>
+                      <li>• <strong>Email Format:</strong> Must be valid email ending with &#64;acelucid.com</li>
+                      <li>• <strong>Phone Number:</strong> Must be exactly 10 digits</li>
+                      <li>• <strong>Name:</strong> Only letters, spaces, and dots allowed</li>
+                      <li>• <strong>Employment Type:</strong> Full-time, Part-time, Contract, or Intern</li>
+                      <li>• <strong>Optional Fields:</strong> Gender (Male/Female/Other), Blood Group (A+/A-/B+/B-/AB+/AB-/O+/O-), Dates</li>
+                    </ul>
                   </div>
                 </div>
               </div>
@@ -157,11 +170,15 @@
                       <tr>
                         <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider border-b">Name</th>
                         <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider border-b">Email</th>
+                        <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider border-b">Phone</th>
                         <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider border-b">Type</th>
                         <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider border-b">Designation</th>
                         <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider border-b">Department</th>
                         <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider border-b">Status</th>
                         <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider border-b">Joining Date</th>
+                        <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider border-b">DOB</th>
+                        <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider border-b">Gender</th>
+                        <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider border-b">Blood Group</th>
                       </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-200">
@@ -169,11 +186,15 @@
                         <tr class="hover:bg-gray-50">
                           <td class="px-3 py-2 text-xs text-gray-900">{{ row.name }}</td>
                           <td class="px-3 py-2 text-xs text-gray-900">{{ row.email }}</td>
+                          <td class="px-3 py-2 text-xs text-gray-900">{{ row.phone_number }}</td>
                           <td class="px-3 py-2 text-xs text-gray-900">{{ row.type }}</td>
                           <td class="px-3 py-2 text-xs text-gray-900">{{ row.designation }}</td>
                           <td class="px-3 py-2 text-xs text-gray-900">{{ row.department }}</td>
                           <td class="px-3 py-2 text-xs text-gray-900">{{ row.status }}</td>
                           <td class="px-3 py-2 text-xs text-gray-900">{{ row.joining_date }}</td>
+                          <td class="px-3 py-2 text-xs text-gray-900">{{ row.dob }}</td>
+                          <td class="px-3 py-2 text-xs text-gray-900">{{ row.gender }}</td>
+                          <td class="px-3 py-2 text-xs text-gray-900">{{ row.bloodgroup }}</td>
                         </tr>
                       }
                     </tbody>

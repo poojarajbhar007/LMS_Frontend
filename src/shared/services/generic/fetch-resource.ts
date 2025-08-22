@@ -5,7 +5,7 @@ import { apiResponseHandler } from '../../pipes/operators/api-response.operator'
 @Injectable({ providedIn: 'root' })
 export class FetchResource {
   private _data = signal<any | null>(null);
-  private _error = signal<{ message: string; status: number | null } | null>(null);
+  private _error = signal<{ message: string ; status: number | null; errObj:object | null } | null>(null);
   private _loading = signal<boolean>(false);
 
   readonly data = computed(() => this._data());
@@ -39,10 +39,15 @@ export class FetchResource {
       } else if (err?.error?.errorMessage) {
         message = err.error.errorMessage;
       }
-      if (message && (message.includes('http') || message.includes('https'))) {
-        message = 'Something went wrong. Please try again later.';
+      if(err?.error){
+        this._error.set({ message, status, errObj: err.error || null });
       }
-      this._error.set({ message, status });
+      else {
+        if(message && (message.includes('http') || message.includes('https'))) {
+          message = 'Something went wrong. Please try again later.';
+        }
+      }
+      this._error.set({ message, status, errObj: this.error()?.errObj || null });
       this._data.set(null);
       return null;
     } finally {
