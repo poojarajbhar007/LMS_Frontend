@@ -30,13 +30,13 @@
       <div class="d-flex align-items-center gap-2  max-w-30vw">
         <!-- Search Box -->
 
-         <div class="input-group position-relative">
-            <input type="text" class="form-control ps-5 border rounded" placeholder="Search employees..."
-              [value]="adminSearchTerm()" (input)="adminSearchTerm.set($any($event.target).value)">
-            <i class="fas fa-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"
-              style="z-index: 10; pointer-events: none;">
-            </i>
-          </div>
+        <div class="input-group position-relative">
+          <input type="text" class="form-control ps-5 border rounded" placeholder="Search employees..."
+            [value]="adminSearchTerm()" (input)="adminSearchTerm.set($any($event.target).value)">
+          <i class="fas fa-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"
+            style="z-index: 10; pointer-events: none;">
+          </i>
+        </div>
 
         <!-- Filter Button -->
         <!-- <button class="btn btn-light d-flex align-items-center gap-2 flex-shrink-0">
@@ -114,7 +114,9 @@
               <div class="input-group position-relative">
                 <input type="text" class="form-control ps-5  border rounded" placeholder="Search employees..."
                   [value]="empolyeeSearchTerm()" (input)="empolyeeSearchTerm.set($any($event.target).value)">
-                <i class="fas fa-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
+                <i class="fas fa-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"
+                  style="z-index: 10; pointer-events: none;">
+                </i>
               </div>
             </div>
           </div>
@@ -152,7 +154,7 @@
           <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
             Cancel
           </button>
-          <button type="button" class="btn btn-danger" (click)="assignAdmin()">
+          <button type="button" class="btn btn-danger" (click)="assignAdmin()" data-bs-dismiss="modal">
             Assign Admin
           </button>
         </div>

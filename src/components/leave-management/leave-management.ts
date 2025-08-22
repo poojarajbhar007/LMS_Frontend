@@ -44,7 +44,7 @@ export class LeaveManagement implements OnInit {
         if (error && typeof error === 'object' && error.message) {
           this.toastr.error(error.message, 'Error', {
             timeOut: 3000,
-            positionClass: 'toast-bottom-right',
+            positionClass: 'toast-top-right',
             progressBar: true,
             closeButton: true
           });
@@ -53,7 +53,7 @@ export class LeaveManagement implements OnInit {
     } catch (error) {
       this.toastr.error('Failed to load leave types', 'Error', {
         timeOut: 3000,
-        positionClass: 'toast-bottom-right',
+        positionClass: 'toast-top-right',
         progressBar: true,
         closeButton: true
       });

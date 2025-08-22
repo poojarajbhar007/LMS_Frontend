@@ -1,10 +1,10 @@
-<div *ngIf="open" class="profile-modal-overlay">
+<div *ngIf="open" class="profile-modal-overlay" (click)="onClose()">
   <form [formGroup]="profileForm">
     <div class="profile-modal-dialog">
-     <div class="profile-modal-header">
-    <span class="profile-modal-title">Employee Profile</span>
-    <button class="profile-close-btn" (click)="onClose()">&times;</button>
-  </div>
+      <div class="profile-modal-header">
+        <span class="profile-modal-title">Employee Profile</span>
+        <button class="profile-close-btn" (click)="onClose()">&times;</button>
+      </div>
 
       <div class="profile-modal-desc">Detailed information about the employee.</div>
       <div class="profile-scrollable-content">
@@ -13,7 +13,7 @@
             <div class="profile-avatar"></div>
             <div class="profile-user-info">
               <div class="flex items-center gap-1 font-bold text-base">
-                {{ profileForm.value.name }} 
+                {{ profileForm.value.name }}
                 <ng-container *ngIf="profileForm.value.email_verified_at">
                   <i class="fas fa-check-circle text-yellow-400 text-xs"></i>
                 </ng-container>
@@ -48,6 +48,7 @@
               </div>
               <div class="profile-job-row">
                 <div><span class="profile-label">Joining Date</span><br>{{profileForm.value.joining_date}}</div>
+                 <div><span class="profile-label">Assigning Manager</span><br>{{ profileForm.value.assigning_manager ? profileForm.value.assigning_manager : 'Not assigned' }}</div>
               </div>
             </div>
           </div>
@@ -169,13 +170,13 @@
           </div>
         </div>
       </div>
-       <div class="profile-footer flex justify-end gap-4 pb-4">
-    <button
-      class="px-6 py-2 border border-gray-300 rounded bg-white text-black font-semibold hover:bg-gray-100 transition"
-      (click)="$event.stopPropagation(); openEditEmployee()">Edit</button>
-    <button class="px-6 py-2 rounded bg-red-500 text-white font-semibold hover:bg-red-600 transition"
-      (click)="openDeleteConfirm()">Delete</button>
-  </div>
+      <div class="profile-footer flex justify-end gap-4 pb-4">
+        <button
+          class="px-6 py-2 border border-gray-300 rounded bg-white text-black font-semibold hover:bg-gray-100 transition"
+          (click)="$event.stopPropagation(); openEditEmployee()">Edit</button>
+        <button class="px-6 py-2 rounded bg-red-500 text-white font-semibold hover:bg-red-600 transition"
+          (click)="openDeleteConfirm()">Delete</button>
+      </div>
     </div>
   </form>
 </div>

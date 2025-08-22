@@ -54,7 +54,7 @@
           <td class="d-flex align-items-center gap-2">
             <div>
               {{ item.name }}
-              <div><small class="text-secondary"> {{ item.description}}</small>
+              <div><small class="text-secondary"> {{ item.description || ' ' }}</small>
               </div>
             </div>
           </td>
@@ -119,7 +119,7 @@
           <!-- Dropdown Menu Actions (unchanged) -->
           <td>
             <div class="dropdown-container">
-              <button mat-button [matMenuTriggerFor]="menu" class="trigger-btn">
+              <button mat-button [matMenuTriggerFor]="menu" class="trigger-btn" style="color: black;">
                 <span class="menu-icon">⋮</span>
               </button>
               <mat-menu #menu="matMenu" class="custom-menu" xPosition="before">
@@ -146,7 +146,7 @@
 </div>
 
 <!-- Add new Leave type modal -->
-<div class="modal fade" id="AddNewLeaveModal" tabindex="-1" aria-labelledby="AddNewLeaveModal" aria-hidden="true">
+<div class="modal fade" id="AddNewLeaveModal" tabindex="-1" aria-labelledby="AddNewLeaveModal" aria-hidden="true" (hidden.bs.modal)="clearForm()">
   <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
     <div class="modal-content">
       <div class="modal-header">

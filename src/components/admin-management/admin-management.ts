@@ -56,7 +56,7 @@ export class AdminManagement implements OnInit {
         if (error && typeof error === 'object' && error.message) {
           this.toastr.error(error.message, 'Error', {
             timeOut: 3000,
-            positionClass: 'toast-bottom-right',
+            positionClass: 'toast-top-right',
             progressBar: true,
             closeButton: true
           });
@@ -66,7 +66,7 @@ export class AdminManagement implements OnInit {
     } catch (error) {
       this.toastr.error('Failed to load employees', 'Error', {
         timeOut: 3000,
-        positionClass: 'toast-bottom-right',
+        positionClass: 'toast-top-right',
         progressBar: true,
         closeButton: true
       });
@@ -137,7 +137,7 @@ export class AdminManagement implements OnInit {
       next: (response) => {
         this.toastr.success(response.message, 'Success', {
           timeOut: 3000,
-          positionClass: 'toast-bottom-right',
+          positionClass: 'toast-top-right',
           progressBar: true,
           closeButton: true
         });
@@ -150,7 +150,7 @@ export class AdminManagement implements OnInit {
       error: (err) => {
         this.toastr.error(err.error.message || 'Failed to assign admin roles', 'Error', {
           timeOut: 3000,
-          positionClass: 'toast-bottom-right',
+          positionClass: 'toast-top-right',
           progressBar: true,
           closeButton: true
         });
@@ -164,7 +164,7 @@ export class AdminManagement implements OnInit {
       next: (response) => {
         this.toastr.success(response.message, 'Success', {
           timeOut: 3000,
-          positionClass: 'toast-bottom-right',
+          positionClass: 'toast-top-right',
           progressBar: true,
           closeButton: true
         });
