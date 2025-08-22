@@ -16,6 +16,11 @@
   background: white;
 }
 
+.picker-input::placeholder {
+  color: var(--bs-secondary-color);
+  
+}
+
 .picker-popup {
   position: absolute;
   top: 110%;

@@ -16,6 +16,7 @@ import { ApplyLeaveResponse, Holiday, LeaveStat } from '../../../shared/models/e
 import { Employee } from '../../../shared/models/responseModels/Employee';
 import { ToastrService } from 'ngx-toastr';
 import { LmsCalender } from '../../lms-calender/lms-calender';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 @Component({
   selector: 'app-apply-leaves',
@@ -32,13 +33,14 @@ import { LmsCalender } from '../../lms-calender/lms-calender';
     CommonModule,
     ReactiveFormsModule,
     MatAutocompleteModule,
-    LmsCalender
+    LmsCalender,
+    MatProgressSpinnerModule 
 ],
   templateUrl: './apply-leaves.html',
   styleUrl: './apply-leaves.css'
 })
 export class ApplyLeaves implements OnInit {
-@ViewChild('dropdownWrapper', { static: true }) dropdownWrapper!: ElementRef;
+@ViewChild('dropdownWrapper', { static: false }) dropdownWrapper!: ElementRef;
 
   leaveForm: FormGroup;
   totalDays: number = 0;
@@ -65,6 +67,8 @@ export class ApplyLeaves implements OnInit {
  
   manager!:Employee;
   manager$: Observable<Employee | null> | undefined ;
+  isSubmitting = false;
+
 
   constructor(private fb: FormBuilder, private _employeService: EmployeeModuleService,
     private toastr: ToastrService,
@@ -106,7 +110,7 @@ export class ApplyLeaves implements OnInit {
 clickOutside(event: Event) {
   const target = event.target as HTMLElement;
   
-  if (!this.dropdownWrapper.nativeElement.contains(target)) {
+  if (this.dropdownWrapper && !this.dropdownWrapper.nativeElement.contains(target)) {
     this.dropdownOpen = false;
   }
 }
@@ -227,6 +231,7 @@ clickOutside(event: Event) {
     }
 
     this.isDisabled = true;
+    this.isSubmitting = true;
 
     this.leaveForm.patchValue({
       days_requested: this.totalDays,
@@ -263,7 +268,8 @@ clickOutside(event: Event) {
         next:(res:ApplyLeaveResponse)=>{
       if (res?.success) {
         this.isDisabled = false;
-         this.cdRef.detectChanges();
+        this.isSubmitting = false;
+        this.cdRef.detectChanges();
 
       this.toastr.success(res.message || 'Leave applied successfully');
       this._employeService.getLeavesHistory();
@@ -274,7 +280,8 @@ clickOutside(event: Event) {
            const errorMessage = err?.error?.message || 'Something went wrong';
            this.toastr.error(errorMessage);
            this.isDisabled = false;
-             this.cdRef.detectChanges();
+           this.isSubmitting = false;
+           this.cdRef.detectChanges();
 
 
         }
