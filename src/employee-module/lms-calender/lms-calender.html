@@ -1,5 +1,5 @@
 <div class="date-range-picker">
-  <input
+  <!-- <input
     class="picker-input"
     placeholder="Pick your leave dates"
     [value]="displayValue"
@@ -7,7 +7,19 @@
     (click)="toggleCalendar()"
       (blur)="onTouched()"
     type="text"
+  /> -->
+ <div class="position-relative">
+  <input
+    class="picker-input pe-5"
+    placeholder="Pick your leave dates"
+    [value]="displayValue"
+    readonly
+    (click)="toggleCalendar()"
+    (blur)="onTouched()"
+    type="text"
   />
+  <i (click)="toggleCalendar()" class="bi bi-calendar3 position-absolute top-50 end-0 translate-middle-y me-2 text-muted"></i>
+</div>
 
   <div class="picker-popup" *ngIf="showCalendar">
     <div class="picker-header">

@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { CommonModule, DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, EventEmitter, forwardRef, HostListener, input, Input, NgZone, Output } from '@angular/core';
 import { AbstractControl, ControlValueAccessor, NG_VALIDATORS, NG_VALUE_ACCESSOR, ReactiveFormsModule, ValidationErrors, Validator } from '@angular/forms';
 
@@ -18,7 +18,8 @@ import { AbstractControl, ControlValueAccessor, NG_VALIDATORS, NG_VALUE_ACCESSOR
       provide: NG_VALIDATORS,
       useExisting: forwardRef(() => LmsCalender),
       multi: true
-    }
+    },
+    DatePipe
   ]
 
 })
@@ -248,7 +249,7 @@ export class LmsCalender implements ControlValueAccessor, Validator {
   }
 
   formatDate(date: Date) {
-    return date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+    return date.toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' });
   }
 
 

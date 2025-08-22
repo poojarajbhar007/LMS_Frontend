@@ -68,7 +68,7 @@ export class TeamLeaveHistory {
     }
 
 goToDetail(leaveId: number | string) {
-  this.router.navigate(['/employee-dashboard/leave/history', leaveId]);
+  this.router.navigate(['/employee-dashboard/team-leave/history', leaveId]);
 }
 
 }

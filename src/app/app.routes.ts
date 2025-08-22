@@ -143,7 +143,16 @@ export const routes: Routes = [
         {
           path:'history',
           loadComponent:() =>import('../employee-module/leave-module/team-on-leave/team-leave-history/team-leave-history').then(m => m.TeamLeaveHistory)
-        }
+        },
+         {
+          path:'pending/:id',
+          loadComponent:() =>import('../employee-module/leave-module/team-on-leave/team-leave-pending-detail/team-leave-pending-detail').then(m => m.TeamLeavePendingDetail)
+        },
+        {
+          path:'history/:id',
+          loadComponent:() =>import('../employee-module/leave-module/team-on-leave/team-leave-pending-detail/team-leave-pending-detail').then(m => m.TeamLeavePendingDetail)
+        },
+
       ]
 
     }
