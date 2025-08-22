@@ -315,15 +315,15 @@ export class LeavePolicyConfig implements OnInit {
         break;
 
       case 'Define Working Days':
-        const workingDays = config?.Working_Days;
+        const workingDays = config?.working_days;
         this.selectedWeekdays = Array.isArray(workingDays) ? [...workingDays] : [];
         this.activeModal = 'workingDays';
         break;
 
       case 'Set Working Hours':
         this.workingHours = {
-          start: this.convertTo24HourFormat(config?.Working_Hours?.start_time),
-          end: this.convertTo24HourFormat(config?.Working_Hours?.end_time),
+          start: this.convertTo24HourFormat(config?.working_hours?.start_time),
+          end: this.convertTo24HourFormat(config?.working_hours?.end_time),
         };
         this.activeModal = 'workingHours';
         break;
