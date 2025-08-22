@@ -15,12 +15,12 @@
         <div class="col-md-3 mb-2">
           <i class="bi bi-calendar3 text-danger me-1"></i>
           <strong>Session</strong><br />
-          {{ leave.start_date| date:'yyyy/MM/dd' }}  -  {{ leave.end_date| date:'yyyy/MM/dd' }}
+          {{ leave.start_date| date }}  -  {{ leave.end_date| date }}
         </div>
         <div class="col-md-2 mb-2">
           <i class="bi bi-file-earmark-text text-danger me-1"></i>
           <strong>Applied On</strong><br />
-          {{ leave.created_at | date:'yyyy/MM/dd' }}
+          {{ leave.created_at | date }}
         </div>
         <div class="col-md-2 mb-2">
           <i class="bi bi-clock text-danger me-1"></i>
@@ -33,7 +33,7 @@
           {{ leave.assigning_manager }} -->
           <div class="d-flex justify-content-end  gap-2">
         <button class="btn btn-outline-dark btn-sm px-3" (click)="goToDetail(leave.id)" >View Details</button>
-        <button class="btn btn-dangers bgR btn-sm px-3">Withdraw</button>
+        <button class="btn btn-dangers bgR btn-sm px-3" [disabled]="isDisabled" (click)="withdrawLeave(leave.id)" >Withdraw</button>
       </div>
         </div>
       </div>

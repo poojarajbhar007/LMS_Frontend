@@ -74,7 +74,13 @@ export const Fiscal_Year_Cycle = API_BASE_URL + "/leave-config/year-cycle";
 //URL to configure fiscal Year start Month
 export const Fiscal_Year_Start_Month = API_BASE_URL + "/leave-config/fiscal-year";
 
+export const CANCEL_APPLIED_LEAVE = API_BASE_URL + "/leave/cancel"
+
 export const LEAVE_HISTORY = API_BASE_URL + "/leave/requests"
+
+export const MANAGER_TEAM_LEAVES = API_BASE_URL + "/manager/leaves" 
+
+export const MANAGER_LEAVE_STATUS_ACTION = API_BASE_URL + "/manager/leave-status";
 
 /*
 //URL for employees
