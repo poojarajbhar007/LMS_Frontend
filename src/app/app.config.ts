@@ -17,6 +17,10 @@ export const appConfig: ApplicationConfig = {
       withInterceptors([serviceInterceptor, errorInterceptor])
     ),
     provideAnimationsAsync(),
-    provideToastr()
+    provideToastr({
+      timeOut: 3000,
+      progressBar: true,
+      closeButton: true
+    })
   ]
 };

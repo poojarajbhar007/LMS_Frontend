@@ -58,6 +58,7 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
         return;
       } else {
         const error = this.fetchResource.error();
+        console.log("Error employee-management", error?.message);
         if (error && typeof error === 'object' && error.message) {
           this.toastr.error(error.message, 'Error');
         }

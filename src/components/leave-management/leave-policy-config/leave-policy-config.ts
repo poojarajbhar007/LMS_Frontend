@@ -217,12 +217,7 @@ export class LeavePolicyConfig implements OnInit {
       };
       const result = await this.leaveManagementService.fiscalYearStart(payload).toPromise();
       if (result !== null && result !== undefined) {
-        this.toastr.success(result.message, 'Success', {
-          timeOut: 3000,
-          positionClass: 'toast-bottom-right',
-          progressBar: true,
-          closeButton: true
-        });
+        this.toastr.success(result.message, 'Success');
         this.getLeaveConfigDetails();
       }
       else {
@@ -244,12 +239,7 @@ export class LeavePolicyConfig implements OnInit {
       };
       const result = await this.leaveManagementService.fiscalYearCycle(payload).toPromise();
       if (result !== null && result !== undefined) {
-        this.toastr.success(result.message, 'Success', {
-          timeOut: 3000,
-          positionClass: 'toast-bottom-right',
-          progressBar: true,
-          closeButton: true
-        });
+        this.toastr.success(result.message, 'Success');
         this.getLeaveConfigDetails();
         this.activeModal = null;
       }
@@ -272,12 +262,7 @@ export class LeavePolicyConfig implements OnInit {
       };
       const result = await this.leaveManagementService.workingDays(payload).toPromise();
       if (result !== null && result !== undefined) {
-        this.toastr.success(result.message, 'Success', {
-          timeOut: 3000,
-          positionClass: 'toast-bottom-right',
-          progressBar: true,
-          closeButton: true
-        });
+        this.toastr.success(result.message, 'Success');
         this.getLeaveConfigDetails();
       }
       else {
@@ -300,12 +285,7 @@ export class LeavePolicyConfig implements OnInit {
       };
       const result = await this.leaveManagementService.workingHours(payload).toPromise();
       if (result !== null && result !== undefined) {
-        this.toastr.success(result.message, 'Success', {
-          timeOut: 3000,
-          positionClass: 'toast-bottom-right',
-          progressBar: true,
-          closeButton: true
-        });
+        this.toastr.success(result.message, 'Success');
         this.getLeaveConfigDetails();
       }
       else {

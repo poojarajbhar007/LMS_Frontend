@@ -22,6 +22,7 @@ export class RoleLanding implements OnInit {
   loginBanner :string = '';
   companyBanner :string ='';
   Role = Role;
+  IsSuperAdmin : boolean = false;
   AdminCategory :string | undefined;
   roles: string[] = [];
   token : string | null = null;
@@ -50,8 +51,15 @@ export class RoleLanding implements OnInit {
           const decoded = decodeURIComponent(rolesParam);
           const rolesArray: string[] = JSON.parse(decoded);
           localStorage.setItem('roles', JSON.stringify(rolesArray));
-          if (Array.isArray(rolesArray) && rolesArray.length === 3) {
+          if (
+            Array.isArray(rolesArray) &&
+            rolesArray.some(role =>
+              ["super-admin", "Super-Admin", "super", "Super", "Super Admin", "super admin"]
+                .includes(role)
+            )
+          )  {
             this.AdminCategory = 'Super Admin';
+            this.IsSuperAdmin = true;
           } else {
             this.AdminCategory = 'Admin';
           }
@@ -139,6 +147,9 @@ export class RoleLanding implements OnInit {
         }
         if(role == Role.Employee){
           this.router.navigate(['/employee-dashboard'])
+        }
+        if(role == Role.Admin){
+          this.router.navigate(['/admin-dashboard'])
         }
       } else {
         const error = this.fetchResource.error();

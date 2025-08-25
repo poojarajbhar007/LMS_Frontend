@@ -125,12 +125,7 @@ export class AdminManagement implements OnInit {
   assignAdmin() {
     this.AdminService.assignAdminRoles(this.selectedUserIds).subscribe({
       next: (response) => {
-        this.toastr.success(response.message, 'Success', {
-          timeOut: 3000,
-          positionClass: 'toast-bottom-right',
-          progressBar: true,
-          closeButton: true
-        });
+        this.toastr.success(response.message, 'Success');
         // Optionally, you can refresh the list of users or perform other actions
         this.selectedUserIds = []; // Clear selected user IDs after assignment
         this.selectedCount = 0; // Reset selected count
@@ -138,12 +133,7 @@ export class AdminManagement implements OnInit {
         this.displayAdminUsers(); // Refresh admin users list
       },
       error: (err) => {
-        this.toastr.error(err.error.message || 'Failed to assign admin roles', 'Error', {
-          timeOut: 3000,
-          positionClass: 'toast-bottom-right',
-          progressBar: true,
-          closeButton: true
-        });
+        this.toastr.error(err.error.message || 'Failed to assign admin roles', 'Error');
       }
     });
   }
@@ -152,12 +142,7 @@ export class AdminManagement implements OnInit {
   revokeAdmin(userId: number) {
     this.AdminService.removeAdminRole(userId).subscribe({
       next: (response) => {
-        this.toastr.success(response.message, 'Success', {
-          timeOut: 3000,
-          positionClass: 'toast-bottom-right',
-          progressBar: true,
-          closeButton: true
-        });
+        this.toastr.success(response.message, 'Success');
         this.displayAdminUsers(); // Refresh admin users list
       }
     });
