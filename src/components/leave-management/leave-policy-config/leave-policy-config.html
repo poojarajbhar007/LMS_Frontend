@@ -132,59 +132,59 @@
       </div>
     </div>
 
-    <!-- Leave Type Checkboxes -->
-    <div class="border rounded mb-3 p-3 bg-white" formGroupName="applicable_leave_types">
-      <div class="fw-semibold">Leave Type Applicability</div>
-      <div class="text-muted small mb-2">
-        Apply policy to the following leave types
-      </div>
-      <div class="row gx-2">
-        <div class="col-12 col-md-6 d-flex flex-column gap-2">
-          <div class="form-check" *ngFor="let type of leaveTypes.slice(0, splitIndex)">
-            <input type="checkbox" class="form-check-input m-1 custom-checkbox" [formControlName]="type.code"
-              id="{{ 'leaveType_' + type.id }}" />
-            <label class="form-check-label small" for="{{ 'leaveType_' + type.id }}">
-              {{ type.name }}
-            </label>
+    <div *ngIf="sandwichForm.get('enabled')?.value">
+      <!-- Leave Type Checkboxes -->
+      <div class="border rounded mb-3 p-3 bg-white" formGroupName="applicable_leave_types">
+        <div class="fw-semibold">Leave Type Applicability</div>
+        <div class="text-muted small mb-2">
+          Apply policy to the following leave types
+        </div>
+        <div class="row gx-2">
+          <div class="col-12 col-md-6 d-flex flex-column gap-2">
+            <div class="form-check" *ngFor="let type of leaveTypes.slice(0, splitIndex)">
+              <input type="checkbox" class="form-check-input m-1 custom-checkbox" [formControlName]="type.code"
+                id="{{ 'leaveType_' + type.id }}" />
+              <label class="form-check-label small" for="{{ 'leaveType_' + type.id }}">
+                {{ type.name }}
+              </label>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 d-flex flex-column gap-2">
+            <div class="form-check" *ngFor="let type of leaveTypes.slice(splitIndex)">
+              <input type="checkbox" class="form-check-input m-1 custom-checkbox" [formControlName]="type.code"
+                id="{{ 'leaveType_' + type.id }}" />
+              <label class="form-check-label small" for="{{ 'leaveType_' + type.id }}">
+                {{ type.name }}
+              </label>
+            </div>
           </div>
         </div>
-        <div class="col-12 col-md-6 d-flex flex-column gap-2">
-          <div class="form-check" *ngFor="let type of leaveTypes.slice(splitIndex)">
-            <input type="checkbox" class="form-check-input m-1 custom-checkbox" [formControlName]="type.code"
-              id="{{ 'leaveType_' + type.id }}" />
-            <label class="form-check-label small" for="{{ 'leaveType_' + type.id }}">
-              {{ type.name }}
-            </label>
-          </div>
+      </div>
+
+      <!-- Min Notice Days -->
+      <div class="fw-semibold small mb-2">
+        Minimum days in advance to avoid sandwich leave penalty
+      </div>
+      <input type="number" class="form-control mb-3 custom-bg" formControlName="min_notice_days"
+        placeholder="Enter days" />
+      <div class="text-muted small mb-3">
+        Default 14 days. Employees must apply at least this many days in advance to avoid penalties.
+      </div>
+
+      <!-- Policy Logic -->
+      <div class="border rounded p-3">
+        <div class="fw-semibold small mb-2">Policy Logic</div>
+        <div class="text-muted small">
+          If Sandwich Policy is enabled and casual leave is taken the day before and after a holiday/weekend, the
+          intervening holidays and weekends are also deducted as leave unless the applied leave span is > 14 days.
         </div>
       </div>
 
-    </div>
-
-
-    <!-- Min Notice Days -->
-    <div class="fw-semibold small mb-2">
-      Minimum days in advance to avoid sandwich leave penalty
-    </div>
-    <input type="number" class="form-control mb-3 custom-bg" formControlName="min_notice_days"
-      placeholder="Enter days" />
-    <div class="text-muted small mb-3">
-      Default 14 days. Employees must apply at least this many days in advance to avoid penalties.
-    </div>
-
-    <!-- Policy Logic -->
-    <div class="border rounded p-3">
-      <div class="fw-semibold small mb-2">Policy Logic</div>
-      <div class="text-muted small">
-        If Sandwich Policy is enabled and casual leave is taken the day before and after a holiday/weekend, the
-        intervening holidays and weekends are also deducted as leave unless the applied leave span is > 14 days.
+      <!-- Footer Buttons -->
+      <div class="footer d-flex justify-content-end gap-2 mt-3">
+        <button class="btn border-secondary rounded" (click)="closeModal()">Close</button>
+        <button class="btn btn-save" (click)="saveSandwichLeavePolicy()">Save Policy</button>
       </div>
-    </div>
-
-    <!-- Footer Buttons -->
-    <div class="footer d-flex justify-content-end gap-2 mt-3">
-      <button class="btn border-secondary rounded" (click)="closeModal()">Close</button>
-      <button class="btn btn-save" (click)="saveSandwichLeavePolicy()">Save Policy</button>
     </div>
   </div>
 </div>
@@ -220,87 +220,91 @@
           </div>
         </div>
       </div>
-
-      <!-- Leave Type Applicability -->
-      <div class="border rounded mb-3 p-3 bg-white">
-        <div class="row gx-2">
-          <div class="mb-3">
-            <div class="fw-semibold">Leave Type Applicability</div>
-            <div class="text-muted small">
-              Apply policy to the following leave types
-            </div>
-          </div>
-
-          <ng-container formGroupName="applicable_leave_types">
-            <div class="col-12 col-md-6 d-flex flex-column gap-2">
-              <div class="form-check" *ngIf="leaveTypes">
-                <div *ngFor="let type of leaveTypes.slice(0, leaveTypes.length / 2)">
-                  <input class="form-check-input m-1 custom-checkbox" type="checkbox" [formControlName]="type.code" />
-                  <label class="form-check-label small">{{ type.name }}</label>
-                </div>
+      <div *ngIf="halfDayForm.get('enabled')?.value">
+        <!-- Leave Type Applicability -->
+        <div class="border rounded mb-3 p-3 bg-white">
+          <div class="row gx-2">
+            <div class="mb-3">
+              <div class="fw-semibold">Leave Type Applicability</div>
+              <div class="text-muted small">
+                Apply policy to the following leave types
               </div>
             </div>
-            <div class="col-12 col-md-6 d-flex flex-column gap-2 align-items-start">
-              <div class="form-check" *ngIf="leaveTypes">
-                <div *ngFor="let type of leaveTypes.slice(leaveTypes.length / 2)">
-                  <input class="form-check-input m-1 custom-checkbox" type="checkbox" [formControlName]="type.code" />
-                  <label class="form-check-label small">{{ type.name }}</label>
+
+            <ng-container formGroupName="applicable_leave_types">
+              <div class="col-12 col-md-6 d-flex flex-column gap-2">
+                <div class="form-check" *ngIf="leaveTypes">
+                  <div *ngFor="let type of leaveTypes.slice(0, leaveTypes.length / 2)" class="mb-2">
+                    <input class="form-check-input m-1 custom-checkbox" type="checkbox" [formControlName]="type.code" />
+                    <label class="form-check-label small">{{ type.name }}</label>
+                  </div>
                 </div>
               </div>
-            </div>
-          </ng-container>
-        </div>
-      </div>
+              <div class="col-12 col-md-6 d-flex flex-column gap-2 align-items-start">
+                <div class="form-check" *ngIf="leaveTypes">
+                  <div *ngFor="let type of leaveTypes.slice(leaveTypes.length / 2)" class="mb-2">
+                    <input class="form-check-input m-1 custom-checkbox" type="checkbox" [formControlName]="type.code" />
+                    <label class="form-check-label small">{{ type.name }}</label>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
 
-      <!-- First Half Timing -->
-      <div class="row" formGroupName="config">
-        <div class="col-12">
-          <div class="fw-semibold small mb-2">First-half Timing</div>
-          <div class="row mb-3">
-            <div class="col-5">
-              <input type="time" class="form-control custom-bg" formControlName="first_half_start" />
-            </div>
-            <div class="col-2 d-flex align-items-center justify-content-center">
-              <span>To</span>
-            </div>
-            <div class="col-5">
-              <input type="time" class="form-control custom-bg" formControlName="first_half_end" />
+          </div>
+        </div>
+
+        <!-- First Half Timing -->
+        <div class="row" formGroupName="config">
+          <div class="col-12">
+            <div class="fw-semibold small mb-2">First-half Timing</div>
+            <div class="row mb-3">
+              <div class="col-5">
+                <input type="time" class="form-control custom-bg" formControlName="first_half_start" />
+              </div>
+              <div class="col-2 d-flex align-items-center justify-content-center">
+                <span>To</span>
+              </div>
+              <div class="col-5">
+                <input type="time" class="form-control custom-bg" formControlName="first_half_end" />
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- Second Half Timing -->
-      <div class="row" formGroupName="config">
-        <div class="col-12">
-          <div class="fw-semibold small mb-2">Second-half Timing</div>
-          <div class="row mb-3">
-            <div class="col-5">
-              <input type="time" class="form-control custom-bg" formControlName="second_half_start" />
-            </div>
-            <div class="col-2 d-flex align-items-center justify-content-center">
-              <span>To</span>
-            </div>
-            <div class="col-5">
-              <input type="time" class="form-control custom-bg" formControlName="second_half_end" />
+        <!-- Second Half Timing -->
+        <div class="row" formGroupName="config">
+          <div class="col-12">
+            <div class="fw-semibold small mb-2">Second-half Timing</div>
+            <div class="row mb-3">
+              <div class="col-5">
+                <input type="time" class="form-control custom-bg" formControlName="second_half_start" />
+              </div>
+              <div class="col-2 d-flex align-items-center justify-content-center">
+                <span>To</span>
+              </div>
+              <div class="col-5">
+                <input type="time" class="form-control custom-bg" formControlName="second_half_end" />
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- Description -->
-      <div class="border rounded p-3">
-        <div class="fw-semibold small mb-2">Policy Description</div>
-        <div class="text-muted small">
-          Enabling half-day policy allows employees to apply for CL or LOP in half-day units: morning (09:00 AM – 01:00 PM)
-          or afternoon (02:00 PM – 06:00 PM).
+        <!-- Description -->
+        <div class="border rounded p-3">
+          <div class="fw-semibold small mb-2">Policy Description</div>
+          <div class="text-muted small">
+            Enabling half-day policy allows employees to apply for CL or LOP in half-day units: morning (09:00 AM –
+            01:00
+            PM)
+            or afternoon (02:00 PM – 06:00 PM).
+          </div>
         </div>
-      </div>
 
-      <!-- Buttons -->
-      <div class="footer d-flex justify-content-end gap-2 mt-3">
-        <button class="btn border-secondary rounded" (click)="closeModal()" type="button">Close</button>
-        <button class="btn btn-save" (click)="saveHalfDayPolicy()" type="button">Save Policy</button>
+        <!-- Buttons -->
+        <div class="footer d-flex justify-content-end gap-2 mt-3">
+          <button class="btn border-secondary rounded" (click)="closeModal()" type="button">Close</button>
+          <button class="btn btn-save" (click)="saveHalfDayPolicy()" type="button">Save Policy</button>
+        </div>
       </div>
     </form>
   </div>
@@ -330,73 +334,77 @@
       </div>
     </div>
 
-    <!-- Config Inputs -->
-    <div formGroupName="config">
-      <div class="row">
-        <div class="col-lg-6 col-mb-6">
-          <div class="fw-semibold small mb-2">Minimum Overtime (Hours)</div>
-          <input type="number" class="form-control mb-3 custom-bg" placeholder="Enter hours" formControlName="min_overtime_hours" />
+    <div *ngIf="compOffForm.get('enabled')?.value">
+      <!-- Config Inputs -->
+      <div formGroupName="config">
+        <div class="row">
+          <div class="col-lg-6 col-mb-6">
+            <div class="fw-semibold small mb-2">Minimum Overtime (Hours)</div>
+            <input type="number" class="form-control mb-3 custom-bg" placeholder="Enter hours"
+              formControlName="min_overtime_hours" />
+          </div>
+          <div class="col-lg-6 col-mb-6">
+            <div class="fw-semibold small mb-2">Comp-Off Validity (Days)</div>
+            <input type="number" class="form-control mb-3 custom-bg" placeholder="Enter days"
+              formControlName="validity_days" />
+          </div>
         </div>
-        <div class="col-lg-6 col-mb-6">
-          <div class="fw-semibold small mb-2">Comp-Off Validity (Days)</div>
-          <input type="number" class="form-control mb-3 custom-bg" placeholder="Enter days" formControlName="validity_days" />
+
+        <!-- Auto Generate -->
+        <div class="col d-auto d-flex align-items-center mb-2">
+          <label class="toggle-switch">
+            <input type="checkbox" class="d-none" formControlName="auto_generate" />
+            <div class="toggle-switch-background position-absolute top-0 start-0 w-100 h-100 rounded-pill"></div>
+            <div class="toggle-switch-handle position-absolute bg-white rounded-circle shadow"></div>
+          </label>
+          <div class="ms-2">Auto Generate Comp-Off</div>
+        </div>
+
+        <!-- Approval Required -->
+        <div class="col d-auto d-flex align-items-center mb-2">
+          <label class="toggle-switch">
+            <input type="checkbox" class="d-none" formControlName="approval_required" />
+            <div class="toggle-switch-background position-absolute top-0 start-0 w-100 h-100 rounded-pill"></div>
+            <div class="toggle-switch-handle position-absolute bg-white rounded-circle shadow"></div>
+          </label>
+          <div class="ms-2">Approval Required</div>
+        </div>
+
+        <!-- Carry Forward Allowed -->
+        <div class="col d-auto d-flex align-items-center mb-2">
+          <label class="toggle-switch">
+            <input type="checkbox" class="d-none" formControlName="carry_forward_allowed"
+              [checked]="isCarryForwardAllowed()" (change)="onToggleCarryForward($event)" />
+            <div class="toggle-switch-background position-absolute top-0 start-0 w-100 h-100 rounded-pill"></div>
+            <div class="toggle-switch-handle position-absolute bg-white rounded-circle shadow"></div>
+          </label>
+          <div class="ms-2">Carry Forward Allowed</div>
+        </div>
+
+        <!-- Carry Forward Limit -->
+        <div class="row" *ngIf="isCarryForwardAllowed()">
+          <div class="col-lg-6 col-mb-6">
+            <label>Carry Forward Limit (Days)</label>
+            <input type="number" class="form-control mb-3 custom-bg" placeholder="Enter days"
+              formControlName="carry_forward_limit" />
+          </div>
         </div>
       </div>
 
-      <!-- Auto Generate -->
-      <div class="col d-auto d-flex align-items-center mb-2">
-        <label class="toggle-switch">
-          <input type="checkbox" class="d-none" formControlName="auto_generate" />
-          <div class="toggle-switch-background position-absolute top-0 start-0 w-100 h-100 rounded-pill"></div>
-          <div class="toggle-switch-handle position-absolute bg-white rounded-circle shadow"></div>
-        </label>
-        <div class="ms-2">Auto Generate Comp-Off</div>
-      </div>
-
-      <!-- Approval Required -->
-      <div class="col d-auto d-flex align-items-center mb-2">
-        <label class="toggle-switch">
-          <input type="checkbox" class="d-none" formControlName="approval_required" />
-          <div class="toggle-switch-background position-absolute top-0 start-0 w-100 h-100 rounded-pill"></div>
-          <div class="toggle-switch-handle position-absolute bg-white rounded-circle shadow"></div>
-        </label>
-        <div class="ms-2">Approval Required</div>
-      </div>
-
-      <!-- Carry Forward Allowed -->
-      <div class="col d-auto d-flex align-items-center mb-2">
-        <label class="toggle-switch">
-          <input type="checkbox" class="d-none" formControlName="carry_forward_allowed"
-            [checked]="isCarryForwardAllowed()"
-            (change)="onToggleCarryForward($event)" />
-          <div class="toggle-switch-background position-absolute top-0 start-0 w-100 h-100 rounded-pill"></div>
-          <div class="toggle-switch-handle position-absolute bg-white rounded-circle shadow"></div>
-        </label>
-        <div class="ms-2">Carry Forward Allowed</div>
-      </div>
-
-      <!-- Carry Forward Limit -->
-      <div class="row" *ngIf="isCarryForwardAllowed()">
-        <div class="col-lg-6 col-mb-6">
-          <label>Carry Forward Limit (Days)</label>
-          <input type="number" class="form-control mb-3 custom-bg" placeholder="Enter days" formControlName="carry_forward_limit" />
+      <!-- Policy Description -->
+      <div class="border rounded p-3">
+        <div class="fw-semibold small mb-2">Policy Description</div>
+        <div class="text-muted small">
+          Overtime ≥ 4 hours accrues comp-off which requires manager approval; up to 5 days carry-forward allowed within
+          30-day utilization window.
         </div>
       </div>
-    </div>
 
-    <!-- Policy Description -->
-    <div class="border rounded p-3">
-      <div class="fw-semibold small mb-2">Policy Description</div>
-      <div class="text-muted small">
-        Overtime ≥ 4 hours accrues comp-off which requires manager approval; up to 5 days carry-forward allowed within
-        30-day utilization window.
+      <!-- Footer -->
+      <div class="footer d-flex justify-content-end gap-2 mt-3">
+        <button class="btn border-secondary rounded" (click)="closeModal()">Close</button>
+        <button class="btn btn-save" (click)="saveCompOffPolicy()">Save Policy</button>
       </div>
-    </div>
-
-    <!-- Footer -->
-    <div class="footer d-flex justify-content-end gap-2 mt-3">
-      <button class="btn border-secondary rounded" (click)="closeModal()">Close</button>
-      <button class="btn btn-save" (click)="saveCompOffPolicy()">Save Policy</button>
     </div>
   </div>
 </div>
@@ -425,7 +433,8 @@
       </div>
 
       <div formArrayName="approvalLevels">
-        <div *ngFor="let approvalLevel of approvalLevels.controls; let i = index" [formGroupName]="i" class="border rounded p-3 mt-3">
+        <div *ngFor="let approvalLevel of approvalLevels.controls; let i = index" [formGroupName]="i"
+          class="border rounded p-3 mt-3">
           <div class="row align-items-center mb-2">
             <div class="col-12 col-md-6 col-lg-3">
               <div class="fw-semibold">Level Name</div>
@@ -441,15 +450,12 @@
             </div>
             <div class="col-12 col-md-6 col-lg-4">
               <div class="fw-semibold">Escalation Time (Hours)</div>
-              <input type="text" class="form-control custom-bg" formControlName="escalationTime" placeholder="Enter hours" />
+              <input type="text" class="form-control custom-bg" formControlName="escalationTime"
+                placeholder="Enter hours" />
             </div>
             <div class="col-12 col-md-6 col-lg-1 d-flex justify-content-center">
-              <button
-                type="button"
-                class="btn border rounded d-flex align-items-center"
-                (click)="removeApprovalLevel(i)"
-                [disabled]="approvalLevels.length === 1"
-              >
+              <button type="button" class="btn border rounded d-flex align-items-center"
+                (click)="removeApprovalLevel(i)" [disabled]="approvalLevels.length === 1">
                 <i class="bi bi-trash-fill"></i>
               </button>
             </div>
@@ -486,7 +492,7 @@
   <div class="modal-overlay" (click)="closeModal()"></div>
   <div class="modal-box">
     <h2 class="mb-3">Leave Cancellation Policy</h2>
-    
+
     <!-- Enabled toggle for the whole cancellation policy -->
     <div class="col d-auto d-flex align-items-center mb-3">
       <label class="toggle-switch d-inline-block">
@@ -497,54 +503,50 @@
       <div class="fw-semibold ms-2">Enable Leave Cancellation Policy</div>
     </div>
 
-    <!-- Can Cancel After Approval toggle -->
-    <div class="col d-auto d-flex align-items-center mb-3" formGroupName="config">
-      <label class="toggle-switch d-inline-block">
-        <input type="checkbox" class="d-none" formControlName="can_cancel_after_approval" />
-        <div class="toggle-switch-background position-absolute top-0 start-0 w-100 h-100 rounded-pill"></div>
-        <div class="toggle-switch-handle position-absolute bg-white rounded-circle shadow"></div>
-      </label>
-      <div class="fw-semibold ms-2">Can Cancel After Approval</div>
-    </div>
-
-    <!-- Minimum Cancellation Notice input -->
-    <div class="row">
-      <div class="col-lg-6 col-mb-6 mb-3" formGroupName="config">
-        <div class="fw-semibold">Minimum Cancellation Notice (Days)</div>
-        <input 
-          type="number" 
-          class="form-control mb-3 custom-bg w-50" 
-          placeholder="Enter days" 
-          formControlName="minimum_cancellation_notice_days"
-          min="0"
-        />
+    <div *ngIf="leaveCancellationForm.get('enabled')?.value">
+      <!-- Can Cancel After Approval toggle -->
+      <div class="col d-auto d-flex align-items-center mb-3" formGroupName="config">
+        <label class="toggle-switch d-inline-block">
+          <input type="checkbox" class="d-none" formControlName="can_cancel_after_approval" />
+          <div class="toggle-switch-background position-absolute top-0 start-0 w-100 h-100 rounded-pill"></div>
+          <div class="toggle-switch-handle position-absolute bg-white rounded-circle shadow"></div>
+        </label>
+        <div class="fw-semibold ms-2">Can Cancel After Approval</div>
       </div>
-    </div>
 
-    <!-- Notify Approver toggle -->
-    <div class="col d-auto d-flex align-items-center mb-3" formGroupName="config">
-      <label class="toggle-switch d-inline-block">
-        <input type="checkbox" class="d-none" formControlName="notify_approver_on_cancellation" />
-        <div class="toggle-switch-background position-absolute top-0 start-0 w-100 h-100 rounded-pill"></div>
-        <div class="toggle-switch-handle position-absolute bg-white rounded-circle shadow"></div>
-      </label>
-      <div class="fw-semibold ms-2">Notify Approver on Cancellation</div>
-    </div>
-
-    <div class="border rounded p-3">
-      <div class="fw-semibold small mb-2">Policy Description</div>
-      <div class="text-muted small">
-        Employees may cancel approved leave with at least 1 day notice; approvers are notified automatically.<br />
+      <!-- Minimum Cancellation Notice input -->
+      <div class="row">
+        <div class="col-lg-6 col-mb-6 mb-3" formGroupName="config">
+          <div class="fw-semibold">Minimum Cancellation Notice (Days)</div>
+          <input type="number" class="form-control mb-3 custom-bg w-50" placeholder="Enter days"
+            formControlName="minimum_cancellation_notice_days" min="0" />
+        </div>
       </div>
-    </div>
 
-    <div class="footer d-flex justify-content-end gap-2 mt-3">
-      <button class="btn border-secondary rounded" (click)="closeModal()">Close</button>
-      <button class="btn btn-save" (click)="saveCancellationPolicy()">Save Policy</button>
+      <!-- Notify Approver toggle -->
+      <div class="col d-auto d-flex align-items-center mb-3" formGroupName="config">
+        <label class="toggle-switch d-inline-block">
+          <input type="checkbox" class="d-none" formControlName="notify_approver_on_cancellation" />
+          <div class="toggle-switch-background position-absolute top-0 start-0 w-100 h-100 rounded-pill"></div>
+          <div class="toggle-switch-handle position-absolute bg-white rounded-circle shadow"></div>
+        </label>
+        <div class="fw-semibold ms-2">Notify Approver on Cancellation</div>
+      </div>
+
+      <div class="border rounded p-3">
+        <div class="fw-semibold small mb-2">Policy Description</div>
+        <div class="text-muted small">
+          Employees may cancel approved leave with at least 1 day notice; approvers are notified automatically.<br />
+        </div>
+      </div>
+
+      <div class="footer d-flex justify-content-end gap-2 mt-3">
+        <button class="btn border-secondary rounded" (click)="closeModal()">Close</button>
+        <button class="btn btn-save" (click)="saveCancellationPolicy()">Save Policy</button>
+      </div>
     </div>
   </div>
 </div>
-
 
 <!-- fiscal year start modal -->
 <div class="custom-modal" *ngIf="activeModal === 'fiscalYearStart'">
@@ -581,7 +583,7 @@
     <div class="mb-3">
       <label class="form-label">Select Leave Year Cycle</label>
       <div *ngIf="selectedYearCycle">
-        <div class="form-check custom-radio-red" *ngFor="let option of yearCycleOptions">
+        <div class="form-check custom-radio-red mb-3" *ngFor="let option of yearCycleOptions">
           <input class="form-check-input ms-1" type="radio" [id]="option.id" name="yearCycle" [value]="option.value"
             [(ngModel)]="selectedYearCycle" />
           <label class="form-check-label ms-2" [for]="option.id">

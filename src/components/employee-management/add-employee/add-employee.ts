@@ -161,7 +161,7 @@ export class AddEmployee implements OnInit, OnChanges {
         if (error && typeof error === 'object' && error.message) {
           this.toastr.error(error.message, 'Error', {
             timeOut: 3000,
-            positionClass: 'toast-bottom-right',
+            positionClass: 'toast-top-right',
             progressBar: true,
             closeButton: true
           });
@@ -170,7 +170,7 @@ export class AddEmployee implements OnInit, OnChanges {
     } catch (error) {
       this.toastr.error('Failed', 'Error', {
         timeOut: 3000,
-        positionClass: 'toast-bottom-right',
+        positionClass: 'toast-top-right',
         progressBar: true,
         closeButton: true
       });
@@ -234,7 +234,7 @@ export class AddEmployee implements OnInit, OnChanges {
           } else {
             this.toastr.error(this.fetchResource.error()?.message || 'Failed to update employee details', 'Error', {
               timeOut: 3000,
-              positionClass: 'toast-bottom-right',
+              positionClass: 'toast-top-right',
               progressBar: true,
               closeButton: true
             });
@@ -244,7 +244,7 @@ export class AddEmployee implements OnInit, OnChanges {
         } catch (error: any) {
           this.toastr.error(this.fetchResource.error()?.message || 'Failed to update employee details', 'Error', {
             timeOut: 3000,
-            positionClass: 'toast-bottom-right',
+            positionClass: 'toast-top-right',
             progressBar: true,
             closeButton: true
           });
@@ -278,7 +278,7 @@ export class AddEmployee implements OnInit, OnChanges {
           } else {
             this.toastr.error(this.fetchResource.error()?.message || 'Failed to add employee', 'Error', {
               timeOut: 3000,
-              positionClass: 'toast-bottom-right',
+              positionClass: 'toast-top-right',
               progressBar: true,
               closeButton: true
             });
@@ -288,7 +288,7 @@ export class AddEmployee implements OnInit, OnChanges {
         } catch (error: any) {
           this.toastr.error(this.fetchResource.error()?.message || 'Failed to add employee', 'Error', {
             timeOut: 3000,
-            positionClass: 'toast-bottom-right',
+            positionClass: 'toast-top-right',
             progressBar: true,
             closeButton: true
           });
@@ -348,7 +348,7 @@ export class AddEmployee implements OnInit, OnChanges {
         if (result) {
           this.toastr.success('Financial details saved successfully', 'Success', {
             timeOut: 3000,
-            positionClass: 'toast-bottom-right',
+            positionClass: 'toast-top-right',
             progressBar: true,
             closeButton: true
           });
@@ -357,7 +357,7 @@ export class AddEmployee implements OnInit, OnChanges {
         } else {
           this.toastr.error(this.fetchResource.error()?.message, 'Error', {
             timeOut: 3000,
-            positionClass: 'toast-bottom-right',
+            positionClass: 'toast-top-right',
             progressBar: true,
             closeButton: true
           });
@@ -367,7 +367,7 @@ export class AddEmployee implements OnInit, OnChanges {
       }).catch(error => {
         this.toastr.error(this.fetchResource.error()?.message || 'Failed to save financial details', 'Error', {
           timeOut: 3000,
-          positionClass: 'toast-bottom-right',
+          positionClass: 'toast-top-right',
           progressBar: true,
           closeButton: true
         });
@@ -414,7 +414,7 @@ export class AddEmployee implements OnInit, OnChanges {
           if (result) {
             this.toastr.success('Financial details saved successfully', 'Success', {
               timeOut: 3000,
-              positionClass: 'toast-bottom-right',
+              positionClass: 'toast-top-right',
               progressBar: true,
               closeButton: true
             });
@@ -423,7 +423,7 @@ export class AddEmployee implements OnInit, OnChanges {
           } else {
             this.toastr.error(this.fetchResource.error()?.message, 'Error', {
               timeOut: 3000,
-              positionClass: 'toast-bottom-right',
+              positionClass: 'toast-top-right',
               progressBar: true,
               closeButton: true
             });
@@ -433,7 +433,7 @@ export class AddEmployee implements OnInit, OnChanges {
         }).catch(error => {
           this.toastr.error(this.fetchResource.error()?.message || 'Failed to save financial details', 'Error', {
             timeOut: 3000,
-            positionClass: 'toast-bottom-right',
+            positionClass: 'toast-top-right',
             progressBar: true,
             closeButton: true
           });
@@ -448,7 +448,7 @@ export class AddEmployee implements OnInit, OnChanges {
           if (result) {
             this.toastr.success('Financial details updated successfully', 'Success', {
               timeOut: 3000,
-              positionClass: 'toast-bottom-right',
+              positionClass: 'toast-top-right',
               progressBar: true,
               closeButton: true
             });
@@ -457,7 +457,7 @@ export class AddEmployee implements OnInit, OnChanges {
           } else {
             this.toastr.error(this.fetchResource.error()?.message, 'Error', {
               timeOut: 3000,
-              positionClass: 'toast-bottom-right',
+              positionClass: 'toast-top-right',
               progressBar: true,
               closeButton: true
             });
@@ -467,7 +467,7 @@ export class AddEmployee implements OnInit, OnChanges {
         }).catch(error => {
           this.toastr.error(this.fetchResource.error()?.message || 'Failed to update financial details', 'Error', {
             timeOut: 3000,
-            positionClass: 'toast-bottom-right',
+            positionClass: 'toast-top-right',
             progressBar: true,
             closeButton: true
           });

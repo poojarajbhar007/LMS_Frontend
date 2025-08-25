@@ -2,7 +2,7 @@
 
   <div class="row align-items-center mb-3">
     <div class="col-md-6">
-      <h2 class="h2 fw-bold mb-1">Employee Management</h2>
+      <h2 class="text-3xl font-bold mb-0">Employee Management</h2>
       <p class="text-muted">View, add, and manage your organization's employees.</p>
     </div>
     <div class="col-md-6 text-md-end mt-3 mt-md-0">
@@ -22,26 +22,24 @@
   </div>
 
   <div class="bg-white border rounded-4 p-4 ">
-   <div class="row align-items-center">
-  <div class="col-12 col-md-6 mb-3">
-    <h5 class="mb-1">All Employees</h5>
-    <p class="mb-0 text-muted">A list of all employees in the system.</p>
-  </div>
+    <div class="row align-items-center">
+      <div class="col-12 col-md-6 mb-3">
+        <h5 class="mb-1">All Employees</h5>
+        <p class="mb-0 text-muted">A list of all employees in the system.</p>
+      </div>
 
-  <div class="col-12 col-md-6 d-flex justify-content-end mb-3">
-    <div class="col-12 col-md-8 col-lg-6 p-0">
-      <div class="input-group position-relative">
-        <input 
-          type="text" 
-          class="form-control ps-5 border rounded" 
-          placeholder="Search employees..."
-          [value]="employeeSearchTerm()" 
-          (input)="employeeSearchTerm.set($any($event.target).value)">
-        <i class="fas fa-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
+      <div class="col-12 col-md-6 d-flex justify-content-end mb-3">
+        <div class="col-12 col-md-8 col-lg-6 p-0">
+          <div class="input-group position-relative">
+            <input type="text" class="form-control ps-5 border rounded" placeholder="Search employees..."
+              [value]="employeeSearchTerm()" (input)="employeeSearchTerm.set($any($event.target).value)">
+            <i class="fas fa-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"
+              style="z-index: 10; pointer-events: none;">
+            </i>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
-</div>
 
     <div class="table-responsive scrollable-content overflow-auto max-h-[50vh]">
       <table class="table align-middle mb-0">
@@ -95,10 +93,16 @@
   </div>
 
 
-  <app-add-employee *ngIf="showAddEmployeeModal" [open]="showAddEmployeeModal" [employeeData]="selectedEmployeeForEdit" [mode]="addEmployeeMode" (close)="closeAddEmployeeModal()" (employeeChanged)="handleEmployeeChanged()"></app-add-employee>
-  <app-profile *ngIf="showProfileModal" [open]="showProfileModal" [employeeData]="selectedEmployee()" (close)="closeProfileModal()" (editEmployee)="openEditEmployeeFromProfile($event)" (deleteEmployee)="handleEmployeeDeleted()" (employeeChanged)="handleEmployeeChanged()"></app-profile>
-  <app-custom-email-template *ngIf="showEmailTemplateModal" [open]="showEmailTemplateModal" (close)="closeEmailTemplateModal()" (saveChanges)="onEmailTemplateSaved($event)"></app-custom-email-template>
+  <app-add-employee *ngIf="showAddEmployeeModal" [open]="showAddEmployeeModal" [employeeData]="selectedEmployeeForEdit"
+    [mode]="addEmployeeMode" (close)="closeAddEmployeeModal()"
+    (employeeChanged)="handleEmployeeChanged()"></app-add-employee>
+  <app-profile *ngIf="showProfileModal" [open]="showProfileModal" [employeeData]="selectedEmployee()"
+    (close)="closeProfileModal()" (editEmployee)="openEditEmployeeFromProfile($event)"
+    (deleteEmployee)="handleEmployeeDeleted()" (employeeChanged)="handleEmployeeChanged()"></app-profile>
+  <app-custom-email-template *ngIf="showEmailTemplateModal" [open]="showEmailTemplateModal"
+    (close)="closeEmailTemplateModal()" (saveChanges)="onEmailTemplateSaved($event)"></app-custom-email-template>
   @if (showBulkUploadModal) {
-    <app-bulk-upload [open]="showBulkUploadModal" (close)="closeBulkUploadModal()" (next)="handleBulkUpload($event)"></app-bulk-upload>
+  <app-bulk-upload [open]="showBulkUploadModal" (close)="closeBulkUploadModal()"
+    (next)="handleBulkUpload($event)"></app-bulk-upload>
   }
 </div>

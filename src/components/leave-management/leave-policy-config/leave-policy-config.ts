@@ -124,7 +124,7 @@ export class LeavePolicyConfig implements OnInit {
           'Warning',
           {
             timeOut: 3000,
-            positionClass: 'toast-bottom-right',
+            positionClass: 'toast-top-right',
             progressBar: true,
             closeButton: true
           }
@@ -227,7 +227,7 @@ export class LeavePolicyConfig implements OnInit {
         if (error && typeof error === 'object' && error.message) {
           this.toastr.error(error.message, 'Error', {
             timeOut: 3000,
-            positionClass: 'toast-bottom-right',
+            positionClass: 'toast-top-right',
             progressBar: true,
             closeButton: true
           });
@@ -236,7 +236,7 @@ export class LeavePolicyConfig implements OnInit {
     } catch (error) {
       this.toastr.error('Failed to load leave config', 'Error', {
         timeOut: 3000,
-        positionClass: 'toast-bottom-right',
+        positionClass: 'toast-top-right',
         progressBar: true,
         closeButton: true
       });
@@ -258,7 +258,7 @@ export class LeavePolicyConfig implements OnInit {
         if (error && typeof error === 'object' && error.message) {
           this.toastr.error(error.message, 'Error', {
             timeOut: 3000,
-            positionClass: 'toast-bottom-right',
+            positionClass: 'toast-top-right',
             progressBar: true,
             closeButton: true
           });
@@ -267,7 +267,7 @@ export class LeavePolicyConfig implements OnInit {
     } catch (error) {
       this.toastr.error('Failed to load leave types', 'Error', {
         timeOut: 3000,
-        positionClass: 'toast-bottom-right',
+        positionClass: 'toast-top-right',
         progressBar: true,
         closeButton: true
       });
@@ -315,15 +315,15 @@ export class LeavePolicyConfig implements OnInit {
         break;
 
       case 'Define Working Days':
-        const workingDays = config?.Working_Days;
+        const workingDays = config?.working_days;
         this.selectedWeekdays = Array.isArray(workingDays) ? [...workingDays] : [];
         this.activeModal = 'workingDays';
         break;
 
       case 'Set Working Hours':
         this.workingHours = {
-          start: this.convertTo24HourFormat(config?.Working_Hours?.start_time),
-          end: this.convertTo24HourFormat(config?.Working_Hours?.end_time),
+          start: this.convertTo24HourFormat(config?.working_hours?.start_time),
+          end: this.convertTo24HourFormat(config?.working_hours?.end_time),
         };
         this.activeModal = 'workingHours';
         break;
@@ -331,7 +331,7 @@ export class LeavePolicyConfig implements OnInit {
       default:
         this.toastr.warning('No modal defined for this policy.', 'Warning', {
           timeOut: 3000,
-          positionClass: 'toast-bottom-right',
+          positionClass: 'toast-top-right',
           progressBar: true,
           closeButton: true
         });
@@ -454,7 +454,7 @@ export class LeavePolicyConfig implements OnInit {
       if (result !== null && result !== undefined) {
         this.toastr.success(result.message, 'Success', {
           timeOut: 3000,
-          positionClass: 'toast-bottom-right',
+          positionClass: 'toast-top-right',
           progressBar: true,
           closeButton: true
         });
@@ -465,7 +465,7 @@ export class LeavePolicyConfig implements OnInit {
         if (error && typeof error === 'object' && error.message) {
           this.toastr.error(error.message, 'Error', {
             timeOut: 3000,
-            positionClass: 'toast-bottom-right',
+            positionClass: 'toast-top-right',
             progressBar: true,
             closeButton: true
           });
@@ -474,7 +474,7 @@ export class LeavePolicyConfig implements OnInit {
     } catch (error) {
       this.toastr.error('Failed', 'Error', {
         timeOut: 3000,
-        positionClass: 'toast-bottom-right',
+        positionClass: 'toast-top-right',
         progressBar: true,
         closeButton: true
       });
@@ -491,7 +491,7 @@ export class LeavePolicyConfig implements OnInit {
       if (result !== null && result !== undefined) {
         this.toastr.success(result.message, 'Success', {
           timeOut: 3000,
-          positionClass: 'toast-bottom-right',
+          positionClass: 'toast-top-right',
           progressBar: true,
           closeButton: true
         });
@@ -503,7 +503,7 @@ export class LeavePolicyConfig implements OnInit {
         if (error && typeof error === 'object' && error.message) {
           this.toastr.error(error.message, 'Error', {
             timeOut: 3000,
-            positionClass: 'toast-bottom-right',
+            positionClass: 'toast-top-right',
             progressBar: true,
             closeButton: true
           });
@@ -512,7 +512,7 @@ export class LeavePolicyConfig implements OnInit {
     } catch (error) {
       this.toastr.error('Failed', 'Error', {
         timeOut: 3000,
-        positionClass: 'toast-bottom-right',
+        positionClass: 'toast-top-right',
         progressBar: true,
         closeButton: true
       });
@@ -529,7 +529,7 @@ export class LeavePolicyConfig implements OnInit {
       if (result !== null && result !== undefined) {
         this.toastr.success(result.message, 'Success', {
           timeOut: 3000,
-          positionClass: 'toast-bottom-right',
+          positionClass: 'toast-top-right',
           progressBar: true,
           closeButton: true
         });
@@ -540,7 +540,7 @@ export class LeavePolicyConfig implements OnInit {
         if (error && typeof error === 'object' && error.message) {
           this.toastr.error(error.message, 'Error', {
             timeOut: 3000,
-            positionClass: 'toast-bottom-right',
+            positionClass: 'toast-top-right',
             progressBar: true,
             closeButton: true
           });
@@ -549,7 +549,7 @@ export class LeavePolicyConfig implements OnInit {
     } catch (error) {
       this.toastr.error('Failed', 'Error', {
         timeOut: 3000,
-        positionClass: 'toast-bottom-right',
+        positionClass: 'toast-top-right',
         progressBar: true,
         closeButton: true
       });
@@ -567,7 +567,7 @@ export class LeavePolicyConfig implements OnInit {
       if (result !== null && result !== undefined) {
         this.toastr.success(result.message, 'Success', {
           timeOut: 3000,
-          positionClass: 'toast-bottom-right',
+          positionClass: 'toast-top-right',
           progressBar: true,
           closeButton: true
         });
@@ -578,7 +578,7 @@ export class LeavePolicyConfig implements OnInit {
         if (error && typeof error === 'object' && error.message) {
           this.toastr.error(error.message, 'Error', {
             timeOut: 3000,
-            positionClass: 'toast-bottom-right',
+            positionClass: 'toast-top-right',
             progressBar: true,
             closeButton: true
           });
@@ -590,7 +590,7 @@ export class LeavePolicyConfig implements OnInit {
         "Error",
         {
           timeOut: 3000,
-          positionClass: 'toast-bottom-right',
+          positionClass: 'toast-top-right',
           progressBar: true,
           closeButton: true
         }
@@ -631,7 +631,7 @@ export class LeavePolicyConfig implements OnInit {
     if (this.compOffForm.invalid) {
       this.toastr.warning('Please fill in all required fields.', 'Invalid Form', {
         timeOut: 3000,
-        positionClass: 'toast-bottom-right',
+        positionClass: 'toast-top-right',
         progressBar: true,
         closeButton: true
       });
@@ -754,7 +754,7 @@ export class LeavePolicyConfig implements OnInit {
       if (result !== null && result !== undefined) {
         this.toastr.success("Updated Successfully", 'Success', {
           timeOut: 3000,
-          positionClass: 'toast-bottom-right',
+          positionClass: 'toast-top-right',
           progressBar: true,
           closeButton: true
         });
@@ -764,7 +764,7 @@ export class LeavePolicyConfig implements OnInit {
         if (error && typeof error === 'object' && error.message) {
           this.toastr.error(error.message, 'Error', {
             timeOut: 3000,
-            positionClass: 'toast-bottom-right',
+            positionClass: 'toast-top-right',
             progressBar: true,
             closeButton: true
           });
@@ -773,7 +773,7 @@ export class LeavePolicyConfig implements OnInit {
     } catch (error) {
       this.toastr.error('Failed', "Error", {
         timeOut: 3000,
-        positionClass: 'toast-bottom-right',
+        positionClass: 'toast-top-right',
         progressBar: true,
         closeButton: true
       });
@@ -816,6 +816,5 @@ export class LeavePolicyConfig implements OnInit {
 
     return `${hrs.toString().padStart(2, '0')}:${minutes}`;
   }
-
 
 }
