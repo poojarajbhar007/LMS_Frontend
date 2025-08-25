@@ -17,10 +17,8 @@ export class UpcomigHolidays {
   constructor( private _holidaySerivce:EmployeeModuleService
   ){
     
-    this.filteredHoliday$ =  this._holidaySerivce.holiday$.pipe(tap(h=>console.log(h,'h')),  map(holidays => holidays.filter(
-      h => new Date(h.date).getMonth() + 1 === new Date().getMonth() + 1) ),tap(h => console.log(h ,"filterdata" )) )
-      // .subscribe()
-      
+    this.filteredHoliday$ =  this._holidaySerivce.holiday$.pipe(map(holidays => holidays.filter(
+      h => new Date(h.date).getMonth() + 1 === new Date().getMonth() + 1) ) )    
   }
 
 

@@ -27,9 +27,10 @@ export class AddEmployee implements OnInit, OnChanges {
 
   step: number = 1;
   employeeForm: FormGroup;
-  user_id:  number = 0;
+  user_id: number = 0;
   loading: boolean = false;
   empData: any = null;
+  assigningmanagers: any[] = [];
 
   constructor(
     private router: Router,
@@ -146,6 +147,34 @@ export class AddEmployee implements OnInit, OnChanges {
         });
       }
     }
+    this.getassigningmanagers();
+  }
+
+  async getassigningmanagers() {
+    try {
+      const result = await this.employeeService.getAssigningManagers().toPromise();
+      if (result !== null && result !== undefined) {
+        this.assigningmanagers = result.data;
+        console.log(this.assigningmanagers);
+      } else {
+        const error = this.fetchResource.error();
+        if (error && typeof error === 'object' && error.message) {
+          this.toastr.error(error.message, 'Error', {
+            timeOut: 3000,
+            positionClass: 'toast-top-right',
+            progressBar: true,
+            closeButton: true
+          });
+        }
+      }
+    } catch (error) {
+      this.toastr.error('Failed', 'Error', {
+        timeOut: 3000,
+        positionClass: 'toast-top-right',
+        progressBar: true,
+        closeButton: true
+      });
+    }
   }
 
   ngOnChanges(changes: SimpleChanges) {
@@ -162,7 +191,7 @@ export class AddEmployee implements OnInit, OnChanges {
       'status',
       'designation',
       'department',
-      'type' 
+      'type'
     ];
     fieldsToTouch.forEach(field => {
       this.employeeForm.get(field)?.markAsTouched();
@@ -176,7 +205,7 @@ export class AddEmployee implements OnInit, OnChanges {
       this.employeeForm.get('status')?.invalid ||
       this.employeeForm.get('designation')?.invalid ||
       this.employeeForm.get('department')?.invalid ||
-      this.employeeForm.get('type')?.invalid 
+      this.employeeForm.get('type')?.invalid
     ) {
       return;
     }
@@ -203,12 +232,22 @@ export class AddEmployee implements OnInit, OnChanges {
             this.cdr.detectChanges();
             this.employeeChanged.emit();
           } else {
-            this.toastr.error(this.fetchResource.error()?.message || 'Failed to update employee details', 'Error');
+            this.toastr.error(this.fetchResource.error()?.message || 'Failed to update employee details', 'Error', {
+              timeOut: 3000,
+              positionClass: 'toast-top-right',
+              progressBar: true,
+              closeButton: true
+            });
             this.loading = false;
             this.cdr.detectChanges();
           }
         } catch (error: any) {
-          this.toastr.error(this.fetchResource.error()?.message || 'Failed to update employee details', 'Error');
+          this.toastr.error(this.fetchResource.error()?.message || 'Failed to update employee details', 'Error', {
+            timeOut: 3000,
+            positionClass: 'toast-top-right',
+            progressBar: true,
+            closeButton: true
+          });
           this.loading = false;
           this.cdr.detectChanges();
         } finally {
@@ -237,12 +276,22 @@ export class AddEmployee implements OnInit, OnChanges {
             this.cdr.detectChanges();
             this.employeeChanged.emit();
           } else {
-            this.toastr.error(this.fetchResource.error()?.message || 'Failed to add employee', 'Error');
+            this.toastr.error(this.fetchResource.error()?.message || 'Failed to add employee', 'Error', {
+              timeOut: 3000,
+              positionClass: 'toast-top-right',
+              progressBar: true,
+              closeButton: true
+            });
             this.loading = false;
             this.cdr.detectChanges();
           }
         } catch (error: any) {
-          this.toastr.error(this.fetchResource.error()?.message || 'Failed to add employee', 'Error');
+          this.toastr.error(this.fetchResource.error()?.message || 'Failed to add employee', 'Error', {
+            timeOut: 3000,
+            positionClass: 'toast-top-right',
+            progressBar: true,
+            closeButton: true
+          });
           this.loading = false;
           this.cdr.detectChanges();
         } finally {
@@ -258,7 +307,7 @@ export class AddEmployee implements OnInit, OnChanges {
   onClose() {
     this.close.emit();
   }
-  
+
   onSave() {
     if (this.mode === 'add' && this.step === 2) {
       const fieldsToTouch = [
@@ -297,16 +346,31 @@ export class AddEmployee implements OnInit, OnChanges {
         this.employeeService.addFinancials(dataToSend)
       ).then(result => {
         if (result) {
-          this.toastr.success('Financial details saved successfully', 'Success');
+          this.toastr.success('Financial details saved successfully', 'Success', {
+            timeOut: 3000,
+            positionClass: 'toast-top-right',
+            progressBar: true,
+            closeButton: true
+          });
           this.employeeChanged.emit();
           this.close.emit();
         } else {
-          this.toastr.error(this.fetchResource.error()?.message , 'Error');
+          this.toastr.error(this.fetchResource.error()?.message, 'Error', {
+            timeOut: 3000,
+            positionClass: 'toast-top-right',
+            progressBar: true,
+            closeButton: true
+          });
         }
         this.loading = false;
         this.cdr.detectChanges();
       }).catch(error => {
-        this.toastr.error(this.fetchResource.error()?.message  || 'Failed to save financial details', 'Error');
+        this.toastr.error(this.fetchResource.error()?.message || 'Failed to save financial details', 'Error', {
+          timeOut: 3000,
+          positionClass: 'toast-top-right',
+          progressBar: true,
+          closeButton: true
+        });
         this.loading = false;
         this.cdr.detectChanges();
       });
@@ -343,40 +407,70 @@ export class AddEmployee implements OnInit, OnChanges {
         account_number: this.employeeForm.value.accountNumber,
         ifsc_code: this.employeeForm.value.ifsc
       };
-      if(this.employeeData.data === null || this.employeeData.data === undefined){ 
-          this.fetchResource.fetch<any>(
-              this.employeeService.addFinancials(dataToSend)
-              ).then(result => {
-              if (result) {
-                this.toastr.success('Financial details saved successfully', 'Success');
-                this.employeeChanged.emit();
-                this.close.emit();
-              } else {
-                this.toastr.error(this.fetchResource.error()?.message , 'Error');
-              }
-              this.loading = false;
-              this.cdr.detectChanges();
-            }).catch(error => {
-              this.toastr.error(this.fetchResource.error()?.message  || 'Failed to save financial details', 'Error');
-              this.loading = false;
-              this.cdr.detectChanges();
-            });
-      }
-      else{
+      if (this.employeeData.data === null || this.employeeData.data === undefined) {
         this.fetchResource.fetch<any>(
-        this.employeeService.updateFinancials(dataToSend)
-      ).then(result => {
-        if (result) {
-          this.toastr.success('Financial details updated successfully', 'Success');
-          this.employeeChanged.emit();
-          this.close.emit();
+          this.employeeService.addFinancials(dataToSend)
+        ).then(result => {
+          if (result) {
+            this.toastr.success('Financial details saved successfully', 'Success', {
+              timeOut: 3000,
+              positionClass: 'toast-top-right',
+              progressBar: true,
+              closeButton: true
+            });
+            this.employeeChanged.emit();
+            this.close.emit();
           } else {
-            this.toastr.error(this.fetchResource.error()?.message , 'Error');
+            this.toastr.error(this.fetchResource.error()?.message, 'Error', {
+              timeOut: 3000,
+              positionClass: 'toast-top-right',
+              progressBar: true,
+              closeButton: true
+            });
           }
           this.loading = false;
           this.cdr.detectChanges();
         }).catch(error => {
-          this.toastr.error(this.fetchResource.error()?.message  || 'Failed to update financial details', 'Error');
+          this.toastr.error(this.fetchResource.error()?.message || 'Failed to save financial details', 'Error', {
+            timeOut: 3000,
+            positionClass: 'toast-top-right',
+            progressBar: true,
+            closeButton: true
+          });
+          this.loading = false;
+          this.cdr.detectChanges();
+        });
+      }
+      else {
+        this.fetchResource.fetch<any>(
+          this.employeeService.updateFinancials(dataToSend)
+        ).then(result => {
+          if (result) {
+            this.toastr.success('Financial details updated successfully', 'Success', {
+              timeOut: 3000,
+              positionClass: 'toast-top-right',
+              progressBar: true,
+              closeButton: true
+            });
+            this.employeeChanged.emit();
+            this.close.emit();
+          } else {
+            this.toastr.error(this.fetchResource.error()?.message, 'Error', {
+              timeOut: 3000,
+              positionClass: 'toast-top-right',
+              progressBar: true,
+              closeButton: true
+            });
+          }
+          this.loading = false;
+          this.cdr.detectChanges();
+        }).catch(error => {
+          this.toastr.error(this.fetchResource.error()?.message || 'Failed to update financial details', 'Error', {
+            timeOut: 3000,
+            positionClass: 'toast-top-right',
+            progressBar: true,
+            closeButton: true
+          });
           this.loading = false;
           this.cdr.detectChanges();
         });
@@ -398,12 +492,12 @@ export class AddEmployee implements OnInit, OnChanges {
     const input = event.target as HTMLInputElement;
     const position = input.selectionStart || 0;
     const charCode = event.charCode;
-    
+
     // Allow backspace, delete, arrow keys, etc.
     if (event.keyCode === 8 || event.keyCode === 46 || event.keyCode === 37 || event.keyCode === 39) {
       return;
     }
-    
+
     // Position 1-5: Only alphabets (A-Z or a-z)
     if (position >= 0 && position <= 4) {
       if ((charCode < 65 || charCode > 90) && (charCode < 97 || charCode > 122)) { // Not A-Z and not a-z
@@ -432,17 +526,17 @@ export class AddEmployee implements OnInit, OnChanges {
     const input = event.target as HTMLInputElement;
     const value = input.value;
     const charCode = event.charCode;
-    
+
     // Allow backspace, delete, arrow keys, etc.
     if (event.keyCode === 8 || event.keyCode === 46 || event.keyCode === 37 || event.keyCode === 39) {
       return;
     }
-    
+
     // Only allow digits (0-9)
     if (charCode < 48 || charCode > 57) {
       event.preventDefault();
     }
-    
+
     // Check if adding this character would exceed 18 digits
     if (value.length >= 18) {
       event.preventDefault();
@@ -453,12 +547,12 @@ export class AddEmployee implements OnInit, OnChanges {
     const input = event.target as HTMLInputElement;
     const position = input.selectionStart || 0;
     const charCode = event.charCode;
-    
+
     // Allow backspace, delete, arrow keys, etc.
     if (event.keyCode === 8 || event.keyCode === 46 || event.keyCode === 37 || event.keyCode === 39) {
       return;
     }
-    
+
     // Position 1-4: Only alphabets (A-Z or a-z)
     if (position >= 0 && position <= 3) {
       if ((charCode < 65 || charCode > 90) && (charCode < 97 || charCode > 122)) { // Not A-Z and not a-z
@@ -491,7 +585,7 @@ export class AddEmployee implements OnInit, OnChanges {
       panControl.setValue(upperValue);
       panControl.markAsTouched();
       panControl.updateValueAndValidity();
-      
+
       // Force change detection
       setTimeout(() => {
         panControl.updateValueAndValidity();
@@ -508,7 +602,7 @@ export class AddEmployee implements OnInit, OnChanges {
       ifscControl.setValue(upperValue);
       ifscControl.markAsTouched();
       ifscControl.updateValueAndValidity();
-      
+
       // Force change detection
       setTimeout(() => {
         ifscControl.updateValueAndValidity();

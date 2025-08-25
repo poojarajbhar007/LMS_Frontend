@@ -36,7 +36,7 @@
               </div>
             </div>
           </div>
-          <div class="row g-3 mb-2">
+          <div class="row g-3 mb-3">
             <div class="col-md-6">
               <div class="form-group">
                 <label class="label-name fw-medium">Full Name</label>
@@ -85,8 +85,7 @@
             </div>
           </div>
 
-
-          <div class="row g-3 mb-2">
+          <div class="row g-3 mb-3">
             <div class="col-md-6">
               <div class="form-group">
                 <label class="label-name fw-medium">Department/Team</label>
@@ -116,14 +115,14 @@
             </div>
           </div>
 
-          <div class="row g-3">
+          <div class="row g-3 mb-3">
             <!-- Date of Joining -->
             <div class="col-md-6">
               <div class="form-group">
                 <label class="label-name fw-medium">Date of Joining</label>
                 <mat-form-field appearance="outline" class="w-100 custom-date-field">
-                  <input type="text" matInput [matDatepicker]="picker1" formControlName="joining_date"
-                    placeholder="dd-mm-yyyy" readonly />
+                  <input type="text" class="custom-input" matInput [matDatepicker]="picker1"
+                    formControlName="joining_date" placeholder="dd-mm-yyyy" readonly />
                   <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
                   <mat-datepicker #picker1></mat-datepicker>
                 </mat-form-field>
@@ -153,26 +152,29 @@
             </div>
           </div>
 
-          <div class="row g-3">
+          <div class="row g-3 mb-3">
             <div class="col-12">
               <div class="form-group">
                 <label class="label-name fw-medium">Assigning Manager</label>
                 <select class="form-select custom-input" formControlName="assigning_manager"
                   [ngClass]="{'placeholder': !employeeForm.get('assigning_manager')?.value}"
                   [attr.placeholder]="mode === 'add' ? 'Select a manager' : null">
-                  <option value="" disabled selected hidden>Select a manager</option>
-                  <!-- Populate with actual manager options -->
+                  <option value="" disabled>Select a manager</option>
+                  <option *ngIf="assigningmanagers.length === 0" disabled>Loading managers...</option>
+                  <option *ngFor="let manager of assigningmanagers" [value]="manager.employee_id">
+                    {{ manager.name }}
+                  </option>
                 </select>
               </div>
             </div>
           </div>
 
-          <div class="section-label py-3">
+          <div class="section-label py-2">
             <h5>Personal Information (Optional)</h5>
           </div>
           <div class="row mb-3">
             <!-- Phone Number -->
-            <div class="col-md-6 mb-3">
+            <div class="col-md-6">
               <div class="form-group">
                 <label class="label-name fw-medium">Phone Number</label>
                 <input type="text" inputmode="numeric" pattern="[0-9]*" formControlName="phone_number"
@@ -195,12 +197,12 @@
             </div>
 
             <!-- Date of Birth -->
-            <div class="col-md-6 mb-3">
+            <div class="col-md-6">
               <div class="form-group">
                 <label class="label-name fw-medium">Date of Birth</label>
                 <mat-form-field appearance="outline" class="w-100 custom-date-field" color="accent">
-                  <input type="text" class="custom-input" matInput [matDatepicker]="picker2" formControlName="dob" placeholder="dd-mm-yyyy"
-                    readonly />
+                  <input type="text" class="custom-input" matInput [matDatepicker]="picker2" formControlName="dob"
+                    placeholder="dd-mm-yyyy" readonly />
                   <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
                   <mat-datepicker #picker2></mat-datepicker>
                 </mat-form-field>
@@ -210,7 +212,7 @@
 
           <div class="row mb-3">
             <!-- Gender -->
-            <div class="col-md-6 mb-3">
+            <div class="col-md-6">
               <div class="form-group">
                 <label class="label-name fw-medium">Gender</label>
                 <select formControlName="gender" [ngClass]="{'placeholder': !employeeForm.get('gender')?.value}"
@@ -228,7 +230,8 @@
               <div class="form-group">
                 <label class="label-name fw-medium">Blood Group</label>
                 <select formControlName="bloodgroup" [ngClass]="{'placeholder': !employeeForm.get('bloodgroup')?.value}"
-                  [attr.placeholder]="mode === 'add' ? 'Select blood group' : null" class="form-control py-2 custom-input">
+                  [attr.placeholder]="mode === 'add' ? 'Select blood group' : null"
+                  class="form-control py-2 custom-input">
                   <option value="" disabled selected hidden>Select blood group</option>
                   <option>A+</option>
                   <option>A-</option>
@@ -248,8 +251,8 @@
               <div class="form-group">
                 <label class="label-name fw-medium">Address</label>
                 <textarea formControlName="address"
-                  [placeholder]="mode === 'add' ? 'e.g. 123 Main St, City, State' : ''" class="form-control custom-input"
-                  rows="5"></textarea>
+                  [placeholder]="mode === 'add' ? 'e.g. 123 Main St, City, State' : ''"
+                  class="form-control custom-input" rows="5"></textarea>
               </div>
             </div>
           </div>
@@ -273,9 +276,9 @@
             <div class="col-12">
               <div class="form-group fw-semibold">
                 <label for="aadhaar">Aadhaar Number</label>
-                <input id="aadhaar" type="text" class="form-control custom-input" formControlName="aadhaar" maxlength="12"
-                  inputmode="numeric" pattern="[0-9]*" [placeholder]="mode === 'add' ? 'e.g. 1234 5678 9012' : ''"
-                  (keypress)="allowOnlyNumbers($event)" />
+                <input id="aadhaar" type="text" class="form-control custom-input" formControlName="aadhaar"
+                  maxlength="12" inputmode="numeric" pattern="[0-9]*"
+                  [placeholder]="mode === 'add' ? 'e.g. 1234 5678 9012' : ''" (keypress)="allowOnlyNumbers($event)" />
                 <ng-container *ngIf="employeeForm.get('aadhaar') as aadhaarCtrl">
                   <p *ngIf="(aadhaarCtrl.touched || aadhaarCtrl.dirty) && aadhaarCtrl.errors"
                     class="text-danger small mt-1 mb-0">
@@ -291,9 +294,9 @@
             <div class="col-12">
               <div class="form-group fw-semibold">
                 <label for="pan">PAN Number</label>
-                <input id="pan" type="text" class="form-control text-uppercase custom-input" formControlName="pan" maxlength="10"
-                  [placeholder]="mode === 'add' ? 'e.g. ABCDE1234F' : ''" (keypress)="allowPanInput($event)"
-                  (input)="onPanInput($event)" style="text-transform: uppercase;" />
+                <input id="pan" type="text" class="form-control text-uppercase custom-input" formControlName="pan"
+                  maxlength="10" [placeholder]="mode === 'add' ? 'e.g. ABCDE1234F' : ''"
+                  (keypress)="allowPanInput($event)" (input)="onPanInput($event)" style="text-transform: uppercase;" />
                 <ng-container *ngIf="employeeForm.get('pan') as panCtrl">
                   <p *ngIf="(panCtrl.touched || panCtrl.dirty) && panCtrl.errors" class="text-danger small mt-1 mb-0">
                     <span *ngIf="panCtrl.errors['required']">PAN number is required</span>
@@ -314,8 +317,8 @@
               <div class="col-12">
                 <div class="form-group fw-semibold">
                   <label for="accountHolder">Account Holder Name</label>
-                  <input id="accountHolder" type="text" class="form-control custom-input" formControlName="accountHolder"
-                    [placeholder]="mode === 'add' ? 'e.g. John Doe' : ''" />
+                  <input id="accountHolder" type="text" class="form-control custom-input"
+                    formControlName="accountHolder" [placeholder]="mode === 'add' ? 'e.g. John Doe' : ''" />
                   <ng-container *ngIf="employeeForm.get('accountHolder') as accountHolderCtrl">
                     <p *ngIf="(accountHolderCtrl.touched || accountHolderCtrl.dirty) && accountHolderCtrl.errors"
                       class="text-danger small mt-1 mb-0">
@@ -346,9 +349,9 @@
               <div class="col-12">
                 <div class="form-group fw-semibold">
                   <label for="accountNumber">Account Number</label>
-                  <input id="accountNumber" type="text" class="form-control custom-input" formControlName="accountNumber"
-                    [placeholder]="mode === 'add' ? 'e.g. 1234567890' : ''" (keypress)="allowAccountNumberInput($event)"
-                    maxlength="18" inputmode="numeric" pattern="[0-9]*" />
+                  <input id="accountNumber" type="text" class="form-control custom-input"
+                    formControlName="accountNumber" [placeholder]="mode === 'add' ? 'e.g. 1234567890' : ''"
+                    (keypress)="allowAccountNumberInput($event)" maxlength="18" inputmode="numeric" pattern="[0-9]*" />
                   <ng-container *ngIf="employeeForm.get('accountNumber') as accountNumberCtrl">
                     <p *ngIf="(accountNumberCtrl.touched || accountNumberCtrl.dirty) && accountNumberCtrl.errors"
                       class="text-danger small mt-1 mb-0">

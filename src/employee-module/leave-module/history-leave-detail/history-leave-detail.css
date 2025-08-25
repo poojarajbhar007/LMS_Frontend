@@ -51,6 +51,13 @@
             );
 }
 
+.line-e{
+    width: 4px;
+    background-color: #FF0000;
+}
+
+
+
 tr{
     height: 4rem;
     

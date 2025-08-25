@@ -24,9 +24,9 @@
     </div>
     <div class="mt-2 d-flex justify-content-between">
       <div class="small record  "><strong>Leave Type:</strong> <span class="" [ngClass]="{
-        'bg-danger': req.leave_type.code === 'CL',
-        'bg-warning ': req.leave_type.code
-      }">{{ req.leave_type.name }}</span></div>
+        'bg-danger': req.leave_type?.code === 'CL',
+        'bg-warning ': req.leave_type?.code === 'EL'
+      }">{{ req.leave_type?.name }}</span></div>
       <div class="small record"><strong>Duration:</strong> {{ req.days_requested }}</div>
       <div class="small record"><strong>Period:</strong> {{ req.start_date |date}} - {{req.end_date |date}}</div>
     </div>
@@ -34,7 +34,7 @@
      
       
       <div  class=" d-flex">
-         <button class="btn btn-outline-primary btn-sm">View details</button>
+         <button class="btn btn-outline-primary btn-sm" (click)="goToDetail(req.id)" >View details</button>
       <!-- <button class="btn btn-outline-secondary btn-sm">Forward</button> -->
       <button class="btn btn-outline-secondary btn-sm d-flex align-items-center ">
     <img src="assets/images/Forward.svg" class="Forward" alt="Forward Icon" width="18" height="18" />

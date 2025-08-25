@@ -8,14 +8,11 @@ export interface LeavePolicyResponse {
 export interface LeavePolicy {
   id: number;
   policy_name: string;
-  config: LeavePolicyConfig;
+  config: { [key: string]: any };
   applicable_leave_types: string[];
   enabled: boolean;
   description: string;
   created_at: string; // ISO date string
   updated_at: string; // ISO date string
 }
-// Interface for config object inside each policy
-export interface LeavePolicyConfig {
-  min_notice_days: number;
-}
+

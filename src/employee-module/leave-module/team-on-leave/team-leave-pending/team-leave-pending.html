@@ -6,13 +6,14 @@
   <div *ngFor="let leave of leaveData$ | async; let i = index " class="card  mb-3 shadow-sm  rounded-4">
     <div class="card-body p-4">
       <div class="d-flex justify-content-between align-items-start">
-        <h5 class="fw-semibold">{{ leave.leave_type.name   }}</h5>
+        <h5 class="fw-semibold">{{ leave.leave_type?.name   }}</h5>
    
         <span class="badge status  px-3 py-2 rounded-pill">{{ leave.status }}</span>
       </div>
 
-      <div class="row mt-3 text-secondary small justify-content-between">
-         <div class="col-md-3 mb-2 d-flex align-items-center">
+    <div class="row mt-3 text-secondary small justify-content-between">
+
+    <div class="col-md-3 mb-2 d-flex align-items-center">
     <img 
       src="/assets/man.png" 
       alt="User Image" 
@@ -24,7 +25,7 @@
       <strong>{{leave.user?.name}}</strong><br />
       <small class="text-muted">{{leave.user?.id}}</small>
     </div>
-  </div>
+    </div>
        
        
         <div class="col-md-3 mb-2">
@@ -49,16 +50,16 @@
         </div> -->
       </div>
 
-      <div class="mt-3">
+      <!-- <div class="mt-3">
         <strong>Reason</strong>
         <div class="bg-subtle  p-3 rounded-2 small mt-1 border">
           {{ leave.reason }}
         </div>
-      </div>
+      </div> -->
 
       <div class="d-flex justify-content-between mt-4 gap-2">
         <div class="d-flex">
-          <button class="btn btn-outline-dark btn-sm px-3" (click)="goToDetail(1)" >View Details</button>
+          <button class="btn btn-outline-dark btn-sm px-3" (click)="goToDetail(leave.id)" >View Details</button>
        <button class="btn btn-outline-dark btn-sm d-flex align-items-center px-3">
   <img src="/assets/images/Forward.svg" alt="" width="20" height="20" class="me-2">
   Forward

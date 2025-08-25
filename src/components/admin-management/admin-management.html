@@ -1,5 +1,5 @@
 <!--  main container for admin management -->
-<div class="admin-management-container px-10 py-2 ">
+<div class="admin-management-container px-10 py-2">
   <!-- header Section -->
   <div class="flex items-center justify-between pb-2">
     <div>
@@ -18,7 +18,7 @@
     </div>
   </div>
 
-  <div class="px-4 py-4 border border-secondary bg-white rounded-3 h-70vh">
+  <div class="px-4 py-4 border bg-white rounded-3 h-70vh">
     <div class="d-flex align-items-center justify-content-between flex-wrap mb-4 gap-3">
       <!-- Title Section -->
       <div>
@@ -29,12 +29,13 @@
       <!-- Search & Filter Section -->
       <div class="d-flex align-items-center gap-2  max-w-30vw">
         <!-- Search Box -->
-        <div class="input-group flex-grow-1">
-          <span class="input-group-text bg-white border-end-0">
-            <i class="bi bi-search"></i>
-          </span>
-          <input type="text" class="form-control border-start-0" placeholder="Search admin..."
-            [value]="adminSearchTerm()" (input)="adminSearchTerm.set($any($event.target).value)" />
+
+        <div class="input-group position-relative">
+          <input type="text" class="form-control ps-5 border rounded" placeholder="Search employees..."
+            [value]="adminSearchTerm()" (input)="adminSearchTerm.set($any($event.target).value)">
+          <i class="fas fa-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"
+            style="z-index: 10; pointer-events: none;">
+          </i>
         </div>
 
         <!-- Filter Button -->
@@ -45,7 +46,7 @@
       </div>
     </div>
     <!-- Admin Table -->
-    <div class="table-responsive scrollable-content overflow-auto max-h-[50vh]">
+    <div class="scrollable-content overflow-auto max-h-[50vh]">
       <table class="table rounded">
         <thead class="table-light">
           <tr>
@@ -113,7 +114,9 @@
               <div class="input-group position-relative">
                 <input type="text" class="form-control ps-5  border rounded" placeholder="Search employees..."
                   [value]="empolyeeSearchTerm()" (input)="empolyeeSearchTerm.set($any($event.target).value)">
-                <i class="fas fa-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
+                <i class="fas fa-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"
+                  style="z-index: 10; pointer-events: none;">
+                </i>
               </div>
             </div>
           </div>
@@ -151,7 +154,7 @@
           <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
             Cancel
           </button>
-          <button type="button" class="btn btn-danger" (click)="assignAdmin()">
+          <button type="button" class="btn btn-danger" (click)="assignAdmin()" data-bs-dismiss="modal">
             Assign Admin
           </button>
         </div>

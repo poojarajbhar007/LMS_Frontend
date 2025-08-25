@@ -118,7 +118,6 @@ private async handleEmployeeData() {
     }
 }
 
-
   onClose() {
     this.close.emit();
   }

@@ -20,7 +20,7 @@ import { BulkUpload } from './bulk-upload/bulk-upload';
 })
 export class EmployeeManagement implements OnInit, AfterViewInit {
   employeeSearchTerm = signal('');
-  employees = signal<Employee[]>([]); 
+  employees = signal<Employee[]>([]);
   showAddEmployeeModal: boolean = false;
   showProfileModal: boolean = false;
   showEmailTemplateModal: boolean = false;
@@ -34,9 +34,9 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
 
   constructor(
     private toastr: ToastrService,
-    private fetchResource: FetchResource, 
+    private fetchResource: FetchResource,
     private employeeService: EmployeeService,
-  ) {}
+  ) { }
 
   async ngOnInit(): Promise<void> {
     await this.loadEmployees();
@@ -60,28 +60,38 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
         const error = this.fetchResource.error();
         console.log("Error employee-management", error?.message);
         if (error && typeof error === 'object' && error.message) {
-          this.toastr.error(error.message, 'Error');
+          this.toastr.error(error.message, 'Error', {
+            timeOut: 3000,
+            positionClass: 'toast-bottom-right',
+            progressBar: true,
+            closeButton: true
+          });
         }
         return;
       }
     } catch (error) {
-      this.toastr.error('Failed to load employees', 'Error');
+      this.toastr.error('Failed to load employees', 'Error', {
+        timeOut: 3000,
+        positionClass: 'toast-bottom-right',
+        progressBar: true,
+        closeButton: true
+      });
       return;
     }
   }
 
-filteredEmployees = computed(() => {
-  const term = this.employeeSearchTerm().toLowerCase().trim();
+  filteredEmployees = computed(() => {
+    const term = this.employeeSearchTerm().toLowerCase().trim();
 
-  if (!term) return this.employees();
+    if (!term) return this.employees();
 
-  return this.employees().filter(employee =>
-    employee.name?.toLowerCase().includes(term) ||
-    employee.email?.toLowerCase().includes(term) ||
-    employee.employee_id?.toLowerCase().includes(term) ||
-    employee.designation?.toLowerCase().includes(term)
-  );
-});
+    return this.employees().filter(employee =>
+      employee.name?.toLowerCase().includes(term) ||
+      employee.email?.toLowerCase().includes(term) ||
+      employee.employee_id?.toLowerCase().includes(term) ||
+      employee.designation?.toLowerCase().includes(term)
+    );
+  });
 
   async viewEmployee(employee_id: string | number): Promise<void> {
     this.selectedEmployee.set(null);
@@ -93,11 +103,21 @@ filteredEmployees = computed(() => {
       if (result && result.employee) {
         this.selectedEmployee.set(result.employee);
       } else {
-        this.toastr.error('Employee not found', 'Error');
+        this.toastr.error('Employee not found', 'Error', {
+          timeOut: 3000,
+          positionClass: 'toast-bottom-right',
+          progressBar: true,
+          closeButton: true
+        });
         this.showProfileModal = false;
       }
     } catch (error) {
-      this.toastr.error('Employee not found', 'Error');
+      this.toastr.error('Employee not found', 'Error', {
+        timeOut: 3000,
+        positionClass: 'toast-bottom-right',
+        progressBar: true,
+        closeButton: true
+      });
       this.showProfileModal = false;
     }
   }
@@ -179,7 +199,7 @@ filteredEmployees = computed(() => {
     const date = new Date(dateString);
     return date.toLocaleDateString('en-US', {
       month: 'numeric',
-      day: 'numeric', 
+      day: 'numeric',
       year: 'numeric'
     });
   }
