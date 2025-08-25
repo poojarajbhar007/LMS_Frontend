@@ -47,7 +47,7 @@ export interface LeaveUser {
 
 export interface LeaveType {
   id: number;
-  name: string;
+  name?: string;
   code?: string;
 }
 export interface LeaveHistory {
@@ -66,7 +66,7 @@ export interface LeaveHistory {
   cc: string | null; 
   document: string | null;
   assigning_manager: string | null;
-  leave_type: LeaveType;
+  leave_type?: LeaveType | null;   // <-- make this nullable
   user?: LeaveUser;        // optional because not always present
 
 }

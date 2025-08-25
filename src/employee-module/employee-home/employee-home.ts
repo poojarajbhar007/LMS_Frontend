@@ -25,10 +25,6 @@ export class EmployeeHome {
 
    constructor(
     private cookieService: CookieService,
-    private http:HttpClient,
-    private _leaveService:EmployeeModuleService,
-    private cd: ChangeDetectorRef,
-
     ) {}
 
   ngOnInit(): void {
@@ -39,32 +35,6 @@ export class EmployeeHome {
       this.currentUser = 'Employee';
     }
   
-
-   
-    // this.getleave()
-    // this._leaveService.getleave()
-  }
-
-
-  getleave(){
-
-  const user = this.cookieService.get('loggedInUser') ;
-  const token = JSON.parse(user).token
-  const headers = new HttpHeaders({
-    'Authorization': `Bearer ${token}`,
-    'Accept': 'application/json'
-  });
-
-  this.http.get<{success:boolean,data:LeaveStat[]}>( GET_EMPLOYEE_LEAVE, { headers })
-    .subscribe({
-      next: (res) => {
-        const data = res.data;
-        this.leaveStats = [...data];
-        this.cd.detectChanges();
-         
-        console.log('✅ Success:', res)},
-      error: (err) => console.error('❌ Error:', err)
-    });
 
   }
 
