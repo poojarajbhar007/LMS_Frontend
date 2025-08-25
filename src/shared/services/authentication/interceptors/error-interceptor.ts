@@ -19,7 +19,7 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
         }
       }
       else if([500,501,503].includes(err.status)){
-          router.navigateByUrl('Error');
+          toastr.error(err.error?.message || "Something went wrong", "Error");
       }
       return throwError(() => err);
     })

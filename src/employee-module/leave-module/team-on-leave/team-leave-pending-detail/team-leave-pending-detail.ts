@@ -21,8 +21,6 @@ export class TeamLeavePendingDetail implements OnInit {
   
   ngOnInit() {
     const leaveId = this.route.snapshot.paramMap.get('id') ;
-    console.log('Leave ID:', leaveId);
-    // Use leaveId to fetch detail data
     if(leaveId){
      this.leaveData$ =  this._leaveService.teamLeaveHistory$.pipe(map((res:LeaveHistory[]) => res.find(leave => leave.id == Number(leaveId ))))
       
