@@ -9,6 +9,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { FormArray, FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { LeaveType } from '../../../shared/models/responseModels/leaveTypeResponse';
+import { Loader } from "../../loader/loader";
 
 interface ApprovalLevel {
   value: string;
@@ -17,7 +18,7 @@ interface ApprovalLevel {
 
 @Component({
   selector: 'app-leave-policy-config',
-  imports: [CommonModule, MatFormFieldModule, MatSelectModule, MatInputModule, FormsModule, ReactiveFormsModule],
+  imports: [CommonModule, MatFormFieldModule, MatSelectModule, MatInputModule, FormsModule, ReactiveFormsModule, Loader],
   templateUrl: './leave-policy-config.html',
   styleUrl: './leave-policy-config.css'
 })
@@ -45,6 +46,7 @@ export class LeavePolicyConfig implements OnInit {
   leaveCancellationForm!: FormGroup;
   leaveApprovalForm!: FormGroup
   form!: FormGroup;
+  isLoading: boolean = false;
 
   @Input() leaveTypes: LeaveType[] = [];
   constructor(

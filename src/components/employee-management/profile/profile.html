@@ -37,52 +37,51 @@
           </div>
           <div class="profile-section">
             <div class="profile-section-title">Job Information</div>
-          <div class="profile-job-info-box flex gap-1">
-  <!-- Left column -->
-  <div class="column-1 w-1/2">
-    <div>
-      <div><label class="profile-label font-medium">Employee ID</label></div>
-      <div>
-        <p>{{ profileForm.value.employee_id }}</p>
-      </div>
-    </div>
-    <div>
-      <div><label class="profile-label font-medium">Department</label></div>
-      <div>
-        <p>{{ profileForm.value.department }}</p>
-      </div>
-    </div>
-    <div>
-      <div><label class="profile-label font-medium">Joining Date</label></div>
-      <div>
-        <p>{{ profileForm.value.joining_date }}</p>
-      </div>
-    </div>
-  </div>
+            <div class="profile-job-info-box flex gap-1">
+              <!-- Left column -->
+              <div class="column-1 w-1/2">
+                <div>
+                  <div><label class="profile-label font-medium">Employee ID</label></div>
+                  <div>
+                    <p>{{ profileForm.value.employee_id }}</p>
+                  </div>
+                </div>
+                <div>
+                  <div><label class="profile-label font-medium">Department</label></div>
+                  <div>
+                    <p>{{ profileForm.value.department }}</p>
+                  </div>
+                </div>
+                <div>
+                  <div><label class="profile-label font-medium">Joining Date</label></div>
+                  <div>
+                    <p>{{ profileForm.value.joining_date }}</p>
+                  </div>
+                </div>
+              </div>
 
-  <!-- Right column -->
-  <div class="column-2 w-1/2">
-    <div>
-      <div><label class="profile-label font-medium">Employment Type</label></div>
-      <div>
-        <p>{{ profileForm.value.type }}</p>
-      </div>
-    </div>
-    <div>
-      <div><label class="profile-label font-medium">Role</label></div>
-      <div>
-        <p>{{ profileForm.value.designation }}</p>
-      </div>
-    </div>
-    <div>
-      <div><label class="profile-label font-medium">Assigning Manager</label></div>
-      <div>
-        <p>{{ profileForm.value.assigning_manager?.name || 'Not assigned' }}</p>
-      </div>
-    </div>
-  </div>
-</div>
-
+              <!-- Right column -->
+              <div class="column-2 w-1/2">
+                <div>
+                  <div><label class="profile-label font-medium">Employment Type</label></div>
+                  <div>
+                    <p>{{ profileForm.value.type }}</p>
+                  </div>
+                </div>
+                <div>
+                  <div><label class="profile-label font-medium">Role</label></div>
+                  <div>
+                    <p>{{ profileForm.value.designation }}</p>
+                  </div>
+                </div>
+                <div>
+                  <div><label class="profile-label font-medium">Assigning Manager</label></div>
+                  <div>
+                    <p>{{ profileForm.value.assigning_manager?.name || 'Not assigned' }}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
           <div class="profile-section">
             <div class="profile-section-title">Personal Information</div>

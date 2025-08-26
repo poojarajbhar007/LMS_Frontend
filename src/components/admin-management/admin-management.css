@@ -39,9 +39,9 @@
   background-color: var(--ACTION_BUTTON_BACKGROUND_COLOR) !important;
 }
 
-.colorBorderRed {
-  color: var(  --SUCCESS_COLOR) !important;
+.rolePill {
   border: 1px solid var(  --SUCCESS_COLOR) !important;
+  background-color: var(  --SUCCESS_COLOR) !important;
 }
 
 .heading, h2 {

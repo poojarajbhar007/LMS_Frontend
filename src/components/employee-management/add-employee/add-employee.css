@@ -169,7 +169,7 @@
   width: 100%;
 }
 .custom-input {
-  border-color: #222 !important; /* or any color you want */
+  border-color: #bcbaba !important; /* or any color you want */
 }
 
 .modal-footer {
@@ -296,10 +296,10 @@ input::placeholder {
 }
 
 ::ng-deep mat-form-field.custom-date-field .mdc-notched-outline > * {
-  border-color: #6c757d !important;
+  border-color: #bcbaba !important;
 }
 ::ng-deep mat-form-field.custom-date-field.mdc-text-field--focused .mdc-notched-outline > * {
-  border-color: #6c757d !important;
+  border-color: #a4a7a9 !important;
 }
 
 /* Responsive adjustments for tablet view */

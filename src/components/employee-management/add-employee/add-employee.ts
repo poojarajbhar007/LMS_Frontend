@@ -10,11 +10,12 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatSelectModule } from '@angular/material/select';
+import { Loader } from "../../loader/loader";
 
 @Component({
   selector: 'app-add-employee',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, MatDatepickerModule, MatFormFieldModule, MatInputModule, MatNativeDateModule, MatSelectModule],
+  imports: [CommonModule, ReactiveFormsModule, MatDatepickerModule, MatFormFieldModule, MatInputModule, MatNativeDateModule, MatSelectModule, Loader],
   templateUrl: './add-employee.html',
   styleUrl: './add-employee.css'
 })
@@ -31,6 +32,7 @@ export class AddEmployee implements OnInit, OnChanges {
   user_id: number = 0;
   loading: boolean = false;
   empData: any = null;
+  isLoading : boolean = false;
 
   constructor(
     private router: Router,
@@ -127,6 +129,7 @@ export class AddEmployee implements OnInit, OnChanges {
   }
 
   ngOnInit() {
+    this.isLoading = true;
     if (this.employeeData) {
       console.log('Employee Data in Add Employee:', this.employeeData);
       this.user_id = this.employeeData.id;
@@ -148,6 +151,7 @@ export class AddEmployee implements OnInit, OnChanges {
         });
       }
     }
+    this.isLoading = false;
   }
 
   ngOnChanges(changes: SimpleChanges) {
@@ -157,6 +161,7 @@ export class AddEmployee implements OnInit, OnChanges {
   }
 
   async nextStep() {
+    this.isLoading = true;
     const fieldsToTouch = [
       'name',
       'email',
@@ -275,6 +280,7 @@ export class AddEmployee implements OnInit, OnChanges {
         }
       }
     }
+    this.isLoading = false;
   }
   prevStep() { if (this.step > 1) this.step--; }
   onClose() {

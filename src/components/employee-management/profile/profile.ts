@@ -155,7 +155,7 @@ data.assigning_manager = {
         this.employeeService.updateEmployeeStatus(this.profileForm.value.id, status)
       );
       if (result && result.data) {
-        this.toastr.success(`Employee status updated to ${this.profileForm.value.status}`, 'Success');
+        this.toastr.success(`Employee status updated to ${result.data.status}`, 'Success');
         this.cdr.detectChanges();
         this.employeeChanged.emit();
         this.close.emit();

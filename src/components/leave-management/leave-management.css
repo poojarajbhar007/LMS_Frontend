@@ -10,3 +10,7 @@
   background-color: var(--nav-bar-background-color)!important; /* Bootstrap-like light gray */
   scroll-behavior: smooth !important;
 }
+
+.heading, h2 {
+  color: var(--THEME_COLOR_RED);
+}

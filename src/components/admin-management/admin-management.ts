@@ -6,11 +6,14 @@ import { FetchResource } from '../../shared/services/generic/fetch-resource';
 import { AdminManagement as AdminService } from '../../shared/services/core-services/admin-management-service';
 import { UserResponse } from '../../shared/models/responseModels/UserResponse';
 import { Role } from '../../shared/constants/role';
+import { Loader } from "../loader/loader";
 
 @Component({
   selector: 'app-admin-management',
   imports: [
-    FormsModule, CommonModule],
+    FormsModule, CommonModule,
+    Loader
+],
   templateUrl: './admin-management.html',
   styleUrl: './admin-management.css'
 })
@@ -27,6 +30,8 @@ export class AdminManagement implements OnInit {
   adminUsers = signal<UserResponse[]>([]);
   Employees = signal<UserResponse[]>([]);
   selectedCount: number = 0;
+  isLoading : boolean = false;
+
   constructor(
     private toastr: ToastrService,
     private AdminService: AdminService,
@@ -35,10 +40,13 @@ export class AdminManagement implements OnInit {
 
   // Methods 
   ngOnInit(): void {
+    this.isLoading = true;
     this.displayAdminUsers();
+    this.isLoading = false;
   }
   // Method to load users based on role
-  async loadUsers(role: string): Promise<UserResponse[]> {
+  async loadUsers(role: string): Promise<UserResponse[]> { 
+    this.isLoading = true;
     try {
       const result = await this.fetchResource.fetch<{ users: UserResponse[] }>(
         this.AdminService.getUserByRole(role)
@@ -71,6 +79,9 @@ export class AdminManagement implements OnInit {
         closeButton: true
       });
       return []; // return empty list on error
+    }
+    finally {
+      this.isLoading = false;
     }
   }
 
@@ -133,6 +144,7 @@ export class AdminManagement implements OnInit {
 
   // Method to assign admin roles to selected users
   assignAdmin() {
+    this.isLoading = true;
     this.AdminService.assignAdminRoles(this.selectedUserIds).subscribe({
       next: (response) => {
         this.toastr.success(response.message, 'Success', {
@@ -154,12 +166,14 @@ export class AdminManagement implements OnInit {
           progressBar: true,
           closeButton: true
         });
-      }
+      },
+      complete: () => { this.isLoading = false; }
     });
   }
 
   // Method to revoke admin role from a user
   revokeAdmin(userId: number) {
+    this.isLoading = true;
     this.AdminService.removeAdminRole(userId).subscribe({
       next: (response) => {
         this.toastr.success(response.message, 'Success', {
@@ -170,7 +184,9 @@ export class AdminManagement implements OnInit {
         });
         this.displayAdminUsers(); // Refresh admin users list
       }
+      ,complete: () => { this.isLoading = false; },
     });
+
   }
 
   openConfirmModal(userId: number, username: string) {
