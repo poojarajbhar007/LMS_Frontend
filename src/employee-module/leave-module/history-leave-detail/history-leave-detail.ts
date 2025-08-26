@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { map, Observable } from 'rxjs';
+import { combineLatest, map, Observable } from 'rxjs';
 import { LeaveHistory } from '../../../shared/models/employee-leaveModels/leave';
 import { EmployeeModuleService } from '../../../shared/services/core-services/employee-module-service';
 
@@ -13,13 +13,14 @@ import { EmployeeModuleService } from '../../../shared/services/core-services/em
 })
 export class HistoryLeaveDetail {
 
-    leaveData$!: Observable<LeaveHistory | undefined>;
-  
-  appliedDate = new Date('2025-07-09');
-   approver = 'John Doe';
+  leaveData$!: Observable<LeaveHistory | undefined>;
+  balance$!: Observable<number | undefined>;
 
-   approvalDate = '09 July, 2025';
-   approvalTime = '11:11 PM';
+  appliedDate = new Date('2025-07-09');
+  approver = 'John Doe';
+
+  approvalDate = '09 July, 2025';
+  approvalTime = '11:11 PM';
 
 
 
@@ -57,6 +58,15 @@ export class HistoryLeaveDetail {
      this.leaveData$ =  this._leaveService.leaveHistory$.pipe(map((res:LeaveHistory[]) => res.find(leave => leave.id == Number(leaveId ))))
       
     }
+
+    this.balance$ = combineLatest([this.leaveData$, this._leaveService.leave$]).pipe(
+          map(([history, stats]) => {
+            console.log(stats)
+            if (!history) return undefined;
+            const stat = stats.find(s => Number(s.leave_type_id) === history.leave_type_id);
+            return  Number(stat?.remaining); // <-- balance comes here
+          })
+        );
 }
 
 

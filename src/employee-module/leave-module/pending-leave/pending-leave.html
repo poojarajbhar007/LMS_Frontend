@@ -15,12 +15,12 @@
         <div class="col-md-3 mb-2">
           <i class="bi bi-calendar3 text-danger me-1"></i>
           <strong>Session</strong><br />
-          {{ leave.start_date| date }}  -  {{ leave.end_date| date }}
+          {{ leave.start_date| date:'dd MMM yyyy' }}  -  {{ leave.end_date| date:'dd MMM yyyy' }}
         </div>
         <div class="col-md-2 mb-2">
           <i class="bi bi-file-earmark-text text-danger me-1"></i>
           <strong>Applied On</strong><br />
-          {{ leave.created_at | date }}
+          {{ leave.created_at | date:'dd MMM yyyy' }}
         </div>
         <div class="col-md-2 mb-2">
           <i class="bi bi-clock text-danger me-1"></i>

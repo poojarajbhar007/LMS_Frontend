@@ -24,6 +24,14 @@
   background-color: #2196f320; /* Earned Leave */
 }
 
+.bg-LOP {
+  background-color: #FFE5E0 ; /* Earned Leave */
+}
+
+.bg-COMP {
+  background-color: #E6F7F1 ; /* Earned Leave */
+}
+
 .badge-CL{
     background-color: #f44336;
 }
@@ -38,4 +46,12 @@
 
 .badge-EL{
     background-color: #2196f3;
+}
+
+.badge-LOP{
+    background-color: #D43F00  ;
+}
+
+.badge-COMP{
+    background-color: #009A66  ;
 }
