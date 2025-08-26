@@ -29,6 +29,7 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
   addEmployeeMode: 'add' | 'edit' = 'add';
   @ViewChild(Profile) profileComponent?: Profile;
   selectedEmployee = signal<Employee | null>(null);
+  assigningmanagers : any;
 
   displayedColumns: string[] = ['employee', 'employeeId', 'status', 'role', 'joiningDate', 'action'];
 
@@ -40,6 +41,7 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
 
   async ngOnInit(): Promise<void> {
     await this.loadEmployees();
+    await this.getassigningmanagers();
   }
 
   ngAfterViewInit() {
@@ -76,6 +78,22 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
         closeButton: true
       });
       return;
+    }
+  }
+
+    async getassigningmanagers() {
+    try {
+      const result = await this.employeeService.getAssigningManagers().toPromise();
+      if (result !== null && result !== undefined) {
+        this.assigningmanagers = result.data;
+      } else {
+        const error = this.fetchResource.error();
+        if (error && typeof error === 'object' && error.message) {
+          this.toastr.error(error.message, 'Error');
+        }
+      }
+    } catch (error) {
+      this.toastr.error('Failed', 'Error');
     }
   }
 
@@ -123,6 +141,7 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
 
   openEditEmployeeFromProfile(employeeData: any): void {
     this.closeProfileModal();
+    employeeData.assigning_manager = employeeData.assigning_manager.id;
     this.selectedEmployeeForEdit = employeeData;
     this.addEmployeeMode = 'edit';
     this.showAddEmployeeModal = true;

@@ -178,7 +178,7 @@ export class LeaveTypes {
   async toggleActivation(leaveType: LeaveType) {
     leaveType.is_active = !leaveType.is_active;
     leaveType.code = this.generateCodeFromName(leaveType.name);
-    await this.updateLeaveTypeApiHandler(this.LeaveTypeId, leaveType);
+    await this.updateLeaveTypeApiHandler(leaveType.id, leaveType);
   }
 
   async updateLeaveTypeApiHandler(id: number, leaveType: LeaveType) {

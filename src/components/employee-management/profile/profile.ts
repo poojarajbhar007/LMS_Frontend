@@ -15,6 +15,7 @@ import { FetchResource } from '../../../shared/services/generic/fetch-resource';
 export class Profile implements OnInit, OnChanges {
   @Input() open: boolean = false;
   @Input() employeeData: any = null;
+  @Input() assigningmanagers: any[] = [];
   @Output() close = new EventEmitter<void>();
   @Output() editEmployee = new EventEmitter<any>();
   @Output() deleteEmployee = new EventEmitter<void>();
@@ -25,11 +26,12 @@ export class Profile implements OnInit, OnChanges {
   financials: any = null;
   IsPersonalInfoCompleted: boolean = false;
   IsFinancialsCompleted: boolean = false;
+  selectedManager?: { id: any; name: any; };
 
-  constructor(private fb: FormBuilder, 
+  constructor(private fb: FormBuilder,
     private cdr: ChangeDetectorRef,
-    private employeeService: EmployeeManagement, 
-    private toastr: ToastrService, 
+    private employeeService: EmployeeManagement,
+    private toastr: ToastrService,
     private fetchResource: FetchResource) {
     this.profileForm = this.fb.group({
       id: [''],
@@ -62,34 +64,48 @@ export class Profile implements OnInit, OnChanges {
   }
 
   ngOnChanges(changes: SimpleChanges) {
-  if (changes['employeeData']?.currentValue) {
+    if (changes['employeeData']?.currentValue) {
       this.handleEmployeeData();
-  }
-}
-
-private async handleEmployeeData() {
-  const data = { ...this.employeeData };
-
-  ['email_verified_at', 'joining_date', 'dob', 'created_at', 'updated_at'].forEach(field => {
-    if (data[field]) {
-      data[field] = data[field].slice(0, 10);
     }
-  });
-
-  this.profileForm.patchValue(data);
-
-  if (
-    data.phone_number &&
-    data.dob &&
-    data.bloodgroup &&
-    data.address &&
-    data.work_location &&
-    data.gender
-  ) {
-    this.IsPersonalInfoCompleted = true;
   }
 
-  this.cdr.detectChanges();
+  private async handleEmployeeData() {
+    const data = { ...this.employeeData };
+
+    ['email_verified_at', 'joining_date', 'dob', 'created_at', 'updated_at'].forEach(field => {
+      if (data[field]) {
+        data[field] = data[field].slice(0, 10);
+      }
+    });
+    const selectedManager = this.assigningmanagers.find(
+  manager => manager.employee_id === this.employeeData.assigning_manager
+);
+
+this.selectedManager = {
+  id: this.employeeData.assigning_manager,
+  name: selectedManager?.name || ''
+};
+
+// Assign the full object to data.assigning_manager
+data.assigning_manager = {
+  id: this.selectedManager.id,
+  name: this.selectedManager.name
+};
+
+    this.profileForm.patchValue(data);
+
+    if (
+      data.phone_number &&
+      data.dob &&
+      data.bloodgroup &&
+      data.address &&
+      data.work_location &&
+      data.gender
+    ) {
+      this.IsPersonalInfoCompleted = true;
+    }
+
+    this.cdr.detectChanges();
     try {
       const financialsResponse = await this.fetchResource.fetch<any>(
         this.employeeService.getFinancials(this.employeeData?.id || '')
@@ -116,15 +132,15 @@ private async handleEmployeeData() {
     } catch (err) {
       console.error('Failed to fetch financials', err);
     }
-}
+  }
 
   onClose() {
     this.close.emit();
   }
 
- async toggleStatus() {
+  async toggleStatus() {
     const current = this.profileForm.value.status;
-    try{
+    try {
       let status: number;
       if (this.profileForm.value.status === 'active') {
         status = 0;
@@ -134,7 +150,7 @@ private async handleEmployeeData() {
       } else {
         throw new Error('Invalid employee status value');
       }
-      
+
       const result = await this.fetchResource.fetch<any>(
         this.employeeService.updateEmployeeStatus(this.profileForm.value.id, status)
       );
@@ -149,7 +165,7 @@ private async handleEmployeeData() {
       }
     }
     catch (error: any) {
-      this.toastr.error(this.fetchResource.error()?.message  || 'Failed to update employee status', 'Error');
+      this.toastr.error(this.fetchResource.error()?.message || 'Failed to update employee status', 'Error');
       this.profileForm.patchValue({ status: current });
     }
   }
@@ -163,7 +179,7 @@ private async handleEmployeeData() {
       const data = financials.data;
       this.editEmployee.emit({ ...value, data });
     } catch (error) {
-      this.editEmployee.emit(value); 
+      this.editEmployee.emit(value);
     }
   }
 
