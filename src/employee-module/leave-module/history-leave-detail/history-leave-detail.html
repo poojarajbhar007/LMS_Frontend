@@ -76,7 +76,7 @@
             <p class="mb-1">
               <span class="badge badge-pending ">Pending Approval</span>
             </p>
-            <p class="mb-2 text-muted">Awaiting approval from <strong class="fw-semibold">{{ approver }}</strong></p>
+            <p class="mb-2 text-muted">Awaiting approval from <strong class="fw-semibold">{{ leave.assigning_manager }}</strong></p>
             <textarea class="form-control mb-2" placeholder="Add a comment (optional)" rows="2"></textarea>
             <span class="badge badge-approved  ">Approved</span>
              <!-- <div class="d-flex align-items-center text-muted mt-1">
@@ -101,7 +101,7 @@
         <tbody>
           <tr class="border-bottom ">
             <th class="text-muted">Applying To</th>
-            <td class="text-muted">{{ approver }}</td>
+            <td class="text-muted">{{ leave.assigning_manager }}</td>
           </tr>
           <tr class="border-bottom">
             <th class="text-muted">Reason</th>

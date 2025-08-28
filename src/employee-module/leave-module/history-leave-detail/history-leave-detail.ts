@@ -16,39 +16,6 @@ export class HistoryLeaveDetail {
   leaveData$!: Observable<LeaveHistory | undefined>;
   balance$!: Observable<number | undefined>;
 
-  appliedDate = new Date('2025-07-09');
-  approver = 'John Doe';
-
-  approvalDate = '09 July, 2025';
-  approvalTime = '11:11 PM';
-
-
-
-  // leave = {
-  //   fromDate: new Date('2025-07-10'),
-  //   toDate: new Date('2025-07-10'),
-  //   duration: '01',
-  //   session1: 1,
-  //   session2: 2,
-  //   balance: '01',
-  //   type: 'Casual Leave - CL',
-  //   reason:
-  //     'Medical appointment and recovery period as recommended by my physician. I have attached the medical certificate for your reference.',
-  //   contact: '67XXXXXXXX',
-  //   attachment: {
-  //     name: 'medical.certificate.pdf',
-  //     size: '145 KB · PDF document',
-  //     url: '/assets/files/medical.certificate.pdf',
-  //   },
-  //   ccRecipients: [
-  //     'Olivia Martin(AL075)',
-  //     'Olivia Martin(AL075)',
-  //     'Olivia Martin(AL075)',
-  //     'Olivia Martin(AL075)',
-  //   ],
-  // };
-
-
   constructor(private route: ActivatedRoute, private _leaveService:EmployeeModuleService ) {}
 
   ngOnInit() {
@@ -61,7 +28,6 @@ export class HistoryLeaveDetail {
 
     this.balance$ = combineLatest([this.leaveData$, this._leaveService.leave$]).pipe(
           map(([history, stats]) => {
-            console.log(stats)
             if (!history) return undefined;
             const stat = stats.find(s => Number(s.leave_type_id) === history.leave_type_id);
             return  Number(stat?.remaining); // <-- balance comes here
