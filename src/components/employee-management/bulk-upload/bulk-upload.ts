@@ -20,6 +20,12 @@ interface FilePreviewRow {
   address: string;
   work_location: string;
   assigning_manager: string;
+  aadhaar: string;
+  pan: string;
+  accountHolder: string;
+  bankName: string;
+  accountNumber: string;
+  ifsc: string;
 }
 
 interface FileError {
@@ -168,30 +174,36 @@ export class BulkUpload {
           const headers = lines[0].split(',').map(h => h.trim().toLowerCase());
           const dataRows = lines.slice(1).filter(line => line.trim() !== '');
           
-          this.filePreview = dataRows.map((line, index) => {
-            const values = this.parseCSVLine(line);
-            const paddedValues = [...values];
-            while (paddedValues.length < 14) {
-              paddedValues.push('');
-            }
-            
-            return {
-              name: paddedValues[0] || '',
-              email: paddedValues[1] || '',
-              type: paddedValues[2] || '',
-              designation: paddedValues[3] || '',
-              department: paddedValues[4] || '',
-              status: paddedValues[5] || '',
-              joining_date: paddedValues[6] || '',
-              phone_number: paddedValues[7] || '',
-              dob: paddedValues[8] || '',
-              gender: paddedValues[9] || '',
-              bloodgroup: paddedValues[10] || '',
-              address: paddedValues[11] || '',
-              work_location: paddedValues[12] || '',
-              assigning_manager: paddedValues[13] || ''
-            };
-          });
+                     this.filePreview = dataRows.map((line, index) => {
+             const values = this.parseCSVLine(line);
+             const paddedValues = [...values];
+             while (paddedValues.length < 20) {
+               paddedValues.push('');
+             }
+             
+             return {
+               name: paddedValues[0] || '',
+               email: paddedValues[1] || '',
+               type: paddedValues[2] || '',
+               designation: paddedValues[3] || '',
+               department: paddedValues[4] || '',
+               status: paddedValues[5] || '',
+               joining_date: paddedValues[6] || '',
+               phone_number: paddedValues[7] || '',
+               dob: paddedValues[8] || '',
+               gender: paddedValues[9] || '',
+               bloodgroup: paddedValues[10] || '',
+               address: paddedValues[11] || '',
+               work_location: paddedValues[12] || '',
+               assigning_manager: paddedValues[13] || '',
+               aadhaar: paddedValues[14] || '',
+               pan: paddedValues[15] || '',
+               accountHolder: paddedValues[16] || '',
+               bankName: paddedValues[17] || '',
+               accountNumber: paddedValues[18] || '',
+               ifsc: paddedValues[19] || ''
+             };
+           });
           
           resolve();
         } catch (error) {
@@ -234,73 +246,139 @@ export class BulkUpload {
     const errors: FileError[] = [];
     const emails = new Set<string>();
     let duplicates = 0;
+    const rowsWithErrors = new Set<number>();
 
     this.filePreview.forEach((row, index) => {
       const rowNumber = index + 2;
+      let hasRowError = false;
       
       if (!row.name || row.name.trim() === '') {
         errors.push({ row: rowNumber, message: `Row ${rowNumber}: Name is required` });
+        hasRowError = true;
       } else if (!this.isValidFullName(row.name)) {
         errors.push({ row: rowNumber, message: `Row ${rowNumber}: Please enter a valid full name (only letters, spaces, and dots allowed)` });
+        hasRowError = true;
       }
       
       if (!row.email || row.email.trim() === '') {
         errors.push({ row: rowNumber, message: `Row ${rowNumber}: Email is required` });
+        hasRowError = true;
       } else if (!this.isValidEmail(row.email)) {
         errors.push({ row: rowNumber, message: `Row ${rowNumber}: Invalid email format` });
+        hasRowError = true;
       } else if (!this.isValidAcelucidEmail(row.email)) {
         errors.push({ row: rowNumber, message: `Row ${rowNumber}: Email must end with @acelucid.com` });
+        hasRowError = true;
       }
       
       if (!row.phone_number || row.phone_number.trim() === '') {
         errors.push({ row: rowNumber, message: `Row ${rowNumber}: Phone number is required` });
+        hasRowError = true;
       } else if (!this.isValidPhoneNumber(row.phone_number)) {
         errors.push({ row: rowNumber, message: `Row ${rowNumber}: Invalid phone number (must be exactly 10 digits)` });
+        hasRowError = true;
       }
       
       if (!row.department || row.department.trim() === '') {
         errors.push({ row: rowNumber, message: `Row ${rowNumber}: Department is required` });
+        hasRowError = true;
       }
       
       if (!row.designation || row.designation.trim() === '') {
         errors.push({ row: rowNumber, message: `Row ${rowNumber}: Designation is required` });
+        hasRowError = true;
       }
       
       if (!row.type || row.type.trim() === '') {
         errors.push({ row: rowNumber, message: `Row ${rowNumber}: Employment type is required` });
+        hasRowError = true;
       } else if (!this.isValidEmploymentType(row.type)) {
         errors.push({ row: rowNumber, message: `Row ${rowNumber}: Invalid employment type (must be: Full-time, Part-time, Contract, or Intern)` });
+        hasRowError = true;
       }
       
       if (!row.status || row.status.trim() === '') {
         errors.push({ row: rowNumber, message: `Row ${rowNumber}: Status is required` });
+        hasRowError = true;
       }
       
       if (!row.assigning_manager || row.assigning_manager.trim() === '') {
         errors.push({ row: rowNumber, message: `Row ${rowNumber}: Assigning manager is required` });
+        hasRowError = true;
       }
       
       if (row.joining_date && row.joining_date.trim() !== '' && !this.isValidDate(row.joining_date)) {
         errors.push({ row: rowNumber, message: `Row ${rowNumber}: Invalid joining date format` });
+        hasRowError = true;
       }
       
       if (row.dob && row.dob.trim() !== '' && !this.isValidDate(row.dob)) {
         errors.push({ row: rowNumber, message: `Row ${rowNumber}: Invalid date of birth format` });
+        hasRowError = true;
       }
       
       if (row.gender && row.gender.trim() !== '' && !this.isValidGender(row.gender)) {
         errors.push({ row: rowNumber, message: `Row ${rowNumber}: Invalid gender (must be: Male, Female, or Other)` });
+        hasRowError = true;
       }
       
       if (row.bloodgroup && row.bloodgroup.trim() !== '' && !this.isValidBloodGroup(row.bloodgroup)) {
         errors.push({ row: rowNumber, message: `Row ${rowNumber}: Invalid blood group (must be: A+, A-, B+, B-, AB+, AB-, O+, or O-)` });
+        hasRowError = true;
+      }
+      
+      if (!row.aadhaar || row.aadhaar.trim() === '') {
+        errors.push({ row: rowNumber, message: `Row ${rowNumber}: Aadhaar number is required` });
+        hasRowError = true;
+      } else if (!this.isValidAadhaar(row.aadhaar)) {
+        errors.push({ row: rowNumber, message: `Row ${rowNumber}: Aadhaar number must be exactly 12 digits` });
+        hasRowError = true;
+      }
+      
+      if (!row.pan || row.pan.trim() === '') {
+        errors.push({ row: rowNumber, message: `Row ${rowNumber}: PAN number is required` });
+        hasRowError = true;
+      } else if (!this.isValidPan(row.pan)) {
+        errors.push({ row: rowNumber, message: `Row ${rowNumber}: PAN number must be in format: ABCDE1234F (5 letters + 4 digits + 1 letter)` });
+        hasRowError = true;
+      }
+      
+      if (!row.accountHolder || row.accountHolder.trim() === '') {
+        errors.push({ row: rowNumber, message: `Row ${rowNumber}: Account holder name is required` });
+        hasRowError = true;
+      }
+      
+      if (!row.bankName || row.bankName.trim() === '') {
+        errors.push({ row: rowNumber, message: `Row ${rowNumber}: Bank name is required` });
+        hasRowError = true;
+      }
+      
+      if (!row.accountNumber || row.accountNumber.trim() === '') {
+        errors.push({ row: rowNumber, message: `Row ${rowNumber}: Account number is required` });
+        hasRowError = true;
+      } else if (!this.isValidAccountNumber(row.accountNumber)) {
+        errors.push({ row: rowNumber, message: `Row ${rowNumber}: Account number must contain only digits (maximum 18 digits)` });
+        hasRowError = true;
+      }
+      
+      if (!row.ifsc || row.ifsc.trim() === '') {
+        errors.push({ row: rowNumber, message: `Row ${rowNumber}: IFSC code is required` });
+        hasRowError = true;
+      } else if (!this.isValidIfsc(row.ifsc)) {
+        errors.push({ row: rowNumber, message: `Row ${rowNumber}: IFSC code must be in format: AAAA0BBBBBB (4 letters + 0 + 6 alphanumeric)` });
+        hasRowError = true;
       }
       
       if (row.email && emails.has(row.email.toLowerCase())) {
         duplicates++;
         errors.push({ row: rowNumber, message: `Row ${rowNumber}: Duplicate email address` });
+        hasRowError = true;
       } else if (row.email) {
         emails.add(row.email.toLowerCase());
+      }
+      
+      if (hasRowError) {
+        rowsWithErrors.add(rowNumber);
       }
     });
 
@@ -308,7 +386,7 @@ export class BulkUpload {
     this.validationResult = {
       preview: this.filePreview,
       errors: errors,
-      validRows: this.filePreview.length - errors.length,
+      validRows: this.filePreview.length - rowsWithErrors.size,
       totalRows: this.filePreview.length,
       duplicates: duplicates
     };
@@ -347,8 +425,36 @@ export class BulkUpload {
   }
 
   private isValidDate(dateString: string): boolean {
-    const date = new Date(dateString);
-    return date instanceof Date && !isNaN(date.getTime());
+    const dateRegex = /^(0[1-9]|[12][0-9]|3[01])-(0[1-9]|1[0-2])-\d{4}$/;
+    if (!dateRegex.test(dateString)) {
+      return false;
+    }
+    
+    const parts = dateString.split('-');
+    const day = parseInt(parts[0], 10);
+    const month = parseInt(parts[1], 10);
+    const year = parseInt(parts[2], 10);
+    
+    const date = new Date(year, month - 1, day);
+    return date.getDate() === day && 
+           date.getMonth() === month - 1 && 
+           date.getFullYear() === year;
+  }
+
+  private isValidAadhaar(aadhaar: string): boolean {
+    return /^[0-9]{12}$/.test(aadhaar);
+  }
+
+  private isValidPan(pan: string): boolean {
+    return /^[A-Z]{5}[0-9]{4}[A-Z]{1}$/.test(pan);
+  }
+
+  private isValidAccountNumber(accountNumber: string): boolean {
+    return /^[0-9]{1,18}$/.test(accountNumber);
+  }
+
+  private isValidIfsc(ifsc: string): boolean {
+    return /^[A-Z]{4}0[A-Z0-9]{6}$/.test(ifsc);
   }
 
   removeFile(): void {
