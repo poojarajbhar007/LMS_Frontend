@@ -10,7 +10,7 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { FormArray, FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
-import { Observable } from 'rxjs';
+import { combineLatest, Observable, startWith } from 'rxjs';
 import { EmployeeModuleService } from '../../../shared/services/core-services/employee-module-service';
 import { ApplyLeaveResponse, Holiday, LeaveStat } from '../../../shared/models/employee-leaveModels/leave';
 import { Employee } from '../../../shared/models/responseModels/Employee';
@@ -57,7 +57,7 @@ export class ApplyLeaves implements OnInit {
   selectedFile: File | null = null;
 
   leaveCards :LeaveStat[] =[];
-  leaveData$ :Observable<LeaveStat[]> | undefined ;
+  leaveData$!: Observable<LeaveStat[]>;
   selectedLeaveTypeData: any = null;
 
   dropdownOpen = false;
@@ -124,6 +124,7 @@ clickOutside(event: Event) {
         }
       }
     )
+    // this.leaveData$ =  this._employeService.leave$;
      this._employeService.leave$.subscribe((res:LeaveStat[]) => this.leaveCards = res) ;
      this.leaveForm.get('leave_type_id')!.valueChanges.subscribe(id => {
     this.selectedLeaveTypeData = this.leaveCards.find(lt => lt.leave_type_id === +id) || null;
@@ -267,12 +268,14 @@ clickOutside(event: Event) {
       {
         next:(res:ApplyLeaveResponse)=>{
       if (res?.success) {
+        this.resetApplyForm();
         this.isDisabled = false;
         this.isSubmitting = false;
         this.cdRef.detectChanges();
 
       this.toastr.success(res.message || 'Leave applied successfully');
       this._employeService.getLeavesHistory();
+      this._employeService.fetchEmployeeLeave();
     } else {
       this.toastr.error(res.message || 'Something went wrong');
     }        },
@@ -404,7 +407,7 @@ openDropdown() {
   }
 
 
-    selectLeave(leave: LeaveStat) {
+  selectLeave(leave: LeaveStat) {
     this.selectedLeave = leave;
     this.leaveForm.patchValue({ leave_type_id: leave.leave_type_id });
 
@@ -412,12 +415,39 @@ openDropdown() {
       this.leaveForm.get('leave_type_id')?.markAsTouched(); 
   }
 
+
   onDateRangeSelected(range: { start: Date | null, end: Date|null }) {
   this.leaveForm.patchValue({
     start_date: range.start,
     end_date: range.end
   });
-}
+  }
+
+
+  resetApplyForm() {
+    this.leaveForm.reset({
+    leave_type_id: '',
+    start_date: null,
+    end_date: null,
+    days_requested: 0,
+    reason: '',
+    partialLeave: false,
+    session_1: null,
+    session_2: null,
+    document: null,
+    cc: [],
+    leaveDates: null
+  });
+
+  this.leaveForm.markAsPristine();
+  this.leaveForm.markAsUntouched();
+  this.leaveForm.updateValueAndValidity();
+
+    this.selectedLeave = null ;
+    this.selectedFile = null;
+    this.selectedEmployees = [];
+
+  }
 
 
 }

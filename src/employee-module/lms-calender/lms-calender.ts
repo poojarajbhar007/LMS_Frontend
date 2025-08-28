@@ -249,7 +249,7 @@ export class LmsCalender implements ControlValueAccessor, Validator {
   }
 
   formatDate(date: Date) {
-    return date.toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' });
+    return date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
   }
 
 

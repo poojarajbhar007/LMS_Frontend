@@ -54,10 +54,7 @@ export class EmployeeModuleService {
 
    /** Fetch employee leave data and update observable */
   fetchEmployeeLeave(): void {
-    const headers = this.getAuthHeaders();
-    if (!headers) return;
-
-    this.http.get<{ success: boolean; data: LeaveStat[] }>(GET_EMPLOYEE_LEAVE, { headers })
+    this.http.get<{ success: boolean; data: LeaveStat[] }>(GET_EMPLOYEE_LEAVE)
       .subscribe({
         next: (res) => {
           if (res.success) {
@@ -70,9 +67,6 @@ export class EmployeeModuleService {
 
    /** Fetch company holidays and update observable */
   fetchCompanyHolidays(): void {
-    const headers = this.getAuthHeaders();
-    if (!headers) return;
-
     this.http.get<Holiday[]>(GET_COMPANY_HOLIDAYS)
       .subscribe({
         next: (res) => {
@@ -82,20 +76,14 @@ export class EmployeeModuleService {
       });
   }
 
+
   applyLeave(data:any) : any  {
-    const headers = this.getAuthHeaders();
-    if (!headers) return;
-
     return this.http.post(APPLY_LEAVE,data);
-
   }
 
+
   getAllEmployees(){
-    const headers = this.getAuthHeaders();
-    if (!headers) return;
-
     return this.http.get(EMPLOYEES_API);
-
   }
 
 
