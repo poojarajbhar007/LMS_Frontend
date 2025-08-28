@@ -40,13 +40,10 @@ export class AdminManagement implements OnInit {
 
   // Methods 
   ngOnInit(): void {
-    this.isLoading = true;
     this.displayAdminUsers();
-    this.isLoading = false;
   }
   // Method to load users based on role
-  async loadUsers(role: string): Promise<UserResponse[]> { 
-    this.isLoading = true;
+  async loadUsers(role: string): Promise<UserResponse[]> {
     try {
       const result = await this.fetchResource.fetch<{ users: UserResponse[] }>(
         this.AdminService.getUserByRole(role)
@@ -80,9 +77,6 @@ export class AdminManagement implements OnInit {
       });
       return []; // return empty list on error
     }
-    finally {
-      this.isLoading = false;
-    }
   }
 
   // Computed property to filter admin users based on search term
@@ -109,14 +103,18 @@ export class AdminManagement implements OnInit {
 
   // Method to display admin users
   async displayAdminUsers() {
+    this.isLoading = true;
     const users = await this.loadUsers(Role.Admin);
     this.adminUsers.set(users);
+    this.isLoading = false;
   }
 
   // Method to display non-admin users
   async displayNonAdminUsers() {
+    this.isLoading = true;
     const users = await this.loadUsers(Role.Employee);
     this.Employees.set(users);
+    this.isLoading = false;
   }
 
   // Method to get initials from the user's name

@@ -246,6 +246,7 @@ export class LeavePolicyConfig implements OnInit {
   }
 
   async getLeavePolicyConfig() {
+    this.isLoading = true;
     try {
       const result = await this.leaveManagementService.getLeavePolicyConfig().toPromise();
       if (result !== null && result !== undefined) {
@@ -253,6 +254,7 @@ export class LeavePolicyConfig implements OnInit {
         result.data.forEach((policy: any) => {
           this.leavePoliciesData.set(policy.policy_name, policy);
         });
+        this.isLoading = false;
         this.populateAllPolicyForms();
       }
       else {
@@ -274,6 +276,7 @@ export class LeavePolicyConfig implements OnInit {
         closeButton: true
       });
     }
+    this.isLoading = false;
   }
 
   mangePolicy(policyName: string) {
@@ -652,7 +655,7 @@ export class LeavePolicyConfig implements OnInit {
       policy_name: CompOff.policy_name,
       description: CompOff.description,
       enabled: formValue.enabled,
-      applicable_leave_types: ["CL"],
+      applicable_leave_types: null,
       config: {
         min_overtime_hours: formValue.config.min_overtime_hours,
         validity_days: formValue.config.validity_days,
