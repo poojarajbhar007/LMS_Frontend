@@ -150,11 +150,13 @@
                     <p class="text-sm text-red-800 font-medium mb-2">Validation Summary:</p>
                     <ul class="text-xs text-red-700 space-y-1">
                       <li>• <strong>Required Fields:</strong> Name, Email, Phone Number, Department, Designation, Employment Type, Status, Assigning Manager</li>
+                      <li>• <strong>Financial Fields:</strong> Aadhaar (12 digits), PAN (ABCDE1234F), Account Holder, Bank Name, Account Number (1-18 digits), IFSC (AAAA0BBBBBB)</li>
                       <li>• <strong>Email Format:</strong> Must be valid email ending with &#64;acelucid.com</li>
                       <li>• <strong>Phone Number:</strong> Must be exactly 10 digits</li>
                       <li>• <strong>Name:</strong> Only letters, spaces, and dots allowed</li>
                       <li>• <strong>Employment Type:</strong> Full-time, Part-time, Contract, or Intern</li>
-                      <li>• <strong>Optional Fields:</strong> Gender (Male/Female/Other), Blood Group (A+/A-/B+/B-/AB+/AB-/O+/O-), Dates</li>
+                      <li>• <strong>Date Format:</strong> All dates must be in dd-mm-yyyy format (e.g., 25-12-2024)</li>
+                      <li>• <strong>Optional Fields:</strong> Gender (Male/Female/Other), Blood Group (A+/A-/B+/B-/AB+/AB-/O+/O-), Address, Work Location</li>
                     </ul>
                   </div>
                 </div>
@@ -179,6 +181,15 @@
                         <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider border-b">DOB</th>
                         <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider border-b">Gender</th>
                         <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider border-b">Blood Group</th>
+                        <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider border-b">Address</th>
+                        <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider border-b">Work Location</th>
+                        <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider border-b">Manager</th>
+                        <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider border-b">Aadhaar</th>
+                        <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider border-b">PAN</th>
+                        <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider border-b">Account Holder</th>
+                        <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider border-b">Bank Name</th>
+                        <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider border-b">Account Number</th>
+                        <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider border-b">IFSC</th>
                       </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-200">
@@ -195,6 +206,15 @@
                           <td class="px-3 py-2 text-xs text-gray-900">{{ row.dob }}</td>
                           <td class="px-3 py-2 text-xs text-gray-900">{{ row.gender }}</td>
                           <td class="px-3 py-2 text-xs text-gray-900">{{ row.bloodgroup }}</td>
+                          <td class="px-3 py-2 text-xs text-gray-900">{{ row.address }}</td>
+                          <td class="px-3 py-2 text-xs text-gray-900">{{ row.work_location }}</td>
+                          <td class="px-3 py-2 text-xs text-gray-900">{{ row.assigning_manager }}</td>
+                          <td class="px-3 py-2 text-xs text-gray-900">{{ row.aadhaar }}</td>
+                          <td class="px-3 py-2 text-xs text-gray-900">{{ row.pan }}</td>
+                          <td class="px-3 py-2 text-xs text-gray-900">{{ row.accountHolder }}</td>
+                          <td class="px-3 py-2 text-xs text-gray-900">{{ row.bankName }}</td>
+                          <td class="px-3 py-2 text-xs text-gray-900">{{ row.accountNumber }}</td>
+                          <td class="px-3 py-2 text-xs text-gray-900">{{ row.ifsc }}</td>
                         </tr>
                       }
                     </tbody>

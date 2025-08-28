@@ -1,5 +1,5 @@
 <div *ngIf="open" class="profile-modal-overlay" (click)="onClose()">
-  <form [formGroup]="profileForm">
+  <form [formGroup]="profileForm" (click)="$event.stopPropagation()">
     <div class="profile-modal-dialog">
       <div class="profile-modal-header">
         <span class="profile-modal-title">Employee Profile</span>

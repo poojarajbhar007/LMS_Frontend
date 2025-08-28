@@ -116,7 +116,6 @@
           </div>
 
           <div class="row g-3 mb-3">
-            <!-- Date of Joining -->
             <div class="col-md-6">
               <div class="form-group">
                 <label class="label-name fw-medium">Date of Joining</label>
@@ -129,7 +128,6 @@
               </div>
             </div>
 
-            <!-- Employment Type -->
             <div class="col-md-6">
               <div class="form-group">
                 <label class="label-name fw-medium">Employment Type</label>
@@ -139,7 +137,7 @@
                   <option value="" disabled hidden>Select type</option>
                   <option>Full-time</option>
                   <option>Part-time</option>
-                  <option>Contract</option>
+                  <option>Contractor</option>
                   <option>Intern</option>
                 </select>
                 <ng-container *ngIf="employeeForm.get('type') as typeCtrl">
@@ -153,7 +151,7 @@
           </div>
 
           <div class="row g-3 mb-3">
-            <div class="col-12">
+            <div class="col-md-6">
               <div class="form-group">
                 <label class="label-name fw-medium">Assigning Manager</label>
                 <select class="form-select custom-input" formControlName="assigning_manager"
@@ -172,8 +170,7 @@
           <div class="section-label py-2">
             <h5>Personal Information (Optional)</h5>
           </div>
-          <div class="row mb-3">
-            <!-- Phone Number -->
+          <div class="row g-3 mb-3">
             <div class="col-md-6">
               <div class="form-group">
                 <label class="label-name fw-medium">Phone Number</label>
@@ -196,7 +193,6 @@
               </div>
             </div>
 
-            <!-- Date of Birth -->
             <div class="col-md-6">
               <div class="form-group">
                 <label class="label-name fw-medium">Date of Birth</label>
@@ -210,8 +206,7 @@
             </div>
           </div>
 
-          <div class="row mb-3">
-            <!-- Gender -->
+          <div class="row ">
             <div class="col-md-6">
               <div class="form-group">
                 <label class="label-name fw-medium">Gender</label>
@@ -225,7 +220,6 @@
               </div>
             </div>
 
-            <!-- Blood Group -->
             <div class="col-md-6 mb-3">
               <div class="form-group">
                 <label class="label-name fw-medium">Blood Group</label>
@@ -395,14 +389,46 @@
               style="background-color: #ef4444; color: #fff; padding: 8px 16px; border-radius: 6px; border: none; font-weight: 600; transition: background 0.2s; margin-right: 8px;"
               onmouseover="this.style.backgroundColor='#b91c1c'"
               onmouseout="this.style.backgroundColor='#ef4444'">Cancel</button>
-            <button type="submit" *ngIf="step === 2"
+            <button type="submit" *ngIf="step === 2" (click)="onSave()"
+              [disabled]="!canSave()"
               style="background-color: #22c55e; color: #fff; padding: 8px 16px; border-radius: 6px; border: none; font-weight: 600; transition: background 0.2s;"
-              onmouseover="this.style.backgroundColor='#16a34a'"
-              onmouseout="this.style.backgroundColor='#22c55e'">Save</button>
+              [style.background-color]="!canSave() ? '#9ca3af' : '#22c55e'"
+              [style.cursor]="!canSave() ? 'not-allowed' : 'pointer'"
+              onmouseover="this.style.backgroundColor = !canSave() ? '#9ca3af' : '#16a34a'"
+              onmouseout="this.style.backgroundColor = !canSave() ? '#9ca3af' : '#22c55e'">
+              <ng-container *ngIf="!isSaveLoading">
+                <span>Save</span>
+              </ng-container>
+              <ng-container *ngIf="isSaveLoading">
+                <span class="flex items-center gap-2">
+                  <svg class="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                  </svg>
+                  Saving...
+                </span>
+              </ng-container>
+            </button>
             <button type="button" *ngIf="step < 2" (click)="nextStep()"
+              [disabled]="!canProceedToNextStep()"
               style="background-color: #22c55e; color: #fff; padding: 8px 16px; border-radius: 6px; border: none; font-weight: 600; transition: background 0.2s; margin-right: 8px;"
-              onmouseover="this.style.backgroundColor='#16a34a'" onmouseout="this.style.backgroundColor='#22c55e'">Save
-              & Next</button>
+              [style.background-color]="!canProceedToNextStep() ? '#9ca3af' : '#22c55e'"
+              [style.cursor]="!canProceedToNextStep() ? 'not-allowed' : 'pointer'"
+              onmouseover="this.style.backgroundColor = !canProceedToNextStep() ? '#9ca3af' : '#16a34a'"
+              onmouseout="this.style.backgroundColor = !canProceedToNextStep() ? '#9ca3af' : '#22c55e'">
+              <ng-container *ngIf="!isNextStepLoading">
+                <span>Save & Next</span>
+              </ng-container>
+              <ng-container *ngIf="isNextStepLoading">
+                <span class="flex items-center gap-2">
+                  <svg class="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                  </svg>
+                  Processing...
+                </span>
+              </ng-container>
+            </button>
           </div>
         </div>
       </form>

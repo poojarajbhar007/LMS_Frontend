@@ -142,7 +142,7 @@ private async handleEmployeeData() {
         this.toastr.success(`Employee status updated to ${this.profileForm.value.status}`, 'Success');
         this.cdr.detectChanges();
         this.employeeChanged.emit();
-        this.close.emit();
+        setTimeout(() => this.close.emit(), 10);
       }
       else {
         this.toastr.error('Failed to update employee status', 'Error');
