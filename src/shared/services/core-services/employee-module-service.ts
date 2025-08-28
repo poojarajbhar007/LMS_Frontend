@@ -36,7 +36,6 @@ export class EmployeeModuleService {
     const userStr = this.cookieService.get('loggedInUser');
 
     if (!userStr) {
-      // console.error('⚠️ User not logged in or cookie missing');
       return null;
     }
 
@@ -55,51 +54,36 @@ export class EmployeeModuleService {
 
    /** Fetch employee leave data and update observable */
   fetchEmployeeLeave(): void {
-    const headers = this.getAuthHeaders();
-    if (!headers) return;
-
-    this.http.get<{ success: boolean; data: LeaveStat[] }>(GET_EMPLOYEE_LEAVE, { headers })
+    this.http.get<{ success: boolean; data: LeaveStat[] }>(GET_EMPLOYEE_LEAVE)
       .subscribe({
         next: (res) => {
           if (res.success) {
             this.leaveSubject.next(res.data);
-          } else {
-            console.warn('❌ Leave fetch failed: success=false');
-          }
-        },
-        error: (err) => console.error('❌ Error fetching leave data:', err)
+          } 
+        }
       });
   }
 
 
    /** Fetch company holidays and update observable */
   fetchCompanyHolidays(): void {
-    const headers = this.getAuthHeaders();
-    if (!headers) return;
-
-    this.http.get<Holiday[]>(GET_COMPANY_HOLIDAYS, { headers })
+    this.http.get<Holiday[]>(GET_COMPANY_HOLIDAYS)
       .subscribe({
         next: (res) => {
           this.$Holidays.next(res);
         },
-        error: (err) => console.error('❌ Error fetching holidays:', err)
+        error: (err) => console.error('Error fetching holidays:', err)
       });
   }
 
+
   applyLeave(data:any) : any  {
-    const headers = this.getAuthHeaders();
-    if (!headers) return;
-
-    return this.http.post(APPLY_LEAVE,data,{headers});
-
+    return this.http.post(APPLY_LEAVE,data);
   }
 
+
   getAllEmployees(){
-    const headers = this.getAuthHeaders();
-    if (!headers) return;
-
-    return this.http.get(EMPLOYEES_API,{headers});
-
+    return this.http.get(EMPLOYEES_API);
   }
 
 
@@ -112,21 +96,15 @@ export class EmployeeModuleService {
 }
 
 
-// getLeavesHistory(): Observable<LeaveHistory[]> {
- 
-//   return this.http.get<LeaveHistoryApiResponse>(LEAVE_HISTORY ).pipe(map( res => res.data))  ;
-// }
-
 
 getLeavesHistory():void {
- 
    this.http.get<LeaveHistoryApiResponse>(LEAVE_HISTORY).pipe(map(res => res.data)).subscribe(
     {
       next:(res)=>{
         this.leaveHistory.next(res)
       }
     }
-   )  ;
+   );
 }
 
 getTeamLeaveHistory(): void {
@@ -173,7 +151,6 @@ updateLeaveStatus(leaveId: number, status: 'approved' | 'rejected') {
 
 withdrawLeave(leaveId:number):any {
     return this.http.post(`${CANCEL_APPLIED_LEAVE}/${leaveId}`,{});
-    // return this.http.post(`${GET_EMPLOYEE}/${leaveId}`)
 }
 
 

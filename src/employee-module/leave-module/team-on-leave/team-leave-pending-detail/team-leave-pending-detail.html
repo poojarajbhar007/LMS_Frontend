@@ -2,7 +2,7 @@
   <!-- Header -->
   <div class="mb-4">
     <h4 class="fw-medium">Leave Request</h4>
-    <p class="text-muted">Applied on {{ leave.created_at | date }}</p>
+    <p class="text-muted">Applied on {{ leave.created_at | date:'dd MMM yyyy' }}</p>
   </div>
 
   <!-- Request Summary -->
@@ -21,12 +21,12 @@
           <div class="row">
             <div class="col-4">
               <p class="text-muted mb-1">From Date</p>
-              <p class="fw-semibold mb-0">{{ leave.start_date| date }}</p>
+              <p class="fw-semibold mb-0">{{ leave.start_date| date:'dd MMM yyyy' }}</p>
               <p class="text-muted small"> {{ leave.session_1 }}</p>
             </div>
             <div class="col-4">
               <p class="text-muted mb-1">To Date</p>
-              <p class="fw-semibold mb-0">{{ leave.end_date | date }}</p>
+              <p class="fw-semibold mb-0">{{ leave.end_date | date:'dd MMM yyyy' }}</p>
               <p class="text-muted small"> {{ leave.session_2 }}</p>
             </div>
             <div class="col-4">
@@ -38,13 +38,13 @@
         </div>
 
         <div class="d-flex justify-content-between align-items-center">
-            <div>
+            <!-- <div>
                  <span class="text-muted me-2">Available Balance</span>
           <span class="fw-semibold"> 1 </span>
-            </div>
+            </div> -->
             <div class="mt-2">
           <span class="badge bg-light r-color border leave-status rounded-pill px-3 py-2">
-            {{ leave.leave_type.name }}
+            {{ leave.leave_type?.name }}
           </span>
         </div>
          
@@ -79,11 +79,11 @@
             <p class="mb-2 text-muted">Awaiting approval from <strong class="fw-semibold">{{ leave.assigning_manager }}</strong></p>
             <textarea class="form-control mb-2" placeholder="Add a comment (optional)" rows="2"></textarea>
             <span class="badge badge-approved  ">Approved</span>
-             <!-- <div class="d-flex align-items-center text-muted mt-1">
+             <div class="d-flex align-items-center text-muted mt-1">
             <i class="bi bi-calendar-event me-2"></i>
-            <span class="me-4">{{ approvalDate }}</span>
-            <span>{{ approvalTime }}</span>
-            </div> -->
+            <span class="me-4">{{ leave.updated_at | date: 'dd MMM yyy'}}</span>
+            <!-- <span>{{ approvalTime }}</span> -->
+            </div>
           </div>
         </div>
       </div>

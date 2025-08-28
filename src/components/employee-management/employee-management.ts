@@ -64,22 +64,12 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
       } else {
         const error = this.fetchResource.error();
         if (error && typeof error === 'object' && error.message) {
-          this.toastr.error(error.message, 'Error', {
-            timeOut: 3000,
-            positionClass: 'toast-bottom-right',
-            progressBar: true,
-            closeButton: true
-          });
+          this.toastr.error(error.message, 'Error');
         }
         return;
       }
     } catch (error) {
-      this.toastr.error('Failed to load employees', 'Error', {
-        timeOut: 3000,
-        positionClass: 'toast-bottom-right',
-        progressBar: true,
-        closeButton: true
-      });
+      this.toastr.error('Failed to load employees', 'Error');
       return;
     }
     finally {
@@ -127,21 +117,11 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
       if (result && result.employee) {
         this.selectedEmployee.set(result.employee);
       } else {
-        this.toastr.error('Employee not found', 'Error', {
-          timeOut: 3000,
-          positionClass: 'toast-bottom-right',
-          progressBar: true,
-          closeButton: true
-        });
+        this.toastr.error('Employee not found', 'Error');
         this.showProfileModal = false;
       }
     } catch (error) {
-      this.toastr.error('Employee not found', 'Error', {
-        timeOut: 3000,
-        positionClass: 'toast-bottom-right',
-        progressBar: true,
-        closeButton: true
-      });
+      this.toastr.error('Employee not found', 'Error');
       this.showProfileModal = false;
     }
     finally {

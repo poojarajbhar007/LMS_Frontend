@@ -5,10 +5,13 @@ import { RoleLanding } from '../components/role-landing/role-landing';
 import { Support } from '../components/support/support';
 import { LeaveTypes } from '../components/leave-management/leave-types/leave-types';
 import { LeavePolicyConfig } from '../components/leave-management/leave-policy-config/leave-policy-config';
+import { Admin } from '../components/admin/admin';
 
 export const routes: Routes = [
   { path: 'login', component: Login },
   { path: 'choose-role', component: RoleLanding },
+  { path: 'admin-dashboard', loadComponent: () =>
+      import('../components/admin/admin').then((m) => m.Admin)},
   {
     path: 'dashboard',
     loadComponent: () =>

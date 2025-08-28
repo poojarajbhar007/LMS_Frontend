@@ -2,7 +2,7 @@
   <!-- Header -->
   <div class="mb-4">
     <h4 class="fw-medium">Leave Request</h4>
-    <p class="text-muted">Applied on {{ leave.created_at | date }}</p>
+    <p class="text-muted">Applied on {{ leave.created_at | date:'dd MMM yyyy' }}</p>
   </div>
 
   <!-- Request Summary -->
@@ -21,12 +21,12 @@
           <div class="row">
             <div class="col-4">
               <p class="text-muted mb-1">From Date</p>
-              <p class="fw-semibold mb-0">{{ leave.start_date| date }}</p>
+              <p class="fw-semibold mb-0">{{ leave.start_date| date:'dd MMM yyyy' }}</p>
               <p class="text-muted small"> {{ leave.session_1 }}</p>
             </div>
             <div class="col-4">
               <p class="text-muted mb-1">To Date</p>
-              <p class="fw-semibold mb-0">{{ leave.end_date | date }}</p>
+              <p class="fw-semibold mb-0">{{ leave.end_date | date:'dd MMM yyyy' }}</p>
               <p class="text-muted small"> {{ leave.session_2 }}</p>
             </div>
             <div class="col-4">
@@ -40,11 +40,11 @@
         <div class="d-flex justify-content-between align-items-center">
             <div>
                  <span class="text-muted me-2">Available Balance</span>
-          <span class="fw-semibold"> 1 </span>
+          <span class="fw-semibold"> {{(balance$ | async) ||  0}} </span>
             </div>
             <div class="mt-2">
           <span class="badge bg-light r-color border leave-status rounded-pill px-3 py-2">
-            {{ leave.leave_type.name }}
+            {{ leave.leave_type?.name }}
           </span>
         </div>
          

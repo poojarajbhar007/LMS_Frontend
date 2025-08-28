@@ -8,6 +8,9 @@ import { routes } from './app.routes';
 import { serviceInterceptor } from '../shared/services/authentication/interceptors/service-interceptor';
 import { errorInterceptor } from '../shared/services/authentication/interceptors/error-interceptor';
 
+import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
+import { CustomDateAdapter, MY_DATE_FORMATS } from '../shared/helper/validators/custom-date-adapter';
+
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
@@ -17,6 +20,13 @@ export const appConfig: ApplicationConfig = {
       withInterceptors([serviceInterceptor, errorInterceptor])
     ),
     provideAnimationsAsync(),
-    provideToastr()
+    provideToastr({
+      timeOut: 3000,
+      progressBar: true,
+      closeButton: true
+    }),
+    { provide: DateAdapter, useClass: CustomDateAdapter, deps: [MAT_DATE_LOCALE] },
+    { provide: MAT_DATE_FORMATS, useValue: MY_DATE_FORMATS },
+    { provide: MAT_DATE_LOCALE, useValue: 'en-GB' }
   ]
 };

@@ -38,16 +38,29 @@ export class FetchResource {
         message = err.message;
       } else if (err?.error?.errorMessage) {
         message = err.error.errorMessage;
-      }
-      if(err?.error){
-        this._error.set({ message, status, errObj: err.error || null });
-      }
-      else {
-        if(message && (message.includes('http') || message.includes('https'))) {
-          message = 'Something went wrong. Please try again later.';
-        }
+
       }
       this._error.set({ message, status, errObj: this.error()?.errObj || null });
+      if (err?.error) {
+        const onlyMessage =
+          Object.keys(err.error).length === 1 && "message" in err.error;
+        if (onlyMessage) {
+          this._error.set({ message: err.error.message, status, errObj: null });
+          } else {
+            this._error.set({ message, status, errObj: err.error });
+          }
+        }
+
+      if(err?.status === 500)
+      {
+        this._error.set({ message: 'A server error occurred. Please try again later.', status, errObj: this.error()?.errObj || null });
+      }
+
+      if(message && (message.includes('http') || message.includes('https'))) {
+          message = 'Something went wrong. Please try again later.';
+          this._error.set({ message, status, errObj: err.error });
+      }
+
       this._data.set(null);
       return null;
     } finally {

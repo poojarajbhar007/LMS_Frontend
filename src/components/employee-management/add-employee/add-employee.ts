@@ -34,6 +34,9 @@ export class AddEmployee implements OnInit, OnChanges {
   empData: any = null;
   isLoading : boolean = false;
 
+  isNextStepLoading: boolean = false;
+  isSaveLoading: boolean = false;
+
   constructor(
     private router: Router,
     private fb: FormBuilder,
@@ -160,37 +163,60 @@ export class AddEmployee implements OnInit, OnChanges {
     }
   }
 
+  isStep1Valid(): boolean {
+    const step1Fields = ['name', 'email', 'phone_number', 'status', 'designation', 'department', 'type'];
+    return step1Fields.every(field => {
+      const control = this.employeeForm.get(field);
+      return control && !control.invalid && control.value;
+    });
+  }
+
+  isStep2Valid(): boolean {
+    const step2Fields = ['aadhaar', 'pan', 'accountHolder', 'bankName', 'accountNumber', 'ifsc'];
+    return step2Fields.every(field => {
+      const control = this.employeeForm.get(field);
+      return control && !control.invalid && control.value;
+    });
+  }
+
+  canProceedToNextStep(): boolean {
+    if (this.mode === 'edit') {
+      return !this.isNextStepLoading;
+    }
+    return this.isStep1Valid() && !this.isNextStepLoading;
+  }
+
+  canSave(): boolean {
+    return this.isStep2Valid() && !this.isSaveLoading;
+  }
+
   async nextStep() {
     this.isLoading = true;
-    const fieldsToTouch = [
-      'name',
-      'email',
-      'phone_number',
-      'status',
-      'designation',
-      'department',
-      'type'
-    ];
-    fieldsToTouch.forEach(field => {
-      this.employeeForm.get(field)?.markAsTouched();
-      this.employeeForm.get(field)?.updateValueAndValidity();
-    });
+    if (this.mode === 'add') {
+      const fieldsToTouch = [
+        'name',
+        'email',
+        'phone_number',
+        'status',
+        'designation',
+        'department',
+        'type'
+      ];
+      fieldsToTouch.forEach(field => {
+        this.employeeForm.get(field)?.markAsTouched();
+        this.employeeForm.get(field)?.updateValueAndValidity();
+      });
 
-    if (
-      this.employeeForm.get('name')?.invalid ||
-      this.employeeForm.get('email')?.invalid ||
-      this.employeeForm.get('phone_number')?.invalid ||
-      this.employeeForm.get('status')?.invalid ||
-      this.employeeForm.get('designation')?.invalid ||
-      this.employeeForm.get('department')?.invalid ||
-      this.employeeForm.get('type')?.invalid
-    ) {
-      return;
+      if (!this.isStep1Valid()) {
+        return;
+      }
     }
 
     if (this.step < 2) {
+      this.isNextStepLoading = true;
+      this.cdr.detectChanges();
+
       if (this.mode === 'edit' && this.employeeForm.value.employee_id) {
-        this.loading = true;
         try {
           const dataToSend = { ...this.employeeForm.value };
           if (dataToSend.type && typeof dataToSend.type === 'string') {
@@ -207,7 +233,6 @@ export class AddEmployee implements OnInit, OnChanges {
           );
           if (result) {
             this.step++;
-            this.cdr.detectChanges();
             this.employeeChanged.emit();
           } else {
             this.toastr.error(this.fetchResource.error()?.message || 'Failed to update employee details', 'Error', {
@@ -216,8 +241,6 @@ export class AddEmployee implements OnInit, OnChanges {
               progressBar: true,
               closeButton: true
             });
-            this.loading = false;
-            this.cdr.detectChanges();
           }
         } catch (error: any) {
           this.toastr.error(this.fetchResource.error()?.message || 'Failed to update employee details', 'Error', {
@@ -226,16 +249,11 @@ export class AddEmployee implements OnInit, OnChanges {
             progressBar: true,
             closeButton: true
           });
-          this.loading = false;
-          this.cdr.detectChanges();
         } finally {
-          if (this.loading) {
-            this.loading = false;
-            this.cdr.detectChanges();
-          }
+          this.isNextStepLoading = false;
+          this.cdr.detectChanges();
         }
       } else if (this.mode === 'add') {
-        this.loading = true;
         try {
           const dataToSend = { ...this.employeeForm.value };
           if (dataToSend.type && typeof dataToSend.type === 'string') {
@@ -251,7 +269,6 @@ export class AddEmployee implements OnInit, OnChanges {
           if (result) {
             this.user_id = result.employee.id;
             this.step++;
-            this.cdr.detectChanges();
             this.employeeChanged.emit();
           } else {
             this.toastr.error(this.fetchResource.error()?.message || 'Failed to add employee', 'Error', {
@@ -260,8 +277,6 @@ export class AddEmployee implements OnInit, OnChanges {
               progressBar: true,
               closeButton: true
             });
-            this.loading = false;
-            this.cdr.detectChanges();
           }
         } catch (error: any) {
           this.toastr.error(this.fetchResource.error()?.message || 'Failed to add employee', 'Error', {
@@ -270,13 +285,9 @@ export class AddEmployee implements OnInit, OnChanges {
             progressBar: true,
             closeButton: true
           });
-          this.loading = false;
-          this.cdr.detectChanges();
         } finally {
-          if (this.loading) {
-            this.loading = false;
-            this.cdr.detectChanges();
-          }
+          this.isNextStepLoading = false;
+          this.cdr.detectChanges();
         }
       }
     }
@@ -301,17 +312,14 @@ export class AddEmployee implements OnInit, OnChanges {
         this.employeeForm.get(field)?.markAsTouched();
         this.employeeForm.get(field)?.updateValueAndValidity();
       });
-      if (
-        this.employeeForm.get('aadhaar')?.invalid ||
-        this.employeeForm.get('pan')?.invalid ||
-        this.employeeForm.get('accountHolder')?.invalid ||
-        this.employeeForm.get('bankName')?.invalid ||
-        this.employeeForm.get('accountNumber')?.invalid ||
-        this.employeeForm.get('ifsc')?.invalid
-      ) {
+
+      if (!this.isStep2Valid()) {
         return;
       }
-      this.loading = true;
+
+      this.isSaveLoading = true;
+      this.cdr.detectChanges();
+
       const dataToSend = {
         user_id: this.user_id,
         aadhaar_number: this.employeeForm.value.aadhaar,
@@ -321,6 +329,7 @@ export class AddEmployee implements OnInit, OnChanges {
         account_number: this.employeeForm.value.accountNumber,
         ifsc_code: this.employeeForm.value.ifsc
       };
+
       this.fetchResource.fetch<any>(
         this.employeeService.addFinancials(dataToSend)
       ).then(result => {
@@ -341,8 +350,6 @@ export class AddEmployee implements OnInit, OnChanges {
             closeButton: true
           });
         }
-        this.loading = false;
-        this.cdr.detectChanges();
       }).catch(error => {
         this.toastr.error(this.fetchResource.error()?.message || 'Failed to save financial details', 'Error', {
           timeOut: 3000,
@@ -350,7 +357,8 @@ export class AddEmployee implements OnInit, OnChanges {
           progressBar: true,
           closeButton: true
         });
-        this.loading = false;
+      }).finally(() => {
+        this.isSaveLoading = false;
         this.cdr.detectChanges();
       });
     } else if (this.mode === 'edit' && this.step === 2) {
@@ -366,17 +374,14 @@ export class AddEmployee implements OnInit, OnChanges {
         this.employeeForm.get(field)?.markAsTouched();
         this.employeeForm.get(field)?.updateValueAndValidity();
       });
-      if (
-        this.employeeForm.get('aadhaar')?.invalid ||
-        this.employeeForm.get('pan')?.invalid ||
-        this.employeeForm.get('accountHolder')?.invalid ||
-        this.employeeForm.get('bankName')?.invalid ||
-        this.employeeForm.get('accountNumber')?.invalid ||
-        this.employeeForm.get('ifsc')?.invalid
-      ) {
+
+      if (!this.isStep2Valid()) {
         return;
       }
-      this.loading = true;
+
+      this.isSaveLoading = true;
+      this.cdr.detectChanges();
+
       const dataToSend = {
         user_id: this.user_id,
         aadhaar_number: this.employeeForm.value.aadhaar,
@@ -386,6 +391,7 @@ export class AddEmployee implements OnInit, OnChanges {
         account_number: this.employeeForm.value.accountNumber,
         ifsc_code: this.employeeForm.value.ifsc
       };
+
       if (this.employeeData.data === null || this.employeeData.data === undefined) {
         this.fetchResource.fetch<any>(
           this.employeeService.addFinancials(dataToSend)
@@ -407,8 +413,6 @@ export class AddEmployee implements OnInit, OnChanges {
               closeButton: true
             });
           }
-          this.loading = false;
-          this.cdr.detectChanges();
         }).catch(error => {
           this.toastr.error(this.fetchResource.error()?.message || 'Failed to save financial details', 'Error', {
             timeOut: 3000,
@@ -416,11 +420,11 @@ export class AddEmployee implements OnInit, OnChanges {
             progressBar: true,
             closeButton: true
           });
-          this.loading = false;
+        }).finally(() => {
+          this.isSaveLoading = false;
           this.cdr.detectChanges();
         });
-      }
-      else {
+      } else {
         this.fetchResource.fetch<any>(
           this.employeeService.updateFinancials(dataToSend)
         ).then(result => {
@@ -441,8 +445,6 @@ export class AddEmployee implements OnInit, OnChanges {
               closeButton: true
             });
           }
-          this.loading = false;
-          this.cdr.detectChanges();
         }).catch(error => {
           this.toastr.error(this.fetchResource.error()?.message || 'Failed to update financial details', 'Error', {
             timeOut: 3000,
@@ -450,7 +452,8 @@ export class AddEmployee implements OnInit, OnChanges {
             progressBar: true,
             closeButton: true
           });
-          this.loading = false;
+        }).finally(() => {
+          this.isSaveLoading = false;
           this.cdr.detectChanges();
         });
       }
@@ -472,30 +475,25 @@ export class AddEmployee implements OnInit, OnChanges {
     const position = input.selectionStart || 0;
     const charCode = event.charCode;
 
-    // Allow backspace, delete, arrow keys, etc.
     if (event.keyCode === 8 || event.keyCode === 46 || event.keyCode === 37 || event.keyCode === 39) {
       return;
     }
 
-    // Position 1-5: Only alphabets (A-Z or a-z)
     if (position >= 0 && position <= 4) {
-      if ((charCode < 65 || charCode > 90) && (charCode < 97 || charCode > 122)) { // Not A-Z and not a-z
+      if ((charCode < 65 || charCode > 90) && (charCode < 97 || charCode > 122)) {
         event.preventDefault();
       }
     }
-    // Position 6-9: Only digits (0-9)
     else if (position >= 5 && position <= 8) {
-      if (charCode < 48 || charCode > 57) { // 0-9 ASCII codes
+      if (charCode < 48 || charCode > 57) {
         event.preventDefault();
       }
     }
-    // Position 10: Only alphabet (A-Z or a-z)
     else if (position === 9) {
-      if ((charCode < 65 || charCode > 90) && (charCode < 97 || charCode > 122)) { // Not A-Z and not a-z
+      if ((charCode < 65 || charCode > 90) && (charCode < 97 || charCode > 122)) {
         event.preventDefault();
       }
     }
-    // Beyond position 10: Prevent input
     else if (position >= 10) {
       event.preventDefault();
     }
@@ -506,17 +504,14 @@ export class AddEmployee implements OnInit, OnChanges {
     const value = input.value;
     const charCode = event.charCode;
 
-    // Allow backspace, delete, arrow keys, etc.
     if (event.keyCode === 8 || event.keyCode === 46 || event.keyCode === 37 || event.keyCode === 39) {
       return;
     }
 
-    // Only allow digits (0-9)
     if (charCode < 48 || charCode > 57) {
       event.preventDefault();
     }
 
-    // Check if adding this character would exceed 18 digits
     if (value.length >= 18) {
       event.preventDefault();
     }
@@ -527,30 +522,25 @@ export class AddEmployee implements OnInit, OnChanges {
     const position = input.selectionStart || 0;
     const charCode = event.charCode;
 
-    // Allow backspace, delete, arrow keys, etc.
     if (event.keyCode === 8 || event.keyCode === 46 || event.keyCode === 37 || event.keyCode === 39) {
       return;
     }
 
-    // Position 1-4: Only alphabets (A-Z or a-z)
     if (position >= 0 && position <= 3) {
-      if ((charCode < 65 || charCode > 90) && (charCode < 97 || charCode > 122)) { // Not A-Z and not a-z
+      if ((charCode < 65 || charCode > 90) && (charCode < 97 || charCode > 122)) {
         event.preventDefault();
       }
     }
-    // Position 5: Only digit 0
     else if (position === 4) {
-      if (charCode !== 48) { // 0 ASCII code
+      if (charCode !== 48) {
         event.preventDefault();
       }
     }
-    // Position 6-11: Alphanumeric (A-Z, a-z, 0-9)
     else if (position >= 5 && position <= 10) {
-      if ((charCode < 48 || charCode > 57) && (charCode < 65 || charCode > 90) && (charCode < 97 || charCode > 122)) { // Not 0-9, not A-Z, and not a-z
+      if ((charCode < 48 || charCode > 57) && (charCode < 65 || charCode > 90) && (charCode < 97 || charCode > 122)) {
         event.preventDefault();
       }
     }
-    // Beyond position 11: Prevent input
     else if (position >= 11) {
       event.preventDefault();
     }
@@ -565,7 +555,6 @@ export class AddEmployee implements OnInit, OnChanges {
       panControl.markAsTouched();
       panControl.updateValueAndValidity();
 
-      // Force change detection
       setTimeout(() => {
         panControl.updateValueAndValidity();
         this.cdr.detectChanges();
@@ -582,7 +571,6 @@ export class AddEmployee implements OnInit, OnChanges {
       ifscControl.markAsTouched();
       ifscControl.updateValueAndValidity();
 
-      // Force change detection
       setTimeout(() => {
         ifscControl.updateValueAndValidity();
         this.cdr.detectChanges();
