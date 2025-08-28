@@ -1,41 +1,86 @@
-<div id="LoginDiv">
-    <div id="LoginContainer" style="left: 0px;margin-top: 8%; height: 70vh;">
-        <div id="logo" [ngStyle]="{ 'background-image': 'url(' + companyBanner + ')' }">
-        </div>
-        <div>
-            <h2 class="text-2xl font-semibold text-gray-900" style="margin-bottom: 0px;font-weight: 700">Welcome, User!</h2>
-            <p class="text-[#6F6C8F]" style="font-weight: 500;">Please choose your role to continue:</p>
-        </div>
-        <button (click)="selectRole(IsSuperAdmin ? Role.SuperAdmin : Role.Admin)">
-            <div class="group bg-[var(--NEUTRAL_BUTTON_BACKGROUND_COLOR)] text-[var(--NEUTRAL_BUTTON_TEXT_COLOR)] border rounded-xl  flex items-center gap-2  cursor-pointer hover:bg-[var(--THEME_COLOR_RED)] transition" style="padding: 0px 3%;">
-                <div id="shield" class="bg-[var(--USER_ICON_BACKGROUND_COLOR)] bg-opacity-20 rounded-xl p-2 w-[22%] group-hover:bg-[var(--ADMIN_ICON_BACKGROUND_COLOR)]">
-                    <img src="assets/images/GreyShield.svg" alt="Shield" class="shield-icon group-hover-shield"/>
-                </div>
-                <div class="text-left">
-                    <h4 class="font-bold text-lg group-hover:text-white" style="margin-top: 3%; font-size: 1.3rem ; margin-bottom: 0px;font-weight: 700;">{{AdminCategory}}</h4>
-                    <p class="text-sm group-hover:text-white" style="color: #A0A3BD; font-weight: 500;">Set leave policies, manage employees, and handle all leave approvals across the organization.</p>
+<div id="RoleLandingComponent">
+
+    <div class="row h-100 g-0"> 
+        <!-- Left side: Login card -->
+        <div class="col-lg-6 col-md-6 d-flex align-items-center pt-1 pb-1">
+
+            <div class="container">
+                <div class="card transparent-card rounded-4 p-5 mx-auto w-100 custom-card-width">
+                    <!-- Logo Section -->
+                    <div class="mb-3">
+                        <img [src]="companyBanner" alt="Acelucid Logo" class="mb-2 logo-height" />
+                    </div>
+
+                    <!-- Welcome Section -->
+                    <div class="underline-10pc-red mb-3">
+                        <h4 class="card-title fw-normal mb-2">Welcome to User!</h4>
+                        <p class="text-muted mb-1">
+                            Please choose your role to continue:
+                        </p>
+                    </div>
+                    
+                    <!-- Admin Role Button -->
+                    <button (click)="selectRole(IsSuperAdmin ? Role.SuperAdmin : Role.Admin)"
+                        class="w-100 border-0 bg-transparent p-0 mb-2">
+                        <div
+                            class="d-flex align-items-center gap-2 p-3 border rounded-3 bg-white shadow-sm group transition hover:shadow-md flex-wrap flex-md-nowrap">
+
+                            <div id="emp-icon"
+                                class="icon-square bg-[var(--ROLE_ICON_BACKGROUND_COLOR)] bg-opacity-20 rounded-3 d-flex justify-content-center align-items-center">
+                                <img src="assets/images/redShield.svg" alt="Employee"
+                                    class="img-fluid emp-icon group-hover-emp mh-100" />
+                            </div>
+
+                            <div class="text-start flex-grow-1">
+                                <h6 class="fw-bold mb-1 fs-6 group-hover:text-white">{{ AdminCategory }}</h6>
+                                <p class="mb-0 text-muted small group-hover:text-white">
+                                    Set leave policies, manage employees, and handle all leave approvals across the
+                                    organization.
+                                </p>
+                            </div>
+                        </div>
+                    </button>
+
+                    <!-- Employee Role Button -->
+                    <button (click)="selectRole(Role.Employee)" class="w-100 border-0 bg-transparent p-0">
+                        <div
+                            class="d-flex align-items-center gap-2 p-3 border rounded-3 bg-white shadow-sm group transition hover:shadow-md flex-wrap flex-md-nowrap">
+
+                            <div id="emp-icon"
+                                class="icon-square bg-[var(--ROLE_ICON_BACKGROUND_COLOR)] bg-opacity-20 rounded-3 d-flex justify-content-center align-items-center">
+                                <img src="assets/images/ion_person_red.svg" alt="Employee"
+                                    class="img-fluid emp-icon group-hover-emp mh-100" />
+                            </div>
+
+                            <div class="text-start flex-grow-1">
+                                <h6 class="fw-bold mb-1 fs-6 group-hover:text-white">Employee</h6>
+                                <p class="mb-0 text-muted small group-hover:text-white">
+                                    Submit leave requests, check approval status, and view your leave balance and
+                                    history.
+                                </p>
+                            </div>
+
+                        </div>
+                    </button>
+                    <hr />
+                    <!-- Note -->
+                    <div class="text-center">
+                        <small class="text-muted">For Acelucid Technologies employees and admin only</small>
+                    </div>
                 </div>
             </div>
-        </button>
-        <button (click)="selectRole(Role.Employee)">
-            <div class="group border rounded-xl  flex items-center gap-2 text-left cursor-pointer hover:bg-[var(--THEME_COLOR_RED)] transition" style="padding: 0px 3%; margin-bottom: 4%;">
-                <div id="emp-icon" class="bg-[var(--USER_ICON_BACKGROUND_COLOR)] bg-opacity-20 rounded-xl p-2 w-[22%] group-hover:bg-[var(--ADMIN_ICON_BACKGROUND_COLOR)] ">
-                    <img src="assets/images/GreyEmp.svg" alt="Employee" class="emp-icon group-hover-emp" />
+        </div>
+
+        <!-- Right side: Quote -->
+        <div class="col-lg-6 col-md-6 d-flex align-items-end justify-content-center position-relative pt-4 pb-4">
+            <div class=" px-3 px-lg-0 mb-3 max-w-[90%]">
+                <div class="fst-italic fw-medium mb-1 ">
+                    “Don’t aim for success if you want it; just do what you love and believe in, and it will come
+                    naturally.”
                 </div>
-                <div>
-                    <h4 class="font-bold text-lg group-hover:text-white" style="margin-top: 3%; font-size: 1.3rem; margin-bottom: 0px;font-weight: 700;">Employee</h4>
-                    <p class="text-sm group-hover:text-white" style="color: #A0A3BD;font-weight: 500">Submit leave requests, check approval status, and view your leave balance and history.</p>
-                </div>
+                <div class="fw-normal small">— David Frost</div>
             </div>
-        </button>
-        <p class="w-full  text-[var(--FOOTER_PARA_TEXT_COLOR)] text-center" style="border-top: 2px solid #BDBDBD; padding-top: 5%; color: #BCBCBC;">For Acelucid Technologies employees and admin only</p>
-    </div>
-    <div id="LoginPosterContainer" [ngStyle]="{ 'background-image': 'url(' + loginBanner + ')' }">
-        <div class="fade-out"></div>
-        <div class="quote">
-      <div class="quote-text">“Don’t aim for success if you want it; just do what you love and believe in, and it will come naturally.”</div>
-      <div class="quote-author">— David Frost</div>
-    </div>
+        </div>
 
     </div>
 </div>

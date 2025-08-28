@@ -1,69 +1,41 @@
-#logo{
-    width: 45%;
-    height: 10vh;
-    background-repeat: no-repeat;
-    background-size: contain;
-    position: relative;
+.transparent-card {
+  background-color: rgba(255, 255, 255, 0.8);
 }
 
-#LoginContainer{
-    padding: 0px 10%;
-    align-items: self-start !important;
-    gap: 3%;
+#RoleLandingComponent {
+  background-image:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0) 60%, rgba(255, 255, 255, 1) 100%),
+    url('/assets/images/login-banner.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 100vh;
+  width: 100vw;
+  position: relative;
 }
 
-.shield-icon {
-  width: 48px;
-  height: 48px;
-  transition: filter 0.2s;
-  margin-left: 2%;
+.custom-card-width {
+  max-width: 35vw;
+   min-width: 18.75rem; /* 300px  */
 }
 
-.group:hover .group-hover-shield {
-  content: url('/assets/images/WhiteShield.svg');
+.logo-height {
+  height: 2.5rem; /* 40px */
 }
 
-.emp-icon {
-  width: 48px;
-  height: 48px;
-  transition: filter 0.2s;
-  margin-left: 4%;
+.google-icon {
+  height: 1.375rem; /* 22px */
+}
+.icon-square {
+  width: 6.5rem;
+  height: 2.5rem;
 }
 
-.group:hover .group-hover-emp {
-  content: url('/assets/images/WhiteEmp.svg');
-}
-
-@media (hover: hover) {
-    .group-hover\:text-white:is(:where(.group):hover *) {
-        color: var(--color-white) !important;
-    }
-}
-
-@media (min-width: 992px) and (max-width: 1024px) {
-  #logo{
-    width: 65%;
-    height: 5vh;
+@media (max-width: 768px) {
+  .icon-square {
+    width: 4rem;
+    height: 3rem;
   }
 }
 
-@media (min-width: 500px) and (max-width: 991.98px) {
-  #logo{
-    width: 65%;
-    height: 5vh;
-  }
-  h4{
-    font-size: 120%;
-  }
-  p{
-    font-size: 80%;
-  }
-  #LoginContainer{
-    padding: 0px 5%;
-    height: 65vh;
-  }
-  #shield, #emp-icon {
-    width: 38%;
-  }
-}
 

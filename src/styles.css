@@ -194,3 +194,85 @@ select.form-select:focus,
   opacity: 0.8;
  }
 }
+
+/* === Base toastr container === */
+.toast-container .ngx-toastr {
+  border-radius: 0.5rem !important; /* Reduced from 1rem */
+  box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.08) !important;
+  padding: 1rem 1.5rem 1rem 4rem !important;
+  font-size: 1rem;
+  min-width: 21rem;
+  position: relative;
+  border: 0.15rem solid transparent;
+  overflow: hidden;
+}
+
+/* === SUCCESS === */
+.toast-success {
+  background-color: #e6ffed !important;
+  border-color: #39cd6f !important;
+  color: #1b1b1b !important;
+}
+
+/* === ERROR === */
+.toast-error {
+  background-color: #fff4f4 !important;
+  border-color: #f35a5a !important;
+  color: #1b1b1b !important;
+}
+
+/* === ICONS === */
+.toast-success::before,
+.toast-error::before {
+  content: '';
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%; /* Keep icons fully round */
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.toast-success::before {
+  content: "✔";
+  color: #39cd6f;
+  background-color: #c8f5dd;
+}
+
+.toast-error::before {
+  content: "!";
+  color: #f35a5a;
+  background-color: #fddddd;
+}
+
+/* === CLOSE BUTTON === */
+.toast-close-button {
+  position: absolute;
+  top: 1rem !important;
+  right: 1rem !important;
+  font-size: 1.25rem;
+  opacity: 0.7;
+  text-shadow: none;
+}
+
+/* === PROGRESS BAR === */
+.toast-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 0.3rem;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.toast-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #f35a5a, #ff8585);
+  border-radius: 0 0 0.25rem 0.25rem; /* Reduced here as well */
+}
+

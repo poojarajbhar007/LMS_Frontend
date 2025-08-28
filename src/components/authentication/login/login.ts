@@ -17,7 +17,7 @@ import { ToastrService } from 'ngx-toastr';
 export class Login implements OnInit {
   loginBanner :string = '';
   companyBanner :string ='';
-  isRegistered = signal(true);
+  isRegistered = signal(false);
   constructor(
     public fetchResource: FetchResource,
     private router: Router,

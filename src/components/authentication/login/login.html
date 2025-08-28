@@ -1,44 +1,82 @@
 <div id="LoginDiv">
-    <div id="LoginContainer">
-        @if (isRegistered()) {
-            <div class="flex flex-col gap-3">
-                <div id="logo" [ngStyle]="{ 'background-image': 'url(' + companyBanner + ')' }">
+
+    <div class="row h-100 g-0"> <!-- full height + no gaps -->
+        <!-- Left side: Login card -->
+        <div class="col-lg-6 col-md-6 d-flex align-items-center pt-4 pb-4">
+            @if (isRegistered()) {
+            <div class="container">
+                <div class="card transparent-card rounded-4 p-5 mx-auto w-100 custom-card-width">
+                    <!-- Logo Section -->
+                    <div class="mb-3">
+                        <img [src]="companyBanner" alt="Acelucid Logo" class="mb-2 logo-height" />
+                    </div>
+
+                    <!-- Welcome Section -->
+                    <div class="underline-10pc-red mb-3">
+                        <h4 class="card-title fw-normal mb-2">Welcome to Leave Manager!</h4>
+                        <p class="text-muted mb-1">
+                            Apply for and approve leaves securely with Acelucid’s official HR portal
+                        </p>
+                    </div>
+
+                    <!-- Google Login Button -->
+                    <div class="d-grid mb-3">
+                        <button type="button" (click)="login()"
+                            class="btn btn-light border d-flex align-items-center justify-content-center gap-2 py-2">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg"
+                                alt="Google" class="me-2 google-icon" />
+                            <span>Continue with Google</span>
+                        </button>
+                    </div>
+
+                    <!-- Trouble Logging In -->
+                    <div class="text-center mb-2">
+                        <small>
+                            Having trouble signing in?
+                            <a href="#" class="text-danger fw-semibold text-decoration-none">Contact your admin</a>
+                        </small>
+                    </div>
+                    <hr />
+                    <!-- Note -->
+                    <div class="text-center">
+                        <small class="text-muted">For Acelucid Technologies employees and admin only</small>
+                    </div>
                 </div>
-                <div class="welcome">Welcome to Leave Manager</div>
-                <div class="description">Apply for and approve leaves securely with Acelucid’s official HR portal</div>
-                <div>
-                    <button (click)="login()" style="width: 50%;" id="login-button">
-                        <div class="login-button">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg" alt="Google" class="google-icon" />
-                            <p>Log in with Google</p>
-                        </div>
-                    </button>
-                </div>
-                <div class="help-text">Having trouble signing in? <span class="contact-admin cursor-pointer" (click)="redirectToSupport()">Contact your admin</span></div>
-                <div class="note"><p>For Acelucid Technologies employees and admin only</p></div>
             </div>
-        }
-        @else{
+
+            }
+            @else {
             <div id="AccessDeniedBlock">
-                <div style="padding: 4%; background-color: #FEE2E2; border-radius: 53%;width: 15%;" id="access-denied-icon">
-                    <img src="assets/images/accessDenied.svg" alt="Access Denied" style="width: 100%; height: 3vh; position: relative;" />
+                <div style="padding: 4%; background-color: #FEE2E2; border-radius: 53%;width: 15%;"
+                    id="access-denied-icon">
+                    <img src="assets/images/accessDenied.svg" alt="Access Denied"
+                        style="width: 100%; height: 3vh; position: relative;" />
                 </div>
-                <h2 class="text-xl font-bold text-[var(--TEXT_COLOR_BLACK)]" style="margin-top: 5%; margin-bottom: 2% !important;">Access Denied</h2>
+                <h2 class="text-xl font-bold text-[var(--TEXT_COLOR_BLACK)]"
+                    style="margin-top: 5%; margin-bottom: 2% !important;">Access Denied</h2>
                 <p class="text-[var(--TEXT_COLOR_GRAY)] text-sm " style="text-align: center; width: 65%;">
-                    You are not currently registered in the Leave Management System. Please contact your administrator to request access.
+                    You are not currently registered in the Leave Management System. Please contact your administrator
+                    to
+                    request access.
                 </p>
-                <div class="login-button text-[var(--ACTION_BUTTON_TEXT_COLOR)]" style="background-color: var(--ACTION_BUTTON_BACKGROUND_COLOR);width: 75%; border-radius: 15px;box-shadow: 0px 3px 1px 0px var(--BOX_SHADOW_COLOR);">
+                <div class="login-button text-[var(--ACTION_BUTTON_TEXT_COLOR)]"
+                    style="background-color: var(--ACTION_BUTTON_BACKGROUND_COLOR);width: 75%; border-radius: 15px;box-shadow: 0px 3px 1px 0px var(--BOX_SHADOW_COLOR);">
                     <button (click)="backToLogin()">Back to Login</button>
                 </div>
             </div>
-        }
-    </div>
-    <div id="LoginPosterContainer" [ngStyle]="{ 'background-image': 'url(' + loginBanner + ')' }">
-        <div class="fade-out"></div>
-        <div class="quote">
-      <div class="quote-text">“Don’t aim for success if you want it; just do what you love and believe in, and it will come naturally.”</div>
-      <div class="quote-author">— David Frost</div>
-    </div>
+            }
+        </div>
+
+        <!-- Right side: Quote -->
+        <div class="col-lg-6 col-md-6 d-flex align-items-end justify-content-center position-relative pt-4 pb-4">
+            <div class=" px-3 px-lg-0 mb-3 max-w-[90%]">
+                <div class="fst-italic fw-medium mb-1 ">
+                    “Don’t aim for success if you want it; just do what you love and believe in, and it will come
+                    naturally.”
+                </div>
+                <div class="fw-normal small">— David Frost</div>
+            </div>
+        </div>
 
     </div>
 </div>
