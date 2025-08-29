@@ -179,13 +179,13 @@
           intervening holidays and weekends are also deducted as leave unless the applied leave span is > 14 days.
         </div>
       </div>
-
-      <!-- Footer Buttons -->
-      <div class="footer d-flex justify-content-end gap-2 mt-3">
-        <button class="btn border-secondary rounded" (click)="closeModal()">Close</button>
-        <button class="btn btn-save" (click)="saveSandwichLeavePolicy()">Save Policy</button>
-      </div>
     </div>
+    <!-- Footer Buttons -->
+    <div class="footer d-flex justify-content-end gap-2 mt-3">
+      <button class="btn border-secondary rounded" (click)="closeModal()">Close</button>
+      <button class="btn btn-save" (click)="saveSandwichLeavePolicy()">Save Policy</button>
+    </div>
+
   </div>
 </div>
 
@@ -299,13 +299,13 @@
             or afternoon (02:00 PM – 06:00 PM).
           </div>
         </div>
-
-        <!-- Buttons -->
-        <div class="footer d-flex justify-content-end gap-2 mt-3">
-          <button class="btn border-secondary rounded" (click)="closeModal()" type="button">Close</button>
-          <button class="btn btn-save" (click)="saveHalfDayPolicy()" type="button">Save Policy</button>
-        </div>
       </div>
+      <!-- Buttons -->
+      <div class="footer d-flex justify-content-end gap-2 mt-3">
+        <button class="btn border-secondary rounded" (click)="closeModal()" type="button">Close</button>
+        <button class="btn btn-save" (click)="saveHalfDayPolicy()" type="button">Save Policy</button>
+      </div>
+
     </form>
   </div>
 </div>
@@ -325,12 +325,12 @@
     <!-- Enable Comp-Off -->
     <div class="border rounded mb-3 p-3">
       <div class="col d-auto d-flex align-items-center">
+        <div class="fw-semibold me-2">Enable Compensatory Off</div>
         <label class="toggle-switch">
           <input type="checkbox" class="d-none" formControlName="enabled" />
           <div class="toggle-switch-background position-absolute top-0 start-0 w-100 h-100 rounded-pill"></div>
           <div class="toggle-switch-handle position-absolute bg-white rounded-circle shadow"></div>
         </label>
-        <div class="fw-semibold ms-2">Enable Compensatory Off</div>
       </div>
     </div>
 
@@ -352,33 +352,33 @@
 
         <!-- Auto Generate -->
         <div class="col d-auto d-flex align-items-center mb-2">
+          <div class="me-2">Auto Generate Comp-Off</div>
           <label class="toggle-switch">
             <input type="checkbox" class="d-none" formControlName="auto_generate" />
             <div class="toggle-switch-background position-absolute top-0 start-0 w-100 h-100 rounded-pill"></div>
             <div class="toggle-switch-handle position-absolute bg-white rounded-circle shadow"></div>
           </label>
-          <div class="ms-2">Auto Generate Comp-Off</div>
         </div>
 
         <!-- Approval Required -->
         <div class="col d-auto d-flex align-items-center mb-2">
+          <div class="me-2">Approval Required</div>
           <label class="toggle-switch">
             <input type="checkbox" class="d-none" formControlName="approval_required" />
             <div class="toggle-switch-background position-absolute top-0 start-0 w-100 h-100 rounded-pill"></div>
             <div class="toggle-switch-handle position-absolute bg-white rounded-circle shadow"></div>
           </label>
-          <div class="ms-2">Approval Required</div>
         </div>
 
         <!-- Carry Forward Allowed -->
         <div class="col d-auto d-flex align-items-center mb-2">
+          <div class="me-2">Carry Forward Allowed</div>
           <label class="toggle-switch">
             <input type="checkbox" class="d-none" formControlName="carry_forward_allowed"
               [checked]="isCarryForwardAllowed()" (change)="onToggleCarryForward($event)" />
             <div class="toggle-switch-background position-absolute top-0 start-0 w-100 h-100 rounded-pill"></div>
             <div class="toggle-switch-handle position-absolute bg-white rounded-circle shadow"></div>
           </label>
-          <div class="ms-2">Carry Forward Allowed</div>
         </div>
 
         <!-- Carry Forward Limit -->
@@ -399,13 +399,13 @@
           30-day utilization window.
         </div>
       </div>
-
-      <!-- Footer -->
-      <div class="footer d-flex justify-content-end gap-2 mt-3">
-        <button class="btn border-secondary rounded" (click)="closeModal()">Close</button>
-        <button class="btn btn-save" (click)="saveCompOffPolicy()">Save Policy</button>
-      </div>
     </div>
+    <!-- Footer -->
+    <div class="footer d-flex justify-content-end gap-2 mt-3">
+      <button class="btn border-secondary rounded" (click)="closeModal()">Close</button>
+      <button class="btn btn-save" (click)="saveCompOffPolicy()">Save Policy</button>
+    </div>
+
   </div>
 </div>
 
@@ -539,12 +539,13 @@
           Employees may cancel approved leave with at least 1 day notice; approvers are notified automatically.<br />
         </div>
       </div>
-
-      <div class="footer d-flex justify-content-end gap-2 mt-3">
-        <button class="btn border-secondary rounded" (click)="closeModal()">Close</button>
-        <button class="btn btn-save" (click)="saveCancellationPolicy()">Save Policy</button>
-      </div>
     </div>
+    
+    <div class="footer d-flex justify-content-end gap-2 mt-3">
+      <button class="btn border-secondary rounded" (click)="closeModal()">Close</button>
+      <button class="btn btn-save" (click)="saveCancellationPolicy()">Save Policy</button>
+    </div>
+
   </div>
 </div>
 
@@ -656,3 +657,7 @@
     </div>
   </div>
 </div>
+
+
+<!-- Loading Screen -->
+<app-loader *ngIf="isLoading"></app-loader>

@@ -6,11 +6,14 @@ import { FetchResource } from '../../shared/services/generic/fetch-resource';
 import { AdminManagement as AdminService } from '../../shared/services/core-services/admin-management-service';
 import { UserResponse } from '../../shared/models/responseModels/UserResponse';
 import { Role } from '../../shared/constants/role';
+import { Loader } from "../loader/loader";
 
 @Component({
   selector: 'app-admin-management',
   imports: [
-    FormsModule, CommonModule],
+    FormsModule, CommonModule,
+    Loader
+],
   templateUrl: './admin-management.html',
   styleUrl: './admin-management.css'
 })
@@ -27,6 +30,8 @@ export class AdminManagement implements OnInit {
   adminUsers = signal<UserResponse[]>([]);
   Employees = signal<UserResponse[]>([]);
   selectedCount: number = 0;
+  isLoading : boolean = false;
+
   constructor(
     private toastr: ToastrService,
     private AdminService: AdminService,
@@ -98,14 +103,18 @@ export class AdminManagement implements OnInit {
 
   // Method to display admin users
   async displayAdminUsers() {
+    this.isLoading = true;
     const users = await this.loadUsers(Role.Admin);
     this.adminUsers.set(users);
+    this.isLoading = false;
   }
 
   // Method to display non-admin users
   async displayNonAdminUsers() {
+    this.isLoading = true;
     const users = await this.loadUsers(Role.Employee);
     this.Employees.set(users);
+    this.isLoading = false;
   }
 
   // Method to get initials from the user's name
@@ -133,6 +142,7 @@ export class AdminManagement implements OnInit {
 
   // Method to assign admin roles to selected users
   assignAdmin() {
+    this.isLoading = true;
     this.AdminService.assignAdminRoles(this.selectedUserIds).subscribe({
       next: (response) => {
         this.toastr.success(response.message, 'Success');
@@ -150,12 +160,15 @@ export class AdminManagement implements OnInit {
 
   // Method to revoke admin role from a user
   revokeAdmin(userId: number) {
+    this.isLoading = true;
     this.AdminService.removeAdminRole(userId).subscribe({
       next: (response) => {
         this.toastr.success(response.message, 'Success');
         this.displayAdminUsers(); // Refresh admin users list
       }
+      ,complete: () => { this.isLoading = false; },
     });
+
   }
 
   openConfirmModal(userId: number, username: string) {

@@ -39,7 +39,7 @@
           <div class="row g-3 mb-3">
             <div class="col-md-6">
               <div class="form-group">
-                <label class="label-name fw-medium">Full Name</label>
+                <label class="label-name fw-medium ">Full Name *</label>
                 <input class="form-control custom-input" formControlName="name"
                   [placeholder]="mode === 'add' ? 'e.g. John Doe' : ''" />
                 <ng-container *ngIf="employeeForm.get('name') as nameCtrl">
@@ -60,7 +60,7 @@
 
             <div class="col-md-6">
               <div class="form-group">
-                <label class="label-name fw-medium">Email Address</label>
+                <label class="label-name fw-medium">Email Address *</label>
                 <input class="form-control custom-input" formControlName="email"
                   [placeholder]="mode === 'add' ? 'e.g. john.doe@email.com' : ''" />
                 <ng-container *ngIf="employeeForm.get('email') as emailCtrl">
@@ -88,7 +88,7 @@
           <div class="row g-3 mb-3">
             <div class="col-md-6">
               <div class="form-group">
-                <label class="label-name fw-medium">Department/Team</label>
+                <label class="label-name fw-medium">Department/Team *</label>
                 <input class="form-control custom-input" formControlName="department"
                   [placeholder]="mode === 'add' ? 'e.g. Engineering' : ''" />
                 <ng-container *ngIf="employeeForm.get('department') as departmentCtrl">
@@ -102,7 +102,7 @@
 
             <div class="col-md-6">
               <div class="form-group">
-                <label class="label-name fw-medium">Designation/Job Title</label>
+                <label class="label-name fw-medium">Designation/Job Title *</label>
                 <input class="form-control custom-input" formControlName="designation"
                   [placeholder]="mode === 'add' ? 'e.g. Software Engineer' : ''" />
                 <ng-container *ngIf="employeeForm.get('designation') as designationCtrl">
@@ -118,7 +118,7 @@
           <div class="row g-3 mb-3">
             <div class="col-md-6">
               <div class="form-group">
-                <label class="label-name fw-medium">Date of Joining</label>
+                <label class="label-name fw-medium">Date of Joining *</label>
                 <mat-form-field appearance="outline" class="w-100 custom-date-field">
                   <input type="text" class="custom-input" matInput [matDatepicker]="picker1"
                     formControlName="joining_date" placeholder="dd-mm-yyyy" readonly />
@@ -130,7 +130,7 @@
 
             <div class="col-md-6">
               <div class="form-group">
-                <label class="label-name fw-medium">Employment Type</label>
+                <label class="label-name fw-medium">Employment Type *</label>
                 <select class="form-select custom-input" formControlName="type"
                   [ngClass]="{'placeholder': !employeeForm.get('type')?.value}"
                   [attr.placeholder]="mode === 'add' ? 'Select type' : null">
@@ -153,7 +153,7 @@
           <div class="row g-3 mb-3">
             <div class="col-md-6">
               <div class="form-group">
-                <label class="label-name fw-medium">Assigning Manager</label>
+                <label class="label-name fw-medium">Assigning Manager *</label>
                 <select class="form-select custom-input" formControlName="assigning_manager"
                   [ngClass]="{'placeholder': !employeeForm.get('assigning_manager')?.value}"
                   [attr.placeholder]="mode === 'add' ? 'Select a manager' : null">
@@ -168,7 +168,7 @@
           </div>
 
           <div class="section-label py-2">
-            <h5>Personal Information (Optional)</h5>
+            <h6><b>Personal Information</b> </h6>
           </div>
           <div class="row g-3 mb-3">
             <div class="col-md-6">
@@ -264,11 +264,11 @@
         </div>
         <div *ngIf="step === 2">
           <div class="section-label pt-4">
-            <h5 class="">Financial & Compliance Information (Optional)</h5>
+            <h6 class="mb-3"><b>Financial & Compliance Information </b></h6>
           </div>
           <div class="row mb-3">
             <div class="col-12">
-              <div class="form-group fw-semibold">
+              <div class="form-group ">
                 <label for="aadhaar">Aadhaar Number</label>
                 <input id="aadhaar" type="text" class="form-control custom-input" formControlName="aadhaar"
                   maxlength="12" inputmode="numeric" pattern="[0-9]*"
@@ -286,7 +286,7 @@
 
           <div class="row mb-3">
             <div class="col-12">
-              <div class="form-group fw-semibold">
+              <div class="form-group ">
                 <label for="pan">PAN Number</label>
                 <input id="pan" type="text" class="form-control text-uppercase custom-input" formControlName="pan"
                   maxlength="10" [placeholder]="mode === 'add' ? 'e.g. ABCDE1234F' : ''"
@@ -303,13 +303,13 @@
           </div>
 
           <div class="section-label py-2">
-            <h5 class="">Bank Details</h5>
+            <h6> <b>Bank Details</b></h6>
           </div>
           <div class="bank-details-box"
             style="border: 1px solid #ddd; border-radius: 6px; padding: 16px; margin-bottom: 16px;">
             <div class="row mb-3">
               <div class="col-12">
-                <div class="form-group fw-semibold">
+                <div class="form-group">
                   <label for="accountHolder">Account Holder Name</label>
                   <input id="accountHolder" type="text" class="form-control custom-input"
                     formControlName="accountHolder" [placeholder]="mode === 'add' ? 'e.g. John Doe' : ''" />
@@ -325,7 +325,7 @@
 
             <div class="row mb-3">
               <div class="col-12">
-                <div class="form-group fw-semibold">
+                <div class="form-group">
                   <label for="bankName">Bank Name</label>
                   <input id="bankName" type="text" class="form-control custom-input" formControlName="bankName"
                     [placeholder]="mode === 'add' ? 'e.g. HDFC Bank' : ''" />
@@ -341,7 +341,7 @@
 
             <div class="row mb-3">
               <div class="col-12">
-                <div class="form-group fw-semibold">
+                <div class="form-group">
                   <label for="accountNumber">Account Number</label>
                   <input id="accountNumber" type="text" class="form-control custom-input"
                     formControlName="accountNumber" [placeholder]="mode === 'add' ? 'e.g. 1234567890' : ''"
@@ -360,7 +360,7 @@
 
             <div class="row mb-3">
               <div class="col-12">
-                <div class="form-group fw-semibold">
+                <div class="form-group">
                   <label for="ifsc">IFSC Code</label>
                   <input id="ifsc" type="text" class="form-control text-uppercase custom-input" formControlName="ifsc"
                     [placeholder]="mode === 'add' ? 'e.g. HDFC0001234' : ''" (keypress)="allowIfscInput($event)"
@@ -385,10 +385,14 @@
               style="background-color: #f3f4f6; color: #333; padding: 8px 16px; border-radius: 6px; border: none; font-weight: 600; transition: background 0.2s; margin-right: 8px;">Back</button>
           </div>
           <div class="footer-right">
-            <button type="button" (click)="onClose()"
+             <button type="button" (click)="onClose()" *ngIf="step === 1"
               style="background-color: #ef4444; color: #fff; padding: 8px 16px; border-radius: 6px; border: none; font-weight: 600; transition: background 0.2s; margin-right: 8px;"
               onmouseover="this.style.backgroundColor='#b91c1c'"
-              onmouseout="this.style.backgroundColor='#ef4444'">Cancel</button>
+              onmouseout="this.style.backgroundColor='#ef4444'">Close</button>
+            <button type="button" (click)="onClose()" *ngIf="step === 2"
+              style="background-color: #ef4444; color: #fff; padding: 8px 16px; border-radius: 6px; border: none; font-weight: 600; transition: background 0.2s; margin-right: 8px;"
+              onmouseover="this.style.backgroundColor='#b91c1c'"
+              onmouseout="this.style.backgroundColor='#ef4444'">Skip & Save</button>
             <button type="submit" *ngIf="step === 2" (click)="onSave()"
               [disabled]="!canSave()"
               style="background-color: #22c55e; color: #fff; padding: 8px 16px; border-radius: 6px; border: none; font-weight: 600; transition: background 0.2s;"
@@ -435,3 +439,6 @@
     </div>
   </div>
 </div>
+
+
+<app-loader *ngIf="isLoading"></app-loader>

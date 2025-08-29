@@ -12,12 +12,13 @@ import { leaveManagement } from '../../../shared/services/core-services/leave-ma
 import { LeaveType } from '../../../shared/models/responseModels/leaveTypeResponse';
 import { FetchResource } from '../../../shared/services/generic/fetch-resource';
 import { ToastrService } from 'ngx-toastr';
+import { Loader } from "../../loader/loader";
 
 
 @Component({
   selector: 'app-leave-types',
   imports: [FormsModule, ReactiveFormsModule, CommonModule, MatMenuModule,
-    MatButtonModule, MatIconModule, MatExpansionModule, MatInputModule, MatSelectModule, MatFormFieldModule],
+    MatButtonModule, MatIconModule, MatExpansionModule, MatInputModule, MatSelectModule, MatFormFieldModule, Loader],
   templateUrl: './leave-types.html',
   styleUrl: './leave-types.css'
 })
@@ -33,6 +34,7 @@ export class LeaveTypes {
   LeaveTypeId: number = 0;
   isConfirmModalOpened: boolean = false;
   LeaveTypeName: string = '';
+  isLoading : boolean = false;
 
   constructor(
     private leaveManagementService: leaveManagement,
@@ -62,6 +64,7 @@ export class LeaveTypes {
   }
   // Method to save leave type
   saveLeaveType(): void {
+    this.isLoading = true;
     const formValue = this.leaveTypeForm.value;
     if (this.isEditMode) {
       this.EditLeave(formValue);
@@ -111,6 +114,7 @@ export class LeaveTypes {
       });
     }
     this.clearForm();
+    this.isLoading = false;
   }
   
   openAddModal() {
@@ -178,10 +182,11 @@ export class LeaveTypes {
   async toggleActivation(leaveType: LeaveType) {
     leaveType.is_active = !leaveType.is_active;
     leaveType.code = this.generateCodeFromName(leaveType.name);
-    await this.updateLeaveTypeApiHandler(this.LeaveTypeId, leaveType);
+    await this.updateLeaveTypeApiHandler(leaveType.id, leaveType);
   }
 
   async updateLeaveTypeApiHandler(id: number, leaveType: LeaveType) {
+    this.isLoading = true;
     try {
       const result = await this.leaveManagementService.UpdateLeaveType(id, leaveType).toPromise();
       if (result !== null && result !== undefined) {
@@ -213,9 +218,11 @@ export class LeaveTypes {
         closeButton: true
       });
     }
+    this.isLoading = false;
   }
 
   async DeleteLeaveType() {
+    this.isLoading = true;
     try {
       const result = await this.leaveManagementService.DeleteLeaveType(this.LeaveTypeId).toPromise();
       if (result !== null && result !== undefined) {
@@ -248,6 +255,7 @@ export class LeaveTypes {
         closeButton: true
       });
     }
+    this.isLoading = false;
   }
 
   // Method to handle accrual days change

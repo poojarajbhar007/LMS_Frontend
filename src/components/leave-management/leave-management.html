@@ -2,7 +2,7 @@
 <div class="admin-management-container px-10 py-2">
   <!-- header Section -->
   <div>
-    <h2 class="text-3xl font-bold mb-0" style="color: #ff1916">
+    <h2 class="text-3xl fw-semibold mb-0">
       Leave Management
     </h2>
     <p class="text-[#6b7280]">
@@ -10,28 +10,38 @@
     </p>
   </div>
 
-  <nav class="nav mb-3 rounded px-2 py-1 gap-2 d-flex flex-nowrap overflow-auto bg-light">
-    <a href="#" class="nav-link rounded px-4 py-2 text-center text-truncate mw-100 mw-md-auto" style="max-width: 160px;"
-      (click)="selectedPage = 'leaveType'; $event.preventDefault()" [class.fw-semibold]="selectedPage === 'leaveType'"
-      [class.text-dark]="selectedPage === 'leaveType'" [class.bg-white]="selectedPage === 'leaveType'"
-      [class.text-secondary]="selectedPage !== 'leaveType'">
-      Leave Types
-    </a>
+<nav class="nav mb-3 rounded px-2 py-1 gap-2 scrolling-nav">
+  <a href="#"
+     class="nav-link rounded px-3 py-2 text-center text-truncate text-nowrap"
+     (click)="selectedPage = 'leaveType'; $event.preventDefault()"
+     [class.fw-semibold]="selectedPage === 'leaveType'"
+     [class.text-dark]="selectedPage === 'leaveType'"
+     [class.bg-white]="selectedPage === 'leaveType'"
+     [class.text-secondary]="selectedPage !== 'leaveType'">
+    Leave Types
+  </a>
 
-    <a href="#" class="nav-link rounded px-4 py-2 text-center text-truncate mw-100 mw-md-auto" style="max-width: 160px;"
-      (click)="selectedPage = 'leavePolicy'; $event.preventDefault()"
-      [class.fw-semibold]="selectedPage === 'leavePolicy'" [class.text-dark]="selectedPage === 'leavePolicy'"
-      [class.bg-white]="selectedPage === 'leavePolicy'" [class.text-secondary]="selectedPage !== 'leavePolicy'">
-      Leave Policy & Config
-    </a>
+  <a href="#"
+     class="nav-link rounded px-3 py-2 text-center text-truncate text-nowrap"
+     (click)="selectedPage = 'leavePolicy'; $event.preventDefault()"
+     [class.fw-semibold]="selectedPage === 'leavePolicy'"
+     [class.text-dark]="selectedPage === 'leavePolicy'"
+     [class.bg-white]="selectedPage === 'leavePolicy'"
+     [class.text-secondary]="selectedPage !== 'leavePolicy'">
+    Leave Policy & Config
+  </a>
 
-    <a href="#" class="nav-link rounded px-4 py-2 text-center text-truncate mw-100 mw-md-auto" style="max-width: 160px;"
-      (click)="selectedPage = 'leaveHistory'; $event.preventDefault()"
-      [class.fw-semibold]="selectedPage === 'leaveHistory'" [class.text-dark]="selectedPage === 'leaveHistory'"
-      [class.bg-white]="selectedPage === 'leaveHistory'" [class.text-secondary]="selectedPage !== 'leaveHistory'">
-      Leave History
-    </a>
-  </nav>
+  <a href="#"
+     class="nav-link rounded px-3 py-2 text-center text-truncate text-nowrap"
+     (click)="selectedPage = 'leaveHistory'; $event.preventDefault()"
+     [class.fw-semibold]="selectedPage === 'leaveHistory'"
+     [class.text-dark]="selectedPage === 'leaveHistory'"
+     [class.bg-white]="selectedPage === 'leaveHistory'"
+     [class.text-secondary]="selectedPage !== 'leaveHistory'">
+    Leave History
+  </a>
+</nav>
+
 
 
   <div class="row scrollable-content overflow-y-none max-h-[70vh]">
@@ -53,3 +63,6 @@
     </div>
   </div>
 </div>
+
+<!-- Loader -->
+<app-loader *ngIf="isLoading"></app-loader>

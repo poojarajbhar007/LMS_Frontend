@@ -10,11 +10,12 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatSelectModule } from '@angular/material/select';
+import { Loader } from "../../loader/loader";
 
 @Component({
   selector: 'app-add-employee',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, MatDatepickerModule, MatFormFieldModule, MatInputModule, MatNativeDateModule, MatSelectModule],
+  imports: [CommonModule, ReactiveFormsModule, MatDatepickerModule, MatFormFieldModule, MatInputModule, MatNativeDateModule, MatSelectModule, Loader],
   templateUrl: './add-employee.html',
   styleUrl: './add-employee.css'
 })
@@ -22,6 +23,7 @@ export class AddEmployee implements OnInit, OnChanges {
   @Input() open: boolean = false;
   @Input() employeeData: any = null;
   @Input() mode: 'add' | 'edit' = 'add';
+  @Input() assigningmanagers: any[] = [];
   @Output() close = new EventEmitter<void>();
   @Output() employeeChanged = new EventEmitter<void>();
 
@@ -30,7 +32,7 @@ export class AddEmployee implements OnInit, OnChanges {
   user_id: number = 0;
   loading: boolean = false;
   empData: any = null;
-  assigningmanagers: any[] = [];
+  isLoading : boolean = false;
 
   isNextStepLoading: boolean = false;
   isSaveLoading: boolean = false;
@@ -130,7 +132,9 @@ export class AddEmployee implements OnInit, OnChanges {
   }
 
   ngOnInit() {
+    this.isLoading = true;
     if (this.employeeData) {
+      console.log('Employee Data in Add Employee:', this.employeeData);
       this.user_id = this.employeeData.id;
       const patchData = { ...this.employeeData };
       ['gender', 'assigning_manager', 'type'].forEach(field => {
@@ -150,34 +154,7 @@ export class AddEmployee implements OnInit, OnChanges {
         });
       }
     }
-    this.getassigningmanagers();
-  }
-
-  async getassigningmanagers() {
-    try {
-      const result = await this.employeeService.getAssigningManagers().toPromise();
-      if (result !== null && result !== undefined) {
-        this.assigningmanagers = result.data;
-        console.log(this.assigningmanagers);
-      } else {
-        const error = this.fetchResource.error();
-        if (error && typeof error === 'object' && error.message) {
-          this.toastr.error(error.message, 'Error', {
-            timeOut: 3000,
-            positionClass: 'toast-top-right',
-            progressBar: true,
-            closeButton: true
-          });
-        }
-      }
-    } catch (error) {
-      this.toastr.error('Failed', 'Error', {
-        timeOut: 3000,
-        positionClass: 'toast-top-right',
-        progressBar: true,
-        closeButton: true
-      });
-    }
+    this.isLoading = false;
   }
 
   ngOnChanges(changes: SimpleChanges) {
@@ -214,6 +191,7 @@ export class AddEmployee implements OnInit, OnChanges {
   }
 
   async nextStep() {
+    this.isLoading = true;
     if (this.mode === 'add') {
       const fieldsToTouch = [
         'name',
@@ -313,6 +291,7 @@ export class AddEmployee implements OnInit, OnChanges {
         }
       }
     }
+    this.isLoading = false;
   }
   prevStep() { if (this.step > 1) this.step--; }
   onClose() {

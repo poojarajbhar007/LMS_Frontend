@@ -9,6 +9,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { FormArray, FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { LeaveType } from '../../../shared/models/responseModels/leaveTypeResponse';
+import { Loader } from "../../loader/loader";
 
 interface ApprovalLevel {
   value: string;
@@ -17,7 +18,7 @@ interface ApprovalLevel {
 
 @Component({
   selector: 'app-leave-policy-config',
-  imports: [CommonModule, MatFormFieldModule, MatSelectModule, MatInputModule, FormsModule, ReactiveFormsModule],
+  imports: [CommonModule, MatFormFieldModule, MatSelectModule, MatInputModule, FormsModule, ReactiveFormsModule, Loader],
   templateUrl: './leave-policy-config.html',
   styleUrl: './leave-policy-config.css'
 })
@@ -45,6 +46,7 @@ export class LeavePolicyConfig implements OnInit {
   leaveCancellationForm!: FormGroup;
   leaveApprovalForm!: FormGroup
   form!: FormGroup;
+  isLoading: boolean = false;
 
   @Input() leaveTypes: LeaveType[] = [];
   constructor(
@@ -101,7 +103,6 @@ export class LeavePolicyConfig implements OnInit {
 
     this.leaveCancellationForm = this.fb.group({
       enabled: [false],
-      applicable_leave_types: [],
       config: this.fb.group({
         can_cancel_after_approval: [false],
         minimum_cancellation_notice_days: [1],
@@ -244,6 +245,7 @@ export class LeavePolicyConfig implements OnInit {
   }
 
   async getLeavePolicyConfig() {
+    this.isLoading = true;
     try {
       const result = await this.leaveManagementService.getLeavePolicyConfig().toPromise();
       if (result !== null && result !== undefined) {
@@ -251,6 +253,7 @@ export class LeavePolicyConfig implements OnInit {
         result.data.forEach((policy: any) => {
           this.leavePoliciesData.set(policy.policy_name, policy);
         });
+        this.isLoading = false;
         this.populateAllPolicyForms();
       }
       else {
@@ -272,6 +275,7 @@ export class LeavePolicyConfig implements OnInit {
         closeButton: true
       });
     }
+    this.isLoading = false;
   }
 
   mangePolicy(policyName: string) {
@@ -630,7 +634,6 @@ export class LeavePolicyConfig implements OnInit {
       policy_name: CompOff.policy_name,
       description: CompOff.description,
       enabled: formValue.enabled,
-      applicable_leave_types: ["CL"],
       config: {
         min_overtime_hours: formValue.config.min_overtime_hours,
         validity_days: formValue.config.validity_days,
@@ -692,7 +695,6 @@ export class LeavePolicyConfig implements OnInit {
       policy_name: LeaveApproval.policy_name,
       description: LeaveApproval.description,
       enabled: true,
-      applicable_leave_types: ["CL"],
       config: {
         workflow_type: formValue.selectedLevel,
         approval_levels: formValue.approvalLevels
@@ -716,7 +718,6 @@ export class LeavePolicyConfig implements OnInit {
       policy_name: CancellationPolicy.policy_name,
       description: CancellationPolicy.description,
       enabled: formValue.enabled,
-      applicable_leave_types: ["CL"],
       config: {
         can_cancel_after_approval: formValue.config.can_cancel_after_approval,
         minimum_cancellation_notice_days: formValue.config.minimum_cancellation_notice_days,

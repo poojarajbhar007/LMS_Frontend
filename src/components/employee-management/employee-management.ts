@@ -10,10 +10,11 @@ import { AddEmployee } from './add-employee/add-employee';
 import { Profile } from './profile/profile';
 import { CustomEmailTemplate } from './custom-email-template/custome-email-template';
 import { BulkUpload } from './bulk-upload/bulk-upload';
+import { Loader } from "../loader/loader";
 
 @Component({
   selector: 'app-employee-management',
-  imports: [CommonModule, FormsModule, MatTableModule, AddEmployee, Profile, CustomEmailTemplate, BulkUpload],
+  imports: [CommonModule, FormsModule, MatTableModule, AddEmployee, Profile, CustomEmailTemplate, BulkUpload, Loader],
   templateUrl: './employee-management.html',
   styleUrl: './employee-management.css',
   standalone: true
@@ -29,6 +30,8 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
   addEmployeeMode: 'add' | 'edit' = 'add';
   @ViewChild(Profile) profileComponent?: Profile;
   selectedEmployee = signal<Employee | null>(null);
+  assigningmanagers : any;
+  isLoading : boolean = false;
 
   displayedColumns: string[] = ['employee', 'employeeId', 'status', 'role', 'joiningDate', 'action'];
 
@@ -40,6 +43,7 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
 
   async ngOnInit(): Promise<void> {
     await this.loadEmployees();
+    await this.getassigningmanagers();
   }
 
   ngAfterViewInit() {
@@ -49,6 +53,7 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
   }
 
   async loadEmployees(): Promise<void> {
+    this.isLoading = true;
     try {
       const result = await this.fetchResource.fetch<{ employees: Employee[] }>(
         this.employeeService.getAllEmployees()
@@ -67,6 +72,25 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
       this.toastr.error('Failed to load employees', 'Error');
       return;
     }
+    finally {
+      this.isLoading = false;
+    }
+  }
+
+    async getassigningmanagers() {
+    try {
+      const result = await this.employeeService.getAssigningManagers().toPromise();
+      if (result !== null && result !== undefined) {
+        this.assigningmanagers = result.data;
+      } else {
+        const error = this.fetchResource.error();
+        if (error && typeof error === 'object' && error.message) {
+          this.toastr.error(error.message, 'Error');
+        }
+      }
+    } catch (error) {
+      this.toastr.error('Failed', 'Error');
+    }
   }
 
   filteredEmployees = computed(() => {
@@ -83,6 +107,7 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
   });
 
   async viewEmployee(employee_id: string | number): Promise<void> {
+    this.isLoading = true;
     this.selectedEmployee.set(null);
     this.showProfileModal = true;
     try {
@@ -99,10 +124,14 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
       this.toastr.error('Employee not found', 'Error');
       this.showProfileModal = false;
     }
+    finally {
+      this.isLoading = false;
+    }
   }
 
   openEditEmployeeFromProfile(employeeData: any): void {
     this.closeProfileModal();
+    employeeData.assigning_manager = employeeData.assigning_manager.id;
     this.selectedEmployeeForEdit = employeeData;
     this.addEmployeeMode = 'edit';
     this.showAddEmployeeModal = true;

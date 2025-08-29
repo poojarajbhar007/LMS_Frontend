@@ -2,7 +2,7 @@
 
   <div class="row align-items-center mb-3">
     <div class="col-md-6">
-      <h2 class="text-3xl font-bold mb-0">Employee Management</h2>
+      <h2 class="text-2xl mb-0 fw-semibold"> Employee Management</h2>
       <p class="text-muted">View, add, and manage your organization's employees.</p>
     </div>
     <div class="col-md-6 text-md-end mt-3 mt-md-0">
@@ -24,7 +24,7 @@
   <div class="bg-white border rounded-4 p-4 ">
     <div class="row align-items-center">
       <div class="col-12 col-md-6 mb-3">
-        <h5 class="mb-1">All Employees</h5>
+        <h5 class="mb-1"> <b>All Employees</b></h5>
         <p class="mb-0 text-muted">A list of all employees in the system.</p>
       </div>
 
@@ -73,9 +73,9 @@
             </td>
             <td class="text-dark">{{ employee.employee_id }}</td>
             <td>
-              <span class="badge text-capitalize px-2 py-1" [ngClass]="{
-                  'bg-success text-white': employee.status.toLowerCase() === 'active',
-                  'bg-secondary text-white': employee.status.toLowerCase() === 'inactive',
+              <span class="badge rounded-pill  px-3 py-1 me-2" [ngClass]="{
+                  'rolePillGreen text-white': employee.status.toLowerCase() === 'active',
+                  'rolePillRed text-white': employee.status.toLowerCase() === 'inactive',
                   'bg-light text-dark': employee.status.toLowerCase() !== 'active' && employee.status.toLowerCase() !== 'inactive'
                 }">
                 {{ employee.status }}
@@ -94,11 +94,11 @@
 
 
   <app-add-employee *ngIf="showAddEmployeeModal" [open]="showAddEmployeeModal" [employeeData]="selectedEmployeeForEdit"
-    [mode]="addEmployeeMode" (close)="closeAddEmployeeModal()"
+    [mode]="addEmployeeMode" [assigningmanagers]="assigningmanagers" (close)="closeAddEmployeeModal()"
     (employeeChanged)="handleEmployeeChanged()"></app-add-employee>
   <app-profile *ngIf="showProfileModal" [open]="showProfileModal" [employeeData]="selectedEmployee()"
     (close)="closeProfileModal()" (editEmployee)="openEditEmployeeFromProfile($event)"
-    (deleteEmployee)="handleEmployeeDeleted()" (employeeChanged)="handleEmployeeChanged()"></app-profile>
+    (deleteEmployee)="handleEmployeeDeleted()" [assigningmanagers]="assigningmanagers"  (employeeChanged)="handleEmployeeChanged()"></app-profile>
   <app-custom-email-template *ngIf="showEmailTemplateModal" [open]="showEmailTemplateModal"
     (close)="closeEmailTemplateModal()" (saveChanges)="onEmailTemplateSaved($event)"></app-custom-email-template>
   @if (showBulkUploadModal) {
@@ -106,3 +106,6 @@
     (next)="handleBulkUpload($event)"></app-bulk-upload>
   }
 </div>
+
+<!-- Loader -->
+<app-loader *ngIf="isLoading"></app-loader>
