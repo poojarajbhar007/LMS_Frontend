@@ -30,6 +30,10 @@
   width: 6.5rem;
   height: 2.5rem;
 }
+.RoleButton:hover {
+  background-color: var(--ROLE_BUTTON_HOVER_COLOR) !important;
+}
+
 
 @media (max-width: 768px) {
   .icon-square {

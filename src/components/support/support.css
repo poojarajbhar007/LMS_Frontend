@@ -1,13 +1,32 @@
-#logo{
-    width: 45%;
-    height: 10vh;
-    background-repeat: no-repeat;
-    background-size: contain;
-    position: relative;
+
+.transparent-card {
+  background-color: rgba(255, 255, 255, 0.8);
 }
 
-#LoginContainer{
-    padding: 0px 10%;
+#SupportComponent {
+  background-image:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0) 60%, rgba(255, 255, 255, 1) 100%),
+    url('/assets/images/login-banner.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+    overflow-x: hidden;
+}
+
+.custom-card-width {
+  max-width: 35vw;
+   min-width: 18.75rem; /* 300px  */
+}
+
+.logo-height {
+  height: 2.5rem; /* 40px */
+}
+
+.google-icon {
+  height: 1.375rem; /* 22px */
 }
 
 .formContainer{
@@ -18,7 +37,7 @@
 }
 
 .formElement{
-    margin-bottom: 5%;
+    margin-bottom: 2%;
 }
 
 .formElement label{
@@ -27,18 +46,10 @@
 
 ::ng-deep input::placeholder,
 ::ng-deep textarea::placeholder {
-  color: #A0A3BD !important;
+  color: #4a4b53 !important;
+}
+.sendbtn{
+    background-color: var(--THEME_COLOR_RED);
+    color: var(--ACTION_BUTTON_TEXT_COLOR);
 }
 
-@media (min-width: 611px) and (max-width: 850px){
-   #LoginContainer{
-    width: 65% !important;
-    left: 5% !important;
-   }
-}
-@media (max-width: 610.98px){
-    #LoginContainer{
-    width: 70% !important;
-    left: 5% !important;
-   }
-}
