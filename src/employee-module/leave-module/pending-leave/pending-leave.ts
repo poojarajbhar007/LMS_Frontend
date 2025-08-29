@@ -1,14 +1,16 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { Leave, LeaveHistory } from '../../../shared/models/employee-leaveModels/leave';
 import { Router } from '@angular/router';
 import { EmployeeModuleService } from '../../../shared/services/core-services/employee-module-service';
 import { BehaviorSubject, filter, finalize, map, Observable } from 'rxjs';
 import { ToastrService } from 'ngx-toastr';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { MessageDialog } from '../../message-dialog/message-dialog';
 
 @Component({
   selector: 'app-pending-leave',
-  imports: [CommonModule],
+  imports: [CommonModule,MatDialogModule ],
   templateUrl: './pending-leave.html',
   styleUrl: './pending-leave.css'
 })
@@ -16,11 +18,14 @@ export class PendingLeave implements OnInit {
 
   leavesData : LeaveHistory[] | undefined;
   leaveData$!: Observable<LeaveHistory[]>;
-  isDisabled:boolean = false;
+  // isDisabled:boolean = false;
+  isDisabled = signal(false)
 
   constructor(private router:Router,
      private _leaveService:EmployeeModuleService,
-    private toastr: ToastrService ){
+    private toastr: ToastrService ,
+    private dialogRef:MatDialog
+  ){
 
    
   }
@@ -29,37 +34,15 @@ export class PendingLeave implements OnInit {
   }
 
 
-  leaves: Leave[] = [
-    {
-      type: 'Sick Leave',
-      session: '15/04/2025 - 17/04/2025',
-      appliedOn: '15/04/2025',
-      duration: '2 days',
-      pendingWith: 'John Doe',
-      status: 'Pending',
-      reason: 'Medical appointment and recovery period as recommended by my physician. I have attached the medical certificate for your reference.'
-    },
-    {
-      type: 'Casual  Leave',
-      session: '15/04/2025 - 17/04/2025',
-      appliedOn: '15/04/2025',
-      duration: '2 days',
-      pendingWith: 'Rob',
-      status: 'Pending',
-      reason: 'Medical appointment and recovery period as recommended by my physician. I have attached the medical certificate for your reference.'
-    }
-  ];
-
-
-
 
   goToDetail(leaveId:  number) {
   this.router.navigate(['/employee-dashboard/leave/pending', leaveId]);
 }
 
  withdrawLeave(id: number) {
-    this.isDisabled = true;
-    this._leaveService.withdrawLeave(id).pipe(finalize(() =>this.isDisabled = false)).subscribe({
+
+    this.isDisabled.set(true)
+    this._leaveService.withdrawLeave(id).pipe(finalize(() =>this.isDisabled.set(false))).subscribe({
       next: (res: any) => {
         console.log('Leave rejected', res);
         this.toastr.success('Leave withdrawn successfuly');
@@ -67,6 +50,21 @@ export class PendingLeave implements OnInit {
       },
       error: (err: any) => console.error('Error rejecting leave', err)
     });
+  }
+
+
+  openDialog(id: number) {
+    const dialog = this.dialogRef.open(MessageDialog, {
+      data: { title: 'Confirmation message', msg: false },
+      width: '400px',
+      panelClass: 'no-radius-dialog'
+    })
+
+    dialog.afterClosed().subscribe((result: { msg: String, submit: Boolean }) => {
+      if (result.submit) {
+        this.withdrawLeave(id)
+      }
+    })
   }
 
 }

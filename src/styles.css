@@ -194,3 +194,8 @@ select.form-select:focus,
   opacity: 0.8;
  }
 }
+
+
+.no-radius-dialog .mat-mdc-dialog-surface {
+  border-radius: 5px; 
+}

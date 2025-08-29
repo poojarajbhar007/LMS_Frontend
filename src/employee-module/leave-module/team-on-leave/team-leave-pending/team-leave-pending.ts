@@ -1,10 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { Leave, LeaveHistory } from '../../../../shared/models/employee-leaveModels/leave';
 import { CommonModule } from '@angular/common';
 import { EmployeeModuleService } from '../../../../shared/services/core-services/employee-module-service';
 import { finalize, map, Observable } from 'rxjs';
 import { ToastrService } from 'ngx-toastr';
+import { MatDialog } from '@angular/material/dialog';
+import { MessageDialog } from '../../../message-dialog/message-dialog';
 
 @Component({
   selector: 'app-team-leave-pending',
@@ -16,44 +18,41 @@ export class TeamLeavePending {
 
   leavesData : LeaveHistory[] | undefined;
   leaveData$!: Observable<LeaveHistory[]>;
-  isDisabled = false;
+  isDisabled = signal(false);
 
   constructor(private router:Router, 
   private _leaveService:EmployeeModuleService,
-  private toastr: ToastrService, ){
+  private toastr: ToastrService,
+  private dialogRef:MatDialog ){}
 
-   
-  }
+
   ngOnInit(): void {
     this.leaveData$ = this._leaveService.teamLeaveHistory$.pipe(map(res => res.filter(item => item.status === 'pending') ) )  ;
   }  
 
-  //  leaves: Leave[] = [
-  //     {
-  //       type: 'Sick Leave',
-  //       session: '15/04/2025 - 17/04/2025',
-  //       appliedOn: '15/04/2025',
-  //       duration: '2 days',
-  //       pendingWith: 'John Doe',
-  //       status: 'Pending',
-  //       reason: 'Medical appointment and recovery period as recommended by my physician. I have attached the medical certificate for your reference.'
-  //     },
-  //     {
-  //       type: 'Sick Leave',
-  //       session: '15/04/2025 - 17/04/2025',
-  //       appliedOn: '15/04/2025',
-  //       duration: '2 days',
-  //       pendingWith: 'Rob',
-  //       status: 'Pending',
-  //       reason: 'Medical appointment and recovery period as recommended by my physician. I have attached the medical certificate for your reference.'
-  //     }
-  //   ];
-  
-  
 
-  approveLeave(id: number) {
-    this.isDisabled = true;
-    this._leaveService.updateLeaveStatus(id, 'approved').pipe(finalize(()=>this.isDisabled = false)).subscribe({
+  openConfirmationDialog(id: number, action: 'approve' | 'reject') {
+    const dialog = this.dialogRef.open(MessageDialog, {
+      data: { title: `Confirm ${action} leave?`, msg: true },
+      width: '450px',
+      panelClass: 'no-radius-dialog'
+    });
+
+    dialog.afterClosed().subscribe((result?: { msg?: string, submit: boolean }) => {
+      if (result?.submit) {
+        if (action === 'approve') {
+          this.approveLeave(id, result?.msg );
+        } else {
+          this.rejectLeave(id);
+        }
+      }
+    });
+  }
+
+  
+  approveLeave(id: number,managerComment?:string ) {
+    this.isDisabled.set(true);
+    this._leaveService.updateLeaveStatus(id, 'approved',managerComment ).pipe(finalize(()=>{this.isDisabled.set(false)})).subscribe({
       next: res => {
         console.log('Leave approved', res);
         this.toastr.success('Leave approved successfully');
@@ -64,8 +63,9 @@ export class TeamLeavePending {
     });
   }
 
-  rejectLeave(id: number) {
-    this._leaveService.updateLeaveStatus(id, 'rejected').subscribe({
+
+  rejectLeave(id: number,managerComment?:string) {
+    this._leaveService.updateLeaveStatus(id, 'rejected',managerComment).subscribe({
       next: res => {
         console.log('Leave rejected', res);
         this.toastr.success('Leave rejected successfuly');
@@ -75,10 +75,9 @@ export class TeamLeavePending {
     });
   }
 
-    goToDetail(leaveId: number | string) {
+
+  goToDetail(leaveId: number | string) {
     this.router.navigate(['/employee-dashboard/team-leave/pending', leaveId]);
   }
-
-
 
 }
