@@ -107,10 +107,10 @@
             <th class="text-muted">Reason</th>
             <td class="text-muted">{{ leave.reason }}</td>
           </tr>
-          <!-- <tr class="border-bottom">
-            <th class="text-muted">Contact</th>
-            <td class="text-muted"> 890- </td>
-          </tr> -->
+          <tr class="border-bottom" *ngIf="leave.manager_comment" >
+            <th class="text-muted">Manager_Comment</th>
+            <td class="text-muted">{{ leave?.manager_comment }}</td>
+          </tr>
           <tr class="border-bottom" *ngIf="leave.document">
             <th class="text-muted">Attachments</th>
             <td>

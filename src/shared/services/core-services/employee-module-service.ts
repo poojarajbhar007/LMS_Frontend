@@ -145,8 +145,15 @@ loadEmployeeAndManager(): void {
   }
 
 
-updateLeaveStatus(leaveId: number, status: 'approved' | 'rejected') {
-  return this.http.post(`${MANAGER_LEAVE_STATUS_ACTION}/${leaveId}`, { status });
+updateLeaveStatus(leaveId: number, status: 'approved' | 'rejected', managerComment?:string ) {
+  
+  const body: any = { status };
+
+  if (managerComment) {
+    body.manager_comment = managerComment;
+  }
+
+  return this.http.post(`${MANAGER_LEAVE_STATUS_ACTION}/${leaveId}`, body);
 }
 
 withdrawLeave(leaveId:number):any {
