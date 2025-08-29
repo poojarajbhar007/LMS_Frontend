@@ -103,7 +103,6 @@ export class LeavePolicyConfig implements OnInit {
 
     this.leaveCancellationForm = this.fb.group({
       enabled: [false],
-      applicable_leave_types: [],
       config: this.fb.group({
         can_cancel_after_approval: [false],
         minimum_cancellation_notice_days: [1],
@@ -635,7 +634,6 @@ export class LeavePolicyConfig implements OnInit {
       policy_name: CompOff.policy_name,
       description: CompOff.description,
       enabled: formValue.enabled,
-      applicable_leave_types: null,
       config: {
         min_overtime_hours: formValue.config.min_overtime_hours,
         validity_days: formValue.config.validity_days,
@@ -697,7 +695,6 @@ export class LeavePolicyConfig implements OnInit {
       policy_name: LeaveApproval.policy_name,
       description: LeaveApproval.description,
       enabled: true,
-      applicable_leave_types: ["CL"],
       config: {
         workflow_type: formValue.selectedLevel,
         approval_levels: formValue.approvalLevels
@@ -721,7 +718,6 @@ export class LeavePolicyConfig implements OnInit {
       policy_name: CancellationPolicy.policy_name,
       description: CancellationPolicy.description,
       enabled: formValue.enabled,
-      applicable_leave_types: ["CL"],
       config: {
         can_cancel_after_approval: formValue.config.can_cancel_after_approval,
         minimum_cancellation_notice_days: formValue.config.minimum_cancellation_notice_days,
