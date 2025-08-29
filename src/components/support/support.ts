@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import {LOGIN_BANNER} from '../../shared/constants/imagePath';
+import {LOGIN_BANNER,COMPANY_BANNER} from '../../shared/constants/imagePath';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { customEmailValidator } from '../../shared/helper/validators/customEmailValidator';
@@ -22,6 +22,7 @@ export class Support implements OnInit {
 
   ngOnInit(): void {
     this.loginBanner = LOGIN_BANNER;
+    this.companyBanner = COMPANY_BANNER;
   }
 
   constructor(private router: Router, 

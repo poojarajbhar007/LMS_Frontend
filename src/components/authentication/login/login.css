@@ -1,5 +1,28 @@
-.transparent-card {
-  background-color: rgba(255, 255, 255, 0.8);
+.logo-img {
+  max-height: 40px;
+  width: auto;
+}
+.google-icon {
+  height: 22px;
+  width: auto;
+}
+.access-icon {
+  height: 3vh;
+  width: auto;
+}
+.access-icon-wrapper {
+  width: 80px;
+}
+
+.card.custom-card-width {
+  max-width: 100%;
+  min-width: 300px;
+}
+
+@media (min-width: 992px) {
+  .card.custom-card-width {
+    max-width: 35vw;
+  }
 }
 
 #LoginDiv {
@@ -9,23 +32,4 @@
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  height: 100vh;
-  width: 100vw;
-  position: relative;
 }
-
-.custom-card-width {
-  max-width: 35vw;
-   min-width: 18.75rem; /* 300px  */
-}
-
-.logo-height {
-  height: 2.5rem; /* 40px */
-}
-
-.google-icon {
-  height: 1.375rem; /* 22px */
-}
-
-
-
