@@ -1,6 +1,3 @@
-.transparent-card {
-  background-color: rgba(255, 255, 255, 0.9);
-}
 
 #RoleLandingComponent {
   background-image:
@@ -12,12 +9,9 @@
   height: 100vh;
   width: 100vw;
   position: relative;
+  overflow-x: hidden;
 }
 
-.custom-card-width {
-  max-width: 30vw;
-   min-width: 18.75rem; /* 300px  */
-}
 
 .logo-height {
   height: 2.5rem; /* 40px */
@@ -27,11 +21,14 @@
   height: 1.375rem; /* 22px */
 }
 .icon-square {
-  width: 6.5rem;
-  height: 2.5rem;
+  width: 5rem;
+  height: 3rem;
 }
 .RoleButton:hover {
   background-color: var(--ROLE_BUTTON_HOVER_COLOR) !important;
+}
+.description-text {
+  font-size: xx-small;
 }
 
 

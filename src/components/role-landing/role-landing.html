@@ -5,15 +5,15 @@
         <div class="col-lg-6 col-md-6 d-flex align-items-center pt-1 pb-1">
 
             <div class="container">
-                <div class="card transparent-card rounded-4 p-5 mx-auto w-100 custom-card-width">
+                <div class="card transparent-card rounded-4 p-4 mx-auto w-100">
                     <!-- Logo Section -->
-                    <div class="mb-3">
+                    <div class="mb-3 mt-0">
                         <img [src]="companyBanner" alt="Acelucid Logo" class="mb-2 logo-height" />
                     </div>
 
                     <!-- Welcome Section -->
-                    <div class="underline-10pc-red mb-3">
-                        <h4 class="card-title fw-bold mb-2">Welcome to User!</h4>
+                    <div class="mb-3">
+                        <h4 class="card-title fw-bold mb-1">Welcome to User!</h4>
                         <p class="text-muted mb-1">
                             Please choose your role to continue:
                         </p>
@@ -21,7 +21,7 @@
                     
                     <!-- Admin Role Button -->
                     <button (click)="selectRole(IsSuperAdmin ? Role.SuperAdmin : Role.Admin)"
-                        class="w-100 border-0 bg-transparent p-0 mb-2">
+                        class="w-100 border-0 bg-transparent p-0 mb-3">
                         <div
                             class="RoleButton d-flex align-items-center gap-2 p-3 border rounded-3 bg-white shadow-sm group transition hover:shadow-md flex-wrap flex-md-nowrap">
 
@@ -33,7 +33,7 @@
 
                             <div class="text-start flex-grow-1">
                                 <h6 class="fw-bold mb-1 fs-6">{{ AdminCategory }}</h6>
-                                <p class="mb-0 text-muted fs-7 small">
+                                <p class="mb-0 text-muted description-text">
                                     Set leave policies, manage employees, and handle all leave approvals across the
                                     organization.
                                 </p>
@@ -53,8 +53,8 @@
                             </div>
 
                             <div class="text-start flex-grow-1">
-                                <p class="fw-bold mb-1 fs-6"><b>Employee</b></p>
-                                <p class="mb-0 text-muted fs-7 small">
+                                <h6 class="fw-bold mb-1 fs-6">Employee</h6>
+                                <p class="mb-0 text-muted description-text">
                                     Submit leave requests, check approval status, and view your leave balance and
                                     history.
                                 </p>
