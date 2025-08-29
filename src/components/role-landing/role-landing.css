@@ -1,5 +1,5 @@
 .transparent-card {
-  background-color: rgba(255, 255, 255, 0.8);
+  background-color: rgba(255, 255, 255, 0.9);
 }
 
 #RoleLandingComponent {
@@ -15,7 +15,7 @@
 }
 
 .custom-card-width {
-  max-width: 35vw;
+  max-width: 30vw;
    min-width: 18.75rem; /* 300px  */
 }
 

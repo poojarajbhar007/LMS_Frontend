@@ -1,7 +1,14 @@
 .logo-img {
-  max-height: 40px;
+  height: 2.5rem;
   width: auto;
 }
+
+.transparent-card {
+  background-color: rgba(255, 255, 255, 0.9);
+  max-width: 30vw; min-width: 300px;
+  height: 80vh;
+}
+
 .google-icon {
   height: 22px;
   width: auto;
@@ -15,8 +22,8 @@
 }
 
 .card.custom-card-width {
-  max-width: 100%;
-  min-width: 300px;
+  max-width: 50%;
+  min-width: 200px;
 }
 
 @media (min-width: 992px) {
