@@ -59,3 +59,7 @@ select.form-select:focus,
   animation: none !important;
   transition: none !important;
 }
+
+.no-radius-dialog .mat-mdc-dialog-surface {
+  border-radius: 5px; 
+}
