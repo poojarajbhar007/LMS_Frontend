@@ -7,20 +7,20 @@
 }
 
 @font-face {
-  font-family: 'Poppins';
-  src: url('/assets/fonts/Poppins/Poppins-Regular.ttf') format('truetype');
+  font-family: 'Nunito_Sans';
+  src: url('/assets/fonts/Nunito_Sans/NunitoSans-VariableFont_YTLC,opsz,wdth,wght.ttf') format('truetype');
   font-weight: 400;
 }
 
 @font-face {
-  font-family: 'Poppins';
-  src: url('/assets/fonts/Poppins/Poppins-Bold.ttf') format('truetype');
+  font-family: 'Nunito_Sans';
+  src: url('/assets/fonts/Nunito_Sans/NunitoSans-VariableFont_YTLC,opsz,wdth,wght.ttf') format('truetype');
   font-weight: 700;
 }
 
 
 body {
-  font-family: 'Poppins';
+  font-family: 'Nunito_Sans';
 }
 
 html,
@@ -59,6 +59,8 @@ select.form-select:focus,
   animation: none !important;
   transition: none !important;
 }
+
+/* loader CSS starts */
 
 /* Full-screen overlay with blur and non-interactive background */
 .overlay {
@@ -195,6 +197,10 @@ select.form-select:focus,
  }
 }
 
+/* Loader CSS ends */
+
+
+/* Toastr message CSS */
 /* === Base toastr container === */
 .toast-container .ngx-toastr {
   border-radius: 0.5rem !important; /* Reduced from 1rem */
@@ -276,6 +282,8 @@ select.form-select:focus,
   border-radius: 0 0 0.25rem 0.25rem; /* Reduced here as well */
 }
 
+/* Toastr message ends */
+
 .transparent-card {
   background-color: rgba(255, 255, 255, 0.9);
   max-width: 30vw;
@@ -285,4 +293,10 @@ select.form-select:focus,
   flex-direction: column;
 }
 
+.heading{
+  font-weight: 500;
+}
 
+.custom-placeholder::placeholder {
+  font-size: 13px; 
+}
