@@ -1,13 +1,19 @@
-#logo{
-    width: 45%;
-    height: 10vh;
-    background-repeat: no-repeat;
-    background-size: contain;
-    position: relative;
+
+#SupportComponent {
+  background-image:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0) 60%, rgba(255, 255, 255, 1) 120%),
+    url('/assets/images/login-banner.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+    overflow-x: hidden;
 }
 
-#LoginContainer{
-    padding: 0px 10%;
+.logo-height {
+  max-height: 2.5rem; /* 40px */
 }
 
 .formContainer{
@@ -17,28 +23,8 @@
     padding-top: 2%;
 }
 
-.formElement{
-    margin-bottom: 5%;
+.sendbtn{
+    background-color: var(--THEME_COLOR_RED);
+    color: var(--ACTION_BUTTON_TEXT_COLOR);
 }
 
-.formElement label{
-    margin-bottom: -2%;
-}
-
-::ng-deep input::placeholder,
-::ng-deep textarea::placeholder {
-  color: #A0A3BD !important;
-}
-
-@media (min-width: 611px) and (max-width: 850px){
-   #LoginContainer{
-    width: 65% !important;
-    left: 5% !important;
-   }
-}
-@media (max-width: 610.98px){
-    #LoginContainer{
-    width: 70% !important;
-    left: 5% !important;
-   }
-}

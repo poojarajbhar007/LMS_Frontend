@@ -1,77 +1,78 @@
-<div id="LoginDiv">
-    <div id="LoginContainer">
-        <div class="formContainer flex flex-col relative pb-4 w-full  px-10 rounded-md ">
-            <div>
-                <h2 class="text-3xl font-bold text-[var(--TEXT_COLOR_BLACK)]  flex items-center " style="font-weight: 600;">
-                    <i class="fa-solid fa-arrow-left text-xl pr-2 pt-1 cursor-pointer text-[var(--TEXT_COLOR_BLACK)]" (click)="redirectToLogin()"></i>Need Help?
-                </h2>
-                <p class="text-sm text-[#6F6C8F] mb-4" style="font-weight: 500;">
-                    If you're having trouble signing in, you can reach out to your admin below.
-                </p>
-                <form class="w-full" [formGroup]="issueForm">
-                    <div class="formElement">
-                        <label class="block text-sm font-semibold text-[var(--TEXT_COLOR_BLACK)] pb-2">Name</label>
-                        <input
-                        type="text"
-                        [formControl]="name"
-                        placeholder="Enter your name"
-                        class="placeholder-[var(--FOOTER_PARA_TEXT_COLOR)] w-full px-3 py-2 rounded-lg border border-[var(--BORDER_TOP_COLOR)] focus:ring-2 focus:ring-[var(--THEME_COLOR_RED)]"
-                        />
-                        <div [hidden]="name.valid || name.untouched" >
-                            <p class="text-[var(--ERROR_TEXT_COLOR)] text-xs" >
-                                Valid name is required
-                            </p>
-                        </div>
+<div id="SupportComponent">
+
+    <div class="row h-100 g-0">
+        <!-- Left side: Login card -->
+        <div class="col-lg-6 col-md-6 d-flex align-items-center pt-1 pb-1">
+
+            <div class="container">
+                <div class="card transparent-card rounded-4 p-4 mx-auto w-100">
+                    <span class="small text-dark mb-3 d-inline-block cursor-pointer" (click)="redirectToLogin()">
+                        <i class="fa-solid fa-arrow-left me-2 pt-1 text-dark"></i> Back to Login
+                    </span>
+
+                    <!-- Logo Section -->
+                    <div class="mb-3 mt-0">
+                        <img [src]="companyBanner" alt="Acelucid Logo" class="mb-2 logo-height" />
                     </div>
-                    <div class="formElement">
-                        <label class="block text-sm font-semibold text-[var(--TEXT_COLOR_BLACK)] pb-2">Email</label>
-                        <input
-                        type="text"
-                        [formControl]="email"
-                        placeholder="Enter your work email"
-                        class="placeholder-[var(--FOOTER_PARA_TEXT_COLOR)] w-full px-3 py-2 rounded-lg border border-[var(--BORDER_TOP_COLOR)] focus:ring-2 focus:ring-[var(--THEME_COLOR_RED)]"
-                        />
-                        <div [hidden]="email.valid || email.untouched" >
-                            <p class="text-[var(--ERROR_TEXT_COLOR)] text-xs" >
-                                Valid email is required
-                            </p>
-                        </div>
+
+                    <!-- Welcome Section -->
+                    <div class="mb-1">
+                        <h4 class="card-title heading mb-1">Need Help?</h4>
+                        <p class="text-muted mb-1 small">
+                            If you're having trouble signing in, you can reach out to your admin below
+                        </p>
                     </div>
-                    <div class="formElement">
-                        <label class="block text-sm font-semibold text-[var(--TEXT_COLOR_BLACK)] pb-2">Issue Description</label>
-                        <textarea
-                            rows="3"
-                            [formControl]="description"
-                            placeholder="Please describe the issue you’re experiencing..."
-                            class="placeholder-[var(--FOOTER_PARA_TEXT_COLOR)] w-full px-3 py-2 rounded-lg border border-[var(--BORDER_TOP_COLOR)] focus:ring-2 focus:ring-[var(--THEME_COLOR_RED)] resize-none"
-                            ></textarea>
-                        <div [hidden]="description.valid || description.untouched" >
-                            <p class="text-[var(--ERROR_TEXT_COLOR)] text-xs" >
-                                Description is required
-                            </p>
-                        </div>
+                    <div class="overflow-auto flex-grow-1 d-flex flex-column">
+                        <form class="w-100" [formGroup]="issueForm">
+                            <div class="mb-2">
+                                <label class="form-label small mb-0">Name</label>
+                                <input type="text" [formControl]="name" placeholder="Enter your name"
+                                    class="form-control form-control-sm custom-placeholder" />
+                                <div [hidden]="name.valid || name.untouched">
+                                    <p class="text-danger small mb-0">Valid name is required</p>
+                                </div>
+                            </div>
+
+                            <div class="mb-2">
+                                <label class="form-label small mb-0">Email</label>
+                                <input type="email" [formControl]="email" placeholder="Enter your work email"
+                                    class="form-control form-control-sm custom-placeholder" />
+                                <div [hidden]="email.valid || email.untouched">
+                                    <p class="text-danger small mb-0">Valid email is required</p>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label small mb-0">Issue Description</label>
+                                <textarea rows="3" [formControl]="description"
+                                    placeholder="Please describe the issue you’re experiencing..."
+                                    class="form-control form-control-sm custom-placeholder"></textarea>
+                                <div [hidden]="description.valid || description.untouched">
+                                    <p class="text-danger small mb-0">Description is required</p>
+                                </div>
+                            </div>
+
+                            <button [disabled]="!issueForm.valid" (click)="sendIssue()" type="submit"
+                                class="btn sendbtn w-100 shadow-sm rounded-3">
+                                Send Message
+                            </button>
+                        </form>
                     </div>
-                    <button
-                        [disabled]="!issueForm.valid"
-                        (click)="sendIssue()"
-                        type="submit"
-                        class="w-full  mb-2 submitBtn
-                         bg-gradient-to-r from-[var(--THEME_COLOR_RED)] to-[var(--THEME_COLOR_RED)] text-[var(--THEME_COLOR_WHITE)] font-semibold 
-                         hover:from-[var(--THEME_COLOR_RED)] hover:to-[var(--ACTION_BUTTON_HOVER_COLOR)] transition-all duration-200 cursor-pointer"
-                        style="border-radius: 10px; box-shadow: 0px 5px 2px var(--BOX_SHADOW_COLOR); padding: 3%;"
-                         >
-                        Send Message
-                    </button>
-                </form>
+
+                </div>
             </div>
         </div>
-    </div>
-    <div id="LoginPosterContainer" [ngStyle]="{ 'background-image': 'url(' + loginBanner + ')' }">
-        <div class="fade-out"></div>
-        <div class="quote">
-      <div class="quote-text">“Don’t aim for success if you want it; just do what you love and believe in, and it will come naturally.”</div>
-      <div class="quote-author">— David Frost</div>
-    </div>
+
+        <!-- Right side: Quote -->
+        <div class="col-lg-6 col-md-6 d-flex align-items-end justify-content-center position-relative pt-4 pb-4">
+            <div class=" px-3 px-lg-0 mb-3 max-w-[90%]">
+                <div class="fst-italic fw-medium mb-1 ">
+                    “Don’t aim for success if you want it; just do what you love and believe in, and it will come
+                    naturally.”
+                </div>
+                <div class="fw-normal small">— David Frost</div>
+            </div>
+        </div>
 
     </div>
 </div>

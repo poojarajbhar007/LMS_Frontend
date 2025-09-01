@@ -36,7 +36,7 @@
 }
 
 .backgroundRed {
-  background-color: var(--ACTION_BUTTON_BACKGROUND_COLOR) !important;
+  background-color: var(--THEME_COLOR_RED) !important;
 }
 
 .rolePill {

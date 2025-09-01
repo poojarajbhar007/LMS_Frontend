@@ -1,69 +1,52 @@
-#logo{
-    width: 45%;
-    height: 10vh;
-    background-repeat: no-repeat;
-    background-size: contain;
-    position: relative;
+
+#RoleLandingComponent {
+  background-image:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0) 60%, rgba(255, 255, 255, 1) 120%),
+    url('/assets/images/login-banner.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+  overflow-x: hidden;
 }
 
-#LoginContainer{
-    padding: 0px 10%;
-    align-items: self-start !important;
-    gap: 3%;
+
+.logo-height {
+  height: 2.5rem; /* 40px */
 }
 
-.shield-icon {
-  width: 48px;
-  height: 48px;
-  transition: filter 0.2s;
-  margin-left: 2%;
+.google-icon {
+  height: 1.375rem; /* 22px */
+}
+.icon-square {
+  width: 5rem;
+  height: 3rem;
+}
+.RoleButton:hover {
+  background-color: var(--ROLE_BUTTON_HOVER_COLOR) !important;
+}
+.description-text {
+  font-size: small;
 }
 
-.group:hover .group-hover-shield {
-  content: url('/assets/images/WhiteShield.svg');
-}
 
-.emp-icon {
-  width: 48px;
-  height: 48px;
-  transition: filter 0.2s;
-  margin-left: 4%;
-}
-
-.group:hover .group-hover-emp {
-  content: url('/assets/images/WhiteEmp.svg');
-}
-
-@media (hover: hover) {
-    .group-hover\:text-white:is(:where(.group):hover *) {
-        color: var(--color-white) !important;
-    }
-}
-
-@media (min-width: 992px) and (max-width: 1024px) {
-  #logo{
-    width: 65%;
-    height: 5vh;
+@media (min-width: 576px) and (max-width: 768px) {
+  .icon-square {
+    width: 4rem;
+    height: 2rem;
   }
 }
 
-@media (min-width: 500px) and (max-width: 991.98px) {
-  #logo{
-    width: 65%;
-    height: 5vh;
+@media (max-width: 575.98px) {
+  .icon-square {
+    width: 3rem;
+    height: 2rem;
   }
-  h4{
-    font-size: 120%;
-  }
-  p{
-    font-size: 80%;
-  }
-  #LoginContainer{
-    padding: 0px 5%;
-    height: 65vh;
-  }
-  #shield, #emp-icon {
-    width: 38%;
-  }
+  .description-text {
+  font-size: x-small;
 }
+}
+
 
