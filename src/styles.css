@@ -300,3 +300,7 @@ select.form-select:focus,
 .custom-placeholder::placeholder {
   font-size: 13px; 
 }
+
+.no-radius-dialog .mat-mdc-dialog-surface {
+  border-radius: 5px; 
+}
