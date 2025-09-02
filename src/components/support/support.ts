@@ -8,10 +8,11 @@ import { ToastrService } from 'ngx-toastr';
 import { supportRequest } from '../../shared/models/requestModels/supportRequest';
 import { FetchResource } from '../../shared/services/generic/fetch-resource';
 import { Support as SupportService} from '../../shared/services/core-services/support';
+import { Loader } from "../loader/loader";
 
 @Component({
   selector: 'app-support',
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, Loader],
   templateUrl: './support.html',
   styleUrls: ['./support.css','../../assets/css/auth-pages.css'],
   standalone: true
@@ -19,6 +20,7 @@ import { Support as SupportService} from '../../shared/services/core-services/su
 export class Support implements OnInit {
   loginBanner :string = '';
   companyBanner :string ='';
+  isLoading: boolean = false;
 
   ngOnInit(): void {
     this.loginBanner = LOGIN_BANNER;
@@ -54,6 +56,7 @@ export class Support implements OnInit {
   });
 
   async sendIssue(){
+    this.isLoading = true;
     if(this.issueForm.valid){
       const payload: supportRequest = {
         name: this.issueForm.value.name || '',
@@ -66,19 +69,22 @@ export class Support implements OnInit {
         );
         if (result !== null && result !== undefined) {
           this.toastr.success('Request submitted successfully', 'Success');
+          this.isLoading = false;
           this.router.navigate(['/login']);
         } 
         else{
           const error = this.fetchResource.error();
           if (error && typeof error === 'object' && error.message) {
+            this.isLoading = false;
             this.toastr.error(error.message, 'Error');
           } else {
             this.toastr.success('Request submitted successfully', 'Success');
+            this.isLoading = false;
             this.router.navigate(['/login']);
           }
         }
       } catch (error) {
-        console.error('Caught error:', error);
+        this.isLoading = false;
         this.toastr.error('Request submission failed', 'Error');
       }
     }
@@ -87,5 +93,4 @@ export class Support implements OnInit {
   redirectToLogin() : void {
     this.router.navigate(['/login']);
   }
-
 }

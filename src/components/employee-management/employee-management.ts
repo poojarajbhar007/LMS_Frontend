@@ -11,6 +11,7 @@ import { Profile } from './profile/profile';
 import { CustomEmailTemplate } from './custom-email-template/custome-email-template';
 import { BulkUpload } from './bulk-upload/bulk-upload';
 import { Loader } from "../loader/loader";
+import { Designation } from '../../shared/models/responseModels/designationResponse';
 
 @Component({
   selector: 'app-employee-management',
@@ -30,8 +31,9 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
   addEmployeeMode: 'add' | 'edit' = 'add';
   @ViewChild(Profile) profileComponent?: Profile;
   selectedEmployee = signal<Employee | null>(null);
-  assigningmanagers : any;
-  isLoading : boolean = false;
+  assigningmanagers: any;
+  isLoading: boolean = false;
+  designationData: Designation[] = [];
 
   displayedColumns: string[] = ['employee', 'employeeId', 'status', 'role', 'joiningDate', 'action'];
 
@@ -42,6 +44,7 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
   ) { }
 
   async ngOnInit(): Promise<void> {
+    await this.getDesignation();
     await this.loadEmployees();
     await this.getassigningmanagers();
   }
@@ -77,7 +80,23 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
     }
   }
 
-    async getassigningmanagers() {
+  async getDesignation() {
+    try {
+      const result = await this.employeeService.getdesignations().toPromise();
+      if (result !== null && result !== undefined) {
+        this.designationData = result;
+      } else {
+        const error = this.fetchResource.error();
+        if (error && typeof error === 'object' && error.message) {
+          this.toastr.error(error.message, 'Error');
+        }
+      }
+    } catch (error) {
+      this.toastr.error('Failed', 'Error');
+    }
+  }
+
+  async getassigningmanagers() {
     try {
       const result = await this.employeeService.getAssigningManagers().toPromise();
       if (result !== null && result !== undefined) {
@@ -101,8 +120,7 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
     return this.employees().filter(employee =>
       employee.name?.toLowerCase().includes(term) ||
       employee.email?.toLowerCase().includes(term) ||
-      employee.employee_id?.toLowerCase().includes(term) ||
-      employee.designation?.toLowerCase().includes(term)
+      employee.employee_id?.toLowerCase().includes(term) 
     );
   });
 
@@ -164,7 +182,7 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
   async handleBulkUpload(file: File): Promise<void> {
     try {
       this.toastr.success(`File "${file.name}" uploaded successfully!`, 'Success');
-      
+
       await this.loadEmployees();
     } catch (error) {
       this.toastr.error('Failed to upload file. Please try again.', 'Error');
@@ -210,5 +228,11 @@ export class EmployeeManagement implements OnInit, AfterViewInit {
       day: 'numeric',
       year: 'numeric'
     });
+  }
+  // Helper method to get designation name by ID
+  getDesignationNameById(id: number): string {
+    console.log(id);
+    const designation = this.designationData.find(des => des.designation_id === id);
+    return designation ? designation.designation_name : 'Unknown';
   }
 }

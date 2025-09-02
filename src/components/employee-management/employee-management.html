@@ -81,7 +81,7 @@
                 {{ employee.status }}
               </span>
             </td>
-            <td class="text-dark">{{ employee.designation }}</td>
+            <td class="text-dark">{{ getDesignationNameById(employee.designation_id) }}</td>
             <td class="text-dark">{{ formatDate(employee.joining_date) }}</td>
             <td>
               <button class="btn btn-sm custombtn" (click)="viewEmployee(employee.employee_id)">View</button>
@@ -94,11 +94,11 @@
 
 
   <app-add-employee *ngIf="showAddEmployeeModal" [open]="showAddEmployeeModal" [employeeData]="selectedEmployeeForEdit"
-    [mode]="addEmployeeMode" [assigningmanagers]="assigningmanagers" (close)="closeAddEmployeeModal()"
+    [mode]="addEmployeeMode" [assigningmanagers]="assigningmanagers" [designationData]="designationData" (close)="closeAddEmployeeModal()"
     (employeeChanged)="handleEmployeeChanged()"></app-add-employee>
   <app-profile *ngIf="showProfileModal" [open]="showProfileModal" [employeeData]="selectedEmployee()"
     (close)="closeProfileModal()" (editEmployee)="openEditEmployeeFromProfile($event)"
-    (deleteEmployee)="handleEmployeeDeleted()" [assigningmanagers]="assigningmanagers"  (employeeChanged)="handleEmployeeChanged()"></app-profile>
+    (deleteEmployee)="handleEmployeeDeleted()" [assigningmanagers]="assigningmanagers" [designationData]="designationData" (employeeChanged)="handleEmployeeChanged()"></app-profile>
   <app-custom-email-template *ngIf="showEmailTemplateModal" [open]="showEmailTemplateModal"
     (close)="closeEmailTemplateModal()" (saveChanges)="onEmailTemplateSaved($event)"></app-custom-email-template>
   @if (showBulkUploadModal) {

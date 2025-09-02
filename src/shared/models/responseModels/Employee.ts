@@ -6,7 +6,7 @@ export interface Employee {
   email_verified_at: string | null;
   employee_id: string;
   status: string;
-  designation: string;
+  designation_id: number;
   department: string;
   type: string;
   joining_date: string | null;
