@@ -103,8 +103,15 @@
             <div class="col-md-6">
               <div class="form-group">
                 <label class="label-name fw-medium">Designation/Job Title *</label>
-                <input class="form-control custom-input" formControlName="designation"
-                  [placeholder]="mode === 'add' ? 'e.g. Software Engineer' : ''" />
+                
+                 <select class="form-select custom-input" formControlName="designation_id"
+                  [ngClass]="{'placeholder': !employeeForm.get('designation_id')?.value}"
+                  [attr.placeholder]="mode === 'add' ? 'Select designation' : null">
+                  <option value="" disabled>Select designation</option>
+                  <option *ngFor="let designation of designationData" [value]="designation.designation_id">
+                    {{ designation.designation_name }}
+                  </option>
+                </select>
                 <ng-container *ngIf="employeeForm.get('designation') as designationCtrl">
                   <p *ngIf="(designationCtrl.touched || designationCtrl.dirty) && designationCtrl.errors?.['required']"
                     class="text-danger small mt-1 mb-0">

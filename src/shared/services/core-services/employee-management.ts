@@ -1,9 +1,10 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { EMPLOYEES_API, FINANCIALS_API, GET_EMPLOYEE, UPDATE_EMPLOYEE_STATUS, BULK_UPLOAD , ASSIGN_MANAGER } from '../../constants/urls';
+import { EMPLOYEES_API, FINANCIALS_API, GET_EMPLOYEE, UPDATE_EMPLOYEE_STATUS, BULK_UPLOAD, ASSIGN_MANAGER, DESIGNATIONS_API} from '../../constants/urls';
 import { apiResponseHandler } from '../../pipes/operators/api-response.operator';
 import { Employee } from '../../models/responseModels/Employee';
+import { DesignationResponse } from '../../models/responseModels/designationResponse';
 
 @Injectable({
   providedIn: 'root'
@@ -94,6 +95,12 @@ export class EmployeeManagement {
     formData.append('file', file);
     
     return this.http.post<any>(BULK_UPLOAD, formData).pipe(
+      apiResponseHandler<any>()
+    );
+  }
+
+  getdesignations(): Observable<any> {
+    return this.http.get<any>(DESIGNATIONS_API).pipe(
       apiResponseHandler<any>()
     );
   }

@@ -4,6 +4,7 @@ import { ReactiveFormsModule, FormBuilder, FormGroup } from '@angular/forms';
 import { EmployeeManagement } from '../../../shared/services/core-services/employee-management';
 import { ToastrService } from 'ngx-toastr';
 import { FetchResource } from '../../../shared/services/generic/fetch-resource';
+import { Designation } from '../../../shared/models/responseModels/designationResponse';
 
 @Component({
   selector: 'app-profile',
@@ -16,6 +17,7 @@ export class Profile implements OnInit, OnChanges {
   @Input() open: boolean = false;
   @Input() employeeData: any = null;
   @Input() assigningmanagers: any[] = [];
+  @Input() designationData: Designation [] = [];
   @Output() close = new EventEmitter<void>();
   @Output() editEmployee = new EventEmitter<any>();
   @Output() deleteEmployee = new EventEmitter<void>();
@@ -41,7 +43,7 @@ export class Profile implements OnInit, OnChanges {
       email_verified_at: [''],
       employee_id: [''],
       status: ['Inactive'],
-      designation: [''],
+      designation_id: [''],
       department: [''],
       type: [''],
       joining_date: [''],
@@ -200,4 +202,11 @@ data.assigning_manager = {
       this.toastr.error(error?.message || 'Failed to delete employee', 'Error');
     }
   }
+  
+  // Helper method to get designation name by ID
+  getDesignationNameById(id: number): string {
+  const designation = this.designationData.find(des => des.designation_id === id);
+  return designation ? designation.designation_name : 'Unknown';
+}
+
 }

@@ -91,6 +91,9 @@ export const MANAGER_TEAM_LEAVES = API_BASE_URL + "/manager/leaves"
 
 export const MANAGER_LEAVE_STATUS_ACTION = API_BASE_URL + "/manager/leave-status";
 
+//URL for designations
+export const DESIGNATIONS_API = API_BASE_URL + "/designations";
+
 /*
 //URL for employees
 export const EMPLOYEES_API = LOCAL_BACKEND_URL + "/employees";

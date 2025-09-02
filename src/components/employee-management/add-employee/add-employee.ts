@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators, AbstractControl, ValidationErrors } from '@angular/forms';
 import { Router } from '@angular/router';
 import { FetchResource } from '../../../shared/services/generic/fetch-resource';
-import { EmployeeManagement as EmployeeService } from '../../../shared/services/core-services/employee-management';
+import { EmployeeManagement as EmployeeService} from '../../../shared/services/core-services/employee-management';
 import { ToastrService } from 'ngx-toastr';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -11,6 +11,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatSelectModule } from '@angular/material/select';
 import { Loader } from "../../loader/loader";
+import { Designation, DesignationResponse } from '../../../shared/models/responseModels/designationResponse';
 
 @Component({
   selector: 'app-add-employee',
@@ -24,6 +25,7 @@ export class AddEmployee implements OnInit, OnChanges {
   @Input() employeeData: any = null;
   @Input() mode: 'add' | 'edit' = 'add';
   @Input() assigningmanagers: any[] = [];
+  @Input() designationData: Designation [] = [];
   @Output() close = new EventEmitter<void>();
   @Output() employeeChanged = new EventEmitter<void>();
 
@@ -33,7 +35,6 @@ export class AddEmployee implements OnInit, OnChanges {
   loading: boolean = false;
   empData: any = null;
   isLoading : boolean = false;
-
   isNextStepLoading: boolean = false;
   isSaveLoading: boolean = false;
 
@@ -53,7 +54,7 @@ export class AddEmployee implements OnInit, OnChanges {
       email_verified_at: [''],
       employee_id: [''],
       status: ['Inactive', Validators.required],
-      designation: ['', Validators.required],
+      designation_id: ['', Validators.required],
       department: ['', Validators.required],
       type: ['', Validators.required],
       joining_date: [''],
@@ -133,8 +134,9 @@ export class AddEmployee implements OnInit, OnChanges {
 
   ngOnInit() {
     this.isLoading = true;
+
+    console.log(this.designationData);
     if (this.employeeData) {
-      console.log('Employee Data in Add Employee:', this.employeeData);
       this.user_id = this.employeeData.id;
       const patchData = { ...this.employeeData };
       ['gender', 'assigning_manager', 'type'].forEach(field => {
@@ -164,7 +166,7 @@ export class AddEmployee implements OnInit, OnChanges {
   }
 
   isStep1Valid(): boolean {
-    const step1Fields = ['name', 'email', 'phone_number', 'status', 'designation', 'department', 'type'];
+    const step1Fields = ['name', 'email', 'phone_number', 'status', 'designation_id', 'department', 'type'];
     return step1Fields.every(field => {
       const control = this.employeeForm.get(field);
       return control && !control.invalid && control.value;
