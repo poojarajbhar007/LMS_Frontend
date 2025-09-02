@@ -10,10 +10,11 @@ import { CookieService } from 'ngx-cookie-service';
 import { roleRequest } from '../../shared/models/requestModels/roleRequest';
 import { roleSelectionResponse } from '../../shared/models/responseModels/roleSelectionResponse';
 import { LoggedInUser } from '../../shared/models/LoggedInUser';
+import { Loader } from "../loader/loader";
 
 @Component({
   selector: 'app-role-landing',
-  imports: [CommonModule],
+  imports: [CommonModule, Loader],
   templateUrl: './role-landing.html',
   styleUrls: ['./role-landing.css','../../assets/css/auth-pages.css'],
   standalone: true
@@ -27,7 +28,7 @@ export class RoleLanding implements OnInit {
   roles: string[] = [];
   token : string | null = null;
   firstName: string = 'User';
-
+  isLoading: boolean = false;
 
   constructor(
     private location: Location,
@@ -108,6 +109,7 @@ export class RoleLanding implements OnInit {
   }
 
   async selectRole(role: Role): Promise<void> {
+    this.isLoading = true;
     const session_token = this.cookieService.get('session_token');
     
     const request: roleRequest = {
@@ -139,6 +141,7 @@ export class RoleLanding implements OnInit {
           created_at: result.user.created_at,
           updated_at: result.user.updated_at,
         };
+        this.isLoading = false;
         localStorage.setItem("adminToken", loggedInUser.token);
         this.cookieService.set('loggedInUser', JSON.stringify(loggedInUser)); 
         this.toastr.success('Welcome ' + loggedInUser.name, 'Success');
